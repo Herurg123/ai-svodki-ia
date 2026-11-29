@@ -1,8 +1,169 @@
 {
   "version": 2,
-  "generated_at": "2026-11-28T02:15:12+00:00",
+  "generated_at": "2026-11-29T02:15:26+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T06:00:00+03:00",
+      "search_cutoff_at": "2026-11-29T05:06:33+03:00",
+      "title": "ИИ-Сводка на 29 ноября 2026",
+      "link": "https://rybalka.one/posts/2026-11-29/",
+      "summary": "Главные новости искусственного интеллекта за 29 ноября 2026 года Новостей сегодня меньше, чем обычно Повестка дня связывает ИИ не только с моделями, но и с физическим контуром их развития: финансированием вычислений, проектированием полупроводников и робототехникой. Одновременно инструменты разработки продолжают адаптироваться к корпоративным требованиям безопасности и сетевой инфраструктуре. Главный практический сигнал: агентные системы всё заметнее входят в процессы, где критичны не только воз",
+      "topics": [
+        "SpaceX",
+        "NVIDIA Vera Rubin",
+        "ИИ-инфраструктура",
+        "долговое финансирование",
+        "GitHub Copilot CLI",
+        "coding-агенты",
+        "sandbox",
+        "TSMC",
+        "AI Design Kit",
+        "EDA",
+        "проектирование чипов",
+        "XPeng IRON",
+        "гуманоидные роботы",
+        "physical AI"
+      ],
+      "source_urls": [
+        "https://www.techradar.com/pro/spacex-secures-usd44-billion-funding-deal-to-snap-up-nvidia-vera-rubin-chips",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.117",
+        "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-gives-a-sneap-peak-at-ai-design-kit-agentic-ai-with-foundry-expertise",
+        "https://www.techradar.com/science/robotics/xpengs-human-like-robot-will-hit-homes-in-one-to-two-years-iron-humanoid-combines-1-500-touch-sensors-with-solid-state-battery"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "SpaceX привлекла $44 млрд долгового финансирования на закупку NVIDIA Vera Rubin для ИИ-вычислений",
+          "organization": "SpaceX; NVIDIA; Apollo; Goldman Sachs; BlackRock; KKR",
+          "topic": "Крупное долговое финансирование AI-инфраструктуры; закупка GPU-платформы NVIDIA Vera Rubin; дата-центры и вычисления для ИИ",
+          "event_type": "financing / infrastructure procurement",
+          "status": "new",
+          "summary": "TechRadar сообщает, что SpaceX закрыла $44 млрд долгового финансирования, организованного Apollo и Goldman Sachs, для приобретения систем NVIDIA Vera Rubin. В первоначальных обязательствах участвовали также счета под управлением BlackRock, Goldman Sachs Asset Management и KKR; поставки оборудования ожидаются в первой половине 2027 года.",
+          "published_at": "2026-11-27T02:10:00+00:00",
+          "published_date": "2026-11-27",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "SpaceX secures $44 billion funding deal to snap up a hoard of Nvidia Vera Rubin chips",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/spacex-secures-usd44-billion-funding-deal-to-snap-up-nvidia-vera-rubin-chips"
+            }
+          ],
+          "keywords": [
+            "SpaceX",
+            "NVIDIA Vera Rubin",
+            "Apollo",
+            "Goldman Sachs",
+            "BlackRock",
+            "KKR",
+            "GPU financing",
+            "AI infrastructure",
+            "debt financing"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "GitHub Copilot CLI 1.0.117 добавила настройки доверия к корпоративным CA в sandbox и явное предоставление инструментов кастомным агентам",
+          "organization": "GitHub; Microsoft; GitHub Copilot",
+          "topic": "CLI coding agents; sandbox; корпоративные TLS-прокси; MCP; custom agents; permissions",
+          "event_type": "release",
+          "status": "new",
+          "summary": "GitHub выпустила Copilot CLI 1.0.117. В релизе появились настройка sandbox.userPolicy.network.extraCaCertificates для доверия к корпоративным CA при TLS-инспекции, явное включение инструментов для кастомных агентов и ряд изменений в permissions, MCP, autopilot и worktree-сценариях.",
+          "published_at": "2026-11-27T13:04:12+00:00",
+          "published_date": "2026-11-27",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "GitHub Copilot CLI v1.0.117",
+              "publisher": "GitHub",
+              "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+            }
+          ],
+          "keywords": [
+            "GitHub Copilot CLI",
+            "v1.0.117",
+            "sandbox",
+            "extra CA certificates",
+            "custom agents",
+            "MCP",
+            "autopilot"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "TSMC представила AI Design Kit для агентного проектирования чипов на техпроцессе A14",
+          "organization": "TSMC; Cadence; Synopsys",
+          "topic": "Агентный EDA; физическая реализация чипов; AI Design Kit; техпроцесс A14; оркестрация специализированных агентов",
+          "event_type": "product announcement",
+          "status": "new",
+          "summary": "TSMC на европейском OIP Ecosystem Workshop представила AI Design Kit (ADK): набор технологически-специфичных данных, методологий и рекомендаций, предназначенный для использования EDA-агентами в автоматизации physical implementation. В первой версии ADK ориентирован на A14 и должен помогать агентам формировать квалифицированные APR-flow по запросу на естественном языке, а также участвовать в итеративной оптимизации floorplan, placement, CTS, routing и sign-off через оркестрационный слой заказчика.",
+          "published_at": "2026-11-27T13:00:00+00:00",
+          "published_date": "2026-11-27",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "TSMC gives a sneak peek at AI Design Kit: Agentic AI with foundry expertise",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-gives-a-sneap-peak-at-ai-design-kit-agentic-ai-with-foundry-expertise"
+            }
+          ],
+          "keywords": [
+            "TSMC",
+            "AI Design Kit",
+            "ADK",
+            "EDA agents",
+            "A14",
+            "physical design",
+            "Cadence",
+            "Synopsys",
+            "chip design"
+          ],
+          "geography": "world",
+          "category": "agents"
+        },
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "XPeng публично показала гуманоидного робота IRON и заявила о планах коммерческого развёртывания в розничных точках",
+          "organization": "XPeng",
+          "topic": "Физический ИИ; гуманоидная робототехника; коммерческое внедрение в Китае; retail deployment",
+          "event_type": "product debut and planned commercial deployment",
+          "status": "new",
+          "summary": "XPeng на AI Day в Китае показала новое поколение гуманоидного робота IRON. Компания планирует начать его использование в качестве помощника в собственных розничных точках в первом квартале 2027 года и ориентируется на дальнейшую коммерциализацию; официальный сайт подтверждает AI-архитектуру робота на связке VLM/VLT/VLA и трёх собственных чипах Turing.",
+          "published_at": "2026-11-27T16:06:23+00:00",
+          "published_date": "2026-11-27",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Xpeng’s ‘human-like’ robot will hit homes in ‘one to two years’ — Iron humanoid combines 1,500 touch sensors with solid-state battery",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/science/robotics/xpengs-human-like-robot-will-hit-homes-in-one-to-two-years-iron-humanoid-combines-1-500-touch-sensors-with-solid-state-battery"
+            }
+          ],
+          "keywords": [
+            "XPeng IRON",
+            "humanoid robot",
+            "physical AI",
+            "retail deployment",
+            "China",
+            "Turing chips",
+            "VLA",
+            "solid-state battery"
+          ],
+          "geography": "world",
+          "category": "robotics"
+        }
+      ]
+    },
     {
       "date": "2026-11-28",
       "published_at": "2026-11-28T06:00:00+03:00",
@@ -6313,10 +6474,10 @@
     {
       "date": "2026-10-26",
       "published_at": "2026-10-26T06:00:00+03:00",
-      "search_cutoff_at": "2026-10-26T04:09:59+03:00",
+      "search_cutoff_at": "2026-10-26T06:00:00+03:00",
       "title": "ИИ-Сводка на 26 октября 2026",
       "link": "https://rybalka.one/posts/2026-10-26/",
-      "summary": "Главные новости искусственного интеллекта за 26 октября 2026 года Новостей сегодня меньше, чем обычно Сегодня в фокусе — обновление Qwen Code, инструмента для агентной разработки от Alibaba Qwen. Релиз показывает, что конкуренция CLI-агентов всё больше смещается от одиночного диалога с моделью к управляемым долговременным сессиям, делегированию задач и контролируемой автоматизации изменений в коде. Практический вопрос для команд остаётся прежним: чем больше агент получает доступа к MCP-инструмен",
+      "summary": "Qwen обновила CLI-агента Qwen Code: появились управляемые сессии, сохранение авторизации daemon, гибкое управление MCP и автоматизация PR-review. Короткий выпуск о развитии долговременных агентных workflows для разработки.",
       "topics": [
         "Qwen Code",
         "агенты ИИ",

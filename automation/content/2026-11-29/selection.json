@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-002",
+    "cand-004",
+    "cand-005",
+    "cand-003"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001"
+  ],
+  "selection_summary": "Выбраны четыре подтверждённых сюжета: крупное долговое финансирование вычислительной инфраструктуры SpaceX, обновление GitHub Copilot CLI для корпоративных sandbox-сред, агентный комплект TSMC для проектирования чипов и публичный дебют гуманоидного робота XPeng IRON. Hostinger Headless исключён как менее значимый продуктовый запуск при ограниченном новостном пуле.",
+  "diversity_overrides": []
+}

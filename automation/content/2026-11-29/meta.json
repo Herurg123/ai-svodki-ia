@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-11-29",
+  "slug": "2026-11-29",
+  "title": "ИИ-Сводка на 29 ноября 2026",
+  "description": "SpaceX привлекла $44 млрд на ИИ-вычисления, TSMC переносит агентный подход в проектирование чипов, GitHub усиливает корпоративный sandbox, а XPeng готовит гуманоидного робота к работе в рознице.",
+  "published_at": "2026-11-29T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-11-29.png",
+  "topics": [
+    "SpaceX",
+    "NVIDIA Vera Rubin",
+    "ИИ-инфраструктура",
+    "долговое финансирование",
+    "GitHub Copilot CLI",
+    "coding-агенты",
+    "sandbox",
+    "TSMC",
+    "AI Design Kit",
+    "EDA",
+    "проектирование чипов",
+    "XPeng IRON",
+    "гуманоидные роботы",
+    "physical AI"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: major_agencies, models_products_agents, infrastructure_chips_cloud, china_asia_models, russia, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "section_placement",
+      "area": "editorial",
+      "message": "Раздел для cand-003 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+    }
+  ]
+}

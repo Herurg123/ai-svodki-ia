@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "593af12663d74d7a8f9e2c982d75cf5d",
+  "request_id": "production-image-2026-11-29",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_4b61cfcd82e44e9da9c9a70dd86ee63c",
+  "source_editorial_request_id": "production-digest-2026-11-29",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "5c7d3456ec4a47d02a24232b112fd4651542c70da2f3e526db8a1944ce45a726"
+  },
+  "response": {
+    "created": 1795918524,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 394,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 394
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4706
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "478c4164efa10e91f01747e695e13f6ec90d09dfe7e98eddb6b72b6b7af13cc2",
+  "cover_bytes": 2316811,
+  "base64_stored": false,
+  "copied_source_files": [
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-11-29T02:14:20+00:00",
+  "finished_at": "2026-11-29T02:15:24+00:00"
+}

@@ -1,0 +1,472 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2026-11-29",
+  "search_window": {
+    "start_at": "2026-11-27T05:06:33+03:00",
+    "end_at": "2026-11-29T05:06:33+03:00",
+    "latest_archive_at": "2026-11-28T05:06:33+03:00",
+    "start_date": "2026-11-27",
+    "end_date": "2026-11-29",
+    "latest_archive_date": "2026-11-28"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "major_agencies",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=2, accepted=2, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Hostinger запустила Headless для развёртывания созданных ИИ веб-приложений",
+      "organization": "Hostinger",
+      "published_date": "2026-11-27",
+      "published_at": "2026-11-27T11:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "agentic web infrastructure; AI coding; автоматизация backend, deployment и managed hosting",
+      "event_type": "product launch",
+      "keywords": [
+        "Hostinger Headless",
+        "AI-generated websites",
+        "AI coding agents",
+        "backend provisioning",
+        "deployment",
+        "managed hosting",
+        "Claude Code",
+        "Codex"
+      ],
+      "geography": "world",
+      "category": "infrastructure",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "‘Infrastructure now has to make sense to agents, not just to people’: Hostinger launches Headless to tie websites to the backend in this new AI age",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/website-building/infrastructure-now-has-to-make-sense-to-agents-not-just-to-people-hostinger-launches-headless-to-tie-websites-to-the-backend-in-this-new-ai-age"
+      },
+      "supporting_sources": [],
+      "event_summary": "Hostinger представила Headless — сервис, который связывает AI coding-инструменты с настройкой backend-стека, развёртыванием и управляемым хостингом. Пользователь описывает проект, после чего сервис предлагает или настраивает WordPress, WooCommerce, базы данных либо кастомный стек; готовый проект можно развернуть через Hostinger.",
+      "verified_facts": [
+        "TechRadar датирует материал 27 ноября 2026 года.",
+        "В публикации описан запуск Hostinger Headless как AI-driven сервиса для автоматизации настройки backend, deployment и hosting для созданных ИИ сайтов.",
+        "Сервис поддерживает подключение проектов, созданных с AI coding-инструментами, и заявляет поддержку Next.js, Astro, Nuxt, SvelteKit и Vite.",
+        "После запуска Hostinger предоставляет управляемый хостинг, SSL, WAF, DDoS-защиту и CDN."
+      ],
+      "significance": "Это самостоятельный продуктовый сигнал на стыке coding-агентов и инфраструктуры: хостинг-провайдер превращает путь от AI-сгенерированного кода до работающего приложения в управляемый агентный workflow. Однако масштаб запуска и независимое подтверждение спроса пока ограничены.",
+      "significance_score": 2,
+      "limitations": "Основные продуктовые утверждения переданы через технологическое медиа и основаны на заявлениях Hostinger; официальный первичный анонс в рамках этого прохода не был найден. На странице нет точного времени публикации, поэтому пригодность пограничной даты должна быть строго проверена downstream.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет сюжета о Hostinger Headless или эквивалентного запуска.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Источник открыт: на странице явно указана дата 27 ноября 2026 года и перечислены функции запуска. Это отдельный новый продуктовый релиз, не совпадающий с уже найденными событиями текущего пула.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-11-27T11:00:00Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-11-27T11:00:00Z; timestamp проверен Python против effective window. Цитируемая новостная страница опубликована 27 ноября 2026 года; событие описывается как запуск нового сервиса. Точного времени публикации или официальной исходной даты не найдено.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Не является юридическим или регуляторным событием.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "event_date": "2026-11-27",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.techradar.com/pro/website-building/infrastructure-now-has-to-make-sense-to-agents-not-just-to-people-hostinger-launches-headless-to-tie-websites-to-the-backend-in-this-new-ai-age",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "TechRadar в датированной 27 ноября 2026 года статье прямо сообщает о запуске Hostinger Headless; официальный первичный анонс в этом проходе не установлен.",
+      "id": "cand-001",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.techradar.com/pro/website-building/infrastructure-now-has-to-make-sense-to-agents-not-just-to-people-hostinger-launches-headless-to-tie-websites-to-the-backend-in-this-new-ai-age",
+      "source_published_date": "2026-11-27",
+      "source_published_at": "2026-11-27T11:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-11-27T11:00:00Z"
+    },
+    {
+      "title": "SpaceX привлекла $44 млрд долгового финансирования на закупку платформы NVIDIA Vera Rubin для ИИ-вычислений",
+      "organization": "SpaceX; NVIDIA; Apollo; Goldman Sachs; BlackRock; KKR",
+      "published_date": "2026-11-27",
+      "published_at": "2026-11-27T02:10:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Крупное долговое финансирование AI-инфраструктуры; закупка GPU-платформы NVIDIA Vera Rubin; дата-центры и вычисления для ИИ",
+      "event_type": "financing / infrastructure procurement",
+      "keywords": [
+        "SpaceX",
+        "NVIDIA Vera Rubin",
+        "Apollo",
+        "Goldman Sachs",
+        "BlackRock",
+        "KKR",
+        "GPU financing",
+        "AI infrastructure",
+        "debt financing"
+      ],
+      "geography": "world",
+      "category": "infrastructure",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "SpaceX secures $44 billion funding deal to snap up a hoard of Nvidia Vera Rubin chips",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/spacex-secures-usd44-billion-funding-deal-to-snap-up-nvidia-vera-rubin-chips"
+      },
+      "supporting_sources": [],
+      "event_summary": "TechRadar сообщает, что SpaceX закрыла $44 млрд долгового финансирования, организованного Apollo и Goldman Sachs, для приобретения систем NVIDIA Vera Rubin. В первоначальных обязательствах участвовали также счета под управлением BlackRock, Goldman Sachs Asset Management и KKR; поставки оборудования ожидаются в первой половине 2027 года.",
+      "verified_facts": [
+        "Цитируемая страница датирована 27 ноября 2026 года.",
+        "В материале говорится о $44 млрд долгового финансирования SpaceX.",
+        "В качестве организаторов сделки названы Apollo и Goldman Sachs.",
+        "Средства, согласно материалу, предназначены для закупки платформы NVIDIA Vera Rubin для вычислительной инфраструктуры SpaceX.",
+        "Поставки оборудования ожидаются в первой половине 2027 года."
+      ],
+      "significance": "Потенциально одна из крупнейших сделок по финансированию ИИ-вычислительной инфраструктуры: она напрямую связывает многомиллиардный долг, закупку новейшей GPU-платформы NVIDIA и расширение мощностей SpaceX для ИИ. Требуется последующая редакционная проверка первичных подтверждений условий сделки.",
+      "significance_score": 4,
+      "limitations": "В найденном материале нет ссылки на первичный пресс-релиз SpaceX, Apollo, Goldman Sachs или NVIDIA; точное время публикации и точный timestamp закрытия сделки не раскрыты. Указанные параметры и окончательные условия финансирования следует подтвердить независимым первичным источником.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет совпадающего сюжета о финансировании SpaceX на $44 млрд для закупки Vera Rubin.",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Свежая профильная публикация прямо описывает закрытое финансирование, его размер, организаторов и назначение средств. Для финальной публикации желательно corroboration от участников сделки.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-11-27T02:10:00Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-11-27T02:10:00Z; timestamp проверен Python против effective window. Источник опубликован 27 ноября 2026 года, в пределах заданного effective window по календарной дате; точное время не указано и сохранено как date precision.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это корпоративное финансирование и закупка инфраструктуры, а не судебное либо регуляторное событие.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к curiosity-критерию; релевантность определяется масштабом AI-инфраструктурного финансирования.",
+      "event_date": "2026-11-27",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.techradar.com/pro/spacex-secures-usd44-billion-funding-deal-to-snap-up-nvidia-vera-rubin-chips",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "TechRadar в публикации от 27 ноября 2026 года сообщает, что финансирование уже закрыто; отдельный первичный анонс с timestamp в результатах единственного поиска не найден.",
+      "id": "cand-002",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.techradar.com/pro/spacex-secures-usd44-billion-funding-deal-to-snap-up-nvidia-vera-rubin-chips",
+      "source_published_date": "2026-11-27",
+      "source_published_at": "2026-11-27T02:10:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-11-27T02:10:00Z"
+    },
+    {
+      "title": "XPeng публично показала гуманоидного робота IRON и заявила о планах коммерческого развёртывания в розничных точках",
+      "organization": "XPeng",
+      "published_date": "2026-11-27",
+      "published_at": "2026-11-27T16:06:23+00:00",
+      "time_precision": "datetime",
+      "topic": "Физический ИИ; гуманоидная робототехника; коммерческое внедрение в Китае; retail deployment",
+      "event_type": "product debut and planned commercial deployment",
+      "keywords": [
+        "XPeng IRON",
+        "humanoid robot",
+        "physical AI",
+        "retail deployment",
+        "China",
+        "Turing chips",
+        "VLA",
+        "solid-state battery"
+      ],
+      "geography": "world",
+      "category": "robotics",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Xpeng’s ‘human-like’ robot will hit homes in ‘one to two years’ — Iron humanoid combines 1,500 touch sensors with solid-state battery",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/science/robotics/xpengs-human-like-robot-will-hit-homes-in-one-to-two-years-iron-humanoid-combines-1-500-touch-sensors-with-solid-state-battery"
+      },
+      "supporting_sources": [
+        {
+          "title": "XPENG IRON — A Next-Gen Humanoid Robot With a Bionic Spine and Soft Skin",
+          "publisher": "XPENG",
+          "url": "https://www.xpeng.com/technology/ai_robot_iron"
+        }
+      ],
+      "event_summary": "XPeng на AI Day в Китае показала новое поколение гуманоидного робота IRON. Компания планирует начать его использование в качестве помощника в собственных розничных точках в первом квартале 2027 года и ориентируется на дальнейшую коммерциализацию; официальный сайт подтверждает AI-архитектуру робота на связке VLM/VLT/VLA и трёх собственных чипах Turing.",
+      "verified_facts": [
+        "TechRadar датирует публикацию 27 ноября 2026 года и сообщает о публичной демонстрации нового поколения IRON на AI Day XPeng.",
+        "TechRadar сообщает, что XPeng планирует первоначальное применение IRON в retail-точках в первом квартале 2027 года.",
+        "Официальная страница XPENG описывает IRON как робота с архитектурой VLM/VLT/VLA и тремя собственными чипами Turing.",
+        "Официальная страница XPENG прямо указывает планируемые коммерческие роли, включая tour guide, shopping guide и patrol guide."
+      ],
+      "significance": "Это заметный китайский physical-AI анонс с заявленным переходом от демонстрации к коммерческому применению в собственном retail-канале. Однако фактического массового deployment пока нет: сроки и объём остаются планами компании.",
+      "significance_score": 3,
+      "limitations": "Точная дата самого AI Day и первичного анонса не установлена надёжным датированным первоисточником в рамках данного прохода. Заявленные сроки коммерциализации являются планами XPeng, а не подтверждением уже начавшегося развёртывания.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет сюжета о XPeng IRON или его коммерческом внедрении.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Свежая вторичная публикация подтверждает публичный показ и планы применения; официальный сайт XPENG подтверждает существование продукта, его AI-стек и целевые коммерческие сценарии.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-11-27T16:06:23Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-11-27T16:06:23Z; timestamp проверен Python против effective window. Цитируемая публикация вышла 27 ноября 2026 года и описывает новый публичный показ продукта; в архиве текущего пула событие отсутствует.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Не является юридическим или регуляторным событием.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применяется: кандидат отобран по теме робототехнического продукта и заявленного коммерческого deployment, а не как curiosity.",
+      "event_date": null,
+      "event_at": null,
+      "event_time_precision": "unknown",
+      "event_origin_url": null,
+      "event_evidence_kind": "unknown",
+      "event_date_evidence": "",
+      "id": "cand-003",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "event origin is missing, ambiguous, or lacks reliable evidence; recall is preserved and source freshness remains authoritative",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.techradar.com/science/robotics/xpengs-human-like-robot-will-hit-homes-in-one-to-two-years-iron-humanoid-combines-1-500-touch-sensors-with-solid-state-battery",
+      "source_published_date": "2026-11-27",
+      "source_published_at": "2026-11-27T16:06:23+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-11-27T16:06:23Z"
+    },
+    {
+      "title": "GitHub Copilot CLI 1.0.117 добавила настройки доверия к корпоративным CA в sandbox и явное предоставление инструментов кастомным агентам",
+      "organization": "GitHub; Microsoft; GitHub Copilot",
+      "published_date": "2026-11-27",
+      "published_at": "2026-11-27T13:04:12+00:00",
+      "time_precision": "datetime",
+      "topic": "CLI coding agents; sandbox; корпоративные TLS-прокси; MCP; custom agents; permissions",
+      "event_type": "release",
+      "keywords": [
+        "GitHub Copilot CLI",
+        "v1.0.117",
+        "sandbox",
+        "extra CA certificates",
+        "custom agents",
+        "MCP",
+        "autopilot"
+      ],
+      "geography": "world",
+      "category": "coding",
+      "source_type": "official",
+      "primary_source": {
+        "title": "GitHub Copilot CLI v1.0.117",
+        "publisher": "GitHub",
+        "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+      },
+      "supporting_sources": [
+        {
+          "title": "GitHub Copilot CLI Changelog & Release Notes",
+          "publisher": "aiticker",
+          "url": "https://aiticker.site/tools/copilot-cli/"
+        }
+      ],
+      "event_summary": "GitHub выпустила Copilot CLI 1.0.117. В релизе появились настройка sandbox.userPolicy.network.extraCaCertificates для доверия к корпоративным CA при TLS-инспекции, явное включение инструментов для кастомных агентов и ряд изменений в permissions, MCP, autopilot и worktree-сценариях.",
+      "verified_facts": [
+        "Релиз помечен датой 27 ноября 2026 года.",
+        "Настройка extraCaCertificates предназначена для sandboxed-команд через TLS-intercepting proxy.",
+        "Кастомные агенты получили механизм явного opt-in к инструментам.",
+        "В релизе исправлены отдельные сценарии разрешений MCP и работы Git/worktree в sandbox."
+      ],
+      "significance": "Практически значимое, но инкрементальное обновление для организаций, где coding-агенты работают за корпоративными TLS-прокси и в управляемых sandbox-окружениях.",
+      "significance_score": 2,
+      "limitations": "Это точечный релиз CLI, без нового продукта или крупного изменения стратегии GitHub Copilot.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве есть Copilot CLI 1.0.116 и изменение биллинга code review, но нет релиза 1.0.117.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Независимый трекер указывает официальный GitHub release и приводит датированные release notes; содержание обновления согласуется с перечисленными изменениями.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: github-releases-api:published_at:https://api.github.com/repos/github/copilot-cli/releases/tags/v1.0.117=2026-11-27T13:04:12Z; timestamp проверен Python против effective window. Source Freshness Proof v1: github-releases-api:published_at:https://api.github.com/repos/github/copilot-cli/releases/tags/v1.0.117=2026-11-27T13:04:12Z; timestamp проверен Python против effective window. Релиз опубликован 27 ноября 2026 года и не найден среди уже опубликованных или текущих кандидатов.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Не является юридическим или регуляторным событием.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к curiosity-сюжетам.",
+      "event_date": "2026-11-27",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117",
+      "event_evidence_kind": "release_note",
+      "event_date_evidence": "Официальная страница GitHub release помечена версией v1.0.117; вторичный changelog фиксирует дату релиза 27 ноября 2026 года.",
+      "id": "cand-004",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117",
+      "source_published_date": "2026-11-27",
+      "source_published_at": "2026-11-27T13:04:12+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "github-releases-api:published_at:https://api.github.com/repos/github/copilot-cli/releases/tags/v1.0.117=2026-11-27T13:04:12Z"
+    },
+    {
+      "title": "TSMC представила AI Design Kit для агентного проектирования чипов на техпроцессе A14",
+      "organization": "TSMC; Cadence; Synopsys",
+      "published_date": "2026-11-27",
+      "published_at": "2026-11-27T13:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Агентный EDA; физическая реализация чипов; AI Design Kit; техпроцесс A14; оркестрация специализированных агентов",
+      "event_type": "product announcement",
+      "keywords": [
+        "TSMC",
+        "AI Design Kit",
+        "ADK",
+        "EDA agents",
+        "A14",
+        "physical design",
+        "Cadence",
+        "Synopsys",
+        "chip design"
+      ],
+      "geography": "world",
+      "category": "agents",
+      "source_type": "industry_media",
+      "primary_source": {
+        "title": "TSMC gives a sneak peek at AI Design Kit: Agentic AI with foundry expertise",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-gives-a-sneap-peak-at-ai-design-kit-agentic-ai-with-foundry-expertise"
+      },
+      "supporting_sources": [],
+      "event_summary": "TSMC на европейском OIP Ecosystem Workshop представила AI Design Kit (ADK): набор технологически-специфичных данных, методологий и рекомендаций, предназначенный для использования EDA-агентами в автоматизации physical implementation. В первой версии ADK ориентирован на A14 и должен помогать агентам формировать квалифицированные APR-flow по запросу на естественном языке, а также участвовать в итеративной оптимизации floorplan, placement, CTS, routing и sign-off через оркестрационный слой заказчика.",
+      "verified_facts": [
+        "Tom's Hardware сообщает, что TSMC представила ADK на Europe OIP Ecosystem Workshop в Мюнхене на неделе публикации материала.",
+        "ADK объединяет process-specific сведения TSMC с возможностями EDA-инструментов и собственными методологиями заказчика; он дополняет, а не заменяет традиционные PDK.",
+        "В качестве примеров совместимых EDA-агентов названы Cadence InnoStack и Synopsys Implementation Agent.",
+        "TSMC позиционирует раннюю версию ADK для physical implementation, в том числе для генерации APR reference flow для A14, а не как автономный путь от спецификации до tape-out."
+      ],
+      "significance": "Это заметное расширение агентного ИИ с уровня ПО в критический слой полупроводникового проектирования: крупнейший контрактный производитель формализует часть своей технологической экспертизы для EDA-агентов. Если подход станет доступен заказчикам в масштабе, он может сократить барьеры и время адаптации к передовым узлам TSMC, одновременно усиливая привязку design-flow к экосистеме foundry.",
+      "significance_score": 1,
+      "limitations": "Доступный материал не содержит официальной страницы TSMC, сроков коммерческой доступности, сведений о публичном доступе к ADK либо измеримых результатов по PPA и сокращению цикла разработки. Время публикации указано только календарной датой, поэтому точный timestamp относительно начала окна не подтверждён.",
+      "archive_status": "none",
+      "archive_reason": "В недавнем архиве нет отдельного события о TSMC AI Design Kit или его представлении на OIP Workshop; это не повтор ранее заархивированных материалов об ИИ в проектировании чипов OpenAI/NVIDIA.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Авторитетное отраслевое издание приводит конкретные детали презентации и заявления представителя TSMC. Событие подтверждено на уровне публикации, но первичный официальный анонс и точный timestamp не были доступны среди результатов единственного discovery-запроса.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-11-27T13:00:00Z; timestamp проверен Python против effective window. Материал датирован 27 ноября 2026 года и описывает самостоятельное представление нового AI Design Kit, а не пересказ ранее архивированного продукта или обновления.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к категории curiosity: это потенциально значимое отраслевое продуктовое событие для agentic EDA и проектирования чипов.",
+      "event_date": "2026-11-27",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-gives-a-sneap-peak-at-ai-design-kit-agentic-ai-with-foundry-expertise",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Tom's Hardware датирует публикацию 27 ноября 2026 года и сообщает, что TSMC представила ADK на проходившем на той неделе Europe OIP Ecosystem Workshop. Точный момент презентации не указан.",
+      "audit_direction": "hybrid_models_products_research",
+      "id": "cand-005",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-gives-a-sneap-peak-at-ai-design-kit-agentic-ai-with-foundry-expertise",
+      "source_published_date": "2026-11-27",
+      "source_published_at": "2026-11-27T13:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-11-27T13:00:00Z"
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=5, validated unique=5, final candidates=5. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.\nTargeted coverage audit добавил кандидатов: 1.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 1,
+      "health_check_needed": false,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": false,
+      "primary_regional_final_candidates": 1,
+      "post_filter_matched_candidates": 1,
+      "post_filter_unmatched_candidates": 0,
+      "viable_candidates": 1,
+      "viability_status": "viable",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}

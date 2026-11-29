@@ -1,0 +1,171 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-11-29",
+  "research_input": "automation/fixtures/research/.runtime/hybrid-completeness-merged-2026-11-29.json",
+  "warnings": [
+    "Целевой пул — 12 кандидатов, но после проверки свежести осталось 5.",
+    "Кандидатов меньше обычной цели выпуска (7); разрешён короткий выпуск.",
+    "Выбрано 4 сюжетов при обычной цели 7; формируется короткий выпуск.",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-11-29",
+  "started_at": "2026-11-29T02:11:58+00:00",
+  "finished_at": "2026-11-29T02:12:26+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 133,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "8e9b11bcdd6eb0b6857ca365d56a8a269f96b0cc9f862c2fe4587ec0ed369e5b",
+    "candidates_sha256": "60b562194f7361393e5136a0938c8f5084e4465db40852a5ef4cade6587f4700",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-11-27T05:06:33+03:00",
+      "end_at": "2026-11-29T05:06:33+03:00",
+      "latest_archive_at": "2026-11-28T05:06:33+03:00",
+      "start_date": "2026-11-27",
+      "end_date": "2026-11-29",
+      "latest_archive_date": "2026-11-28"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "7170b4cc0fda42f49830880ff5eb20b37dc6d274cf4fc74e88b49cb6e580ecc5",
+    "editorial_sha256": "3406398bad2331a214b8a35c9ee5a574e25ca988e9a8facc557a502af12c053b",
+    "digest_sha256": "82b94b77d4736257484e19ad69eed3a4ba4ee056fa2cc0bd65460f204c6e7f0d",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "2026-11-29-cover.png",
+          "normalized_value": "ai-svodka-2026-11-29.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.story_section",
+          "candidate_id": "cand-003",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ"
+        },
+        {
+          "field": "article_html.empty_section",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": null
+        },
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        },
+        {
+          "field": "image_prompt",
+          "model_value": "Изображение 16:9: современная футуристическая редакционная обложка для ежедневного аналитического выпуска. Крупный и единственный читаемый текст: «ИИ-Сводка на 29 ноября 2026».\n\nГлавные визуальные темы: четыре связанных мотива — гигантский модульный ИИ-дата-центр с рядами ускорителей и энергетическими кабелями; абстрактная кремниевая пластина и светящаяся схема агентного проектирования чипа; защищённый терминал разработчика с символическим песочницей-контейнером и корпоративным сетевым шлюзом; гуманоидный робот в нейтральном современном розничном пространстве рядом со стеллажами без брендов.\n\nКомпозиция: в центре — сияющий вычислительный кластер и кремниевая пластина как единый узел; вокруг него по дуге расположены три дополнительные сцены: защищённая среда разработки слева, робот в розничном пространстве справа и энергетические линии дата-центра на заднем плане. В нижней зоне разместить крупный заголовок, хорошо читаемый на тёмном спокойном фоне; кадр плотный и сбалансированный, без пустой половины.\n\nСтиль: кинематографичная технологическая редакционная иллюстрация, глубокие графитовые и синие тона с янтарными и холодно-белыми акцентами, высокая детализация, реалистичные материалы, мягкое объёмное освещение. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей.",
+          "normalized_value": "Изображение 16:9: современная футуристическая редакционная обложка для ежедневного аналитического выпуска. Крупный и единственный читаемый текст: «ИИ-Сводка на 29 ноября 2026».\n\nГлавные визуальные темы: четыре связанных мотива — гигантский модульный ИИ-дата-центр с рядами ускорителей и энергетическими кабелями; абстрактная кремниевая пластина и светящаяся схема агентного проектирования чипа; защищённый терминал разработчика с символическим песочницей-контейнером и корпоративным сетевым шлюзом; гуманоидный робот в нейтральном современном розничном пространстве рядом со стеллажами без брендов.\n\nКомпозиция: в центре — сияющий вычислительный кластер и кремниевая пластина как единый узел; вокруг него по дуге расположены три дополнительные сцены: защищённая среда разработки слева, робот в розничном пространстве справа и энергетические линии дата-центра на заднем плане. В нижней зоне разместить крупный заголовок, хорошо читаемый на тёмном спокойном фоне; кадр плотный и сбалансированный, без пустой половины.\n\nСтиль: кинематографичная технологическая редакционная иллюстрация, глубокие графитовые и синие тона с янтарными и холодно-белыми акцентами, высокая детализация, реалистичные материалы, мягкое объёмное освещение. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей. Обязательные ограничения: без пустой половины кадра."
+        }
+      ],
+      "changed_count": 4,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 4 сюжетов."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: major_agencies, models_products_agents, infrastructure_chips_cloud, china_asia_models, russia, security_safety, legal_regulation, independent_missing_events."
+        },
+        {
+          "type": "section_placement",
+          "area": "editorial",
+          "message": "Раздел для cand-003 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_08878f9cde2c42c9016b0b89ef691487d1b985451fba80a340",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 252506,
+        "input_tokens_details": {
+          "cache_write_tokens": 10505,
+          "cached_tokens": 241998,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 10505
+          }
+        },
+        "output_tokens": 2959,
+        "output_tokens_details": {
+          "reasoning_tokens": 395
+        },
+        "total_tokens": 255465
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-11-29/resp_08878f9cde2c42c9016b0b89ef691487d1b985451fba80a340.json"
+  },
+  "total_usage": {
+    "input_tokens": 252506,
+    "output_tokens": 2959,
+    "total_tokens": 255465,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "d7b146d2fe1ebdb926798b14cefed02acf5d3d73",
+    "run_id": "46214135131",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-11-29T05:06:33+03:00"
+}
