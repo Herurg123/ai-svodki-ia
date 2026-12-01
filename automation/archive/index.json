@@ -1,8 +1,164 @@
 {
   "version": 2,
-  "generated_at": "2026-11-29T02:15:26+00:00",
+  "generated_at": "2026-12-01T02:17:50+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-01T05:06:18+03:00",
+      "title": "ИИ-Сводка на 1 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-01/",
+      "summary": "Главные новости искусственного интеллекта за 1 декабря 2026 года Новостей сегодня меньше, чем обычно Повестка конца ноября сосредоточена на прикладном слое ИИ: поиске по изображениям и видео, обработке корпоративных документов и внедрении ассистентов в рабочие процессы. При этом поставщики всё заметнее связывают развитие возможностей моделей с вопросом человеческого контроля над их действиями. Главный практический вывод для команд: открытые модели для retrieval и document AI расширяют варианты л",
+      "topics": [
+        "Mistral AI",
+        "Clipstral",
+        "мультимодальные embeddings",
+        "open-weight модели",
+        "IBM Granite",
+        "document AI",
+        "RAG",
+        "корпоративные агенты ИИ",
+        "человеческий контроль",
+        "OpenAI",
+        "Алиса AI",
+        "Яндекс"
+      ],
+      "source_urls": [
+        "https://mistral.ai/news/mistral-multimodal-embed/",
+        "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+        "https://openai.com/index/people-must-remain-in-control-of-the-future",
+        "https://ir.yandex.ru/press-releases?year=2026&id=30-11-2026-01"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-009",
+          "section": "world",
+          "headline": "Mistral AI выпустила открытую мультимодальную embedding-модель Clipstral",
+          "organization": "Mistral AI",
+          "topic": "Открытые мультимодальные embeddings для поиска и классификации изображений, видео и многоязычного текста",
+          "event_type": "model_release",
+          "status": "new",
+          "summary": "Mistral AI представила Clipstral — 1,24-миллиардную open-weight модель эмбеддингов, объединяющую изображения, 16-кадровые видеоклипы и многоязычный текст в общее 1024-мерное пространство. Веса и inference-код опубликованы по лицензии Apache 2.0; модель рассчитана на мультимодальный поиск, zero-shot-классификацию, дедупликацию и подготовку датасетов.",
+          "published_at": "2026-11-30T12:00:18+00:00",
+          "published_date": "2026-11-30",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Mistral Multimodal Embed, aka Clipstral",
+              "publisher": "Mistral AI",
+              "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+            }
+          ],
+          "keywords": [
+            "Mistral",
+            "Clipstral",
+            "Mistral Multimodal Embed",
+            "open weights",
+            "Apache 2.0",
+            "multimodal embeddings",
+            "video retrieval",
+            "image retrieval"
+          ],
+          "geography": "world",
+          "category": "multimodal"
+        },
+        {
+          "candidate_id": "cand-010",
+          "section": "world",
+          "headline": "IBM открыла Granite-модели для обработки корпоративных документов",
+          "organization": "IBM Research; IBM Granite",
+          "topic": "Открытые document AI и visual-retrieval модели для агентных и enterprise-сценариев",
+          "event_type": "model_release",
+          "status": "new",
+          "summary": "IBM Research выпустила набор малых открытых моделей Apache 2.0 для document intelligence: Granite Docling V2 в вариантах 500M и 2B для однопроходного преобразования страниц в структурированный DocLang, Granite Vision 5.0 4B для извлечения данных из графиков, таблиц и форм и Granite Embedding 748M Vision R2 для поиска по изображениям страниц без OCR и chunking.",
+          "published_at": "2026-11-30T15:00:00+00:00",
+          "published_date": "2026-11-30",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "New Granite models help agents put enterprise documents to work",
+              "publisher": "IBM Research",
+              "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work"
+            }
+          ],
+          "keywords": [
+            "IBM",
+            "Granite",
+            "Docling V2",
+            "Granite Vision 5.0",
+            "Granite Embedding Vision R2",
+            "open models",
+            "Apache 2.0",
+            "document intelligence",
+            "agents"
+          ],
+          "geography": "world",
+          "category": "models"
+        },
+        {
+          "candidate_id": "cand-008",
+          "section": "world",
+          "headline": "OpenAI: люди должны сохранять контроль над будущим ИИ",
+          "organization": "OpenAI",
+          "topic": "People must remain in control of the future",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: People must remain in control of the future",
+          "published_at": "2026-11-30T00:00:00+00:00",
+          "published_date": "2026-11-30",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "People must remain in control of the future",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+            }
+          ],
+          "keywords": [
+            "People",
+            "must",
+            "remain",
+            "control",
+            "future"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "russia",
+          "headline": "Яндекс расширил возможности Алисы AI для бизнеса",
+          "organization": "Яндекс",
+          "topic": "30 ноября 2026Яндекс расширил возможности Алисы AI для бизнеса",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+          "published_at": null,
+          "published_date": "2026-11-30",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "30 ноября 2026Яндекс расширил возможности Алисы AI для бизнеса",
+              "publisher": "Яндекс",
+              "url": "https://ir.yandex.ru/press-releases?year=2026&id=30-11-2026-01"
+            }
+          ],
+          "keywords": [
+            "30",
+            "ноября",
+            "2026Яндекс",
+            "расширил",
+            "возможности",
+            "Алисы",
+            "для",
+            "бизнеса"
+          ],
+          "geography": "russia",
+          "category": "investment"
+        }
+      ]
+    },
     {
       "date": "2026-11-29",
       "published_at": "2026-11-29T06:00:00+03:00",
@@ -6131,10 +6287,10 @@
     {
       "date": "2026-10-28",
       "published_at": "2026-10-28T06:00:00+03:00",
-      "search_cutoff_at": "2026-10-28T05:06:35+03:00",
+      "search_cutoff_at": "2026-10-28T06:00:00+03:00",
       "title": "ИИ-Сводка на 28 октября 2026",
       "link": "https://rybalka.one/posts/2026-10-28/",
-      "summary": "Главные новости искусственного интеллекта за 28 октября 2026 года Новостей сегодня меньше, чем обычно Свежая повестка показывает, что развитие ИИ всё сильнее зависит не только от возможностей моделей, но и от среды их применения: симуляторов для робототехники, прав доступа агентов и устойчивости inference-инфраструктуры. Сегодня в фокусе — новая world model Google DeepMind, практики контроля coding-агентов и российский вклад в оценку качества рассуждений нейросетей. Мировые лидеры ИИ Google Deep",
+      "summary": "Google DeepMind представила Genie 4, GitHub вывела assisted permissions для Copilot в общий доступ, а исследователи раскрыли риск инъекций через AGENTS.md. Также — Qwen Code, inference-инфраструктура и бенчмарк Яндекса.",
       "topics": [
         "Google DeepMind",
         "Genie 4",
@@ -6358,10 +6514,10 @@
     {
       "date": "2026-10-27",
       "published_at": "2026-10-27T06:00:00+03:00",
-      "search_cutoff_at": "2026-10-27T05:05:28+03:00",
+      "search_cutoff_at": "2026-10-27T06:00:00+03:00",
       "title": "ИИ-Сводка на 27 октября 2026",
       "link": "https://rybalka.one/posts/2026-10-27/",
-      "summary": "Главные новости искусственного интеллекта за 27 октября 2026 года Новостей сегодня меньше, чем обычно Сегодняшняя повестка соединяет три слоя ИИ-рынка: экономику ведущих лабораторий, выпуск новых моделей и безопасность самостоятельного развёртывания open-weight систем. Главный практический вывод: рост автономности и доступности моделей делает важными не только их возможности, но и контроль сетевого доступа, инструментов и корпоративного управления. Наиболее крупное событие дня — публичная заявка",
+      "summary": "Anthropic официально выходит на путь IPO, OpenAI анонсирует GPT-6.1 Terra, а Cohere поднимает вопрос о сетевой безопасности self-hosted open-weight моделей Qwen.",
       "topics": [
         "Anthropic",
         "IPO",
