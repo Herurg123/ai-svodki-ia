@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-02",
+  "slug": "2026-12-02",
+  "title": "ИИ-Сводка на 2 декабря 2026",
+  "description": "AWS выводит формальный контроль действий агентов и агентные рабочие среды, Anthropic и GitHub развивают инструменты разработки, а AWS, NVIDIA и OpenAI расширяют инфраструктуру Vera Rubin и партнёрства для ИИ-вычислений.",
+  "published_at": "2026-12-02T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-02.png",
+  "topics": [
+    "AWS Greenlight",
+    "агенты ИИ",
+    "формальная верификация",
+    "AWS Quick",
+    "Claude Code",
+    "GitHub Copilot",
+    "Kiro Crew",
+    "coding-агенты",
+    "NVIDIA Vera Rubin",
+    "Amazon EC2",
+    "OpenAI",
+    "AWS"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "AWS: Три независимых подтверждённых запуска AWS относятся к разным продуктовым слоям: контроль действий агентов Greenlight, офисный workspace Quick и командная среда разработки Kiro Crew. При ограниченном подтверждённом пуле их исключение снизило бы выпуск ниже обычной цели."
+    },
+    {
+      "type": "diversity_override",
+      "area": "organization",
+      "message": "Amazon Web Services; AWS: Три самостоятельных релиза AWS показывают согласованное расширение агентного стека — governance, корпоративная продуктивность и разработка ПО — и каждый имеет отдельное практическое значение."
+    }
+  ]
+}

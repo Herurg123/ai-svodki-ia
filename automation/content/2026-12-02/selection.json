@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-003",
+    "cand-009",
+    "cand-010",
+    "cand-012",
+    "cand-014",
+    "cand-017",
+    "cand-019"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-002",
+    "cand-004",
+    "cand-005",
+    "cand-006",
+    "cand-007",
+    "cand-008",
+    "cand-011",
+    "cand-013",
+    "cand-015",
+    "cand-016",
+    "cand-018",
+    "cand-020"
+  ],
+  "selection_summary": "Выбраны семь подтверждённых свежих сюжетов: формальная проверка действий агентов AWS, агентные офисные инструменты Quick, обновление Claude Code, автоматизация Copilot для JetBrains, общая среда Kiro Crew, доступность NVIDIA Vera Rubin в AWS и расширение партнёрства OpenAI с AWS. Исключены кандидаты с рекомендацией exclude, неполным подтверждением либо менее содержательные source-pulse материалы.",
+  "diversity_overrides": [
+    {
+      "type": "publisher",
+      "value": "AWS",
+      "reason": "Три независимых подтверждённых запуска AWS относятся к разным продуктовым слоям: контроль действий агентов Greenlight, офисный workspace Quick и командная среда разработки Kiro Crew. При ограниченном подтверждённом пуле их исключение снизило бы выпуск ниже обычной цели."
+    },
+    {
+      "type": "organization",
+      "value": "Amazon Web Services; AWS",
+      "reason": "Три самостоятельных релиза AWS показывают согласованное расширение агентного стека — governance, корпоративная продуктивность и разработка ПО — и каждый имеет отдельное практическое значение."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "title": "AWS Greenlight lets organizations trust AI agents with their most complex work",
+    "publisher": "AWS",
+    "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+  },
+  {
+    "title": "AWS Quick’s new AI-native productivity tools transform how work gets done",
+    "publisher": "AWS",
+    "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+  },
+  {
+    "title": "Release v2.1.333",
+    "publisher": "Anthropic / GitHub",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+  },
+  {
+    "title": "Automation and more in GitHub Copilot for JetBrains",
+    "publisher": "GitHub Changelog",
+    "url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/"
+  },
+  {
+    "title": "Kiro launches a shared, self-learning AI workspace to help teams ship software faster",
+    "publisher": "AWS",
+    "url": "https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise"
+  },
+  {
+    "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+    "publisher": "NVIDIA",
+    "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+  },
+  {
+    "title": "OpenAI and AWS expand partnership at re:Invent",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026"
+  }
+]

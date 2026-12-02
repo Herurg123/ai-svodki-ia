@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-02",
+  "research_input": "automation/fixtures/research/.runtime/hybrid-completeness-merged-2026-12-02.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-002: источник показывает дату без точного времени.",
+    "cand-004: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-007: источник показывает дату без точного времени.",
+    "cand-008: источник показывает дату без точного времени.",
+    "cand-011: источник показывает дату без точного времени.",
+    "cand-013: источник показывает дату без точного времени.",
+    "cand-020: источник показывает дату без точного времени.",
+    "Одинаковые источники используются несколькими кандидатами: 2; это допустимо и будет проверено на редакторском этапе.",
+    "URL используется в нескольких кандидатах: https://forthejob.dev/releases (cand-010, cand-012); https://www.axios.com/newsletters/axios-closer-52c2bc49-3116-47ee-8d76-f59ee2b97c61 (cand-004, cand-008)",
+    "Исследовательский пул перегружен одним издателем: associated press (5), nvidia (4)",
+    "Исследовательский пул перегружен одной организацией: nvidia (4)",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-02",
+  "started_at": "2026-12-02T02:15:38+00:00",
+  "finished_at": "2026-12-02T02:16:11+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 135,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "b0586301c798a7d6e3c58c5ed27449875f4d5620d3a7f26df7b747639ed1785a",
+    "candidates_sha256": "ad201549d8bfbd17ac79e9120ee64fd9dedee5372ab912155c10990a983c606c",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-11-30T05:06:18+03:00",
+      "end_at": "2026-12-02T05:06:28+03:00",
+      "latest_archive_at": "2026-12-01T05:06:18+03:00",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-02",
+      "latest_archive_date": "2026-12-01"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "f7229f43e8099cfee5eb6ad00907a9c29dafd850e186e2fa92e2ee6fed17efed",
+    "editorial_sha256": "2b5c7ac38e36ebb0b8908b39a91aa5f81bb982492cba5e2da43d2b0fb72eeeed",
+    "digest_sha256": "e7819c8aa6b7f60dc6a48e956f55514f6ac6c756580654c0dfda9d82ca5f6c9a",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "2026-12-02.png",
+          "normalized_value": "ai-svodka-2026-12-02.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [],
+      "changed_count": 0,
+      "short_digest": false,
+      "editorial_notes": [
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+        },
+        {
+          "type": "diversity_override",
+          "area": "publisher",
+          "message": "AWS: Три независимых подтверждённых запуска AWS относятся к разным продуктовым слоям: контроль действий агентов Greenlight, офисный workspace Quick и командная среда разработки Kiro Crew. При ограниченном подтверждённом пуле их исключение снизило бы выпуск ниже обычной цели."
+        },
+        {
+          "type": "diversity_override",
+          "area": "organization",
+          "message": "Amazon Web Services; AWS: Три самостоятельных релиза AWS показывают согласованное расширение агентного стека — governance, корпоративная продуктивность и разработка ПО — и каждый имеет отдельное практическое значение."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_0c39f9e4c3e3dbc1016b0f7f4b575087d19f7e04e38ff0684c",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 267053,
+        "input_tokens_details": {
+          "cache_write_tokens": 22144,
+          "cached_tokens": 244906,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 22144
+          }
+        },
+        "output_tokens": 3763,
+        "output_tokens_details": {
+          "reasoning_tokens": 418
+        },
+        "total_tokens": 270816
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-02/resp_0c39f9e4c3e3dbc1016b0f7f4b575087d19f7e04e38ff0684c.json"
+  },
+  "total_usage": {
+    "input_tokens": 267053,
+    "output_tokens": 3763,
+    "total_tokens": 270816,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "3a249bcd7e66629c72cac04edc3a9d267ac8868e",
+    "run_id": "46792349647",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-02T05:06:28+03:00"
+}

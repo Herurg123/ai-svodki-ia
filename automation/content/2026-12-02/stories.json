@@ -1,0 +1,229 @@
+[
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "AWS представила Greenlight для формальной проверки ограничений агентов ИИ",
+    "organization": "Amazon Web Services; AWS",
+    "topic": "Agent safety and governance",
+    "event_type": "product launch",
+    "status": "new",
+    "summary": "AWS анонсировала preview-сервис Greenlight: он преобразует заданные на естественном языке политики в детерминированные правила, проверяемые automated reasoning, и применяет их вне agent harness. AWS заявляет, что сервис блокирует действия агента, нарушающие правила, и доступен как интеграция для Kiro и плагин для Claude Code и Codex.",
+    "published_at": "2026-12-01T16:30:32+00:00",
+    "published_date": "2026-12-01",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "AWS Greenlight lets organizations trust AI agents with their most complex work",
+        "publisher": "AWS",
+        "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+      }
+    ],
+    "keywords": [
+      "AWS Greenlight",
+      "AI agents",
+      "automated reasoning",
+      "formal verification",
+      "agent governance",
+      "Strands Box",
+      "Claude Code",
+      "Codex"
+    ],
+    "geography": "world",
+    "category": "agents"
+  },
+  {
+    "candidate_id": "cand-009",
+    "section": "world",
+    "headline": "AWS расширила Quick документами, таблицами и презентациями для совместной работы людей и агентов",
+    "organization": "Amazon Web Services; AWS Quick; HP",
+    "topic": "Enterprise AI workspace and agent-native productivity",
+    "event_type": "product update",
+    "status": "new",
+    "summary": "AWS представила AI-native Quick Docs, Quick Sheets и Quick Slides в составе корпоративного AI-workspace Quick. Компания заявляет, что агенты смогут обновлять данные, комментировать и вносить отслеживаемые правки прямо в файлы; также AWS анонсировала отраслевой каталог агентов и коннекторов, интеграцию с Kiro и планы hybrid AI на отдельных HP AI PC.",
+    "published_at": "2026-11-30T08:01:16+00:00",
+    "published_date": "2026-11-30",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "AWS Quick’s new AI-native productivity tools transform how work gets done",
+        "publisher": "AWS",
+        "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+      }
+    ],
+    "keywords": [
+      "AWS Quick",
+      "Quick Docs",
+      "Quick Sheets",
+      "Quick Slides",
+      "AI-native productivity",
+      "enterprise agents",
+      "HP AI PCs",
+      "Kiro"
+    ],
+    "geography": "world",
+    "category": "enterprise"
+  },
+  {
+    "candidate_id": "cand-010",
+    "section": "world",
+    "headline": "Claude Code 2.1.333 расширила code review и платформу модов",
+    "organization": "Anthropic; Claude Code",
+    "topic": "CLI coding agents; code review; plugin/mod platform; workflow orchestration; observability",
+    "event_type": "software release",
+    "status": "new",
+    "summary": "Anthropic выпустила Claude Code 2.1.333. Релиз добавляет использование корневого REVIEW.md при локальном /code-review, возможность останавливать отдельного агента workflow без остановки остальных и существенно расширяет API модов/плагинов — включая инструменты, состояние сессий, UI, процессы, файловые операции и события OpenTelemetry.",
+    "published_at": "2026-11-30T22:30:49+00:00",
+    "published_date": "2026-11-30",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Release v2.1.333",
+        "publisher": "Anthropic / GitHub",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+      }
+    ],
+    "keywords": [
+      "Claude Code",
+      "v2.1.333",
+      "code review",
+      "REVIEW.md",
+      "plugins",
+      "mods",
+      "OpenTelemetry",
+      "subagents",
+      "workflows"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-012",
+    "section": "world",
+    "headline": "GitHub Copilot для JetBrains получила scheduled automation в preview",
+    "organization": "GitHub; Microsoft; GitHub Copilot",
+    "topic": "IDE coding agents; JetBrains; scheduled tasks; change review; model selection",
+    "event_type": "product feature release",
+    "status": "new",
+    "summary": "GitHub объявила preview scheduled tasks в Copilot для JetBrains. Обновление также расширяет change review, добавляет выбор моделей и улучшает надёжность chat sessions в IDE.",
+    "published_at": "2026-11-30T19:59:59+00:00",
+    "published_date": "2026-11-30",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Automation and more in GitHub Copilot for JetBrains",
+        "publisher": "GitHub Changelog",
+        "url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/"
+      }
+    ],
+    "keywords": [
+      "GitHub Copilot",
+      "JetBrains",
+      "scheduled automation",
+      "scheduled tasks",
+      "code review",
+      "IDE",
+      "agentic development"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-014",
+    "section": "world",
+    "headline": "AWS запустила Shared Kiro Crew для командной работы с persistent coding-агентами",
+    "organization": "Amazon Web Services; Kiro",
+    "topic": "AI coding agents and shared persistent agent workspaces",
+    "event_type": "product launch",
+    "status": "new",
+    "summary": "AWS представила Shared Kiro Crew — общий workspace, в котором команда использует persistent coding-агентов с общей памятью, skills, расписаниями, отдельной идентичностью и бюджетом. Одновременно AWS сообщила о синхронизации личной памяти Kiro между IDE, CLI, web, mobile и Crew, а также о policy-as-code управлении агентами.",
+    "published_at": "2026-12-01T03:30:05+00:00",
+    "published_date": "2026-12-01",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Kiro launches a shared, self-learning AI workspace to help teams ship software faster",
+        "publisher": "AWS",
+        "url": "https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise"
+      }
+    ],
+    "keywords": [
+      "Kiro",
+      "Shared Kiro Crew",
+      "coding agents",
+      "persistent agents",
+      "shared memory",
+      "agent skills",
+      "Kiro Governance Language",
+      "OpenTelemetry"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-017",
+    "section": "world",
+    "headline": "NVIDIA и AWS вывели Vera Rubin в общую доступность на Amazon EC2",
+    "organization": "NVIDIA",
+    "topic": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "Amazon EC2 P7 UltraServers and instances powered by NVIDIA Vera Rubin become generally available, while software integrations advance inference, data processing, agents and robotics.",
+    "published_at": "2026-12-01T18:00:22+00:00",
+    "published_date": "2026-12-01",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+        "publisher": "NVIDIA",
+        "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+      }
+    ],
+    "keywords": [
+      "NVIDIA",
+      "AWS",
+      "Bring",
+      "Vera",
+      "Rubin",
+      "General",
+      "Availability",
+      "Amazon",
+      "EC2",
+      "Advancing",
+      "Agentic",
+      "Physical"
+    ],
+    "geography": "world",
+    "category": "agents"
+  },
+  {
+    "candidate_id": "cand-019",
+    "section": "world",
+    "headline": "OpenAI и AWS расширили партнёрство на re:Invent",
+    "organization": "OpenAI",
+    "topic": "OpenAI and AWS expand partnership at re:Invent",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "OpenAI official artificial intelligence publication: OpenAI and AWS expand partnership at re:Invent",
+    "published_at": "2026-12-01T16:30:00+00:00",
+    "published_date": "2026-12-01",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "OpenAI and AWS expand partnership at re:Invent",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/openai-aws-reinvent-2026"
+      }
+    ],
+    "keywords": [
+      "OpenAI",
+      "AWS",
+      "expand",
+      "partnership",
+      "at",
+      "re",
+      "Invent"
+    ],
+    "geography": "world",
+    "category": "other"
+  }
+]

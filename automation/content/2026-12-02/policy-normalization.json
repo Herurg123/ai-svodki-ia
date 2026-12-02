@@ -1,0 +1,23 @@
+{
+  "status": "applied",
+  "changed_fields": [],
+  "changed_count": 0,
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "AWS: Три независимых подтверждённых запуска AWS относятся к разным продуктовым слоям: контроль действий агентов Greenlight, офисный workspace Quick и командная среда разработки Kiro Crew. При ограниченном подтверждённом пуле их исключение снизило бы выпуск ниже обычной цели."
+    },
+    {
+      "type": "diversity_override",
+      "area": "organization",
+      "message": "Amazon Web Services; AWS: Три самостоятельных релиза AWS показывают согласованное расширение агентного стека — governance, корпоративная продуктивность и разработка ПО — и каждый имеет отдельное практическое значение."
+    }
+  ]
+}

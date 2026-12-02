@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "3a04fa998b75472ca65797cef440b11a",
+  "request_id": "production-image-2026-12-02",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_cdc9b08f0f5b48e2b731b66d680b0a1f",
+  "source_editorial_request_id": "production-digest-2026-12-02",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "4ee8c5e7f5d04522f043f0f47cd72424235aecb25994c6a7f3171f119f981b46"
+  },
+  "response": {
+    "created": 1796177853,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 389,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 389
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4701
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "094ab6d247e5be11bbc9450fa9516c3d7437c1b17403a3e5c22b4e41aefe15cd",
+  "cover_bytes": 2484150,
+  "base64_stored": false,
+  "copied_source_files": [
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-02T02:16:16+00:00",
+  "finished_at": "2026-12-02T02:17:33+00:00"
+}
