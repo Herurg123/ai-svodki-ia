@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-04",
+  "slug": "2026-12-04",
+  "title": "ИИ-Сводка на 4 декабря 2026",
+  "description": "Discovery Loop привлекла $1,2 млрд, Европа готовит новый контур ИИ-вычислений с Mistral AI и ASML, MiniMax анонсировала крупную мультимодальную модель, а Яндекс расширяет доступ к агенту и носимому устройству.",
+  "published_at": "2026-12-04T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-04.png",
+  "topics": [
+    "Discovery Loop",
+    "seed-раунд",
+    "постквантовая криптография",
+    "OpenAI",
+    "alignment",
+    "Mistral AI",
+    "ASML",
+    "европейская ИИ-инфраструктура",
+    "MiniMax-M4",
+    "мультимодальные модели",
+    "Алиса AI",
+    "агенты ИИ",
+    "Яндекс Пин"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-014, cand-007, cand-011."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: major_agencies, models_products_agents, infrastructure_chips_cloud, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation."
+    }
+  ]
+}

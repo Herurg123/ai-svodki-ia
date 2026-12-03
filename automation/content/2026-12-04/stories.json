@@ -1,0 +1,221 @@
+[
+  {
+    "candidate_id": "cand-002",
+    "section": "world",
+    "headline": "Discovery Loop привлекла $1,2 млрд в seed-раунде",
+    "organization": "Discovery Loop; Radical Ventures; Khosla Ventures; Alphabet; Lightspeed; Kleiner Perkins; Doerr Capital",
+    "topic": "Крупное seed-финансирование frontier-AI-компании, создающей системы для исследований, инженерии и автоматического улучшения моделей",
+    "event_type": "financing",
+    "status": "new",
+    "summary": "Discovery Loop, основанная Джеффом Дином вместе с Санджаем Гемаватом, Ориолем Виньялсом и Куоком Ле, объявила о закрытии oversubscribed seed-раунда на $1,2 млрд. Раунд возглавили Radical Ventures и Khosla Ventures; среди участников также указаны Alphabet, Lightspeed, Kleiner Perkins и Doerr Capital. Компания заявляет, что направит капитал на создание AI-систем для задач машинного обучения, науки и инженерии.",
+    "published_at": "2026-12-02T07:00:00-08:00",
+    "published_date": "2026-12-02",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Our Seed Round",
+        "publisher": "Discovery Loop",
+        "url": "https://www.discoveryloop.com/blog/our-seed-round/"
+      }
+    ],
+    "keywords": [
+      "seed round",
+      "$1.2 billion",
+      "Jeff Dean",
+      "frontier AI",
+      "AI research",
+      "automated improvement loops",
+      "Alphabet"
+    ],
+    "geography": "world",
+    "category": "investment"
+  },
+  {
+    "candidate_id": "cand-008",
+    "section": "world",
+    "headline": "OpenAI присоединилась к заявлению о переходе на постквантовую криптографию",
+    "organization": "OpenAI",
+    "topic": "Joint statement on transition to post-quantum cryptography",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "OpenAI official artificial intelligence publication: Joint statement on transition to post-quantum cryptography",
+    "published_at": "2026-12-02T08:00:00+00:00",
+    "published_date": "2026-12-02",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Joint statement on transition to post-quantum cryptography",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/joint-statement-post-quantum-cryptography"
+      }
+    ],
+    "keywords": [
+      "Joint",
+      "statement",
+      "transition",
+      "post-quantum",
+      "cryptography"
+    ],
+    "geography": "world",
+    "category": "other"
+  },
+  {
+    "candidate_id": "cand-012",
+    "section": "world",
+    "headline": "OpenAI опубликовала материал о том, как измеряет alignment",
+    "organization": "OpenAI",
+    "topic": "How we measure alignment",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "OpenAI official artificial intelligence publication: How we measure alignment",
+    "published_at": "2026-12-03T12:00:00+00:00",
+    "published_date": "2026-12-03",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "How we measure alignment",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/how-we-measure-alignment"
+      }
+    ],
+    "keywords": [
+      "How",
+      "we",
+      "measure",
+      "alignment"
+    ],
+    "geography": "world",
+    "category": "other"
+  },
+  {
+    "candidate_id": "cand-014",
+    "section": "world",
+    "headline": "Mistral AI и ASML заявили о планах создать европейские ИИ-вычисления и hyperscaler",
+    "organization": "Mistral AI; ASML; Tech Creators; Élysée; Airbus; BMW; Siemens; SAP; Ericsson; Nokia",
+    "topic": "Европейская суверенная AI-инфраструктура, вычислительные мощности и hyperscaler",
+    "event_type": "Стратегическое инфраструктурное объявление и межкорпоративная коалиция",
+    "status": "new",
+    "summary": "На саммите Tech Creators 2 декабря Эмманюэль Макрон объявил, что ASML и Mistral AI будут создавать европейские вычислительные мощности для ИИ, включая европейского hyperscaler. В рамках той же коалиции также заявлены проекты по крупным центрам проектирования чипов и европейской AI-инфраструктуре.",
+    "published_at": null,
+    "published_date": "2026-12-02",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Sommet des Tech Creators.",
+        "publisher": "Élysée",
+        "url": "https://www.elysee.fr/emmanuel-macron/2026/12/02/sommet-des-tech-creators"
+      }
+    ],
+    "keywords": [
+      "Mistral AI",
+      "ASML",
+      "European compute capacity",
+      "European hyperscaler",
+      "AI infrastructure",
+      "sovereign AI",
+      "Tech Creators",
+      "data centers"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  },
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "MiniMax анонсировала MiniMax-M4 — мультимодальную MoE-модель с контекстом 1 млн токенов",
+    "organization": "MiniMax",
+    "topic": "Крупная мультимодальная модель, long-context, coding и agentic workloads, hardware-aware inference",
+    "event_type": "model announcement / repository release",
+    "status": "new",
+    "summary": "MiniMax опубликовала репозиторий и technical report для MiniMax-M4 — нативно мультимодальной MoE-модели с 2,74 трлн общих и 66 млрд активных параметров на токен, контекстом до 1 млн токенов и заявленной оптимизацией под разнородные ускорители. В репозитории также описаны Sparse Attention 2 и MFlashKV для выноса KV-кэша на SSD. Фактические веса пока не выложены: MiniMax обещает выпустить их позднее.",
+    "published_at": "2026-12-03T15:12:40+00:00",
+    "published_date": "2026-12-03",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "MiniMax-AI/MiniMax-M4",
+        "publisher": "MiniMax on GitHub",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+      }
+    ],
+    "keywords": [
+      "MiniMax-M4",
+      "multimodal",
+      "MoE",
+      "open-weight",
+      "1M context",
+      "coding agents",
+      "Ascend",
+      "SSD KV cache"
+    ],
+    "geography": "world",
+    "category": "models"
+  },
+  {
+    "candidate_id": "cand-007",
+    "section": "russia",
+    "headline": "Все пользователи Алисы AI смогут попробовать агента «Действуй!»",
+    "organization": "Яндекс",
+    "topic": "2 декабря 2026Все пользователи Алисы AI теперь могут попробовать ИИ-агента «Действуй!»",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+    "published_at": null,
+    "published_date": "2026-12-02",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "2 декабря 2026Все пользователи Алисы AI теперь могут попробовать ИИ-агента «Действуй!»",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=02-12-2026-01"
+      }
+    ],
+    "keywords": [
+      "декабря",
+      "2026Все",
+      "пользователи",
+      "Алисы",
+      "теперь",
+      "могут",
+      "попробовать",
+      "ИИ-агента",
+      "Действуй"
+    ],
+    "geography": "russia",
+    "category": "investment"
+  },
+  {
+    "candidate_id": "cand-011",
+    "section": "russia",
+    "headline": "Яндекс начал продажи Яндекс Пина с Алисой AI и агентом «Действуй!»",
+    "organization": "Яндекс",
+    "topic": "3 декабря 2026Начались продажи Яндекс Пина — носимого ИИ-устройства с Алисой AI и агентом «Действуй!»",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+    "published_at": null,
+    "published_date": "2026-12-03",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "3 декабря 2026Начались продажи Яндекс Пина — носимого ИИ-устройства с Алисой AI и агентом «Действуй!»",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=03-12-2026-01"
+      }
+    ],
+    "keywords": [
+      "декабря",
+      "2026Начались",
+      "продажи",
+      "Яндекс",
+      "Пина",
+      "носимого",
+      "ИИ-устройства",
+      "Алисой",
+      "агентом",
+      "Действуй"
+    ],
+    "geography": "russia",
+    "category": "investment"
+  }
+]

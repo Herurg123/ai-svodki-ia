@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "d336e201127f470e9c3489559bac05b3",
+  "request_id": "production-image-2026-12-04",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_3a88b5da61ca4fa1963d5b2b52da3eb7",
+  "source_editorial_request_id": "production-digest-2026-12-04",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "0797f7453a2c7d06c3b9ff4fb89b79d0f4089fc56a9dd0383635d80b9235fff4"
+  },
+  "response": {
+    "created": 1796336401,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 410,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 410
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4722
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "e777af6e65d2fb4a64b9725cb15d209d7747b8ee18436cf5ba8e6d90e9e9729e",
+  "cover_bytes": 2416477,
+  "base64_stored": false,
+  "copied_source_files": [
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-03T22:18:52+00:00",
+  "finished_at": "2026-12-03T22:20:02+00:00"
+}

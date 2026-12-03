@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-002",
+    "cand-008",
+    "cand-012",
+    "cand-014",
+    "cand-003",
+    "cand-007",
+    "cand-011"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-004",
+    "cand-005",
+    "cand-006",
+    "cand-009",
+    "cand-010",
+    "cand-013",
+    "cand-015"
+  ],
+  "selection_summary": "Выбраны семь подтверждённых и свежих сюжетов: крупный seed-раунд Discovery Loop, совместное заявление о постквантовой криптографии, публикация OpenAI об измерении alignment, планы Mistral AI и ASML по европейским вычислениям, анонс MiniMax-M4 и два продуктовых события Яндекса. Исключены кандидаты с рекомендацией exclude, а также менее содержательные конференционные материалы и вторичные политические сигналы.",
+  "diversity_overrides": []
+}
