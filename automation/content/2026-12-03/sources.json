@@ -1,0 +1,42 @@
+[
+  {
+    "title": "AWS is making Anthropic Claude available on-premises for the first time",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+  },
+  {
+    "title": "AI rollup startup Aries Global lands $500M in nondilutive funding from General Catalyst",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/"
+  },
+  {
+    "title": "AI data startup Eon raises $250M at $7B valuation",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/"
+  },
+  {
+    "title": "Eon Raises $250M to Expand the Autonomous Data Foundation for the AI Era",
+    "publisher": "Eon",
+    "url": "https://www.eon.io/blog/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era"
+  },
+  {
+    "title": "Claude Code v2.1.335",
+    "publisher": "Anthropic / GitHub",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+  },
+  {
+    "title": "Codex 0.173.0",
+    "publisher": "OpenAI / GitHub",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0"
+  },
+  {
+    "title": "Dell AI Data Platform Accelerates Enterprise AI",
+    "publisher": "Dell Technologies",
+    "url": "https://www.dell.com/en-us/blog/dell-ai-data-platform-accelerates-enterprise-ai"
+  },
+  {
+    "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+    "publisher": "NVIDIA",
+    "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai"
+  }
+]

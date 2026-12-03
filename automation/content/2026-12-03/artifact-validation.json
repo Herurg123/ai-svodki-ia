@@ -1,0 +1,139 @@
+{
+  "validator": "digest-artifact-contract",
+  "artifact_dir": "/home/runner/work/ai-svodki-ia/ai-svodki-ia/automation/preview/2026-12-03",
+  "status": "ok",
+  "errors": [],
+  "warnings": [],
+  "manifest": [
+    {
+      "path": "agency-discovery-rescue-transport.json",
+      "size_bytes": 26489,
+      "sha256": "11c106ac10727a4959324f5ae4376f9f893c90c66880d552ee0f6abebad226a9"
+    },
+    {
+      "path": "agency-discovery-rescue.json",
+      "size_bytes": 7841,
+      "sha256": "7663347e932e469aedf283cda914e5a7c89a2cc5b5d7ddbda3ae509255477a7b"
+    },
+    {
+      "path": "article.html",
+      "size_bytes": 12269,
+      "sha256": "bf0f1cfe5c6ce13b90b1a60586869ec0510ff689a3364d1a64781e4e33ba3b98"
+    },
+    {
+      "path": "artifact-normalization.json",
+      "size_bytes": 524,
+      "sha256": "c318b9ce9893b9f402bfebd751eb924c9c1c27a7929e04255b449be0702cfdfa"
+    },
+    {
+      "path": "candidates.json",
+      "size_bytes": 108917,
+      "sha256": "bd7c6528f230cbb06602774998da41a9a04dbdeac5ef00d3a37769a984a881c1"
+    },
+    {
+      "path": "digest.json",
+      "size_bytes": 18735,
+      "sha256": "215ef59d74620a0777c9760309cdd4026bd99bf4bcc163d63d35f6398c469fa5"
+    },
+    {
+      "path": "editorial-event-identity.json",
+      "size_bytes": 65,
+      "sha256": "d7c7f7e72d6ed6792455c2719441d7cfacdea60e0048d12ac6076297f05e6782"
+    },
+    {
+      "path": "editorial-output-raw.json",
+      "size_bytes": 20245,
+      "sha256": "cc502ac28cc6612d63ae00597b5e9a9b7e0a71d3e776dee12daf08a38a328b64"
+    },
+    {
+      "path": "editorial-output.json",
+      "size_bytes": 20716,
+      "sha256": "2d59c30d28b0fe0d8788cf447122868b93cd080b1dd4751e1d33b9d930e78c7a"
+    },
+    {
+      "path": "editorial-prompt-input.txt",
+      "size_bytes": 1290128,
+      "sha256": "f77d75421b9698498b2842b11ac13a8e898f20519fff8f0732bd1693bef3c730"
+    },
+    {
+      "path": "editorial-reconciliation.json",
+      "size_bytes": 78,
+      "sha256": "09c2dcd3b69826b470f5669a0e3f436651b6a72fcbd93f97f5eec53328ac95cf"
+    },
+    {
+      "path": "hybrid-completeness.json",
+      "size_bytes": 418124,
+      "sha256": "153fd47b29a7e66cc6e3fc04878d332dc8911b064d6bcfa756e37476068d958d"
+    },
+    {
+      "path": "image-prompt.txt",
+      "size_bytes": 2844,
+      "sha256": "83544a69a67b4aa55a6e835c5c9b82b234f39ce915cd8817afc7520dee9e6d01"
+    },
+    {
+      "path": "meta.json",
+      "size_bytes": 1794,
+      "sha256": "d4306fc55138739597d08e30a67262aa78ba2a38576222a0807c345b2b84374f"
+    },
+    {
+      "path": "metadata-normalization.json",
+      "size_bytes": 348,
+      "sha256": "15c2da6ae5cca195b46b3cf65a884aba1133e357d59dbad0ab2303a34ef6d705"
+    },
+    {
+      "path": "policy-normalization.json",
+      "size_bytes": 959,
+      "sha256": "43f687988baff83cf74907b9e10715341a006347dddcaaabcda8fc48d301d4cc"
+    },
+    {
+      "path": "primary-recall.json",
+      "size_bytes": 400541,
+      "sha256": "fd8c626129d964fdd0a2a34405e5f1e99cf150fab35d09d6a1f256f832a39907"
+    },
+    {
+      "path": "research-filtered-out.json",
+      "size_bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "research-input-info.json",
+      "size_bytes": 315,
+      "sha256": "f5c7921aff920fc748c42ebdbd71cd76212b486daf65e4b33982b2b4ba6e7e79"
+    },
+    {
+      "path": "research-output-raw.json",
+      "size_bytes": 108337,
+      "sha256": "c94899b7f19f09619c17d4985ee2dc6bff60a5773f6e3bdc1f5a062e36a9783b"
+    },
+    {
+      "path": "research-prompt-input.txt",
+      "size_bytes": 1518297,
+      "sha256": "55255bb9ab0d9af9f1f77bd2f123da46242ff61fb7074c46e3de1d7bca6bfda5"
+    },
+    {
+      "path": "run-info.json",
+      "size_bytes": 65794,
+      "sha256": "f4ef774f39b973647f1cf26fa7efb17655ed6a19bce7c68c8f51c7389937b45b"
+    },
+    {
+      "path": "selection.json",
+      "size_bytes": 1806,
+      "sha256": "7573e5bde2cc5f42bf5c939095eeb9867186ea9caddb6ecd10977c650f6fdf91"
+    },
+    {
+      "path": "source-pulse.json",
+      "size_bytes": 86582,
+      "sha256": "27f2e532454e54265a4f0ba6a7367df294ef3117b322d196043f50a3f1b0ef0e"
+    },
+    {
+      "path": "sources.json",
+      "size_bytes": 1665,
+      "sha256": "0797543f5531b61fd0921936a0e05de174705ac32b496d2a0812a15816aef9fb"
+    },
+    {
+      "path": "stories.json",
+      "size_bytes": 10147,
+      "sha256": "854cc2a13c8b6beae4df89eeaf87304384ba75701262f78e7dd09abe8fa12eaa"
+    }
+  ]
+}

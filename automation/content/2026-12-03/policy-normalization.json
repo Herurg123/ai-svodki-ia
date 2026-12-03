@@ -1,0 +1,18 @@
+{
+  "status": "applied",
+  "changed_fields": [],
+  "changed_count": 0,
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "TechCrunch: Три сюжета TechCrunch описывают независимые события высокой прикладной значимости: первое on-premises-развёртывание Claude, финансирование Aries Global и раунд Eon для защищённой инфраструктуры данных и тестирования агентов. Их исключение оставило бы выпуск ниже обычной цели в семь сюжетов."
+    }
+  ]
+}

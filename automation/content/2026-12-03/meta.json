@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-03",
+  "slug": "2026-12-03",
+  "title": "ИИ-Сводка на 3 декабря 2026",
+  "description": "AWS выводит Claude в локальные дата-центры, OpenAI и Anthropic усиливают контроль coding-агентов, а рынок вкладывается в данные, тестирование и трансформацию корпоративного ПО для ИИ.",
+  "published_at": "2026-12-03T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-03.png",
+  "topics": [
+    "Claude on-premises",
+    "AWS AI Factories",
+    "агенты ИИ",
+    "MCP",
+    "Claude Code",
+    "OpenAI Codex",
+    "инфраструктура данных",
+    "Eon",
+    "Aries Global",
+    "Dell AI Data Platform",
+    "NVIDIA Aerial Sense",
+    "physical AI"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "TechCrunch: Три сюжета TechCrunch описывают независимые события высокой прикладной значимости: первое on-premises-развёртывание Claude, финансирование Aries Global и раунд Eon для защищённой инфраструктуры данных и тестирования агентов. Их исключение оставило бы выпуск ниже обычной цели в семь сюжетов."
+    }
+  ]
+}

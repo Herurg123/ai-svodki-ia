@@ -1,8 +1,268 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T02:17:36+00:00",
+  "generated_at": "2026-12-03T02:18:25+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-03T05:06:25+03:00",
+      "title": "ИИ-Сводка на 3 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-03/",
+      "summary": "Главные новости искусственного интеллекта за 3 декабря 2026 года AWS и Anthropic расширяют способы развёртывания закрытых моделей в чувствительных корпоративных средах, а разработчики coding-агентов добавляют более строгие точки контроля перед вызовом инструментов. Параллельно инвестиции смещаются в инфраструктуру данных, тестирование агентов и покупку зрелого B2B-софта для его ИИ-трансформации. Общий сигнал дня: конкурентоспособность всё меньше зависит от одной модели. Всё важнее становятся кон",
+      "topics": [
+        "Claude on-premises",
+        "AWS AI Factories",
+        "агенты ИИ",
+        "MCP",
+        "Claude Code",
+        "OpenAI Codex",
+        "инфраструктура данных",
+        "Eon",
+        "Aries Global",
+        "Dell AI Data Platform",
+        "NVIDIA Aerial Sense",
+        "physical AI"
+      ],
+      "source_urls": [
+        "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+        "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
+        "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/",
+        "https://www.eon.io/blog/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+        "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+        "https://www.dell.com/en-us/blog/dell-ai-data-platform-accelerates-enterprise-ai",
+        "https://blogs.nvidia.com/blog/wireless-networks-physical-ai"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "AWS и Anthropic впервые предложат локальное развёртывание Claude через AI Factories",
+          "organization": "Amazon Web Services; Anthropic; Claude; Amazon Bedrock",
+          "topic": "Enterprise deployment partnership for private AI infrastructure",
+          "event_type": "strategic_partnership",
+          "status": "new",
+          "summary": "AWS и Anthropic на re:Invent объявили, что корпоративные клиенты смогут запускать Claude в собственных дата-центрах через AWS AI Factories и Bedrock. Одновременно представлен сервис Claude Managed Agents для Amazon Bedrock.",
+          "published_at": "2026-12-02T14:00:00+00:00",
+          "published_date": "2026-12-02",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "AWS is making Anthropic Claude available on-premises for the first time",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+            }
+          ],
+          "keywords": [
+            "AWS",
+            "Anthropic",
+            "Claude",
+            "on-premises",
+            "AI Factories",
+            "Amazon Bedrock",
+            "managed agents",
+            "enterprise AI"
+          ],
+          "geography": "world",
+          "category": "enterprise"
+        },
+        {
+          "candidate_id": "cand-009",
+          "section": "world",
+          "headline": "Aries Global привлекла $500 млн на ИИ-трансформацию приобретаемого B2B-софта",
+          "organization": "Aries Global; General Catalyst",
+          "topic": "AI-enabled acquisitions and enterprise software transformation",
+          "event_type": "financing",
+          "status": "new",
+          "summary": "Британская Aries Global получила $500 млн недилютивного growth-финансирования от General Catalyst Customer Value Fund. Компания покупает B2B-технологические бизнесы и внедряет в них собственную AI-платформу и агентные инструменты; капитал предназначен для более крупных приобретений.",
+          "published_at": "2026-12-01T08:00:00+00:00",
+          "published_date": "2026-12-01",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "AI rollup startup Aries Global lands $500M in nondilutive funding from General Catalyst",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/"
+            }
+          ],
+          "keywords": [
+            "Aries Global",
+            "General Catalyst",
+            "$500 million",
+            "non-dilutive financing",
+            "AI roll-up",
+            "enterprise software",
+            "acquisitions"
+          ],
+          "geography": "world",
+          "category": "investment"
+        },
+        {
+          "candidate_id": "cand-010",
+          "section": "world",
+          "headline": "Eon привлекла $250 млн при оценке $7 млрд на данные и тестирование агентов ИИ",
+          "organization": "Eon; Georgian; Sequoia Capital; Lightspeed Venture Partners; Greenoaks; Elad Gil",
+          "topic": "Enterprise data infrastructure for AI agents",
+          "event_type": "financing",
+          "status": "new",
+          "summary": "Eon объявила раунд на $250 млн при оценке $7 млрд. Компания позиционирует свои продукты как слой защищённых свежих данных и среду для тестирования агентов перед доступом к production-данным; раунд возглавила Georgian.",
+          "published_at": "2026-12-01T19:38:52+00:00",
+          "published_date": "2026-12-01",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "AI data startup Eon raises $250M at $7B valuation",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/"
+            },
+            {
+              "title": "Eon Raises $250M to Expand the Autonomous Data Foundation for the AI Era",
+              "publisher": "Eon",
+              "url": "https://www.eon.io/blog/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era"
+            }
+          ],
+          "keywords": [
+            "Eon",
+            "$250 million",
+            "$7 billion valuation",
+            "Georgian",
+            "AI-ready data",
+            "AI agents",
+            "data protection"
+          ],
+          "geography": "world",
+          "category": "investment"
+        },
+        {
+          "candidate_id": "cand-011",
+          "section": "world",
+          "headline": "Claude Code 2.1.335 добавила удалённые MCP-коннекторы и аудит agent harness",
+          "organization": "Anthropic; Claude Code",
+          "topic": "CLI coding agents; remote MCP; agent-harness auditing; cloud sessions; enterprise plugins; Linux desktop",
+          "event_type": "product release",
+          "status": "new",
+          "summary": "Anthropic выпустила Claude Code 2.1.335: CLI получил команду для добавления удалённого MCP-сервера как connector для claude.ai, инструмент harness-audit для поиска устаревших паттернов в коде агентных обвязок, а cloud sessions — загрузку skills и mods из репозитория. Также добавлен Desktop-режим для Linux.",
+          "published_at": "2026-12-03T00:17:36+00:00",
+          "published_date": "2026-12-03",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Claude Code v2.1.335",
+              "publisher": "Anthropic / GitHub",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+            }
+          ],
+          "keywords": [
+            "Claude Code",
+            "MCP",
+            "claude.ai connectors",
+            "agent harness",
+            "harness audit",
+            "cloud sessions",
+            "plugins",
+            "Linux"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-012",
+          "section": "world",
+          "headline": "OpenAI выпустила Codex 0.173.0 с блокирующими policy hooks для команд и MCP",
+          "organization": "OpenAI; Codex",
+          "topic": "CLI coding agents; MCP; tool hooks; policy enforcement; enterprise administration; OAuth discovery",
+          "event_type": "product release",
+          "status": "new",
+          "summary": "OpenAI выпустила Codex 0.173.0. Релиз позволяет синхронным command- и MCP-hooks блокировать запуск инструмента при провале проверки PreToolUse, включает совместное использование MCP-подключений по умолчанию и добавляет корпоративный контроль обновлений daemon через managed policy.",
+          "published_at": "2026-12-02T02:16:28+00:00",
+          "published_date": "2026-12-02",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Codex 0.173.0",
+              "publisher": "OpenAI / GitHub",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0"
+            }
+          ],
+          "keywords": [
+            "OpenAI Codex",
+            "Codex CLI",
+            "MCP",
+            "PreToolUse",
+            "policy hooks",
+            "Guardian",
+            "OAuth",
+            "enterprise"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-016",
+          "section": "world",
+          "headline": "Dell расширила AI Data Platform ускорением NVIDIA и контролем доступа агентов к данным",
+          "organization": "Dell Technologies; NVIDIA",
+          "topic": "Enterprise AI data infrastructure; GPU-accelerated data processing; governed agent access",
+          "event_type": "product infrastructure update",
+          "status": "new",
+          "summary": "Dell объявила четыре расширения AI Data Platform: ускорение Spark через NVIDIA cuDF и Apache Arrow, автоматический роутинг Spark-задач между CPU и GPU, GPU-ускоренный Trino и интеграцию NVIDIA OpenShell с PowerScale/ObjectScale для policy-governed доступа агентов к данным.",
+          "published_at": "2026-12-01T10:00:00+00:00",
+          "published_date": "2026-12-01",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Dell AI Data Platform Accelerates Enterprise AI",
+              "publisher": "Dell Technologies",
+              "url": "https://www.dell.com/en-us/blog/dell-ai-data-platform-accelerates-enterprise-ai"
+            }
+          ],
+          "keywords": [
+            "Dell AI Data Platform",
+            "NVIDIA cuDF",
+            "Apache Spark",
+            "Trino",
+            "OpenShell",
+            "PowerScale",
+            "ObjectScale",
+            "agent data governance"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-018",
+          "section": "world",
+          "headline": "NVIDIA открыла Aerial Sense для wireless physical AI",
+          "organization": "NVIDIA",
+          "topic": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "The new NVIDIA Aerial Sense open source portfolio and partner AI-RAN projects are bringing wireless sensing and AI computing to government operations, robot navigation and stadium fan experiences.",
+          "published_at": "2026-12-01T10:00:52+00:00",
+          "published_date": "2026-12-01",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+              "publisher": "NVIDIA",
+              "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai"
+            }
+          ],
+          "keywords": [
+            "NVIDIA",
+            "Advances",
+            "Wireless",
+            "Networks",
+            "as",
+            "Platforms",
+            "Physical"
+          ],
+          "geography": "world",
+          "category": "robotics"
+        }
+      ]
+    },
     {
       "date": "2026-12-02",
       "published_at": "2026-12-02T06:00:00+03:00",
@@ -6008,10 +6268,10 @@
     {
       "date": "2026-10-30",
       "published_at": "2026-10-30T06:00:00+03:00",
-      "search_cutoff_at": "2026-10-30T05:06:30+03:00",
+      "search_cutoff_at": "2026-10-30T06:00:00+03:00",
       "title": "ИИ-Сводка на 30 октября 2026",
       "link": "https://rybalka.one/posts/2026-10-30/",
-      "summary": "Главные новости искусственного интеллекта за 30 октября 2026 года Рынок ИИ завершает октябрь одновременно открытием крупных моделей, новой волной вложений в облачные мощности и усилением контроля над автономной разработкой. В центре выпуска — открытые веса Mistral Large 4, ориентиры AWS по капитальным затратам и инструменты, которые дают coding-агентам более управляемые среды выполнения. Отдельный практический сигнал — инфраструктура агентов всё чаще становится самостоятельным рынком: от голосов",
+      "summary": "Mistral открыла веса Large 4, AWS готовит рекордные вложения в инфраструктуру, а OpenAI и Anthropic обновляют инструменты для управляемой агентной разработки.",
       "topics": [
         "Mistral Large 4",
         "open-weight модели",
