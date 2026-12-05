@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cand-002",
+    "title": "Alibaba Qwen выпустила Qwen4-35B-A3B — первую открытую модель линейки Qwen4",
+    "published_date": "2026-12-04",
+    "primary_source_url": "https://www.startrise.io/models/",
+    "reason_code": "archived_primary_without_update",
+    "reason": "Основной URL уже использован в архиве без доказанного material update. Кандидат исключён, а не помечен как update и не опубликован на основании общего URL."
+  },
+  {
+    "id": "cand-011",
+    "title": "Microsoft вывела в preview MAI-Transcribe-2.5 для Azure Speech и Foundry",
+    "published_date": "2026-12-04",
+    "primary_source_url": "https://www.startrise.io/models/",
+    "reason_code": "archived_primary_without_update",
+    "reason": "Основной URL уже использован в архиве без доказанного material update. Кандидат исключён, а не помечен как update и не опубликован на основании общего URL."
+  },
+  {
+    "id": "cand-012",
+    "title": "Mistral AI показала Crashtral — foundation-модель физики аварий автомобилей",
+    "published_date": "2026-12-04",
+    "primary_source_url": "https://www.startrise.io/models/",
+    "reason_code": "archived_primary_without_update",
+    "reason": "Основной URL уже использован в архиве без доказанного material update. Кандидат исключён, а не помечен как update и не опубликован на основании общего URL."
+  }
+]

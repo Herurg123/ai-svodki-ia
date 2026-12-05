@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Introducing MedGemma 2: our most advanced open model for healthcare",
+    "publisher": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+  },
+  {
+    "title": "Release v2.4.4",
+    "publisher": "Anomaly / GitHub",
+    "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4"
+  },
+  {
+    "title": "Release v2.1.336",
+    "publisher": "Anthropic / GitHub",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+  },
+  {
+    "title": "Release 0.174.0",
+    "publisher": "OpenAI / GitHub",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+  },
+  {
+    "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+    "publisher": "NVIDIA",
+    "url": "https://blogs.nvidia.com/blog/grid-data-centers"
+  },
+  {
+    "title": "Release v0.29.4",
+    "publisher": "Alibaba Qwen / GitHub",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4"
+  },
+  {
+    "title": "4 декабря 2026Yandex B2B Tech представила ИИ-пентестера — он непрерывно ищет уязвимости в приложениях и инфраструктуре компаний",
+    "publisher": "Яндекс",
+    "url": "https://ir.yandex.ru/press-releases?year=2026&id=04-12-2026-04"
+  }
+]

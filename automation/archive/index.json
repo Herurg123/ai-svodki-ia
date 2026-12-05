@@ -1,8 +1,274 @@
 {
   "version": 2,
-  "generated_at": "2026-12-03T22:20:05+00:00",
+  "generated_at": "2026-12-05T02:16:56+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-05T05:06:19+03:00",
+      "title": "ИИ-Сводка на 5 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-05/",
+      "summary": "Главные новости искусственного интеллекта за 5 декабря 2026 года Повестка дня показывает, что практическая ценность ИИ всё чаще зависит не только от качества базовой модели. Важны управляемые агентные среды, защищённые подключения к корпоративным системам, контроль действий и способность инфраструктуры подстраиваться под ограничения энергосети. Одновременно Google расширяет набор открытых моделей для здравоохранения, а российский рынок получает новый сценарий применения агентов ИИ в кибербезопас",
+      "topics": [
+        "MedGemma 2",
+        "Google DeepMind",
+        "healthcare AI",
+        "OpenCode",
+        "Claude Code",
+        "Codex",
+        "Qwen Code",
+        "coding-агенты",
+        "корпоративное управление ИИ",
+        "ИИ-дата-центры",
+        "энергосети",
+        "Yandex B2B Tech",
+        "ИИ-пентестер",
+        "кибербезопасность ИИ"
+      ],
+      "source_urls": [
+        "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+        "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+        "https://blogs.nvidia.com/blog/grid-data-centers",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4",
+        "https://ir.yandex.ru/press-releases?year=2026&id=04-12-2026-04"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-006",
+          "section": "world",
+          "headline": "Google представила MedGemma 2 — открытую мультимодальную модель для здравоохранения",
+          "organization": "Google DeepMind; Google Research",
+          "topic": "Open-weight healthcare foundation model с tool calling и source grounding",
+          "event_type": "model_release",
+          "status": "new",
+          "summary": "Google анонсировала MedGemma 2, открытую модель для задач здравоохранения на базе Gemma 4. В линейку входят серверная MoE-версия на 26B параметров с 4B активных и вариант E4B для on-device использования; заявлены нативные medical tool calling и grounding по источникам.",
+          "published_at": null,
+          "published_date": "2026-12-03",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Introducing MedGemma 2: our most advanced open model for healthcare",
+              "publisher": "Google",
+              "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+            }
+          ],
+          "keywords": [
+            "MedGemma 2",
+            "Google DeepMind",
+            "healthcare",
+            "open weights",
+            "multimodal",
+            "tool calling",
+            "source grounding"
+          ],
+          "geography": "world",
+          "category": "models"
+        },
+        {
+          "candidate_id": "cand-008",
+          "section": "world",
+          "headline": "Обновление: OpenCode 2.4.4 добавила перехват запросов к моделям и новые управляемые политики",
+          "organization": "Anomaly; OpenCode; OpenRouter; OpenAI; Google; DeepSeek",
+          "topic": "Open-source coding agents; custom model gateways; policy enforcement; MCP; remote workers; sandboxing",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "OpenCode 2.4.4 позволяет плагинам отвечать на model HTTP requests через session.http.request hook, вводит managed policy actions для tool и permission workflows, добавляет обновление удалённых workers и усиливает sandbox confinement. Также обновлены model-provider integrations и обработка MCP skills.",
+          "published_at": "2026-12-03T00:37:51+00:00",
+          "published_date": "2026-12-03",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Release v2.4.4",
+              "publisher": "Anomaly / GitHub",
+              "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4"
+            }
+          ],
+          "keywords": [
+            "OpenCode",
+            "HTTP hooks",
+            "custom gateways",
+            "managed policies",
+            "MCP",
+            "remote workers",
+            "sandbox",
+            "DeepSeek",
+            "Gemini"
+          ],
+          "geography": "world",
+          "category": "open_source"
+        },
+        {
+          "candidate_id": "cand-009",
+          "section": "world",
+          "headline": "Обновление: Claude Code 2.1.336 расширила корпоративные политики и облачные подключения",
+          "organization": "Anthropic; Claude Code; Amazon Bedrock; Google Cloud; Microsoft Foundry",
+          "topic": "CLI coding agents; enterprise administration; managed hooks; cloud model-platform connections; Remote Control",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "Claude Code 2.1.336 добавляет применение hooks и status line из Enterprise Admin Console, а также base URL для подключений Bedrock, Mantle, Google Cloud Agent Platform и Microsoft Foundry. В релиз также вошли вход через IdP для Bedrock proxy, управление permission prompts товарища-агента из Remote Control и улучшения модов и надёжности.",
+          "published_at": "2026-12-03T20:16:11+00:00",
+          "published_date": "2026-12-03",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Release v2.1.336",
+              "publisher": "Anthropic / GitHub",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+            }
+          ],
+          "keywords": [
+            "Claude Code",
+            "Enterprise Admin Console",
+            "hooks",
+            "Amazon Bedrock",
+            "Google Cloud",
+            "Microsoft Foundry",
+            "Remote Control"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-010",
+          "section": "world",
+          "headline": "Обновление: Codex 0.174.0 объединила локальные и облачные задачи агентов",
+          "organization": "OpenAI; Codex; Google Cloud Vertex AI",
+          "topic": "CLI coding agents; cloud sessions; task management; terminal UX; enterprise gateways; sandbox policy",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "Codex 0.174.0 добавляет запуск и возобновление Cloud chat из CLI, совместный просмотр локальных и облачных задач в Agent Command Center, режимы reasoning summaries, guided sign-in для Google Cloud Vertex AI и custom gateways, а также tabbed status с usage, rate limits и permissions.",
+          "published_at": "2026-12-04T02:05:06+00:00",
+          "published_date": "2026-12-04",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Release 0.174.0",
+              "publisher": "OpenAI / GitHub",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+            }
+          ],
+          "keywords": [
+            "OpenAI Codex",
+            "Codex CLI",
+            "Cloud chat",
+            "Agent Command Center",
+            "Vertex AI",
+            "custom gateways",
+            "sandbox"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-012",
+          "section": "world",
+          "headline": "NVIDIA предлагает дата-центрам работать с энергосетью как «диммер», а не как выключатель",
+          "organization": "NVIDIA",
+          "topic": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and increasing computing activity when more power is […]",
+          "published_at": "2026-12-03T23:41:53+00:00",
+          "published_date": "2026-12-03",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+              "publisher": "NVIDIA",
+              "url": "https://blogs.nvidia.com/blog/grid-data-centers"
+            }
+          ],
+          "keywords": [
+            "Light",
+            "Switch",
+            "Dimmer",
+            "NVIDIA",
+            "Vladimir",
+            "Troy",
+            "Warren",
+            "Barkley",
+            "Data",
+            "Centers",
+            "That",
+            "Work"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "Обновление: Qwen Code 0.29.4 усилила защиту Managed Agent и масштабирование агентных задач",
+          "organization": "Alibaba; Qwen; Qwen Code",
+          "topic": "CLI coding agents; enterprise deployment; managed agents; TLS; policy hooks; ACP; agent orchestration",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "Qwen Code 0.29.4 добавляет нативный TLS и опциональный mTLS с ротацией сертификатов и fail-closed validation для Managed Agent, блокирующие решения hooks при ошибках, доставку результатов persistent scheduled tasks до 16 Channel targets и перевод ACP-сессий на event-bus kernel по умолчанию.",
+          "published_at": "2026-12-04T01:10:38+00:00",
+          "published_date": "2026-12-04",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Release v0.29.4",
+              "publisher": "Alibaba Qwen / GitHub",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4"
+            }
+          ],
+          "keywords": [
+            "Qwen Code",
+            "Managed Agent",
+            "mTLS",
+            "TLS",
+            "hooks",
+            "ACP",
+            "Zed",
+            "VS Code",
+            "scheduled tasks"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-014",
+          "section": "russia",
+          "headline": "Yandex B2B Tech представила ИИ-пентестера для непрерывного поиска уязвимостей",
+          "organization": "Яндекс",
+          "topic": "4 декабря 2026Yandex B2B Tech представила ИИ-пентестера — он непрерывно ищет уязвимости в приложениях и инфраструктуре компаний",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+          "published_at": null,
+          "published_date": "2026-12-04",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "4 декабря 2026Yandex B2B Tech представила ИИ-пентестера — он непрерывно ищет уязвимости в приложениях и инфраструктуре компаний",
+              "publisher": "Яндекс",
+              "url": "https://ir.yandex.ru/press-releases?year=2026&id=04-12-2026-04"
+            }
+          ],
+          "keywords": [
+            "декабря",
+            "2026Yandex",
+            "B2B",
+            "Tech",
+            "представила",
+            "ИИ-пентестера",
+            "он",
+            "непрерывно",
+            "ищет",
+            "уязвимости",
+            "приложениях",
+            "инфраструктуре"
+          ],
+          "geography": "russia",
+          "category": "investment"
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "published_at": "2026-12-04T06:00:00+03:00",

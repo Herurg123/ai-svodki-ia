@@ -1,0 +1,45 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-05",
+  "slug": "2026-12-05",
+  "title": "ИИ-Сводка на 5 декабря 2026",
+  "description": "Google открыла медицинскую MedGemma 2, разработчики coding-агентов усиливают корпоративный контроль и безопасность, а Яндекс представил ИИ-пентестера. В фокусе также гибкое энергопотребление дата-центров.",
+  "published_at": "2026-12-05T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-05.png",
+  "topics": [
+    "MedGemma 2",
+    "Google DeepMind",
+    "healthcare AI",
+    "OpenCode",
+    "Claude Code",
+    "Codex",
+    "Qwen Code",
+    "coding-агенты",
+    "корпоративное управление ИИ",
+    "ИИ-дата-центры",
+    "энергосети",
+    "Yandex B2B Tech",
+    "ИИ-пентестер",
+    "кибербезопасность ИИ"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-006, cand-014."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: global_breaking, china_asia_models, china_asia_integrations, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "section_fallback",
+      "area": "editorial",
+      "message": "Неоднозначная рубрика для cand-008: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+    }
+  ]
+}
