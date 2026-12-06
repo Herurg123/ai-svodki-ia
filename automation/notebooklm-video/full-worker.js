@@ -127,6 +127,15 @@ function canAutoRecoverPreEditLinkError(job) {
   );
 }
 
+function canAutoRecoverPreEditorMenuClickError(job) {
+  const av = job && job.dzenArticleVideo;
+  if (!articleVideo.isSafePreEditorMenuClickError(av)) return false;
+  const history = Array.isArray(av.recoveryHistory) ? av.recoveryHistory : [];
+  return !history.some((entry) =>
+    /pre-editor menu-click recovery/i.test(String(entry && entry.reason || ""))
+  );
+}
+
 function canAutoRecoverPrePublishClipboardError(job) {
   const av = job && job.dzenArticleVideo;
   if (!articleVideo.isSafePrePublishClipboardError(av)) return false;
@@ -289,6 +298,32 @@ async function main() {
             error
           );
         }
+      } else if (avStatus === "ERROR" && canAutoRecoverPreEditorMenuClickError(refreshedJob)) {
+        log(
+          config,
+          `Фаза 4/4: подтверждён pre-editor ERROR при нестабильном «Отредактировать», ` +
+          `без edit/publish markers. Разрешаю ОДИН recovery только за ${job.date}.`
+        );
+        try {
+          await runNodeScript(
+            "dzen-article-video.js",
+            ["--apply", `--date=${job.date}`, "--recover-pre-editor-menu-click-error"]
+          );
+          const afterRecovery = loadJson(config.stateFile, { jobs: {} });
+          const afterRecoveryJob = collections.findJobForDate(afterRecovery, job.date);
+          log(
+            config,
+            `Фаза 4/4 menu-click recovery завершена: dzenArticleVideo.status=${articleVideoStatus(afterRecoveryJob)}; ` +
+            `phase=${articleVideoPhase(afterRecoveryJob)}.`
+          );
+        } catch (error) {
+          articleVideoError = error;
+          fatalLog(
+            config,
+            `Фаза 4/4 safe menu-click recovery завершилась ошибкой: ${error.message}`,
+            error
+          );
+        }
       } else if (avStatus === "ERROR" && canAutoRecoverBrowserPasteMigration(refreshedJob)) {
         log(
           config,
@@ -435,6 +470,7 @@ module.exports = {
   articleVideoPhase,
   articleVideoStatus,
   canAutoRecoverPreEditLinkError,
+  canAutoRecoverPreEditorMenuClickError,
   canAutoRecoverPrePublishClipboardError,
   canAutoRecoverBrowserPasteMigration,
   main,

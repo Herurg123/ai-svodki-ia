@@ -362,19 +362,23 @@ Safety states `PUBLISH_ARMED`, `CONFIRMATION_ARMED` and
 a second editor mutation or publish/save click. Exact pre-existing H2
 `Видеосводка` ends as `SKIPPED_EXISTING`.
 
-`ERROR` is terminal by default. Two production one-shot scheduled recovery
-classes remain, plus one isolated one-shot browser-paste migration recovery for legacy clipboard-related ERROR:
+`ERROR` is terminal by default. Three narrow one-shot scheduled recovery
+classes and one isolated browser-paste migration are supported:
 
-1. proven pre-edit link-resolution failure with no resolved links/editor/publish
-   markers;
-2. pre-publish clipboard-related failure with resolved links but no publish
+1. proven pre-edit link-resolution failure without resolved links/editor/publish markers;
+2. exact unstable Studio «Отредактировать» timeout from `LINKS_RESOLVED`,
+   with resolved article/video URLs, no editor/embed/publish markers and no prior
+   menu-click recovery. A one-time physical click fallback requires the exact
+   visible menu action and an elementFromPoint hit-test, with no navigation
+   already in progress;
+3. pre-publish clipboard-related failure with resolved links but no publish
    markers, after mandatory live-draft inspection;
-3. one isolated `--recover-browser-paste-migration` attempt for an old
-   clipboard-related ERROR. This new attempt is independent of old clipboard
-   recovery history, but its own migration marker is at-most-once.
+4. one isolated `--recover-browser-paste-migration` attempt for an old
+   clipboard-related ERROR, independent of previous clipboard recovery history.
 
-The second and third cases may resume an already confirmed plain heading + video
-embed only from H2 formatting, never by inserting another embed.
+The third and fourth cases may resume a confirmed plain heading + video embed
+only from H2 formatting, never by inserting another embed. All recovery
+classes are at-most-once and the automatic runner is current-day only.
 
 Manual entrypoints:
 

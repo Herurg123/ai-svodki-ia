@@ -296,18 +296,24 @@ editor or repeat mutation/publish/save actions.
 Exact pre-existing H2 `Видеосводка` is terminal `SKIPPED_EXISTING` with no
 mutation.
 
-`dzenArticleVideo.status=ERROR` is terminal by default. Only two narrow
+`dzenArticleVideo.status=ERROR` is terminal by default. Only these narrow
 one-shot scheduled recovery classes are permitted:
 
-1. proven pre-edit link-resolution failure with no resolved URLs/editor/publish
-   markers;
-2. pre-publish clipboard-related failure with resolved article/video URLs but no
-   publish/terminal markers, after inspecting the live draft before any new
-   mutation.
+1. proven pre-edit link-resolution failure with no resolved URLs/editor/publish markers;
+2. exact Studio «Отредактировать» locator instability, only from
+   `failedFromPhase=LINKS_RESOLVED` with resolved article/video URLs and no
+   editor/embed/publish markers. Re-resolve the exact visible target; one
+   physical fallback requires an elementFromPoint hit-test and must not run
+   after observed navigation. A prior menu-click recovery blocks this class;
+3. pre-publish clipboard-related failure with resolved URLs but no publish
+   markers, after inspecting the live draft before new mutations;
+4. isolated browser-side paste migration for legacy clipboard errors, with
+   separately bounded recovery history.
 
-The second class may resume an existing plain heading + confirmed embed only from
-H2 formatting and must never insert a second embed. Each recovery class is
-at-most-once. Any publish/click uncertainty remains manual-only.
+The latter two classes may resume a confirmed plain heading + embed only from
+H2 formatting and never insert a second embed. Each recovery class is
+at-most-once; scheduled recovery applies to the current day only. Any
+publish/final-save uncertainty remains manual-only.
 
 Stable manual entrypoints are
 `run-dzen-article-video-dry-run.cmd` and
