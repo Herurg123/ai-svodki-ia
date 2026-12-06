@@ -117,6 +117,7 @@ function parseArgs(argv) {
     visible: false,
     selfTest: false,
     recoverPreEditLinkError: false,
+    recoverPreEditorMenuClickError: false,
     recoverPrePublishClipboardError: false,
     recoverBrowserPasteMigration: false,
   };
@@ -125,6 +126,7 @@ function parseArgs(argv) {
     else if (arg === "--visible") args.visible = true;
     else if (arg === "--self-test") args.selfTest = true;
     else if (arg === "--recover-pre-edit-link-error") args.recoverPreEditLinkError = true;
+    else if (arg === "--recover-pre-editor-menu-click-error") args.recoverPreEditorMenuClickError = true;
     else if (arg === "--recover-prepublish-clipboard-error") args.recoverPrePublishClipboardError = true;
     else if (arg === "--recover-browser-paste-migration") args.recoverBrowserPasteMigration = true;
     else if (arg.startsWith("--date=")) {
@@ -579,25 +581,71 @@ async function visibleExactText(page, text) {
   return null;
 }
 
+// Dzen Studio intermittently re-renders the visible "Отредактировать" span while
+// its menu animates. A normal Playwright click then waits for stability until
+// timeout even though this is merely navigation into the editor.
+async function clickResilientArticleEditMenu(page, action, beforePages) {
+  const beforeUrl = page.url();
+  try {
+    await action.click({ timeout: 3_000 });
+    return "locator";
+  } catch (error) {
+    const message = String(error && error.message || error);
+    if (!/locator\.click: Timeout \d+ms exceeded|element.*detached/i.test(message)) throw error;
+
+    // The click may have reached Dzen despite a detached DOM node. Never
+    // click again when navigation/editor opening is already observable.
+    const context = page.context();
+    const newPage = context.pages().some((candidate) =>
+      !beforePages.has(candidate) && !candidate.isClosed()
+    );
+    if (newPage || page.isClosed() || page.url() !== beforeUrl ||
+        await page.locator('div[contenteditable="true"].public-DraftEditor-content')
+          .first().isVisible().catch(() => false)) {
+      return "already-navigated";
+    }
+
+    // One bounded physical fallback only for the exact visible edit action.
+    // Re-resolve the live element and require elementFromPoint hit-test;
+    // never force-click a detached/hidden/ambiguous target.
+    const fresh = await visibleExactText(page, "Отредактировать");
+    if (!fresh) {
+      throw new Error(
+        "Меню «Отредактировать» исчезло после нестабильного клика; " +
+        "без подтверждённой цели второй клик запрещён."
+      );
+    }
+    await physicalClickVerified(page, fresh, "Студия: Отредактировать");
+    return "physical-fallback";
+  }
+}
+
 async function openRowMenuAction(page, row, actionText, options = {}) {
   const menuButton = await rightmostMenuButton(row);
   await menuButton.click({ timeout: 10_000 });
   const deadline = Date.now() + 10_000;
   let action = null;
   while (Date.now() < deadline && !action) {
-    action = await visibleExactText(page, actionText).catch(() => null);
+    action = await visibleExactText(page, actionText);
     if (!action) await page.waitForTimeout(200);
   }
   if (!action) throw new Error(`В меню публикации не найден пункт «${actionText}».`);
 
-  if (!options.expectNewPage) {
-    await action.click({ timeout: 10_000 });
-    return page;
-  }
-
   const context = page.context();
   const before = new Set(context.pages());
-  await action.click({ timeout: 10_000 });
+  const clickResult = actionText === "Отредактировать" && options.expectNewPage
+    ? await clickResilientArticleEditMenu(page, action, before)
+    : (await action.click({ timeout: 10_000 }), "locator");
+  if (options.logger && clickResult !== "locator") {
+    options.logger.warn(`Студия: открытие редактора через ${clickResult}; содержимое статьи пока не изменено.`);
+  }
+
+  if (!options.expectNewPage) return page;
+  const existingPage = context.pages().find((p) => !before.has(p) && !p.isClosed());
+  if (existingPage) {
+    await existingPage.waitForLoadState("domcontentloaded", { timeout: 30_000 }).catch(() => {});
+    return existingPage;
+  }
   const newPage = await context.waitForEvent("page", { timeout: 4_000 }).catch(() => null);
   if (newPage) {
     await newPage.waitForLoadState("domcontentloaded", { timeout: 30_000 }).catch(() => {});
@@ -2559,7 +2607,7 @@ async function openArticleEditor(page, dateKey, logger) {
   await openPublications(page);
   await ensurePublicationFilter(page, "Статьи");
   const articleRow = await findPublicationRow(page, dateKey, "article", logger);
-  const editorPage = await openRowMenuAction(page, articleRow, "Отредактировать", { expectNewPage: true });
+  const editorPage = await openRowMenuAction(page, articleRow, "Отредактировать", { expectNewPage: true, logger });
   await waitForEditor(editorPage);
   await closeArticleOnboardingIfPresent(editorPage, logger);
   await exactDraftBlock(editorPage, ANCHOR_TEXT, "anchor-open");
@@ -2710,6 +2758,60 @@ function hasPublishOrTerminalMarkers(av) {
     "existingDetectedAt",
   ];
   return markers.some((key) => av[key]) || av.publishClicked === true;
+}
+
+function isSafePreEditorMenuClickError(av) {
+  if (!av || av.status !== "ERROR" || av.phase !== "ERROR") return false;
+  if (av.failedFromPhase !== "LINKS_RESOLVED" || hasPublishOrTerminalMarkers(av)) return false;
+  if (av.videoEmbedConfirmedAt || av.editorOpenedAt || av.headingCreatedAt) return false;
+  if (!expectedPublicationUrlPattern("article").test(String(av.articleUrl || "")) ||
+      !expectedPublicationUrlPattern("video").test(String(av.videoUrl || ""))) return false;
+  const message = String(av.lastError || "").replace(/\x1b\[[0-9;]*m/g, "");
+  return /locator\.click: Timeout \d+ms exceeded/.test(message) &&
+    message.includes("getByText('Отредактировать'") &&
+    /element is not stable|element was detached from the DOM/.test(message);
+}
+
+function authorizePreEditorMenuClickRecovery(config, state, job, logger) {
+  const av = ensureArticleVideoState(job);
+  if (!isSafePreEditorMenuClickError(av)) {
+    throw new Error(
+      "--recover-pre-editor-menu-click-error разрешён только для доказанного сбоя открытия редактора " +
+      "из LINKS_RESOLVED, без edit/publish markers. State не изменён."
+    );
+  }
+  const historyEntries = Array.isArray(av.recoveryHistory) ? av.recoveryHistory.slice() : [];
+  if (historyEntries.some((entry) =>
+    /pre-editor menu-click recovery/i.test(String(entry && entry.reason || ""))
+  )) {
+    throw new Error("Pre-editor menu-click recovery уже выполнялся; повтор запрещён.");
+  }
+  const recoveredAt = new Date().toISOString();
+  historyEntries.push({
+    recoveredAt,
+    fromStatus: av.status,
+    fromPhase: av.phase,
+    failedFromPhase: av.failedFromPhase || null,
+    lastError: av.lastError || null,
+    lastErrorAt: av.lastErrorAt || null,
+    reason: "pre-editor menu-click recovery; exact Studio edit-action instability, no article mutation or publish markers",
+  });
+  updateArticleVideo(config, state, job, {
+    status: "PENDING",
+    phase: "PENDING",
+    recoveryHistory: historyEntries,
+    retryAuthorizedAt: recoveredAt,
+    retryReason: "pre-editor menu-click recovery",
+    lastError: null,
+    lastErrorAt: null,
+  });
+  if (logger) {
+    logger.warn(
+      "Однократный recovery после нестабильного меню «Отредактировать» разрешён. " +
+      "Перед редактированием статья будет заново проверена через live editor inspection."
+    );
+  }
+  return ensureArticleVideoState(job);
 }
 
 function isSafePrePublishClipboardError(av) {
@@ -3190,6 +3292,7 @@ async function main() {
     }
     const recoveryFlags = [
       args.recoverPreEditLinkError,
+      args.recoverPreEditorMenuClickError,
       args.recoverPrePublishClipboardError,
       args.recoverBrowserPasteMigration,
     ].filter(Boolean).length;
@@ -3203,6 +3306,12 @@ async function main() {
         );
       }
       authorizePreEditLinkRecovery(config, state, job, logger);
+    }
+    if (args.recoverPreEditorMenuClickError) {
+      if (!args.apply) {
+        throw new Error("--recover-pre-editor-menu-click-error требует --apply: recovery меняет state.");
+      }
+      authorizePreEditorMenuClickRecovery(config, state, job, logger);
     }
     if (args.recoverPrePublishClipboardError) {
       if (!args.apply) {
@@ -3294,6 +3403,8 @@ module.exports = {
   buildClipboardWriteCommand,
   expectedPublicationUrlFromCandidates,
   isSafePreEditLinkResolutionError,
+  isSafePreEditorMenuClickError,
+  clickResilientArticleEditMenu,
   isSafePrePublishClipboardError,
   isSafeBrowserPasteMigrationError,
   main,
