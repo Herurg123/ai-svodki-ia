@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-06",
+  "slug": "2026-12-06",
+  "title": "ИИ-Сводка на 6 декабря 2026",
+  "description": "TSMC резко расширяет производство чипов в Аризоне, DoorDash раскрывает AI-assisted кибератаку, Польша внедряет Palantir в армии, а OpenAI и Anthropic ускоряют криптографическую защиту.",
+  "published_at": "2026-12-06T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-06.png",
+  "topics": [
+    "TSMC",
+    "производство чипов",
+    "Аризона",
+    "DoorDash",
+    "кибербезопасность ИИ",
+    "Palantir",
+    "военный ИИ",
+    "OpenAI",
+    "Anthropic",
+    "криптография",
+    "постквантовая криптография"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: major_agencies, models_products_agents, infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation."
+    }
+  ]
+}

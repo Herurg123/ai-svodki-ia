@@ -1,0 +1,127 @@
+[
+  {
+    "candidate_id": "cand-006",
+    "section": "world",
+    "headline": "TSMC объявила о дополнительных инвестициях $100 млрд в кампус в Аризоне",
+    "organization": "Taiwan Semiconductor Manufacturing Company (TSMC)",
+    "topic": "Расширение передового производства полупроводников в США для спроса на AI-ускорители и высокопроизводительные чипы",
+    "event_type": "semiconductor manufacturing investment",
+    "status": "new",
+    "summary": "TSMC сообщила о намерении вложить ещё $100 млрд в свой производственный кампус в Аризоне, где уже строятся пять фабрик. Объявление прозвучало на церемонии начала строительства пятой wafer fab; на ней присутствовали руководители Apple, AMD, Broadcom и Qualcomm.",
+    "published_at": "2026-12-04T22:07:35+00:00",
+    "published_date": "2026-12-04",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+        "publisher": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+      }
+    ],
+    "keywords": [
+      "TSMC",
+      "Arizona",
+      "semiconductors",
+      "AI chips",
+      "manufacturing",
+      "foundry",
+      "United States",
+      "investment"
+    ],
+    "geography": "world",
+    "category": "chips"
+  },
+  {
+    "candidate_id": "cand-007",
+    "section": "world",
+    "headline": "DoorDash раскрыла утечку контактных данных после AI-assisted кибератаки",
+    "organization": "DoorDash",
+    "topic": "Data breach; AI-assisted cyberattack; exposure of customer and contractor contact information",
+    "event_type": "data-breach disclosure",
+    "status": "new",
+    "summary": "DoorDash сообщила о кибератаке, выявленной в ноябре 2026 года, после которой злоумышленники получили контактные данные части клиентов и курьеров Dashers. Компания назвала атаку AI-powered/AI-assisted, заявила об устранении использованной уязвимости и предупредила затронутых пользователей о риске фишинга и социальной инженерии.",
+    "published_at": "2026-12-04T19:05:00+00:00",
+    "published_date": "2026-12-04",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "DoorDash confirms data breach following AI-powered cyberattack — customers and contractor information reportedly hit",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/security/doordash-confirms-data-breach-following-ai-powered-cyberattack-customers-and-contractor-information-reportedly-hit"
+      }
+    ],
+    "keywords": [
+      "DoorDash",
+      "data breach",
+      "AI-assisted attack",
+      "customer data",
+      "Dasher data",
+      "phishing",
+      "cybersecurity"
+    ],
+    "geography": "world",
+    "category": "security"
+  },
+  {
+    "candidate_id": "cand-002",
+    "section": "world",
+    "headline": "Польша заключила пятилетний контракт с Palantir примерно на $300 млн",
+    "organization": "Министерство национальной обороны Польши; Palantir Technologies",
+    "topic": "Военное внедрение ИИ-платформы для планирования и операционных решений",
+    "event_type": "government defense AI procurement",
+    "status": "new",
+    "summary": "Польша согласовала пятилетнее соглашение приблизительно на $300 млн на использование Maven Smart System компании Palantir, которая будет работать в стране под названием Saturn. По данным источника, системой оснастят все командные структуры и виды вооружённых сил, включая среды с секретной и несекретной информацией.",
+    "published_at": "2026-12-04T02:35:00+00:00",
+    "published_date": "2026-12-04",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Poland just handed Palantir a $300 million military contract as Europe searches for ways to escape American defense technology",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/palantir-signs-another-major-government-defense-deal-poland-picks-controversial-ai-firm-for-military-decision-making"
+      }
+    ],
+    "keywords": [
+      "Palantir",
+      "Poland",
+      "Maven Smart System",
+      "Saturn",
+      "defense AI",
+      "military decision-making",
+      "government contract"
+    ],
+    "geography": "world",
+    "category": "enterprise"
+  },
+  {
+    "candidate_id": "cand-004",
+    "section": "world",
+    "headline": "OpenAI и Anthropic сообщили о новых криптографических находках",
+    "organization": "OpenAI",
+    "topic": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "OpenAI official artificial intelligence publication: Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    "published_at": "2026-12-05T09:00:00+00:00",
+    "published_date": "2026-12-05",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+      }
+    ],
+    "keywords": [
+      "Joint",
+      "statement",
+      "OpenAI",
+      "Anthropic",
+      "recent",
+      "advances",
+      "cryptography"
+    ],
+    "geography": "world",
+    "category": "other"
+  }
+]

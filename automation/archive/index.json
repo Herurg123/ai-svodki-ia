@@ -1,8 +1,162 @@
 {
   "version": 2,
-  "generated_at": "2026-12-05T02:16:56+00:00",
+  "generated_at": "2026-12-06T02:15:33+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-06T05:06:15+03:00",
+      "title": "ИИ-Сводка на 6 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-06/",
+      "summary": "Главные новости искусственного интеллекта за 6 декабря 2026 года Новостей сегодня меньше, чем обычно Повестка выходных связывает развитие ИИ с его физической и защитной основой: производством передовых чипов, безопасностью пользовательских данных, военным внедрением аналитических систем и устойчивостью криптографии. Главный общий сигнал — возможности моделей всё заметнее требуют изменений за пределами самих моделей: в цепочках поставок полупроводников, контроле доступа, процедурах закупок и защи",
+      "topics": [
+        "TSMC",
+        "производство чипов",
+        "Аризона",
+        "DoorDash",
+        "кибербезопасность ИИ",
+        "Palantir",
+        "военный ИИ",
+        "OpenAI",
+        "Anthropic",
+        "криптография",
+        "постквантовая криптография"
+      ],
+      "source_urls": [
+        "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+        "https://www.techradar.com/pro/security/doordash-confirms-data-breach-following-ai-powered-cyberattack-customers-and-contractor-information-reportedly-hit",
+        "https://www.techradar.com/pro/palantir-signs-another-major-government-defense-deal-poland-picks-controversial-ai-firm-for-military-decision-making",
+        "https://openai.com/index/joint-statement-recent-advances-cryptography"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-006",
+          "section": "world",
+          "headline": "TSMC объявила о дополнительных инвестициях $100 млрд в кампус в Аризоне",
+          "organization": "Taiwan Semiconductor Manufacturing Company (TSMC)",
+          "topic": "Расширение передового производства полупроводников в США для спроса на AI-ускорители и высокопроизводительные чипы",
+          "event_type": "semiconductor manufacturing investment",
+          "status": "new",
+          "summary": "TSMC сообщила о намерении вложить ещё $100 млрд в свой производственный кампус в Аризоне, где уже строятся пять фабрик. Объявление прозвучало на церемонии начала строительства пятой wafer fab; на ней присутствовали руководители Apple, AMD, Broadcom и Qualcomm.",
+          "published_at": "2026-12-04T22:07:35+00:00",
+          "published_date": "2026-12-04",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+            }
+          ],
+          "keywords": [
+            "TSMC",
+            "Arizona",
+            "semiconductors",
+            "AI chips",
+            "manufacturing",
+            "foundry",
+            "United States",
+            "investment"
+          ],
+          "geography": "world",
+          "category": "chips"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "DoorDash раскрыла утечку контактных данных после AI-assisted кибератаки",
+          "organization": "DoorDash",
+          "topic": "Data breach; AI-assisted cyberattack; exposure of customer and contractor contact information",
+          "event_type": "data-breach disclosure",
+          "status": "new",
+          "summary": "DoorDash сообщила о кибератаке, выявленной в ноябре 2026 года, после которой злоумышленники получили контактные данные части клиентов и курьеров Dashers. Компания назвала атаку AI-powered/AI-assisted, заявила об устранении использованной уязвимости и предупредила затронутых пользователей о риске фишинга и социальной инженерии.",
+          "published_at": "2026-12-04T19:05:00+00:00",
+          "published_date": "2026-12-04",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "DoorDash confirms data breach following AI-powered cyberattack — customers and contractor information reportedly hit",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/security/doordash-confirms-data-breach-following-ai-powered-cyberattack-customers-and-contractor-information-reportedly-hit"
+            }
+          ],
+          "keywords": [
+            "DoorDash",
+            "data breach",
+            "AI-assisted attack",
+            "customer data",
+            "Dasher data",
+            "phishing",
+            "cybersecurity"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "Польша заключила пятилетний контракт с Palantir примерно на $300 млн",
+          "organization": "Министерство национальной обороны Польши; Palantir Technologies",
+          "topic": "Военное внедрение ИИ-платформы для планирования и операционных решений",
+          "event_type": "government defense AI procurement",
+          "status": "new",
+          "summary": "Польша согласовала пятилетнее соглашение приблизительно на $300 млн на использование Maven Smart System компании Palantir, которая будет работать в стране под названием Saturn. По данным источника, системой оснастят все командные структуры и виды вооружённых сил, включая среды с секретной и несекретной информацией.",
+          "published_at": "2026-12-04T02:35:00+00:00",
+          "published_date": "2026-12-04",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Poland just handed Palantir a $300 million military contract as Europe searches for ways to escape American defense technology",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/palantir-signs-another-major-government-defense-deal-poland-picks-controversial-ai-firm-for-military-decision-making"
+            }
+          ],
+          "keywords": [
+            "Palantir",
+            "Poland",
+            "Maven Smart System",
+            "Saturn",
+            "defense AI",
+            "military decision-making",
+            "government contract"
+          ],
+          "geography": "world",
+          "category": "enterprise"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "OpenAI и Anthropic сообщили о новых криптографических находках",
+          "organization": "OpenAI",
+          "topic": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "published_at": "2026-12-05T09:00:00+00:00",
+          "published_date": "2026-12-05",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+            }
+          ],
+          "keywords": [
+            "Joint",
+            "statement",
+            "OpenAI",
+            "Anthropic",
+            "recent",
+            "advances",
+            "cryptography"
+          ],
+          "geography": "world",
+          "category": "other"
+        }
+      ]
+    },
     {
       "date": "2026-12-05",
       "published_at": "2026-12-05T06:00:00+03:00",
@@ -6332,10 +6486,10 @@
     {
       "date": "2026-11-02",
       "published_at": "2026-11-02T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-02T05:06:26+03:00",
+      "search_cutoff_at": "2026-11-02T06:00:00+03:00",
       "title": "ИИ-Сводка на 2 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-02/",
-      "summary": "Главные новости искусственного интеллекта за 2 ноября 2026 года Новостей сегодня меньше, чем обычно Сегодня в фокусе — изменение продуктовой границы между обычным чатом, рабочими инструментами и агентной разработкой. OpenAI объявила о планах в ближайшие недели начать ограниченный тест единого опыта, в котором пользователь может перейти от диалога к задачам с файлами, подключениями и действиями в вебе. Мировые лидеры ИИ OpenAI готовит тест объединения ChatGPT Work с обычным Chat и общий лимит с C",
+      "summary": "OpenAI готовит ограниченный тест объединения ChatGPT Chat и Work, а также общий лимит использования с Codex. Короткий выпуск о том, как агентные рабочие функции становятся частью основного интерфейса ChatGPT.",
       "topics": [
         "OpenAI",
         "ChatGPT",

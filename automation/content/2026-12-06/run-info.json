@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-06",
+  "research_input": "automation/fixtures/research/.runtime/.coverage-audit-2026-12-06.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "Выбрано 4 сюжетов при обычной цели 7; формируется короткий выпуск.",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-06",
+  "started_at": "2026-12-06T02:14:00+00:00",
+  "finished_at": "2026-12-06T02:14:26+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 139,
+  "limits": {
+    "minimum_candidates": 7,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "933c50d4378f1a44d51efbab63d41adf9c3f7017a8bd7ebf92bb2ac8471f60f0",
+    "candidates_sha256": "b5e5ab3feb879f80feb39fc031ef989c03a16c9bbda9cbf08b0f930914d3920b",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-04T05:06:19+03:00",
+      "end_at": "2026-12-06T05:06:15+03:00",
+      "latest_archive_at": "2026-12-05T05:06:19+03:00",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-06",
+      "latest_archive_date": "2026-12-05"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "8f7ae2cfc0c6d9571ddad0180ca8fd5461db6813d2b8410e1e691f52aab70067",
+    "editorial_sha256": "11bd5bdaa7b2c32cf34e92d71c5aa5cbf0052734c7a9bc163678ae1cedba7b58",
+    "digest_sha256": "6b81ddb12738a10d76e83e9d1dbd5802ec13ed76fdb568e8a2080a31b7446244",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "2026-12-06-cover.png",
+          "normalized_value": "ai-svodka-2026-12-06.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        },
+        {
+          "field": "image_prompt",
+          "model_value": "Изображение 16:9: современная футуристическая редакционная обложка ежедневного аналитического выпуска, крупный и единственный читаемый текст строго в таком виде: «ИИ-Сводка на 6 декабря 2026».\n\nГлавные визуальные темы: четыре связанных мотива — чистый высокотехнологичный полупроводниковый кампус с фабриками и кремниевыми пластинами; защищённая сеть доставки с разорванным цифровым щитом и абстрактными значками данных; нейтральный военный командный зал с тактической картой без символики и лиц; криптографический замок, окружённый математическими сетками и квантовыми волнами.\n\nКомпозиция: в центре — сияющий кремниевый чип как общий узел истории; вокруг него четыре равномерно сбалансированные сцены, соединённые тонкими световыми линиями данных. В нижней зоне разместить крупный заголовок с хорошей контрастностью; не оставлять пустую половину кадра.\n\nСтиль: глубокая тёмно-синяя, графитовая и холодная бирюзовая палитра с редкими янтарными акцентами, детализированная реалистичная цифровая иллюстрация, спокойная деловая атмосфера. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей.",
+          "normalized_value": "Изображение 16:9: современная футуристическая редакционная обложка ежедневного аналитического выпуска, крупный и единственный читаемый текст строго в таком виде: «ИИ-Сводка на 6 декабря 2026».\n\nГлавные визуальные темы: четыре связанных мотива — чистый высокотехнологичный полупроводниковый кампус с фабриками и кремниевыми пластинами; защищённая сеть доставки с разорванным цифровым щитом и абстрактными значками данных; нейтральный военный командный зал с тактической картой без символики и лиц; криптографический замок, окружённый математическими сетками и квантовыми волнами.\n\nКомпозиция: в центре — сияющий кремниевый чип как общий узел истории; вокруг него четыре равномерно сбалансированные сцены, соединённые тонкими световыми линиями данных. В нижней зоне разместить крупный заголовок с хорошей контрастностью; не оставлять пустую половину кадра.\n\nСтиль: глубокая тёмно-синяя, графитовая и холодная бирюзовая палитра с редкими янтарными акцентами, детализированная реалистичная цифровая иллюстрация, спокойная деловая атмосфера. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей. Обязательные ограничения: без пустой половины кадра."
+        }
+      ],
+      "changed_count": 2,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 4 сюжетов."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: major_agencies, models_products_agents, infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_0334826c4987ee41016b14c4e9050087d2bcca6df8d6a49500",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 265815,
+        "input_tokens_details": {
+          "cache_write_tokens": 12133,
+          "cached_tokens": 253679,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12133
+          }
+        },
+        "output_tokens": 2783,
+        "output_tokens_details": {
+          "reasoning_tokens": 339
+        },
+        "total_tokens": 268598
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-06/resp_0334826c4987ee41016b14c4e9050087d2bcca6df8d6a49500.json"
+  },
+  "total_usage": {
+    "input_tokens": 265815,
+    "output_tokens": 2783,
+    "total_tokens": 268598,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "c55e7510024c92aaddfd9a7639408ecb7a5e880c",
+    "run_id": "47596377508",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-06T05:06:15+03:00"
+}
