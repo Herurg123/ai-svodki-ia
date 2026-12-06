@@ -110,6 +110,10 @@ assert(source.includes('avStatus === "ERROR" && canAutoRecoverPreEditLinkError(r
   "one proven-safe pre-edit link-resolution ERROR must have a dedicated automatic recovery branch");
 assert(source.includes('"--recover-pre-edit-link-error"'),
   "safe scheduled recovery must invoke the guarded article-video link recovery flag");
+assert(source.includes('avStatus === "ERROR" && canAutoRecoverPreEditorMenuClickError(refreshedJob)'),
+  "only one validated menu-click error may recover from LINKS_RESOLVED");
+assert(source.includes('"--recover-pre-editor-menu-click-error"'),
+  "safe scheduled recovery must invoke the guarded menu-click recovery flag");
 assert(source.includes('"--recover-prepublish-clipboard-error"'),
   "safe scheduled recovery must invoke the guarded pre-publish clipboard recovery flag");
 assert(source.includes('"--recover-browser-paste-migration"'),
