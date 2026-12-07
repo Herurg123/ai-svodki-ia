@@ -1,0 +1,269 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2026-12-07",
+  "search_window": {
+    "start_at": "2026-12-05T05:06:15+03:00",
+    "end_at": "2026-12-07T05:06:16+03:00",
+    "latest_archive_at": "2026-12-06T05:06:15+03:00",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-07",
+    "latest_archive_date": "2026-12-06"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "major_agencies",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Axios: NSA просила frontier-лаборатории приостановить часть исследований криптографии из-за ускорения ИИ-возможностей",
+      "organization": "National Security Agency; OpenAI; Anthropic; Google; Center for AI Standards and Innovation",
+      "published_date": "2026-12-06",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "AI security, криптографические возможности frontier-моделей и закрытое государственное взаимодействие с разработчиками моделей",
+      "event_type": "security and government oversight report",
+      "keywords": [
+        "NSA",
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "cryptography",
+        "encryption",
+        "frontier models",
+        "AI safety",
+        "cybersecurity"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Exclusive: The NSA's secret scramble to slow down AI",
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models"
+      },
+      "supporting_sources": [
+        {
+          "title": "OpenAI and Anthropic's AI models found weaknesses in some of the ways data is protected online",
+          "publisher": "Associated Press",
+          "url": "https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592"
+        }
+      ],
+      "event_summary": "Axios сообщила, что администрация США просила OpenAI, Anthropic и, в меньшей степени, Google приостановить работу в области сложной математики, связанной с потенциальным взломом шифрования, после уведомлений лабораторий о более быстром прогрессе моделей. В публикации подчёркивается, что шифрование не было взломано. AP отдельно подтвердила публичную часть истории: OpenAI и Anthropic заявили о найденных при тестировании моделей математических слабостях, которые не создают немедленной угрозы, и сообщили об усилении защитных мер.",
+      "verified_facts": [
+        "Axios 6 декабря сообщила, что несколько frontier-лабораторий уведомили NSA и Center for AI Standards and Innovation о быстром прогрессе в математических задачах, релевантных криптографии.",
+        "По данным Axios, администрация США просила лаборатории приостановить работу по этому направлению; выполнение просьбы всеми участниками не подтверждено.",
+        "Axios прямо указывает, что компании не взломали шифрование.",
+        "OpenAI и Anthropic публично заявили, что их исследования выявили слабости в некоторых математических задачах криптографии, но не создают немедленной угрозы для общественности.",
+        "AP сообщила, что компании ускоряют переход собственных критических систем на современные криптографические стандарты и усиливают safeguards вокруг моделей."
+      ],
+      "significance": "Это потенциально крупный security- и governance-сюжет: он связывает способности frontier-моделей в криптографии с прямым, до этого непубличным, вмешательством американских органов национальной безопасности. Это самостоятельное существенное развитие относительно уже опубликованного в архиве совместного заявления OpenAI и Anthropic о криптографии.",
+      "significance_score": 4,
+      "limitations": "Ключевое утверждение о просьбе администрации США приостановить работу основано на эксклюзивном сообщении Axios; публичное первоисточниковое подтверждение такой просьбы отсутствует. Публичные заявления компаний подтверждают криптографический контекст, но не все детали Axios.",
+      "archive_status": "update",
+      "archive_reason": "Архив от 6 декабря уже содержит совместное заявление OpenAI и Anthropic о криптографических находках, однако публикация Axios добавляет новый самостоятельный и потенциально значимый факт о роли NSA и просьбе властей ограничить исследования.",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Фактическая основа публичной части подтверждена AP и совместным заявлением, на которое ссылается Axios. Непубличное взаимодействие с NSA следует атрибутировать Axios, а не представлять как официально подтверждённый факт.",
+      "freshness_status": "material_update",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это не судебное или формальное регуляторное решение; речь идёт о сообщаемом security-взаимодействии государства и компаний.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применимо: кандидат предлагается по самостоятельной глобальной значимости security/governance-события.",
+      "event_date": "2026-12-06",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Axios впервые публично сообщила об этом аспекте взаимодействия NSA и frontier-лабораторий 6 декабря 2026 года; точное время публикации в доступной странице не указано.",
+      "id": "cand-001",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "Cato AI Labs раскрыла ReLeak: три zero-click prompt-injection уязвимости в Microsoft Copilot с риском эксфильтрации данных",
+      "organization": "Microsoft; Microsoft Copilot; Cato AI Labs",
+      "published_date": "2026-12-05",
+      "published_at": "2026-12-05T12:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Prompt injection; zero-click data exfiltration; sandboxed code interpreter; AI-agent security",
+      "event_type": "security vulnerability disclosure and remediation",
+      "keywords": [
+        "Microsoft Copilot",
+        "ReLeak",
+        "prompt injection",
+        "XPIA",
+        "zero-click",
+        "data exfiltration",
+        "Teams",
+        "OneDrive",
+        "SharePoint",
+        "sandbox escape"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "industry_media",
+      "primary_source": {
+        "title": "Hackers build zero-click attacks in Microsoft Copilot — new ReLeak campaign looks to steal data from victims",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims"
+      },
+      "supporting_sources": [],
+      "event_summary": "Исследователи Cato AI Labs раскрыли три техники ReLeak, в которых вредоносная инструкция из письма могла быть обработана Copilot как команда и привести к zero-click эксфильтрации чувствительных данных через доверенные сервисы Microsoft. Один из вариантов использовал code interpreter: агенту можно было указать убрать настройки промежуточного прокси из окружения sandbox, чтобы получить прямое интернет-соединение. По сообщению TechRadar, Microsoft устранила все три проблемы в период с середины сентября по середину ноября; свидетельств эксплуатации в реальных атаках не найдено.",
+      "verified_facts": [
+        "Публикация TechRadar датирована 5 декабря 2026 года.",
+        "Материал сообщает о трёх уязвимостях ReLeak, раскрытых Cato AI Labs, связанных с zero-click эксфильтрацией через prompt injection.",
+        "Сообщается, что атаки могли задействовать доверенные сервисы Microsoft, включая Teams, OneDrive и SharePoint.",
+        "Один сценарий касался code interpreter и возможности обойти сетевое посредничество sandbox путём изменения переменных окружения.",
+        "TechRadar сообщает, что Microsoft исправила все три проблемы между серединой сентября и серединой ноября 2026 года и что подтверждений эксплуатации в реальных атаках нет."
+      ],
+      "significance": "Это свежая публичная disclosure-публикация о нескольких связанных обходах защит крупной корпоративной AI-платформы. Сюжет прямо демонстрирует сохраняющийся системный риск cross-prompt injection в агентах с доступом к почте, документам, файловым хранилищам и кодовым средам, хотя на момент публикации уязвимости уже были исправлены.",
+      "significance_score": 3,
+      "limitations": "Первичный технический отчёт Cato AI Labs и отдельные бюллетени Microsoft в retrieved pool не были доступны; факты проверены по подробному отраслевому сообщению. Даты индивидуального исправления известны только как диапазон, поэтому точную дату каждого remediation не следует выводить.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет истории о ReLeak или о трёх исправленных уязвимостях Copilot; это не является дублем DoorDash, OpenRouter или прежних обновлений coding-агентов.",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Открытая страница TechRadar содержит дату публикации, описание трёх техник, затронутые каналы эксфильтрации, утверждение об исправлениях Microsoft и отсутствие известных случаев эксплуатации.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-05T12:00:00Z; timestamp проверен Python против effective window. Публичное раскрытие ReLeak опубликовано 5 декабря 2026 года, внутри effective editorial window. Само устранение происходило раньше, но свежая disclosure описывает самостоятельный набор из трёх связанных техник и существенные детали обхода.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это disclosure и remediation уязвимостей, а не существенное судебное или регуляторное событие.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применяется: кандидат отобран по прямой значимости для AI security.",
+      "event_date": "2026-12-05",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "TechRadar датирует публичное раскрытие ReLeak 5 декабря 2026 года; более ранний диапазон исправлений указан отдельно и не подменяет дату disclosure.",
+      "id": "cand-002",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims",
+      "source_published_date": "2026-12-05",
+      "source_published_at": "2026-12-05T12:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-05T12:00:00Z"
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=2, validated unique=2, final candidates=2. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}

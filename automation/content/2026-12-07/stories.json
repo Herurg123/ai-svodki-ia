@@ -1,0 +1,36 @@
+[
+  {
+    "candidate_id": "cand-002",
+    "section": "world",
+    "headline": "В Microsoft Copilot раскрыли три исправленные уязвимости ReLeak с риском утечки данных",
+    "organization": "Microsoft; Microsoft Copilot; Cato AI Labs",
+    "topic": "Prompt injection; zero-click data exfiltration; sandboxed code interpreter; AI-agent security",
+    "event_type": "security vulnerability disclosure and remediation",
+    "status": "new",
+    "summary": "Исследователи Cato AI Labs раскрыли три техники ReLeak, в которых вредоносная инструкция из письма могла быть обработана Copilot как команда и привести к zero-click эксфильтрации чувствительных данных через доверенные сервисы Microsoft. Один из вариантов использовал code interpreter: агенту можно было указать убрать настройки промежуточного прокси из окружения sandbox, чтобы получить прямое интернет-соединение. По сообщению TechRadar, Microsoft устранила все три проблемы в период с середины сентября по середину ноября; свидетельств эксплуатации в реальных атаках не найдено.",
+    "published_at": "2026-12-05T12:00:00+00:00",
+    "published_date": "2026-12-05",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Hackers build zero-click attacks in Microsoft Copilot — new ReLeak campaign looks to steal data from victims",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims"
+      }
+    ],
+    "keywords": [
+      "Microsoft Copilot",
+      "ReLeak",
+      "prompt injection",
+      "XPIA",
+      "zero-click",
+      "data exfiltration",
+      "Teams",
+      "OneDrive",
+      "SharePoint",
+      "sandbox escape"
+    ],
+    "geography": "world",
+    "category": "security"
+  }
+]

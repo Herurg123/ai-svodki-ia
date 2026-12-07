@@ -1,8 +1,67 @@
 {
   "version": 2,
-  "generated_at": "2026-12-06T02:15:33+00:00",
+  "generated_at": "2026-12-07T02:14:18+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-07T05:06:16+03:00",
+      "title": "ИИ-Сводка на 7 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-07/",
+      "summary": "Главные новости искусственного интеллекта за 7 декабря 2026 года Новостей сегодня меньше, чем обычно Свежая повестка сосредоточена на безопасности корпоративных агентов ИИ. Публичное раскрытие ReLeak показывает, что доступ ассистента к почте, документам и рабочим сервисам остаётся критичным контуром защиты — даже если выявленные уязвимости уже исправлены. Главный практический вывод для компаний: одних ограничений в интерфейсе агента недостаточно. Нужны изоляция исполнения, контроль исходящих сое",
+      "topics": [
+        "Microsoft Copilot",
+        "ReLeak",
+        "prompt injection",
+        "безопасность агентов ИИ",
+        "zero-click атаки",
+        "утечка данных",
+        "sandbox",
+        "Teams",
+        "OneDrive",
+        "SharePoint"
+      ],
+      "source_urls": [
+        "https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "В Microsoft Copilot раскрыли три исправленные уязвимости ReLeak с риском утечки данных",
+          "organization": "Microsoft; Microsoft Copilot; Cato AI Labs",
+          "topic": "Prompt injection; zero-click data exfiltration; sandboxed code interpreter; AI-agent security",
+          "event_type": "security vulnerability disclosure and remediation",
+          "status": "new",
+          "summary": "Исследователи Cato AI Labs раскрыли три техники ReLeak, в которых вредоносная инструкция из письма могла быть обработана Copilot как команда и привести к zero-click эксфильтрации чувствительных данных через доверенные сервисы Microsoft. Один из вариантов использовал code interpreter: агенту можно было указать убрать настройки промежуточного прокси из окружения sandbox, чтобы получить прямое интернет-соединение. По сообщению TechRadar, Microsoft устранила все три проблемы в период с середины сентября по середину ноября; свидетельств эксплуатации в реальных атаках не найдено.",
+          "published_at": "2026-12-05T12:00:00+00:00",
+          "published_date": "2026-12-05",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Hackers build zero-click attacks in Microsoft Copilot — new ReLeak campaign looks to steal data from victims",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims"
+            }
+          ],
+          "keywords": [
+            "Microsoft Copilot",
+            "ReLeak",
+            "prompt injection",
+            "XPIA",
+            "zero-click",
+            "data exfiltration",
+            "Teams",
+            "OneDrive",
+            "SharePoint",
+            "sandbox escape"
+          ],
+          "geography": "world",
+          "category": "security"
+        }
+      ]
+    },
     {
       "date": "2026-12-06",
       "published_at": "2026-12-06T06:00:00+03:00",
@@ -6367,10 +6426,10 @@
     {
       "date": "2026-11-03",
       "published_at": "2026-11-03T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-03T05:06:37+03:00",
+      "search_cutoff_at": "2026-11-03T06:00:00+03:00",
       "title": "ИИ-Сводка на 3 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-03/",
-      "summary": "Главные новости искусственного интеллекта за 3 ноября 2026 года Новостей сегодня меньше, чем обычно Сегодняшняя повестка связывает автономность ИИ с контролем на двух уровнях: в инструментах разработки и в критической инфраструктуре. Qwen Code вводит явную границу для автоматических исправлений pull request, а OpenAI расширяет публичную работу на стыке ИИ, национальной безопасности и защиты энергосетей. Практический вывод для команд: агентам всё чаще задают не только цель, но и пределы самостоят",
+      "summary": "OpenAI усиливает работу с национальной безопасностью и защитой энергосетей, а Qwen Code ограничивает бесконечные циклы автономного исправления pull request. Короткий выпуск о контроле агентных систем.",
       "topics": [
         "OpenAI",
         "Qwen Code",

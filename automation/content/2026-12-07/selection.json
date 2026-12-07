@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-002"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001"
+  ],
+  "selection_summary": "В проверенном пуле есть один подтверждённый и свежий самостоятельный сюжет: публичное раскрытие трёх исправленных уязвимостей ReLeak в Microsoft Copilot. Кандидат cand-001 исключён: он имеет рекомендацию exclude и опирается на неподтверждённое публично сообщение Axios о закрытом взаимодействии NSA с лабораториями.",
+  "diversity_overrides": []
+}

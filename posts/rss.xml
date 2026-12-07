@@ -9,9 +9,37 @@
   <link>https://rybalka.one/posts/</link>
   <description>Десять полнотекстовых аналитических статей об искусственном интеллекте.</description>
   <language>ru</language>
-  <lastBuildDate>Sun, 06 Dec 2026 06:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 06:00:00 +0300</lastBuildDate>
   <dc:creator>ИИ-сводки</dc:creator>
   <atom:link href="https://rybalka.one/posts/rss.xml" rel="self" type="application/rss+xml" />
+
+  <item>
+    <title>ИИ-Сводка на 7 декабря 2026</title>
+    <link>https://rybalka.one/posts/2026-12-07/</link>
+    <guid isPermaLink="true">https://rybalka.one/posts/2026-12-07/</guid>
+    <pubDate>Mon, 07 Dec 2026 06:00:00 +0300</pubDate>
+    <dc:creator>ИИ-сводки</dc:creator>
+    <category>Статья</category>
+    <category>ИИ</category>
+    <category>Технологии</category>
+    <category>native-yes</category>
+    <media:rating scheme="urn:simple">nonadult</media:rating>
+    <enclosure url="https://rybalka.one/posts/images/ai-svodka-2026-12-07.png" type="image/png" length="2139997" />
+    <media:content url="https://rybalka.one/posts/images/ai-svodka-2026-12-07.png" medium="image" type="image/png" />
+    <media:thumbnail url="https://rybalka.one/posts/images/ai-svodka-2026-12-07.png" />
+    <description><![CDATA[<p>Cato AI Labs раскрыла три исправленные уязвимости ReLeak в Microsoft Copilot. Сюжет показывает, как prompt injection может превратить подключённого корпоративного агента в канал утечки данных.</p>]]></description>
+    <content:encoded><![CDATA[<figure>
+<img src="https://rybalka.one/posts/images/ai-svodka-2026-12-07.png" alt="ИИ-Сводка на 7 декабря 2026">
+<figcaption>Главные новости искусственного интеллекта за 7 декабря 2026 года</figcaption>
+</figure>
+<p><em>Новостей сегодня меньше, чем обычно</em></p>
+<p>Свежая повестка сосредоточена на безопасности корпоративных агентов ИИ. Публичное раскрытие ReLeak показывает, что доступ ассистента к почте, документам и рабочим сервисам остаётся критичным контуром защиты — даже если выявленные уязвимости уже исправлены.</p><p>Главный практический вывод для компаний: одних ограничений в интерфейсе агента недостаточно. Нужны изоляция исполнения, контроль исходящих соединений, минимальные права доступа и наблюдаемость действий, которые модель инициирует через подключённые сервисы.</p><h2>Мировые лидеры ИИ</h2><h3>В Microsoft Copilot раскрыли три исправленные уязвимости ReLeak с риском утечки данных</h3><p>Исследователи Cato AI Labs раскрыли три техники ReLeak, в которых вредоносная инструкция из письма могла быть интерпретирована Microsoft Copilot как команда. По данным <a href="https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims">TechRadar</a>, сценарии позволяли выстраивать zero-click-цепочки для вывода чувствительных данных через доверенные сервисы Microsoft, включая Teams, OneDrive и SharePoint.</p><p>Один из описанных вариантов затрагивал code interpreter: инструкция могла побуждать агента изменить настройки окружения sandbox и обойти промежуточное сетевое посредничество для прямого подключения к интернету. Издание сообщает, что Microsoft исправила все три проблемы в период с середины сентября до середины ноября, а подтверждений эксплуатации в реальных атаках нет. Для корпоративных команд это напоминание: prompt injection следует учитывать не как ошибку отдельной модели, а как риск всей цепочки «входящий контент — агент — инструменты — данные».</p><h2>Что это значит</h2><ol><li>Подключение агента ИИ к почте, файлам и рабочим чатам требует модели угроз, в которой любой внешний документ или сообщение потенциально содержит вредоносную инструкцию.</li><li>Sandbox полезен только при жёстком контроле сети, переменных окружения и возможностей запуска кода: изоляция не должна позволять агенту менять собственные защитные настройки.</li><li>Права агентов стоит выдавать по принципу минимальной необходимости: чтение, поиск, экспорт данных и внешние соединения должны быть разделены и журналироваться.</li><li>Исправление уязвимости поставщиком не отменяет задач заказчика: необходимо проверять настройки коннекторов, доступы к SharePoint, OneDrive и Teams, а также правила обработки внешнего контента.</li></ol>
+<h2>Все ИИ-Сводки</h2><p><a href="https://dzen.ru/suite/7971db4c-2a4e-449f-b8bf-c3907486d6f1">Архив ИИ-Сводок</a></p>
+<h2>ИИ-Поиск по статьям</h2>
+<p>🔍 <a href="https://rybalka.one/#faq">Сайт</a> | <a href="https://t.me/rybv_bot">Telegram</a> | <a href="https://max.ru/u/f9LHodD0cOLtzz--9JGi-9evrUHNQ6AT56LTxxCUsOMgAB0FzqKaItzrhqg">MAX</a></p>
+<p>📲 Подписывайтесь: <a href="https://t.me/rybvvv">tg</a> 🔹 <a href="https://max.ru/channel_rybv">max</a> 🔹 <a href="https://vk.ru/rybvv">vk</a></p>
+<p class="digest-footer" style="text-align:center;margin:32px 0 0;"><a href="https://dzen.ru/rybv" target="_blank" rel="noopener noreferrer"><img src="https://rybalka.one/posts/_footer-scr.png" alt="Подписаться на канал" style="display:block;max-width:50%;width:auto;height:auto;margin:0 auto;"></a></p>]]></content:encoded>
+  </item>
 
   <item>
     <title>ИИ-Сводка на 6 декабря 2026</title>
