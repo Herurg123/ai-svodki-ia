@@ -39,6 +39,15 @@ retry or reorder any Editorial Repair provider request.
 
 ## Sealed research on zero-admission replay (2026-11-22)
 
+For the 2026-12-08 source-link incident, the protected replay permits only the
+exact reviewed derived HTML correction through the existing reconciliation
+hook. The immutable raw JSON and sealed response file remain byte-identical;
+the exact v2 journal identity, candidate/source ownership and expected output
+hash are checked. The rule does not alter `mark_validated`,
+`publication_safe`, request binding or any other provider state. A normal
+validation failure is still non-publishable. See the canonical architecture.
+
+
 When an already-complete Coverage audit is replayed over its previously
 merged candidates, zero accepted candidates must not append any new
 `research_notes` line. The entire research object is journal-hash-bound,

@@ -253,6 +253,15 @@ publication influence только bounded Tier-A `official`/`trusted_news`
 нельзя сбрасывать `response_saved`/делать force-fresh без отдельного решения
 о затратах и новых доказательствах. Исходные артефакты и SHA сохраняются.
 
+Для инцидента 2026-12-08 разрешён узкий hash-bound replay сохранённого
+Editorial: одна отсутствующая ссылка на Cognition добавляется к уже имеющейся
+атрибуции в производном HTML через `editorial_dec08_link_repair.py`. Raw
+provider response и research не переписываются. После merge восстановление
+запускается на main с `publication_date=2026-12-08`,
+`recovery_run_id=47967932344`, `publish=true`,
+`force_fresh_research=false`. Все обычные проверки и seal остаются обязательными;
+обложка генерируется штатно, если ещё не сохранена.
+
 ### Runtime defaults
 
 Ручной production dispatch имеет `publish=false` по умолчанию и отдельный

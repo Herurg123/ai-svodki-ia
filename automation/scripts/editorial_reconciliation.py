@@ -1,4 +1,4 @@
-"""Offline-only event identity detection and hash-bound Oct 21 editorial correction.
+"""Offline-only event identity detection and hash-bound editorial corrections.
 
 Different prose can refer to the same event. A detection does NOT authorize
 deletion, paraphrasing, a new provider call, or a retry of saved Editorial.
@@ -212,6 +212,13 @@ def reconcile_exact_approved_incident(editorial: dict[str, Any],
                                        publication_date: str, raw_path: Path,
                                        journal_path: Path | None = None
                                        ) -> tuple[dict[str, Any], dict[str, Any]]:
+    from editorial_dec08_link_repair import DATE as DEC08_DATE, repair_dec08_link
+
+    if publication_date == DEC08_DATE:
+        return repair_dec08_link(
+            editorial, candidates, publication_date=publication_date,
+            raw_path=raw_path, journal_path=journal_path,
+        )
     audit: dict[str, Any] = {"status": "not_applicable", "rule": "oct21-minimax-exact-response-v1"}
     if publication_date != DATE:
         return editorial, audit
