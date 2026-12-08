@@ -166,7 +166,7 @@ class December08SourceLinkReplayTests(unittest.TestCase):
         self.assertEqual(self.invoke_public_runner(), 1)
         info = json.loads((self.artifact / "run-info.json").read_text(encoding="utf-8"))
         self.assertIn("В article_html отсутствуют ссылки из sources:", info["error"])
-        self.assertIn(self.fixture["source"], info["error"])
+        self.assertIn(generator.normalize_url(self.fixture["source"]), info["error"])
         self.assertEqual(guard.journal_state(self.state, self.date), "response_saved")
         raw_path = self.artifact / "editorial-output-raw.json"
         original_raw = raw_path.read_bytes()
