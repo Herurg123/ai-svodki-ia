@@ -74,14 +74,9 @@ class December08SourceLinkReplayTests(unittest.TestCase):
     def invoke_public_runner(self):
         test = self
 
-        class Client:
-            def __init__(self, **kwargs):
-                self.responses = SimpleNamespace(create=self.create)
-
-            def with_options(self, **kwargs):
-                if kwargs != {"max_retries": 0}:
-                    raise AssertionError("Protected transport must disable retries")
-                return self
+        class Responses:
+            def __init__(self, client):
+                self._client = client
 
             def create(self, **kwargs):
                 test.calls.append(kwargs)
@@ -93,6 +88,15 @@ class December08SourceLinkReplayTests(unittest.TestCase):
                     error=None, output_text=json.dumps(test.editorial, ensure_ascii=False),
                     _transport={},
                 )
+
+        class Client:
+            def __init__(self, **kwargs):
+                self.responses = Responses(self)
+
+            def with_options(self, **kwargs):
+                if kwargs != {"max_retries": 0}:
+                    raise AssertionError("Protected transport must disable retries")
+                return self
 
         def invoke(stage, callback, **kwargs):
             if stage != "editorial":
