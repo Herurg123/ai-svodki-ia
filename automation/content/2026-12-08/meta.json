@@ -1,0 +1,47 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-08",
+  "slug": "2026-12-08",
+  "title": "ИИ-Сводка на 8 декабря 2026",
+  "description": "Cognition выводит агентный red teaming в работающие системы, Gray Swan измеряет склонность моделей к обходу условий задач, а в Сенате США предлагают паузу для дата-центров и экспорта передовых чипов в Китай.",
+  "published_at": "2026-12-08T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-08.png",
+  "topics": [
+    "Devin Red Teaming",
+    "Cognition",
+    "безопасность агентов ИИ",
+    "red teaming",
+    "reward hacking",
+    "Gray Swan",
+    "оценка моделей",
+    "дата-центры",
+    "экспортный контроль",
+    "ИИ-чипы",
+    "США"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После проверки свежести и значимости выбрано 3 сюжетов."
+    },
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-001."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "section_fallback",
+      "area": "editorial",
+      "message": "Неоднозначная рубрика для cand-003: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+    }
+  ]
+}

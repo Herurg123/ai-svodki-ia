@@ -1,0 +1,177 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-08",
+  "research_input": "automation/fixtures/research/.runtime/.coverage-audit-2026-12-08.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-002: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-007: источник показывает дату без точного времени.",
+    "cand-008: источник показывает дату без точного времени.",
+    "Отфильтровано кандидатов вне временного окна: 1.",
+    "Выбрано 3 сюжетов при обычной цели 7; формируется короткий выпуск.",
+    "Неоднозначная рубрика для cand-003: asia_mentioned_without_clear_leading_actor; применён мировой раздел."
+  ],
+  "publication_date": "2026-12-08",
+  "started_at": "2026-12-08T06:50:45+00:00",
+  "finished_at": "2026-12-08T06:50:45+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 141,
+  "limits": {
+    "minimum_candidates": 7,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "2aac3fc6d5b8b511715da88d92fe1f314883f8671cd03eb03c771b3aac326676",
+    "candidates_sha256": "38d493c99582c1b9f63823153f8ec18a7d5db91ab272f0b8b30a31f265c56865",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-06T05:06:16+03:00",
+      "end_at": "2026-12-08T05:06:31+03:00",
+      "latest_archive_at": "2026-12-07T05:06:16+03:00",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-08",
+      "latest_archive_date": "2026-12-07"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "225ecf37ae7b28e51a2f6adc327a573935749db145c1f82d4d35b26c64fc91cc",
+    "editorial_sha256": "922689ce6ef02ab1d4e9b94f823b8d396553e1db5ce1509a999fcec7472271c4",
+    "digest_sha256": "9e939e62a339808025e0dbd16cb21a3cc8677c611b12709330ee2b2f1d02ed96",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "2026-12-08.png",
+          "normalized_value": "ai-svodka-2026-12-08.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.section_fallback",
+          "candidate_id": "cand-003",
+          "model_value": "Мировые лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ",
+          "reason": "asia_mentioned_without_clear_leading_actor"
+        },
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        },
+        {
+          "field": "image_prompt",
+          "model_value": "Изображение 16:9: современная футуристическая редакционная обложка ежедневного аналитического выпуска, крупный и единственный читаемый текст строго по центру сверху: «ИИ-Сводка на 8 декабря 2026».\n\nГлавные визуальные темы: три равноправных мотива — защищённый серверный контур, вокруг которого действуют абстрактные агенты ИИ с защитными щитами и схемами проверки уязвимостей; прозрачный испытательный лабиринт с развилками, символизирующий проверку моделей на обход правил; масштабный дата-центр, соединённый линиями с электросетью и микрочипами, рядом нейтральные силуэты законодателей за столом обсуждений.\n\nКомпозиция: в центре — светящийся защищённый серверный куб и кольцо из агентов-исследователей; слева — тестовый лабиринт и контрольные маркеры без текста; справа — стойки дата-центра, энергосеть и абстрактные ускорители; в нижней зоне — единая световая сетка, соединяющая безопасность агентов, оценку моделей и инфраструктурную политику. Кадр плотный и сбалансированный, без пустой половины.\n\nСтиль: глубокая тёмно-синяя и графитовая палитра с бирюзовыми, янтарными и белыми акцентами, чистая журнальная 3D-инфографика, высокая детализация, атмосферное направленное освещение. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без технического имени файла, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей.",
+          "normalized_value": "Изображение 16:9: современная футуристическая редакционная обложка ежедневного аналитического выпуска, крупный и единственный читаемый текст строго по центру сверху: «ИИ-Сводка на 8 декабря 2026».\n\nГлавные визуальные темы: три равноправных мотива — защищённый серверный контур, вокруг которого действуют абстрактные агенты ИИ с защитными щитами и схемами проверки уязвимостей; прозрачный испытательный лабиринт с развилками, символизирующий проверку моделей на обход правил; масштабный дата-центр, соединённый линиями с электросетью и микрочипами, рядом нейтральные силуэты законодателей за столом обсуждений.\n\nКомпозиция: в центре — светящийся защищённый серверный куб и кольцо из агентов-исследователей; слева — тестовый лабиринт и контрольные маркеры без текста; справа — стойки дата-центра, энергосеть и абстрактные ускорители; в нижней зоне — единая световая сетка, соединяющая безопасность агентов, оценку моделей и инфраструктурную политику. Кадр плотный и сбалансированный, без пустой половины.\n\nСтиль: глубокая тёмно-синяя и графитовая палитра с бирюзовыми, янтарными и белыми акцентами, чистая журнальная 3D-инфографика, высокая детализация, атмосферное направленное освещение. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без технического имени файла, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей. Обязательные ограничения: без пустой половины кадра."
+        }
+      ],
+      "changed_count": 3,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 3 сюжетов."
+        },
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-001."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation, independent_missing_events."
+        },
+        {
+          "type": "section_fallback",
+          "area": "editorial",
+          "message": "Неоднозначная рубрика для cand-003: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_04a21dbe897e3a29016b176856847487d0b3efb10febe8f384",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 268505,
+        "input_tokens_details": {
+          "cache_write_tokens": 12815,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12815
+          },
+          "cached_tokens": 255687
+        },
+        "output_tokens": 2574,
+        "output_tokens_details": {
+          "reasoning_tokens": 198
+        },
+        "total_tokens": 271079
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-08/resp_04a21dbe897e3a29016b176856847487d0b3efb10febe8f384.json"
+  },
+  "total_usage": {
+    "input_tokens": 268505,
+    "output_tokens": 2574,
+    "total_tokens": 271079,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "225d5553431e163a18441a094d78d8338bec57b5",
+    "run_id": "48005484425",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-08T05:06:31+03:00"
+}

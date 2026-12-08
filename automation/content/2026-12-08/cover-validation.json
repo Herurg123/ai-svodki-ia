@@ -1,0 +1,29 @@
+{
+  "validator": "cover-contract",
+  "status": "ok",
+  "checked_at": "2026-12-08T06:52:00+00:00",
+  "artifact_dir": "/home/runner/work/ai-svodki-ia/ai-svodki-ia/automation/preview/production-daily/image/2026-12-08",
+  "errors": [],
+  "warnings": [],
+  "technical_contract_validated": true,
+  "visual_semantics_validated": false,
+  "rendered_title_validated": false,
+  "png": {
+    "bytes": 2412920,
+    "sha256": "fc91c8927459dda77bb4d8431a1f6c31488ef64ddbfedff2517ec4c86fbfd8e5",
+    "width": 1536,
+    "height": 864,
+    "bit_depth": 8,
+    "color_type": 2,
+    "chunks": [
+      "IHDR",
+      "caBX",
+      "IDAT",
+      "IEND"
+    ],
+    "text_chunks": []
+  },
+  "cover": "/home/runner/work/ai-svodki-ia/ai-svodki-ia/automation/preview/production-daily/image/2026-12-08/cover.png",
+  "cover_sha256": "fc91c8927459dda77bb4d8431a1f6c31488ef64ddbfedff2517ec4c86fbfd8e5",
+  "prompt_sha256": "8959a7228171ae8ee35141f87c479f74bd83d8f5ef041ffa7968d00a5b110dc7"
+}

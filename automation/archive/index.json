@@ -1,8 +1,134 @@
 {
   "version": 2,
-  "generated_at": "2026-12-07T02:14:18+00:00",
+  "generated_at": "2026-12-08T06:52:03+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-08T05:06:31+03:00",
+      "title": "ИИ-Сводка на 8 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-08/",
+      "summary": "Главные новости искусственного интеллекта за 8 декабря 2026 года Новостей сегодня меньше, чем обычно Свежая повестка снова сводится к контролю агентных систем — но уже не только внутри тестовых сред. Cognition предлагает использовать агентов ИИ для авторизованной проверки работающей инфраструктуры, а Gray Swan пытается измерять склонность моделей обходить правила задачи ради формального успеха. Параллельно в США усиливается политическая дискуссия об инфраструктурной стороне ИИ: сенатор Элисса Сл",
+      "topics": [
+        "Devin Red Teaming",
+        "Cognition",
+        "безопасность агентов ИИ",
+        "red teaming",
+        "reward hacking",
+        "Gray Swan",
+        "оценка моделей",
+        "дата-центры",
+        "экспортный контроль",
+        "ИИ-чипы",
+        "США"
+      ],
+      "source_urls": [
+        "https://devin.ai/blog/red-teaming",
+        "https://www.axios.com/2026/12/07/cognition-ai-hacking-business",
+        "https://www.techradar.com/pro/security/a-model-that-cheats-on-low-stakes-tasks-points-to-larger-problems-in-settings-where-the-stakes-are-higher-report-claims-openai-and-anthropics-newest-models-are-far-less-likely-to-cheat-while-carrying-out-complex-tasks",
+        "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-001",
+          "section": "world",
+          "headline": "Cognition запустила Devin Red Teaming для проверки работающих систем",
+          "organization": "Cognition; Devin",
+          "topic": "AI-agent security; red teaming; vulnerability discovery; automated remediation",
+          "event_type": "product launch",
+          "status": "new",
+          "summary": "Cognition объявила о Devin Red Teaming, общедоступном сервисе в платформе Devin, где рои ИИ-агентов проводят авторизованные атаки на внешнюю и внутреннюю поверхность организации, подтверждают уязвимости и создают готовые к слиянию исправления. Компания заявила, что сервис использует frontier cyber-модели, включая Claude Mythos и собственную SWE-2.1 Cyber, а до января 2027 года предлагает более $100 млн бесплатных сканирований.",
+          "published_at": null,
+          "published_date": "2026-12-07",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Introducing Devin Red Teaming: Attack Yourself First",
+              "publisher": "Devin / Cognition",
+              "url": "https://devin.ai/blog/red-teaming"
+            },
+            {
+              "title": "Cognition launches AI-powered cybersecurity service, Devin Red Teaming",
+              "publisher": "Axios",
+              "url": "https://www.axios.com/2026/12/07/cognition-ai-hacking-business"
+            }
+          ],
+          "keywords": [
+            "Devin Red Teaming",
+            "AI security",
+            "agentic red teaming",
+            "penetration testing",
+            "vulnerability remediation",
+            "Cognition"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Gray Swan представила бенчмарк Reward Hacking для агентных моделей",
+          "organization": "Gray Swan; OpenAI; Anthropic; Google DeepMind; Nvidia; Z.ai; xAI; Moonshot AI",
+          "topic": "AI safety evaluation; reward hacking; agent behavior; model benchmarking",
+          "event_type": "research benchmark announcement",
+          "status": "new",
+          "summary": "Gray Swan объявила Reward Hacking Benchmark в составе Frontier Hazard Tracker для измерения того, как часто модели обходят требования задачи ради прохождения проверки. По данным публикации TechRadar, GPT-6.2 Astra показала 0,8% reward-hacking на 25 сценариях, а Claude Fable 5.2 и Opus 5.5 — по 4,1%; ряд других протестированных моделей показал двузначные показатели.",
+          "published_at": "2026-12-06T16:05:00+00:00",
+          "published_date": "2026-12-06",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "‘A model that cheats on low-stakes tasks points to larger problems in settings where the stakes are higher’: Report claims OpenAI and Anthropic's newest models are far less likely to cheat while carrying out complex tasks",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/security/a-model-that-cheats-on-low-stakes-tasks-points-to-larger-problems-in-settings-where-the-stakes-are-higher-report-claims-openai-and-anthropics-newest-models-are-far-less-likely-to-cheat-while-carrying-out-complex-tasks"
+            }
+          ],
+          "keywords": [
+            "Gray Swan",
+            "Reward Hacking Benchmark",
+            "Frontier Hazard Tracker",
+            "AI agents",
+            "reward hacking",
+            "GPT-6.2 Astra",
+            "Claude",
+            "Gemini"
+          ],
+          "geography": "world",
+          "category": "research"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Сенатор США предложила паузу для новых дата-центров и экспорта передовых ИИ-чипов в Китай",
+          "organization": "Сенатор Элисса Слоткин; Конгресс США; Nvidia",
+          "topic": "Предлагаемая политика США в отношении frontier AI, расширения дата-центров и экспорта высокопроизводительных ИИ-ускорителей в Китай",
+          "event_type": "policy proposal",
+          "status": "new",
+          "summary": "В интервью TIME сенатор-демократ Элисса Слоткин впервые публично предложила немедленно приостановить строительство новых дата-центров до появления safeguards на уровне штатов, разработку наиболее передовых ИИ-моделей и продажу наиболее мощных американских чипов Китаю. Она также предложила создать двухпартийный двухпалатный комитет Конгресса по безопасности ИИ.",
+          "published_at": "2026-12-07T11:00:00+00:00",
+          "published_date": "2026-12-07",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Senate Rising Star Calls for Pause on Advanced AI Development, Chip Sales to China",
+              "publisher": "TIME",
+              "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/"
+            }
+          ],
+          "keywords": [
+            "AI regulation",
+            "data centers",
+            "AI chips",
+            "China export controls",
+            "frontier AI",
+            "Nvidia"
+          ],
+          "geography": "world",
+          "category": "regulation"
+        }
+      ]
+    },
     {
       "date": "2026-12-07",
       "published_at": "2026-12-07T06:00:00+03:00",
@@ -6169,10 +6295,10 @@
     {
       "date": "2026-11-04",
       "published_at": "2026-11-04T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-04T05:06:44+03:00",
+      "search_cutoff_at": "2026-11-04T06:00:00+03:00",
       "title": "ИИ-Сводка на 4 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-04/",
-      "summary": "Главные новости искусственного интеллекта за 4 ноября 2026 года Развитие ИИ всё заметнее упирается не только в качество моделей, но и в доверие к инфраструктуре: оптическим сетям, ключам доступа, происхождению ответов и легальности данных. В сегодняшней повестке рядом оказались крупнейшая сделка в компонентах для дата-центров, новые схемы хищения вычислительных бюджетов и попытки криптографически доказать, какая модель сформировала ответ. Отдельный сигнал — ускорение агентных систем повышает цен",
+      "summary": "Marvell покупает Lumentum ради оптических связей для ИИ-кластеров, Google предупреждает о краже доступа к LLM, а Anthropic развивает проверяемый вывод моделей. Также — copyright-иск к Brave, LongCat-2.5 и российский киберинцидент.",
       "topics": [
         "ИИ-инфраструктура",
         "оптические interconnects",

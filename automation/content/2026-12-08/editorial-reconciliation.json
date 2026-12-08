@@ -1,0 +1,18 @@
+{
+  "status": "applied",
+  "rule": "dec08-cognition-exact-source-link-v1",
+  "candidate_id": "cand-001",
+  "input_html_sha256": "f0cb66c0f3c7216e363b3b0784ed95616609231234382195c5063cdea1f93cbf",
+  "raw_file_sha256": "aad71c048c8055511bea37dd12fe1a3eaa3de35623dd24fdd8d0e041c961351a",
+  "output_html_sha256": "c8166db29a91416ed05b4970985a52c5c25ad51a190ba014af54038723bcc645",
+  "response_sha256": "3c9adf3a4316eadd77d350de0e37cb5f375597258c2e5cda5da6cac714a60144",
+  "operations": [
+    {
+      "type": "link_existing_attribution",
+      "url": "https://devin.ai/blog/red-teaming",
+      "text": "компании"
+    }
+  ],
+  "unchanged_provider_raw": true,
+  "provider_calls": 0
+}
