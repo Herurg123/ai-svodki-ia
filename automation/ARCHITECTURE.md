@@ -75,6 +75,22 @@ selected IDs и sealed journal/request/pool/archive переместить по�
 Содержание остальных сюжетов, исходный provider response, durable request/
 journal и source pool неизменны. Никакого общего auto-dedup парафразов нет.
 
+Для сохранённого ответа 8 декабря 2026 (runs 47967932344 / 47976130241)
+`editorial_dec08_link_repair.py` допускает только одну точечную правку:
+в первом сюжете cand-001 обрамить существующее слово «компании» ссылкой
+`https://devin.ai/blog/red-teaming` (официальный primary source Cognition).
+Правило активируется только для точной даты, raw/article/story SHA-256,
+sealed response file и journal identity (request, intent, research, candidate
+pool, archive, window, post-freshness), неизменных selected/excluded и sources,
+единственного verified/fresh source owner и существующей ссылки Axios в том же
+сюжете. Проверяется exact output HTML SHA-256; видимый текст и другие поля
+не изменяются. Весь обычный Editorial/HTML/source validation и journal raw
+seal продолжают действовать; новых API-вызовов или обобщённого исправления
+недостающих ссылок нет. Не применяется к другим ответам или датам. После
+завершения инцидента сохраняется для exact replay исторического артефакта;
+при исчезновении зависимости проверяется возможность retirement по AGENTS.
+Оригинальные ZIP, fingerprints и результаты проверки описаны в PR инцидента.
+
 Для будущих ответов модуль независимо распознаёт повторную вставку
 одного candidate/event через подтверждённые source-to-candidate identities:
 один и тот же event может быть написан разными словами. Для двух **разных**
