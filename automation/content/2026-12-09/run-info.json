@@ -1,0 +1,162 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-09",
+  "research_input": "automation/fixtures/research/.runtime/.coverage-audit-2026-12-09.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-002: источник показывает дату без точного времени.",
+    "cand-003: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "cand-007: источник показывает дату без точного времени.",
+    "cand-008: источник показывает дату без точного времени.",
+    "cand-010: источник показывает дату без точного времени.",
+    "Одинаковые источники используются несколькими кандидатами: 1; это допустимо и будет проверено на редакторском этапе.",
+    "URL используется в нескольких кандидатах: https://apnews.com/article/microsoft-artificial-intelligence-ai-brad-smith-d5b36b40e9086d99e62387ff016e37dc (cand-001, cand-007)",
+    "Выбрано 3 сюжетов при обычной цели 7; формируется короткий выпуск.",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-09",
+  "started_at": "2026-12-09T02:16:22+00:00",
+  "finished_at": "2026-12-09T02:16:45+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 142,
+  "limits": {
+    "minimum_candidates": 7,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "da798d091fbd68c8c7c5c987705a67738006239ec498287061283e09c6df6b6c",
+    "candidates_sha256": "888dd1b525e9f2884b0df306dcdde2d8416c6f90c11ecf06d80ab27ae06b5466",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-07T05:06:31+03:00",
+      "end_at": "2026-12-09T05:06:24+03:00",
+      "latest_archive_at": "2026-12-08T05:06:31+03:00",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-09",
+      "latest_archive_date": "2026-12-08"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "a735cd9b5eb5319cec65349ede90cfbe7a6d0501dc38a9350a939057d5930b44",
+    "editorial_sha256": "ded6bd403242cb9b4d0e08d9bb94cc35c872e81118eb600e2a7b8dfe6699ea59",
+    "digest_sha256": "c7a34bb9a86372a486765a30b4b2956fe64a2b87291b91f5d45689d965dc6dad",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "2026-12-09-cover.png",
+          "normalized_value": "ai-svodka-2026-12-09.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.meta_marking",
+          "model_value": "inconsistent",
+          "normalized_value": "first Meta*, subsequent Meta"
+        },
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        }
+      ],
+      "changed_count": 2,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 3 сюжетов."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: infrastructure_chips_cloud, china_asia_models, russia, legal_regulation."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_0d32a03bb066f9ea016b18b9f71dc887d28d052257603a02e8",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 276292,
+        "input_tokens_details": {
+          "cache_write_tokens": 19236,
+          "cached_tokens": 257053,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 19236
+          }
+        },
+        "output_tokens": 2524,
+        "output_tokens_details": {
+          "reasoning_tokens": 225
+        },
+        "total_tokens": 278816
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-09/resp_0d32a03bb066f9ea016b18b9f71dc887d28d052257603a02e8.json"
+  },
+  "total_usage": {
+    "input_tokens": 276292,
+    "output_tokens": 2524,
+    "total_tokens": 278816,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "2883c18a0492744d19595268186e9686398ce5e1",
+    "run_id": "48210176720",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-09T05:06:24+03:00"
+}

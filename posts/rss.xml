@@ -9,9 +9,38 @@
   <link>https://rybalka.one/posts/</link>
   <description>Десять полнотекстовых аналитических статей об искусственном интеллекте.</description>
   <language>ru</language>
-  <lastBuildDate>Tue, 08 Dec 2026 06:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 06:00:00 +0300</lastBuildDate>
   <dc:creator>ИИ-сводки</dc:creator>
   <atom:link href="https://rybalka.one/posts/rss.xml" rel="self" type="application/rss+xml" />
+
+  <item>
+    <title>ИИ-Сводка на 9 декабря 2026</title>
+    <link>https://rybalka.one/posts/2026-12-09/</link>
+    <guid isPermaLink="true">https://rybalka.one/posts/2026-12-09/</guid>
+    <pubDate>Wed, 09 Dec 2026 06:00:00 +0300</pubDate>
+    <dc:creator>ИИ-сводки</dc:creator>
+    <category>Статья</category>
+    <category>ИИ</category>
+    <category>Технологии</category>
+    <category>native-yes</category>
+    <media:rating scheme="urn:simple">nonadult</media:rating>
+    <enclosure url="https://rybalka.one/posts/images/ai-svodka-2026-12-09.png" type="image/png" length="2177765" />
+    <media:content url="https://rybalka.one/posts/images/ai-svodka-2026-12-09.png" medium="image" type="image/png" />
+    <media:thumbnail url="https://rybalka.one/posts/images/ai-svodka-2026-12-09.png" />
+    <description><![CDATA[<p>Salesforce и OpenAI встраивают ChatGPT в корпоративные процессы, Meta обновляет экономичную агентную модель Muse Ember, а CrowdStrike описывает атаки на SSO-системы с предполагаемым применением ИИ-агентов.</p>]]></description>
+    <content:encoded><![CDATA[<figure>
+<img src="https://rybalka.one/posts/images/ai-svodka-2026-12-09.png" alt="ИИ-Сводка на 9 декабря 2026">
+<figcaption>Главные новости искусственного интеллекта за 9 декабря 2026 года</figcaption>
+</figure>
+<p><em>Новостей сегодня меньше, чем обычно</em></p>
+<p>День показывает, что конкуренция в ИИ всё больше разворачивается вокруг прикладного контура: доступа к корпоративным данным, стоимости моделей и безопасности действий агентов. Salesforce и OpenAI объединяют CRM-workflow с ChatGPT, Meta* снижает цену агентной модели, а исследователи CrowdStrike описывают атаки на инфраструктуру единого входа, где значительную часть технических операций, по их оценке, выполнял ИИ-агент.</p><p>Практический вывод для компаний: расширять автономность стоит вместе с разграничением прав, журналированием действий и проверкой инструментов, к которым получает доступ модель.</p><h2>Мировые лидеры ИИ</h2><h3>Salesforce и OpenAI расширили партнёрство: ChatGPTforce свяжет ChatGPT с AIforce</h3><p>Salesforce и OpenAI объявили о расширении партнёрства: интеграция получила название ChatGPTforce. Как сообщает <a href="https://www.itpro.com/enterprise-applications/crm/salesforce-is-hedging-its-bets-with-ai-integrations">IT Pro</a>, через Salesforce in ChatGPT сотрудники смогут работать с CRM-данными, разрешениями и workflow Salesforce непосредственно в интерфейсе ChatGPT, в том числе для задач продаж, маркетинга и управления выручкой.</p><p>Значение события — в переносе корпоративного контекста в массовый разговорный интерфейс. Salesforce заявляет, что действия будут исполняться с учётом правил и бизнес-контекста клиента на её агентной инфраструктуре. Но коммерческие условия, география запуска и конкретные сроки доступности в материале не раскрыты: пока это стратегический анонс, а не независимая оценка эффективности интеграции.</p><h3>Muse Ember 1.1 стала дешевле для агентных и coding-задач</h3><p>Meta представила Muse Ember 1.1 — обновление модели для агентных сценариев, программирования и мультимодальной работы. В <a href="https://research.meta.ai/blog/muse-ember-1-1">официальном анонсе Meta AI Research</a> заявлены контекст до 256 тыс. токенов, сокращение цены новых входных и выходных токенов на 30% и снижение стоимости чтения кэшированного контекста на 50%.</p><p>Модель доступна через Muse Code и Meta Model API, а также через ряд внешних платформ, включая Google Cloud, Cloudflare, Oracle, OpenRouter, Vercel и Box. Для команд, запускающих длинные агентные процессы, это прежде всего экономический сигнал: стоимость повторного использования большого контекста становится одним из главных параметров выбора модели. Заявленные Meta улучшения бенчмарков остаются оценкой разработчика и требуют независимой проверки в реальных нагрузках.</p><h3>CrowdStrike описала AI-assisted атаки на системы единого входа Apereo CAS</h3><p>Исследователи CrowdStrike, которых цитирует <a href="https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159">The Register</a>, расследовали три компрометации развертываний Apereo CAS у логистической и страховых компаний. По их оценке, оператор применял LLM-enabled агентный фреймворк для значительной части технических действий: от эксплуатации уязвимости до поиска и извлечения учётных данных.</p><p>В публикации говорится, что в одном из случаев атакующий менее чем за шесть минут разобрал проприетарный класс шифрования, чтобы расшифровать сохранённые credentials. При этом CrowdStrike не установила ни конкретную модель, ни группу злоумышленников, а вывод о применении кастомной или дообученной модели дан с умеренной уверенностью. Apereo заявила, что вероятный начальный вектор — SpEL injection — уже был исправлен до описанных инцидентов. Для защитников главный урок прежний: SSO-инфраструктура, секреты и серверные интеграции требуют отдельного контроля, поскольку агентные инструменты сокращают время от первоначального доступа до масштабного сбора данных.</p><h2>Что это значит</h2><ol><li>Корпоративный ИИ смещается от отдельных чат-ботов к системам, которые получают доступ к CRM, рабочим процессам и разрешениям. Ключевым активом становится не только модель, но и безопасный слой действий вокруг неё.</li><li>Цена длинного контекста и кэшированных входных данных всё заметнее влияет на архитектуру агентных решений: экономия на повторных чтениях может быть важнее номинальной цены одного запроса.</li><li>Интеграция моделей с корпоративными сервисами требует принципа минимальных привилегий: агенту не следует выдавать больше прав, чем нужно для конкретной задачи.</li><li>Раскрытие CrowdStrike показывает, что ИИ может ускорять уже известные этапы вторжения — анализ приложений, поиск секретов и адаптацию техники. Это повышает ценность быстрого патчинга, MFA и мониторинга аномалий доступа.</li></ol>
+<h2>Все ИИ-Сводки</h2><p><a href="https://dzen.ru/suite/7971db4c-2a4e-449f-b8bf-c3907486d6f1">Архив ИИ-Сводок</a></p>
+<p><em>*Meta и ее сервисы - в России запрещены</em></p>
+<h2>ИИ-Поиск по статьям</h2>
+<p>🔍 <a href="https://rybalka.one/#faq">Сайт</a> | <a href="https://t.me/rybv_bot">Telegram</a> | <a href="https://max.ru/u/f9LHodD0cOLtzz--9JGi-9evrUHNQ6AT56LTxxCUsOMgAB0FzqKaItzrhqg">MAX</a></p>
+<p>📲 Подписывайтесь: <a href="https://t.me/rybvvv">tg</a> 🔹 <a href="https://max.ru/channel_rybv">max</a> 🔹 <a href="https://vk.ru/rybvv">vk</a></p>
+<p class="digest-footer" style="text-align:center;margin:32px 0 0;"><a href="https://dzen.ru/rybv" target="_blank" rel="noopener noreferrer"><img src="https://rybalka.one/posts/_footer-scr.png" alt="Подписаться на канал" style="display:block;max-width:50%;width:auto;height:auto;margin:0 auto;"></a></p>]]></content:encoded>
+  </item>
 
   <item>
     <title>ИИ-Сводка на 8 декабря 2026</title>

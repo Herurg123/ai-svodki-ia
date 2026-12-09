@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-09",
+  "slug": "2026-12-09",
+  "title": "ИИ-Сводка на 9 декабря 2026",
+  "description": "Salesforce и OpenAI встраивают ChatGPT в корпоративные процессы, Meta обновляет экономичную агентную модель Muse Ember, а CrowdStrike описывает атаки на SSO-системы с предполагаемым применением ИИ-агентов.",
+  "published_at": "2026-12-09T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-09.png",
+  "topics": [
+    "Salesforce",
+    "OpenAI",
+    "ChatGPTforce",
+    "корпоративные агенты ИИ",
+    "CRM",
+    "Meta",
+    "Muse Ember 1.1",
+    "агентные модели",
+    "ИИ-кодинг",
+    "CrowdStrike",
+    "Apereo CAS",
+    "кибербезопасность ИИ",
+    "SSO",
+    "учётные данные"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: infrastructure_chips_cloud, china_asia_models, russia, legal_regulation."
+    }
+  ]
+}
