@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-10",
+  "slug": "2026-12-10",
+  "title": "ИИ-Сводка на 10 декабря 2026",
+  "description": "Broadcom фиксирует резкий рост продаж ИИ-чипов, разработчики coding-агентов усиливают автоматизацию и защиту учётных данных, а рынок enterprise ИИ получает новые инвестиции, сделки и sovereign-платформы.",
+  "published_at": "2026-12-10T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-10.png",
+  "topics": [
+    "Broadcom",
+    "ИИ-чипы",
+    "Brain Co.",
+    "корпоративные агенты ИИ",
+    "VS Code",
+    "GitHub Copilot",
+    "Claude Code",
+    "Codex CLI",
+    "Brex",
+    "sovereign AI",
+    "Bull Senuna AI",
+    "Яндекс",
+    "Yandex B2B Tech"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-014, cand-019."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, security_safety."
+    }
+  ]
+}

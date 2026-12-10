@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-004",
+    "cand-005",
+    "cand-006",
+    "cand-011",
+    "cand-012",
+    "cand-014",
+    "cand-015",
+    "cand-019"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-002",
+    "cand-003",
+    "cand-007",
+    "cand-008",
+    "cand-009",
+    "cand-010",
+    "cand-013",
+    "cand-016",
+    "cand-017",
+    "cand-018",
+    "cand-020"
+  ],
+  "selection_summary": "Выбраны восемь подтверждённых свежих сюжетов: спрос на ИИ-чипы Broadcom, финансирование enterprise-агентов Brain Co., обновления VS Code, Claude Code и Codex, приобретение Logic компанией Brex, sovereign AI-платформа Bull и выделение ИИ-бизнеса Yandex B2B Tech. Исключены кандидаты с рекомендацией exclude, недостаточно конкретные source-pulse материалы и менее значимые продуктовые анонсы.",
+  "diversity_overrides": []
+}

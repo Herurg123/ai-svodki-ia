@@ -1,0 +1,8 @@
+{
+  "mode": "primary_recall_v2",
+  "source_file": "automation/fixtures/research/.runtime/primary-recall-research-2026-12-10.json",
+  "source_sha256": "70e87e844c01e183ff4d303bfaee5de03fcd356a1508dd9b2bffcbdb7d8a945d",
+  "primary_recall_version": 2,
+  "completed_search_calls": 12,
+  "trusted_runtime_input": true
+}

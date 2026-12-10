@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Broadcom Q4 2026 earnings report",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
+  },
+  {
+    "title": "Brain Co. Raises $150 Million Series B Led by Kleiner Perkins",
+    "publisher": "Brain Co.",
+    "url": "https://brain.co/blog/brain-co-raises-150-million-series-b"
+  },
+  {
+    "title": "Visual Studio Code 1.150",
+    "publisher": "Microsoft",
+    "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+    "title": "Release v2.1.341 · anthropics/claude-code",
+    "publisher": "Anthropic",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+  },
+  {
+    "title": "Release 0.175.0 · openai/codex",
+    "publisher": "OpenAI",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+  },
+  {
+    "title": "Brex is acquiring Logic to build the infrastructure for reliable finance agents",
+    "publisher": "Brex",
+    "url": "https://www.brex.com/journal/building-brex/brex-acquires-logic"
+  },
+  {
+    "title": "Bull targets sovereignty gains with Senuna AI",
+    "publisher": "ITPro",
+    "url": "https://www.itpro.com/artificial-intelligence/ai-infrastructure/bull-targets-sovereignty-gains-with-senuna-ai"
+  },
+  {
+    "title": "9 декабря 2026Yandex B2B Tech выделит ИИ-бизнес в отдельное направление",
+    "publisher": "Яндекс",
+    "url": "https://ir.yandex.ru/press-releases?year=2026&id=09-12-2026-01"
+  }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "candidate_id": "cand-004",
+    "section": "world",
+    "headline": "Broadcom сообщила о росте продаж ИИ-чипов на 245% год к году",
+    "organization": "Broadcom",
+    "topic": "Квартальная отчётность производителя инфраструктурных полупроводников; спрос на ИИ-чипы",
+    "event_type": "earnings",
+    "status": "new",
+    "summary": "Broadcom опубликовала результаты за четвёртый квартал: Axios со ссылкой на CNBC сообщает, что продажи ИИ-чипов выросли на 245% год к году, а прогноз компании на текущий квартал превысил ожидания рынка.",
+    "published_at": "2026-12-09T17:10:11+00:00",
+    "published_date": "2026-12-09",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Broadcom Q4 2026 earnings report",
+        "publisher": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
+      }
+    ],
+    "keywords": [
+      "Broadcom",
+      "AI chips",
+      "semiconductors",
+      "earnings",
+      "data center infrastructure"
+    ],
+    "geography": "world",
+    "category": "chips"
+  },
+  {
+    "candidate_id": "cand-005",
+    "section": "world",
+    "headline": "Brain Co. привлекла $150 млн на аудируемые агентные workflow",
+    "organization": "Brain Co.; Kleiner Perkins; Bezos Expeditions; Uncork Capital; Diffusion; Audacious Ventures",
+    "topic": "Крупное финансирование enterprise AI-компании, строящей защищённые и аудируемые агентные workflow для финансовых организаций, страховщиков, недвижимости и государственного сектора",
+    "event_type": "Series B financing",
+    "status": "new",
+    "summary": "Brain Co. объявила о Series B на $150 млн, который возглавила Kleiner Perkins; оценка компании составила $1 млрд. Компания использует капитал для расширения платформы, инженерных и deployment-команд, а также международного роста решений для production-внедрения ИИ-агентов в регулируемых и сложных организациях.",
+    "published_at": "2026-12-08T16:30:00+00:00",
+    "published_date": "2026-12-08",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Brain Co. Raises $150 Million Series B Led by Kleiner Perkins",
+        "publisher": "Brain Co.",
+        "url": "https://brain.co/blog/brain-co-raises-150-million-series-b"
+      }
+    ],
+    "keywords": [
+      "enterprise AI",
+      "agentic workflows",
+      "auditable AI",
+      "Series B",
+      "Kleiner Perkins",
+      "institutional deployment"
+    ],
+    "geography": "world",
+    "category": "investment"
+  },
+  {
+    "candidate_id": "cand-006",
+    "section": "world",
+    "headline": "VS Code 1.150 добавила многорепозиторные сессии агентов и контекст отладчика",
+    "organization": "Microsoft; GitHub; Visual Studio Code; GitHub Copilot",
+    "topic": "IDE coding agents; multi-repository agent sessions; remote hosts; BYOK; mobile and web continuation; debugging",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "В стабильном релизе VS Code 1.150 агентные сессии получили экспериментальную работу сразу с несколькими локальными папками и Git-репозиториями, автоматическое возобновление активных локальных Copilot-сессий после перезапуска редактора, перенос сессий в веб и GitHub Mobile, а также передачу живого состояния отладчика в чат. Для удалённых agent hosts добавлены прямое использование собственных API-ключей моделей и локальных model routers; появились профили sandbox-политик для удалённых сред.",
+    "published_at": "2026-12-09T17:00:00+00:00",
+    "published_date": "2026-12-09",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Visual Studio Code 1.150",
+        "publisher": "Microsoft",
+        "url": "https://code.visualstudio.com/updates/v1_150"
+      }
+    ],
+    "keywords": [
+      "VS Code 1.150",
+      "GitHub Copilot",
+      "coding agents",
+      "multi-root workspace",
+      "remote agent hosts",
+      "BYOK",
+      "debug session context",
+      "sandbox profiles"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-011",
+    "section": "world",
+    "headline": "Обновление: Claude Code по умолчанию ограничила доступ sandbox-команд к учётным данным",
+    "organization": "Anthropic; Claude Code",
+    "topic": "CLI coding agents; sandboxing; credentials; enterprise settings; cloud sessions; code review",
+    "event_type": "security and software release",
+    "status": "update",
+    "summary": "Anthropic в Claude Code 2.1.341 изменила sandbox-поведение: sandboxed commands больше не читают по умолчанию сохранённые SSH, cloud и аналогичные credentials. Доступ можно точечно вернуть через `sandbox.filesystem.allowRead` либо отключить credential preset соответствующей настройкой. Релиз также устраняет ошибки восстановления background и cloud-сессий, MCP-аутентификации, работы `/code-review` с REVIEW.md и многочисленные проблемы managed settings.",
+    "published_at": "2026-12-09T20:25:55+00:00",
+    "published_date": "2026-12-09",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Release v2.1.341 · anthropics/claude-code",
+        "publisher": "Anthropic",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+      }
+    ],
+    "keywords": [
+      "Claude Code 2.1.341",
+      "Anthropic",
+      "sandbox",
+      "SSH credentials",
+      "cloud credentials",
+      "MCP",
+      "code review",
+      "managed settings"
+    ],
+    "geography": "world",
+    "category": "security"
+  },
+  {
+    "candidate_id": "cand-012",
+    "section": "world",
+    "headline": "Обновление: Codex CLI получила запуск Cloud-задач из скриптов",
+    "organization": "OpenAI; Codex",
+    "topic": "CLI coding agents; cloud task automation; scripting; code review; worktree diff; agent plugins",
+    "event_type": "software release",
+    "status": "update",
+    "summary": "Codex CLI 0.175.0 добавляет non-interactive запуск Cloud-задач через `codex exec --cloud`, возобновление Cloud-thread и потоковую выдачу результатов в JSON, что делает облачного coding-агента пригоднее для сценариев CI и скриптовой автоматизации. Релиз также расширяет `/diff` на staged, unstaged и untracked изменения всего worktree из любого подкаталога и позволяет плагинам агентов объявлять hooks через plugin.json.",
+    "published_at": "2026-12-09T01:53:45+00:00",
+    "published_date": "2026-12-09",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Release 0.175.0 · openai/codex",
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+      }
+    ],
+    "keywords": [
+      "OpenAI Codex",
+      "Codex CLI 0.175.0",
+      "codex exec --cloud",
+      "Cloud tasks",
+      "JSON streaming",
+      "/diff",
+      "agent plugins",
+      "coding agents"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-014",
+    "section": "world",
+    "headline": "Brex приобретает Logic для создания финансовых агентов ИИ",
+    "organization": "Brex; Logic; Capital One",
+    "topic": "M&A в области enterprise AI: приобретение инфраструктуры надёжных и аудируемых агентов для финансового закрытия, сверки и учёта",
+    "event_type": "acquisition",
+    "status": "new",
+    "summary": "Brex объявила о приобретении Logic, разработчика инфраструктуры для production-ИИ-агентов. Команда Logic присоединится к Brex для создания агентов финансовых команд с правилами, проверками, обязательными human sign-off и audit trail; условия сделки не раскрыты.",
+    "published_at": null,
+    "published_date": "2026-12-08",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Brex is acquiring Logic to build the infrastructure for reliable finance agents",
+        "publisher": "Brex",
+        "url": "https://www.brex.com/journal/building-brex/brex-acquires-logic"
+      }
+    ],
+    "keywords": [
+      "Brex",
+      "Logic",
+      "AI agents",
+      "finance automation",
+      "audit trail",
+      "M&A",
+      "enterprise AI"
+    ],
+    "geography": "world",
+    "category": "enterprise"
+  },
+  {
+    "candidate_id": "cand-015",
+    "section": "world",
+    "headline": "Bull представила sovereign AI-платформу Senuna AI",
+    "organization": "Bull; Bull Senuna AI; Schwarz Digits",
+    "topic": "Суверенная ИИ-инфраструктура и managed deployment открытых моделей для европейских организаций",
+    "event_type": "product launch",
+    "status": "new",
+    "summary": "Bull представила Bull Senuna AI — обновлённую версию своей платформы BullSequana AI для sovereign AI. Компания заявляет о работе платформы на четырёх AI factories, предлагает закрытый preview managed model-as-a-service и делает ставку на приватную связность, открытые стандарты и возможность использовать open-weight модели на собственной инфраструктуре Bull.",
+    "published_at": "2026-12-08T15:16:34+00:00",
+    "published_date": "2026-12-08",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Bull targets sovereignty gains with Senuna AI",
+        "publisher": "ITPro",
+        "url": "https://www.itpro.com/artificial-intelligence/ai-infrastructure/bull-targets-sovereignty-gains-with-senuna-ai"
+      }
+    ],
+    "keywords": [
+      "Bull",
+      "Senuna AI",
+      "sovereign AI",
+      "AI factories",
+      "model as a service",
+      "Europe",
+      "open source"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  },
+  {
+    "candidate_id": "cand-019",
+    "section": "russia",
+    "headline": "Yandex B2B Tech выделит ИИ-бизнес в отдельное направление",
+    "organization": "Яндекс",
+    "topic": "9 декабря 2026Yandex B2B Tech выделит ИИ-бизнес в отдельное направление",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+    "published_at": null,
+    "published_date": "2026-12-09",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "9 декабря 2026Yandex B2B Tech выделит ИИ-бизнес в отдельное направление",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=09-12-2026-01"
+      }
+    ],
+    "keywords": [
+      "декабря",
+      "2026Yandex",
+      "B2B",
+      "Tech",
+      "выделит",
+      "ИИ-бизнес",
+      "отдельное",
+      "направление"
+    ],
+    "geography": "russia",
+    "category": "investment"
+  }
+]
