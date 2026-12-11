@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-11",
+  "slug": "2026-12-11",
+  "title": "ИИ-Сводка на 11 декабря 2026",
+  "description": "Canva запускает сквозного агента Cora для исследований и дизайна, а OpenAI и Anthropic вкладывают по $100 млн в жилищный фонд Сан‑Франциско. Короткий выпуск о переходе ИИ от отдельных функций к инфраструктуре работы и городов.",
+  "published_at": "2026-12-11T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-11.png",
+  "topics": [
+    "Canva",
+    "Cora",
+    "агенты ИИ",
+    "дизайн с ИИ",
+    "OpenAI",
+    "Anthropic",
+    "Сан‑Франциско",
+    "жилищная инфраструктура",
+    "корпоративная ответственность"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: infrastructure_chips_cloud, china_asia_models, china_asia_integrations, russia, developer_tools, legal_regulation, independent_missing_events."
+    }
+  ]
+}

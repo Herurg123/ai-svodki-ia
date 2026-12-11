@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-003",
+    "cand-010"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-002",
+    "cand-004",
+    "cand-005",
+    "cand-006",
+    "cand-007",
+    "cand-008",
+    "cand-009",
+    "cand-011",
+    "cand-012",
+    "cand-013",
+    "cand-014",
+    "cand-015",
+    "cand-016"
+  ],
+  "selection_summary": "Пул содержит лишь два подтверждённых и редакционно самостоятельных сюжета с достаточной конкретикой: запуск Canva Cora и совместный жилищный фонд OpenAI и Anthropic в Сан‑Франциско. Остальные кандидаты либо помечены exclude, либо не содержат достаточно проверенных деталей для полноценной новости без добавления фактов извне.",
+  "diversity_overrides": []
+}

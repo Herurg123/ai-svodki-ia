@@ -1,0 +1,66 @@
+[
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Canva запустила Cora — сквозного агента для исследований, текста и дизайна",
+    "organization": "Canva; OpenAI; Anthropic",
+    "topic": "Consumer AI; end-to-end design agent; multimodal content creation; agent orchestration",
+    "event_type": "product launch",
+    "status": "new",
+    "summary": "Canva представила Cora, новый сквозной агент вместо Canva AI 2.0. По данным TechRadar, он может исследовать материалы, писать и создавать редактируемые документы и дизайны во всей Visual Suite; для сложной knowledge-work части используются frontier-модели OpenAI и Anthropic, а внутренние модели Canva выполняют дизайн-задачи.",
+    "published_at": "2026-12-10T00:00:00+00:00",
+    "published_date": "2026-12-10",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Canva launches end-to-end Cora AI as a successor to Canva AI 2.0, and it's 95% cheaper to run",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/canva-launches-end-to-end-cora-ai-as-a-successor-to-canva-ai-2-0-and-its-95-percent-cheaper-to-run"
+      }
+    ],
+    "keywords": [
+      "Canva",
+      "Cora",
+      "AI agent",
+      "design",
+      "Visual Suite",
+      "research",
+      "OpenAI",
+      "Anthropic",
+      "consumer AI"
+    ],
+    "geography": "world",
+    "category": "agents"
+  },
+  {
+    "candidate_id": "cand-010",
+    "section": "world",
+    "headline": "OpenAI и Anthropic стали якорными донорами жилищного фонда Сан‑Франциско на $240 млн",
+    "organization": "OpenAI; Anthropic; San Francisco Housing Accelerator Fund; Crankstart; Rippleworks",
+    "topic": "Крупная совместная финансовая инициатива лидеров AI-индустрии и города Сан‑Франциско; доступное финансирование жилищного строительства на фоне AI-бума",
+    "event_type": "strategic_public_private_partnership",
+    "status": "new",
+    "summary": "OpenAI и Anthropic совместно выделяют по $100 млн в San Francisco Housing Catalyst Fund объёмом $240 млн. Фонд будет предоставлять недорогое финансирование остановленным доступным, смешанным и рыночным жилищным проектам; первой инвестицией стали $30 млн для 100-квартирного проекта Alma Cove.",
+    "published_at": "2026-12-10T06:00:00-08:00",
+    "published_date": "2026-12-10",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "OPENAI & ANTHROPIC JOIN FORCES TO JUMPSTART HOUSING CONSTRUCTION AND MAKE SAN FRANCISCO MORE AFFORDABLE FOR FAMILIES",
+        "publisher": "Housing Accelerator Fund",
+        "url": "https://www.sfhaf.org/openai-anthropic-join-forces-to-jumpstart-housing-construction-and-make-san-francisco-more-affordable-for-families/"
+      }
+    ],
+    "keywords": [
+      "OpenAI",
+      "Anthropic",
+      "San Francisco",
+      "Housing Catalyst Fund",
+      "$240 million",
+      "public-private partnership",
+      "housing"
+    ],
+    "geography": "world",
+    "category": "enterprise"
+  }
+]

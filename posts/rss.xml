@@ -9,9 +9,37 @@
   <link>https://rybalka.one/posts/</link>
   <description>Десять полнотекстовых аналитических статей об искусственном интеллекте.</description>
   <language>ru</language>
-  <lastBuildDate>Thu, 10 Dec 2026 06:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 06:00:00 +0300</lastBuildDate>
   <dc:creator>ИИ-сводки</dc:creator>
   <atom:link href="https://rybalka.one/posts/rss.xml" rel="self" type="application/rss+xml" />
+
+  <item>
+    <title>ИИ-Сводка на 11 декабря 2026</title>
+    <link>https://rybalka.one/posts/2026-12-11/</link>
+    <guid isPermaLink="true">https://rybalka.one/posts/2026-12-11/</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 +0300</pubDate>
+    <dc:creator>ИИ-сводки</dc:creator>
+    <category>Статья</category>
+    <category>ИИ</category>
+    <category>Технологии</category>
+    <category>native-yes</category>
+    <media:rating scheme="urn:simple">nonadult</media:rating>
+    <enclosure url="https://rybalka.one/posts/images/ai-svodka-2026-12-11.png" type="image/png" length="2327194" />
+    <media:content url="https://rybalka.one/posts/images/ai-svodka-2026-12-11.png" medium="image" type="image/png" />
+    <media:thumbnail url="https://rybalka.one/posts/images/ai-svodka-2026-12-11.png" />
+    <description><![CDATA[<p>Canva запускает сквозного агента Cora для исследований и дизайна, а OpenAI и Anthropic вкладывают по $100 млн в жилищный фонд Сан‑Франциско. Короткий выпуск о переходе ИИ от отдельных функций к инфраструктуре работы и городов.</p>]]></description>
+    <content:encoded><![CDATA[<figure>
+<img src="https://rybalka.one/posts/images/ai-svodka-2026-12-11.png" alt="ИИ-Сводка на 11 декабря 2026">
+<figcaption>Главные новости искусственного интеллекта за 11 декабря 2026 года</figcaption>
+</figure>
+<p><em>Новостей сегодня меньше, чем обычно</em></p>
+<p>Сегодняшняя повестка показывает два разных масштаба влияния ИИ. Canva переводит инструменты создания контента в формат единого агента, а OpenAI и Anthropic вместе финансируют жилищные проекты в Сан‑Франциско — городе, где концентрируется значительная часть отрасли.</p><p>Оба сюжета важны не только сами по себе: первый меняет интерфейс творческой работы, второй показывает, что крупнейшие разработчики моделей всё заметнее вовлечены в инфраструктурные последствия технологического бума.</p><h2>Мировые лидеры ИИ</h2><h3>Canva запустила Cora — сквозного агента для исследований, текста и дизайна</h3><p>Canva представила Cora как преемника Canva AI 2.0. По данным <a href="https://www.techradar.com/pro/canva-launches-end-to-end-cora-ai-as-a-successor-to-canva-ai-2-0-and-its-95-percent-cheaper-to-run">TechRadar</a>, агент объединяет исследование материалов, подготовку текста и создание редактируемых документов и дизайнов внутри Visual Suite. Cora разворачивается для пользователей тарифов Free и Pro.</p><p>Для сложной работы со знаниями Canva использует frontier-модели OpenAI и Anthropic, а собственные модели — для задач дизайна. Компания также заявляет, что новая архитектура способна снизить стоимость ИИ-задач до 95%, но это именно оценка Canva, а не независимый бенчмарк. Практический сдвиг состоит в том, что пользователю предлагают не набор разрозненных генераторов, а единый агентный процесс от исследования до готового макета.</p><h3>OpenAI и Anthropic стали якорными донорами жилищного фонда Сан‑Франциско на $240 млн</h3><p>OpenAI и Anthropic обязались внести по $100 млн в San Francisco Housing Catalyst Fund объёмом $240 млн. Согласно <a href="https://www.sfhaf.org/openai-anthropic-join-forces-to-jumpstart-housing-construction-and-make-san-francisco-more-affordable-for-families/">сообщению Housing Accelerator Fund</a>, фонд будет предоставлять недорогое финансирование остановленным проектам доступного, смешанного и рыночного жилья. Остальные $40 млн вносят Crankstart и Rippleworks.</p><p>Фонд рассчитывает разблокировать до 2 500 новых домов и направить не менее 20% капитала на доступное жильё. Первой инвестицией стали $30 млн в 100-квартирный проект Alma Cove на Treasure Island. Это не вложение в ИИ-продукты или вычисления, но заметный пример того, как лидеры ИИ-индустрии начинают участвовать в решении локальных инфраструктурных проблем, связанных с концентрацией технологического роста в Сан‑Франциско.</p><h2>Что это значит</h2><ol><li>Интерфейс ИИ-продуктов смещается от отдельных генеративных функций к сквозным агентам, которые связывают поиск, создание текста и визуальную работу.</li><li>Для массовых creative-сервисов ключевой конкуренцией становится не только качество модели, но и стоимость выполнения полного пользовательского сценария.</li><li>Мульти-модельная архитектура становится практической нормой: сторонние frontier-модели могут отвечать за рассуждение, а специализированные внутренние модели — за прикладные действия.</li><li>Рост ИИ-индустрии всё заметнее имеет городские последствия: доступность жилья, энергосети, транспорт и кадровая концентрация становятся частью деловой повестки технологических компаний.</li></ol>
+<h2>Все ИИ-Сводки</h2><p><a href="https://dzen.ru/suite/7971db4c-2a4e-449f-b8bf-c3907486d6f1">Архив ИИ-Сводок</a></p>
+<h2>ИИ-Поиск по статьям</h2>
+<p>🔍 <a href="https://rybalka.one/#faq">Сайт</a> | <a href="https://t.me/rybv_bot">Telegram</a> | <a href="https://max.ru/u/f9LHodD0cOLtzz--9JGi-9evrUHNQ6AT56LTxxCUsOMgAB0FzqKaItzrhqg">MAX</a></p>
+<p>📲 Подписывайтесь: <a href="https://t.me/rybvvv">tg</a> 🔹 <a href="https://max.ru/channel_rybv">max</a> 🔹 <a href="https://vk.ru/rybvv">vk</a></p>
+<p class="digest-footer" style="text-align:center;margin:32px 0 0;"><a href="https://dzen.ru/rybv" target="_blank" rel="noopener noreferrer"><img src="https://rybalka.one/posts/_footer-scr.png" alt="Подписаться на канал" style="display:block;max-width:50%;width:auto;height:auto;margin:0 auto;"></a></p>]]></content:encoded>
+  </item>
 
   <item>
     <title>ИИ-Сводка на 10 декабря 2026</title>
