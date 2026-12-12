@@ -133,7 +133,7 @@ def main() -> int:
         ),
         ("русский успешный no-op", "**Статус:** действий не требуется"),
         ("deploy-only recovery", "Redeploy already committed release"),
-        ("live URL gate", "ai-svodki-production-gate/1.0"),
+        ("public delivery proof gate", "python automation/scripts/publication_gate.py"),
         ("current main checkout", "ref: main"),
         ("image API", "generate_image_preview.py"),
         ("production source manifest", "artifact-validation.json"),

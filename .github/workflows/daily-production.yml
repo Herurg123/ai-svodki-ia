@@ -57,59 +57,7 @@ jobs:
           DATE_OVERRIDE: ${{ inputs.publication_date || '' }}
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import os
-          import subprocess
-          import urllib.error
-          import urllib.request
-          import xml.etree.ElementTree as ET
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-          override = os.environ.get("DATE_OVERRIDE", "").strip()
-          publication_date = override or datetime.now(ZoneInfo("Europe/Moscow")).date().isoformat()
-          target_url = f"https://rybalka.one/posts/{publication_date}/"
-          root = ET.parse(Path("posts/rss.xml")).getroot()
-          links = {
-              (item.findtext("link") or "").strip()
-              for item in root.findall("./channel/item")
-          }
-          repository_has_release = target_url in links
-          should_run = not repository_has_release
-          should_deploy = False
-          live_status = "not_checked"
-          if repository_has_release:
-              article = Path("posts") / publication_date / "index.html"
-              image = Path("posts/images") / f"ai-svodka-{publication_date}.png"
-              if not article.is_file() or not image.is_file():
-                  raise SystemExit(
-                      "RSS содержит выпуск, но канонические файлы статьи или изображения отсутствуют"
-                  )
-              request = urllib.request.Request(
-                  target_url, headers={"User-Agent": "ai-svodki-production-gate/1.0"}
-              )
-              try:
-                  with urllib.request.urlopen(request, timeout=20) as response:
-                      live_status = str(response.status)
-                      should_deploy = response.status != 200
-              except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
-                  live_status = f"unavailable:{type(exc).__name__}"
-                  should_deploy = True
-          main_sha = subprocess.check_output(
-              ["git", "rev-parse", "HEAD"], text=True
-          ).strip()
-          output = Path(os.environ["GITHUB_OUTPUT"])
-          with output.open("a", encoding="utf-8") as stream:
-              stream.write(f"publication_date={publication_date}\n")
-              stream.write(f"target_url={target_url}\n")
-              stream.write(f"main_sha={main_sha}\n")
-              stream.write(f"should_run={'true' if should_run else 'false'}\n")
-              stream.write(f"should_deploy={'true' if should_deploy else 'false'}\n")
-          action = "produce" if should_run else ("redeploy" if should_deploy else "no-op")
-          print(
-              f"Production gate: действие={action}, дата={publication_date}, сайт={live_status}"
-          )
-          PY
+          python automation/scripts/publication_gate.py --date "${DATE_OVERRIDE}"
       - name: No-op summary
         if: steps.gate.outputs.should_run == 'false' && steps.gate.outputs.should_deploy == 'false'
         shell: bash
