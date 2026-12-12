@@ -5,6 +5,9 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import http.client
+import json
+import re
 import io
 import os
 import subprocess
@@ -21,6 +24,9 @@ from zoneinfo import ZoneInfo
 SITE_URL = "https://rybalka.one/posts/"
 ROOT_FILES = ("index.html", "sitemap.xml", "rss.xml", "_footer-scr.png")
 HTTP_TIMEOUT = 30
+RECEIPT = "_publication-state.json"
+DATE_FILE = re.compile(r"(\d{4}-\d{2}-\d{2})/index\.html\Z")
+COVER_FILE = re.compile(r"images/ai-svodka-(\d{4}-\d{2}-\d{2})\.png\Z")
 
 
 class LocalContractError(RuntimeError):
@@ -111,6 +117,41 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def managed_day(path: str) -> str | None:
+    match = DATE_FILE.fullmatch(path) or COVER_FILE.fullmatch(path)
+    return valid_date(match.group(1)) if match else None
+
+
+def canonical_files(root: Path) -> dict[str, str]:
+    """Hash only the repository-owned public tree, never video or hidden state."""
+    result = {}
+    articles, covers = set(), set()
+    for local in sorted(root.rglob("*")):
+        path = local.relative_to(root).as_posix()
+        if local.is_symlink():
+            raise LocalContractError(f"Недопустимая ссылка в posts: {path}")
+        if local.is_dir():
+            if path != "images":
+                valid_date(path)
+            continue
+        day = managed_day(path)
+        if path not in ROOT_FILES and day is None:
+            raise LocalContractError(f"Неизвестный путь публикации: {path}")
+        if day:
+            (articles if DATE_FILE.fullmatch(path) else covers).add(day)
+        result[path] = sha256(read_expected(root, path))
+    if not set(ROOT_FILES).issubset(result) or articles != covers or articles != rss_dates(root):
+        raise LocalContractError("Несогласованное каноническое дерево posts")
+    for day in articles:
+        validate_release(root, day, articles)
+    return result
+
+
+def receipt_bytes(files: dict[str, str]) -> bytes:
+    payload = json.dumps(files, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()
+    return (json.dumps({"version": 1, "posts_sha256": sha256(payload)}, sort_keys=True) + "\n").encode()
+
+
 def text_bytes(data: bytes) -> str:
     return data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
 
@@ -169,8 +210,7 @@ class ResourceRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def check_file(root: Path, path: str, *, base_url: str = SITE_URL, timeout: float = HTTP_TIMEOUT) -> dict:
-    expected = read_expected(root, path)
+def check_bytes(path: str, expected: bytes, *, base_url: str = SITE_URL, timeout: float = HTTP_TIMEOUT) -> dict:
     url = canonical_url(base_url, path)
     request = urllib.request.Request(
         url + "?_ai_svodki_verify=" + uuid.uuid4().hex,
@@ -209,9 +249,14 @@ def check_file(root: Path, path: str, *, base_url: str = SITE_URL, timeout: floa
             row["reason"] = "verified" if row["ok"] else "content_mismatch"
     except urllib.error.HTTPError as exc:
         row.update(http_status=exc.code, reason="http_error")
-    except (OSError, ValueError, EOFError, urllib.error.URLError) as exc:
+    except (OSError, ValueError, EOFError, http.client.HTTPException, urllib.error.URLError) as exc:
         row["reason"] = "unavailable:" + type(exc).__name__
     return row
+
+
+def check_file(root: Path, path: str, *, base_url: str = SITE_URL,
+               timeout: float = HTTP_TIMEOUT) -> dict:
+    return check_bytes(path, read_expected(root, path), base_url=base_url, timeout=timeout)
 
 
 def verify_release(root: Path, day: str, *, base_url: str = SITE_URL,
@@ -234,8 +279,21 @@ def decide(root: Path, day: str, *, base_url: str = SITE_URL,
         if any((root / p).exists() for p in release_paths(day)):
             raise LocalContractError("Файлы выпуска существуют без RSS; платная генерация запрещена")
         return "produce", []
+    files = canonical_files(root)
     rows = verify_release(root, day, base_url=base_url, timeout=timeout)
+    rows.append(check_bytes(RECEIPT, receipt_bytes(files), base_url=base_url, timeout=timeout))
     return ("no-op" if all(row["ok"] for row in rows) else "redeploy"), rows
+
+
+def current_main(repo: Path) -> str:
+    result = subprocess.run(
+        ["git", "ls-remote", "--exit-code", "origin", "refs/heads/main"],
+        cwd=repo, capture_output=True, text=True, timeout=30, check=True,
+    )
+    fields = result.stdout.split()
+    if len(fields) != 2 or fields[1] != "refs/heads/main" or not re.fullmatch(r"[0-9a-f]{40}", fields[0]):
+        raise LocalContractError("Не удалось однозначно определить актуальный main")
+    return fields[0]
 
 
 def main() -> int:
@@ -247,10 +305,15 @@ def main() -> int:
     args = parser.parse_args()
     day = args.date.strip() or datetime.now(ZoneInfo("Europe/Moscow")).date().isoformat()
     try:
-        action, rows = decide(args.posts, day, base_url=args.base_url)
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    except (LocalContractError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Предварительная проверка не пройдена: {exc}")
+        if current_main(Path(".")) != sha:
+            raise LocalContractError("main изменился до проверки")
+        action, rows = decide(args.posts, day, base_url=args.base_url)
+        if current_main(Path(".")) != sha:
+            raise LocalContractError("main изменился во время проверки")
+    except (LocalContractError, ValueError, subprocess.SubprocessError, OSError) as exc:
+        reason = str(exc) if isinstance(exc, LocalContractError) else type(exc).__name__
+        print(f"Предварительная проверка не пройдена: {reason}")
         return 1
     print_checks(rows)
     print(f"Production gate: действие={action}, дата={day}")

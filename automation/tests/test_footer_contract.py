@@ -75,8 +75,10 @@ class FooterContractTests(unittest.TestCase):
     def test_deploy_has_remote_self_heal_contract(self) -> None:
         workflow = (ROOT / ".github" / "workflows" / "deploy-posts.yml").read_text(encoding="utf-8")
         self.assertIn('posts/_footer-scr.png', workflow)
-        self.assertIn('remote_url="ftp://${FTP_SERVER}:21/_footer-scr.png"', workflow)
-        self.assertIn('--upload-file "posts/_footer-scr.png"', workflow)
+        self.assertIn("python automation/scripts/deploy_posts.py", workflow)
+        source = (ROOT / "automation" / "scripts" / "deploy_posts.py").read_text(encoding="utf-8")
+        self.assertIn('"_footer-scr.png"', source)
+        self.assertIn("ftp_verify", source)
 
     def test_new_rss_item_carries_footer_markup(self) -> None:
         source = (ROOT / "automation" / "scripts" / "build_site.py").read_text(encoding="utf-8")
