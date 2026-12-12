@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "9f49d1552141467683b3b7b09e1c4f5b",
+  "request_id": "production-image-2026-12-12",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_86d8aeadc1804c0fb8813187e93af3a9",
+  "source_editorial_request_id": "production-digest-2026-12-12",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "23796b19984db020c243e8b48a6bb7aa0875075056d7c3808b484aa225276c47"
+  },
+  "response": {
+    "created": 1797041873,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 370,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 370
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4682
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "29c21e850d5e2ce814bd2717076d512dfe9beae290a1a23a0c3a8f790d0640ad",
+  "cover_bytes": 2200962,
+  "base64_stored": false,
+  "copied_source_files": [
+    "agency-discovery-rescue-transport.json",
+    "agency-discovery-rescue.json",
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "primary-recall.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "source-pulse.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-12T02:16:39+00:00",
+  "finished_at": "2026-12-12T02:17:53+00:00"
+}

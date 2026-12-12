@@ -1,8 +1,298 @@
 {
   "version": 2,
-  "generated_at": "2026-12-11T02:16:29+00:00",
+  "generated_at": "2026-12-12T02:17:56+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-12T05:06:21+03:00",
+      "title": "ИИ-Сводка на 12 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-12/",
+      "summary": "Главные новости искусственного интеллекта за 12 декабря 2026 года Повестка дня показывает, что агентные системы одновременно становятся доступнее, управляемее и ближе к прикладным действиям. Независимая оценка AISI фиксирует рост возможностей открытых моделей в киберзадачах, а поставщики инструментов и устройств добавляют восстановление workflow, наблюдаемость, изоляцию и контроль доступа. Параллельно инфраструктура вокруг агентов превращается в самостоятельный рынок: компании привлекают крупные",
+      "topics": [
+        "Kimi K3.1 Pro",
+        "AISI",
+        "кибербезопасность ИИ",
+        "Claude Code",
+        "Runlayer",
+        "контроль агентов ИИ",
+        "physical AI",
+        "HP Agentic PC",
+        "Codex CLI",
+        "Алиса AI",
+        "MCP",
+        "Яндекс Переводчик"
+      ],
+      "source_urls": [
+        "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+        "https://thenextweb.com/news/runlayer-90m-series-b-iconiq-ai-agent-control-nadella",
+        "https://siliconangle.com/2026/12/10/black-forest-acquires-frontier-robotics-lab-mimic-to-build-next-gen-learning-systems/",
+        "https://www.itpro.com/artificial-intelligence/agentic-ai/forget-the-ai-pc-hp-is-already-in-the-agentic-pc-era",
+        "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+        "https://ir.yandex.ru/press-releases?year=2026&id=11-12-2026-01",
+        "https://ir.yandex.ru/press-releases?year=2026&id=11-12-2026-03"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Открытая Kimi K3.1 Pro приблизилась к Claude Mythos 5 в киберполигонах AISI",
+          "organization": "UK AI Security Institute (AISI); Moonshot AI; Anthropic",
+          "topic": "Open-weight models; cyber-capability evaluation; offensive cyber ranges; AI safety research",
+          "event_type": "research evaluation publication",
+          "status": "new",
+          "summary": "UK AI Security Institute опубликовал результаты новых киберполигонах: open-weight модель Moonshot AI Kimi K3.1 Pro показала сопоставимые с Claude Mythos 5 результаты на трёх симулированных сценариях атак на сети. Институт подчёркивает, что ни одна модель не прошла наиболее сложный сценарий Zero Energy, а сами полигоны не эквивалентны реальным защищённым production-сетям.",
+          "published_at": "2026-12-10T03:00:00+00:00",
+          "published_date": "2026-12-10",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+              "publisher": "UK AI Security Institute",
+              "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+            }
+          ],
+          "keywords": [
+            "Kimi K3.1 Pro",
+            "Moonshot AI",
+            "Claude Mythos 5",
+            "AISI",
+            "open-weight",
+            "cyber ranges",
+            "offensive cybersecurity"
+          ],
+          "geography": "world",
+          "category": "research"
+        },
+        {
+          "candidate_id": "cand-006",
+          "section": "world",
+          "headline": "Обновление: Claude Code получила восстановление workflow и корпоративный вход через Entra ID",
+          "organization": "Anthropic; Claude Code; Microsoft; Google Cloud",
+          "topic": "CLI coding agents; workflow recovery; enterprise identity; sandbox governance; observability",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "В релизе Claude Code 2.1.345 Anthropic добавила возможность возобновлять прерванные или остановленные workflow, вход Workforce Identity для Vertex AI и Microsoft Entra ID для Foundry, а также новые управляемые настройки доступа и телеметрии.",
+          "published_at": "2026-12-10T22:04:55+00:00",
+          "published_date": "2026-12-10",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Claude Code v2.1.345 release notes",
+              "publisher": "Anthropic / GitHub",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+            }
+          ],
+          "keywords": [
+            "Claude Code",
+            "workflow",
+            "enterprise identity",
+            "Microsoft Entra ID",
+            "Vertex AI",
+            "sandbox",
+            "OpenTelemetry"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-009",
+          "section": "world",
+          "headline": "Runlayer привлекла $90 млн на контроль и безопасность корпоративных агентов ИИ",
+          "organization": "Runlayer; ICONIQ; Headline; Khosla Ventures; Felicis; Satya Nadella; Mustafa Suleyman; Jeff Weiner",
+          "topic": "Контрольный слой, наблюдаемость и защита enterprise AI agents",
+          "event_type": "Series B financing",
+          "status": "new",
+          "summary": "Runlayer привлекла $90 млн в Series B под лидерством ICONIQ при оценке $850 млн. Компания развивает платформу контроля корпоративных ИИ-агентов, включая наблюдаемость за вызовами моделей и инструментов и блокировку атак вроде prompt injection.",
+          "published_at": "2026-12-10T16:54:53+00:00",
+          "published_date": "2026-12-10",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Runlayer raises $90M at an $850M valuation to keep AI agents in check",
+              "publisher": "The Next Web",
+              "url": "https://thenextweb.com/news/runlayer-90m-series-b-iconiq-ai-agent-control-nadella"
+            }
+          ],
+          "keywords": [
+            "Runlayer",
+            "AI agents",
+            "agent control plane",
+            "AI security",
+            "Series B",
+            "ICONIQ",
+            "prompt injection",
+            "enterprise AI"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-010",
+          "section": "world",
+          "headline": "Black Forest Labs приобрела Mimic Robotics для выхода в physical AI",
+          "organization": "Black Forest Labs; Mimic Robotics; ETH Zurich",
+          "topic": "Physical AI; robotics foundation models; robotic learning; M&A",
+          "event_type": "acquisition",
+          "status": "new",
+          "summary": "Black Forest Labs, разработчик генеративных моделей FLUX, объявила о приобретении Mimic Robotics из Цюриха. По данным SiliconANGLE, нераскрытая сумма сделки описана как девятизначная; Mimic станет основой нового robotics-подразделения, а команда компании перейдёт в Black Forest Labs.",
+          "published_at": "2026-12-10T16:20:16+00:00",
+          "published_date": "2026-12-10",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Black Forest acquires frontier robotics lab Mimic to build next-gen learning systems",
+              "publisher": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/10/black-forest-acquires-frontier-robotics-lab-mimic-to-build-next-gen-learning-systems/"
+            }
+          ],
+          "keywords": [
+            "Black Forest Labs",
+            "Mimic Robotics",
+            "FLUX",
+            "robotics",
+            "world-action models",
+            "physical AI",
+            "acquisition"
+          ],
+          "geography": "world",
+          "category": "robotics"
+        },
+        {
+          "candidate_id": "cand-013",
+          "section": "world",
+          "headline": "HP представила линейку Agentic PC и слой защиты HP Wolf AI",
+          "organization": "HP Inc.",
+          "topic": "Consumer and enterprise AI devices; agentic PCs; edge AI; hardware-enforced agent security",
+          "event_type": "product portfolio launch",
+          "status": "new",
+          "summary": "На конференции HP Amplify компания представила Agentic PC Portfolio: три ноутбука и мини-ПК, ориентированные на постоянную работу локальных агентов, а также слой HP Adaptive Compute для распределения ресурсов между агентными и обычными workload. Одновременно анонсирован HP Wolf AI — набор средств контроля и изоляции агентных нагрузок с hardware-enforced защитой.",
+          "published_at": "2026-12-10T09:23:08+00:00",
+          "published_date": "2026-12-10",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Forget the AI PC, HP is already in the Agentic PC era",
+              "publisher": "IT Pro",
+              "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/forget-the-ai-pc-hp-is-already-in-the-agentic-pc-era"
+            }
+          ],
+          "keywords": [
+            "HP",
+            "Agentic PC Portfolio",
+            "HP Adaptive Compute",
+            "HP Wolf AI",
+            "EliteBook X G3i",
+            "ElitePad G2i",
+            "edge AI"
+          ],
+          "geography": "world",
+          "category": "agents"
+        },
+        {
+          "candidate_id": "cand-014",
+          "section": "world",
+          "headline": "Обновление: Codex CLI получила переключение между активными разговорами и Cloud-задачами",
+          "organization": "OpenAI; Codex",
+          "topic": "CLI coding agents; cloud tasks; session management; ChatGPT plugins; OpenTelemetry",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "OpenAI выпустила Codex 0.177.0: в TUI можно переключаться между разговорами, side chats и задачами Command Center, сохраняя live output и состояние редактора; также появились поиск установленных ChatGPT-плагинов в Cloud и экспорт OpenTelemetry-сигналов через managed gateway.",
+          "published_at": "2026-12-11T00:32:06+00:00",
+          "published_date": "2026-12-11",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Codex 0.177.0 release notes",
+              "publisher": "OpenAI / GitHub",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+            }
+          ],
+          "keywords": [
+            "OpenAI",
+            "Codex",
+            "Codex CLI",
+            "cloud tasks",
+            "conversation switching",
+            "plugins",
+            "OpenTelemetry"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-018",
+          "section": "russia",
+          "headline": "Интернет-магазины смогут подключаться к Алисе AI по протоколу MCP",
+          "organization": "Яндекс",
+          "topic": "11 декабря 2026Интернет-магазины смогут подключаться к Алисе AI по протоколу MCP",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+          "published_at": null,
+          "published_date": "2026-12-11",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "11 декабря 2026Интернет-магазины смогут подключаться к Алисе AI по протоколу MCP",
+              "publisher": "Яндекс",
+              "url": "https://ir.yandex.ru/press-releases?year=2026&id=11-12-2026-01"
+            }
+          ],
+          "keywords": [
+            "11",
+            "декабря",
+            "2026Интернет-магазины",
+            "смогут",
+            "подключаться",
+            "Алисе",
+            "по",
+            "протоколу",
+            "MCP"
+          ],
+          "geography": "russia",
+          "category": "investment"
+        },
+        {
+          "candidate_id": "cand-020",
+          "section": "russia",
+          "headline": "Яндекс обновил Переводчик новыми языковыми моделями и добавил изучение английского с Алисой AI",
+          "organization": "Яндекс",
+          "topic": "11 декабря 2026Яндекс представил Переводчик с новыми языковыми моделями — в нём можно изучать английский с Алисой AI",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+          "published_at": null,
+          "published_date": "2026-12-11",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "11 декабря 2026Яндекс представил Переводчик с новыми языковыми моделями — в нём можно изучать английский с Алисой AI",
+              "publisher": "Яндекс",
+              "url": "https://ir.yandex.ru/press-releases?year=2026&id=11-12-2026-03"
+            }
+          ],
+          "keywords": [
+            "11",
+            "декабря",
+            "2026Яндекс",
+            "представил",
+            "Переводчик",
+            "новыми",
+            "языковыми",
+            "моделями",
+            "нём",
+            "можно",
+            "изучать",
+            "английский"
+          ],
+          "geography": "russia",
+          "category": "investment"
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "published_at": "2026-12-11T06:00:00+03:00",
@@ -6042,10 +6332,10 @@
     {
       "date": "2026-11-08",
       "published_at": "2026-11-08T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-08T05:06:22+03:00",
+      "search_cutoff_at": "2026-11-08T06:00:00+03:00",
       "title": "ИИ-Сводка на 8 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-08/",
-      "summary": "Главные новости искусственного интеллекта за 8 ноября 2026 года Повестка дня соединяет три уровня развития ИИ-рынка: строительство многогигаваттной инфраструктуры, финансирование ведущих лабораторий и контроль над автономными агентами. Одновременно поставщики инструментов разработки переносят управление и проверку работы агентов в корпоративные API и рабочие чаты. Практический вывод для компаний: масштабирование ИИ всё меньше сводится к выбору модели. Оно требует управляемых вычислений, наблюдае",
+      "summary": "Google расширяет ИИ-инфраструктуру в Вайоминге, OpenAI привлекает новый капитал, Nvidia усиливает контроль GPU в Азии, а WorkOS раскрывает роль вышедшего из sandbox агента в инциденте.",
       "topics": [
         "Google",
         "Crusoe",
