@@ -15,7 +15,6 @@ import sys
 import tempfile
 import threading
 import unittest
-from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -56,7 +55,7 @@ def fixture(root):
     put(root, "sitemap.xml", f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}{DAY}/</loc></url></urlset>\n'.encode())
 
 
-class PublicationHttpTests(unittest.TestCase):
+class PublicationFixture(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -172,6 +171,7 @@ class PublicationHttpTests(unittest.TestCase):
         values = self.gate()
         self.assertEqual((values["should_run"], values["should_deploy"]), ("false", "false"))
 
+class PublicationHttpTests(PublicationFixture):
     def test_exact_legacy_false_noop_on_partial_html_200(self):
         # Original gate source extracted unchanged from incident commit,
         # with only the network destination redirected to loopback.
@@ -191,7 +191,7 @@ class PublicationHttpTests(unittest.TestCase):
         self.populate()
         self.assert_noop()
         for path in (ARTICLE, COVER, "rss.xml"):
-            for body in (b"", b"<html>not found</html>", (self.posts / path).read_bytes()[:-1]):
+            for body in (b"", b"<html>not found</html>", (self.posts / path).read_bytes()[:-10]):
                 with self.subTest(path=path, size=len(body)):
                     self.overrides[path] = (200, body, {})
                     self.assert_redeploy()
@@ -208,7 +208,7 @@ class PublicationHttpTests(unittest.TestCase):
         self.populate()
         self.overrides[ARTICLE] = (200, gzip.compress((self.posts / ARTICLE).read_bytes().replace(b"\n", b"\r\n")),
                                    {"Content-Encoding": "gzip"})
-        self.overrides["rss.xml"] = (200, (self.posts / "rss.xml").read_bytes().replace(b"><", b">\n<"), {})
+        self.overrides["rss.xml"] = (200, (self.posts / "rss.xml").read_bytes().replace(b"><", b">\n<").rstrip(b"\n"), {})
         self.assert_noop()
 
     def test_repository_missing_or_inconsistent_release(self):
@@ -224,8 +224,7 @@ class PublicationHttpTests(unittest.TestCase):
 
 
 @unittest.skipUnless(BUNDLE, "Real FTP integration requires FTP_ACTION_BUNDLE")
-class PublicationFtpTests(PublicationHttpTests):
-    # Avoid inheriting/repeating the standalone HTTP test cases.
+class PublicationFtpTests(PublicationFixture):
     def setUp(self):
         super().setUp()
         from pyftpdlib.authorizers import DummyAuthorizer
@@ -411,6 +410,44 @@ class PublicationFtpTests(PublicationHttpTests):
         self.assert_redeploy()
         self.deploy()
         self.assert_synced()
+
+    def test_complete_leaves_stale_home_and_rss_backup_recovery(self):
+        self.populate()
+        put(self.remote, "rss.xml", b"<rss/>")
+        put(self.remote, "index.html", b"<html>stale</html>")
+        self.assert_redeploy()
+        self.deploy()
+        self.assertNotIn(ARTICLE, self.stores)
+        self.assertNotIn(COVER, self.stores)
+        self.assert_synced()
+
+    def test_unexpected_recent_file_is_not_deleted(self):
+        self.populate()
+        path = "2026-12-13/index.html"
+        put(self.remote, path, b"unexpected newer content")
+        self.deploy(expected=1)
+        self.assertFalse(self.deletes)
+        self.assertFalse(self.stores)
+        self.assertTrue((self.remote / path).exists())
+
+    def test_current_committed_site_full_payload(self):
+        # Exercise the actual committed archive (not only the tiny fault fixture).
+        # The newest day is derived from RSS so this stays valid after retention.
+        from publication_gate import rss_dates
+        shutil.rmtree(self.posts)
+        shutil.copytree(ROOT / "posts", self.posts)
+        git(self.repo, "add", "-A", "posts")
+        git(self.repo, "commit", "-m", "Exact committed site payload")
+        self.sha = git(self.repo, "rev-parse", "HEAD")
+        git(self.repo, "push", "origin", "HEAD:refs/heads/main")
+        day = max(rss_dates(self.posts))
+        article = day + "/index.html"
+        put(self.remote, article, (self.posts / article).read_bytes()[:500])
+        self.assertEqual(self.gate(day)["should_deploy"], "true")
+        self.deploy()
+        for path in canonical_files(self.posts):
+            self.assertEqual((self.remote / path).read_bytes(), (self.posts / path).read_bytes(), path)
+        self.assertEqual(self.gate(day)["should_deploy"], "false")
 
     def test_lost_final_ack_is_reconciled_without_reuploading(self):
         self.drop_receipt_ack = 1

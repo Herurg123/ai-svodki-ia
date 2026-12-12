@@ -239,24 +239,35 @@ def http_require(rows, report):
         raise DeliveryError("Публичная целостность не подтверждена", True)
 
 
+def obsolete_paths(existing, files, days):
+    result = sorted(p for p in existing - set(files) if managed_day(p) is not None)
+    if any(managed_day(p) >= min(days) for p in result):
+        raise DeliveryError("Неожиданные файлы непросроченных дат; удаление запрещено", False)
+    return result
+
+
 def attempt(args, commit, files, report, host, user, password):
     leaves = {p: h for p, h in files.items() if p not in {"index.html", "sitemap.xml", "rss.xml"}}
     days = rss_dates(args.posts)
     if not days:
         raise DeliveryError("Нет готового выпуска для публикации", False)
     latest = max(days)
+    requested = valid_date(args.publication_date) if args.publication_date else latest
+    if requested not in days:
+        raise DeliveryError("Запрошенный выпуск отсутствует в GitHub", False)
+    verified_days = sorted({latest, requested})
     receipt = receipt_bytes(files)
     ensure_head(args.repo, commit)
     ftp = ftp_connect(host, user, password, args.port, args.timeout)
     try:
-        existing, _ = inventory(ftp)
+        existing, dated = inventory(ftp)
         actual = {}
         for path in sorted(set(files) & existing):
             actual[path] = remote_hash(ftp, path)
-        obsolete = sorted(p for p in existing - set(files) if managed_day(p) is not None)
+        obsolete = obsolete_paths(existing, files, days)
         leaf_drift = [p for p, h in leaves.items() if actual.get(p) != h]
         root_drift = [p for p in ("index.html", "sitemap.xml", "rss.xml") if actual.get(p) != files[p]]
-        if leaf_drift or root_drift or obsolete:
+        if leaf_drift or root_drift or obsolete or any(not children and day < min(days) for day, children in dated.items()):
             ensure_head(args.repo, commit)
             store(ftp, RECEIPT, INCOMPLETE)
         if leaf_drift:
@@ -273,6 +284,7 @@ def attempt(args, commit, files, report, host, user, password):
             ensure_head(args.repo, commit)
             store(ftp, STATE, state)
             ftp.close()
+            ensure_head(args.repo, commit)
             run_action(args.action_bundle, args.posts, leaves, host, user, password, args.port, args.timeout)
             ftp = ftp_connect(host, user, password, args.port, args.timeout)
         ensure_head(args.repo, commit)
@@ -286,10 +298,11 @@ def attempt(args, commit, files, report, host, user, password):
                     "received_sha256": actual[p], "ok": True})
         # The new article, cover and permanent asset must be publicly readable
         # before updating any discovery surface.
-        article = f"{latest}/index.html"
-        image = f"images/ai-svodka-{latest}.png"
+        leaf_paths = ["_footer-scr.png"]
+        for day in verified_days:
+            leaf_paths.extend((f"{day}/index.html", f"images/ai-svodka-{day}.png"))
         http_require([check_file(args.posts, p, base_url=args.base_url, timeout=args.http_timeout)
-                      for p in (article, image, "_footer-scr.png")], report)
+                      for p in leaf_paths], report)
         for path in ("index.html", "sitemap.xml", "rss.xml"):
             ensure_head(args.repo, commit)
             if path in root_drift:
@@ -299,7 +312,7 @@ def attempt(args, commit, files, report, host, user, password):
         # exact Git tree. No recursive deletion, and no video traversal.
         ensure_head(args.repo, commit)
         existing, dated = inventory(ftp)
-        obsolete = sorted(p for p in existing - set(files) if managed_day(p) is not None)
+        obsolete = obsolete_paths(existing, files, days)
         for path in obsolete:
             ensure_head(args.repo, commit)
             ftp.delete(path)
@@ -308,13 +321,14 @@ def attempt(args, commit, files, report, host, user, password):
         if any(managed_day(p) is not None for p in existing - set(files)):
             raise DeliveryError("Устаревшие управляемые файлы остались на FTP", True)
         for day, children in dated.items():
-            if not children and day not in days:
+            if not children and day < min(days):
                 ensure_head(args.repo, commit)
                 ftp.rmd(day)
         # Validate all six public surfaces from the immutable Git payload
         # before writing the last, deterministic delivery receipt.
         ensure_head(args.repo, commit)
-        http_require(verify_release(args.posts, latest, base_url=args.base_url, timeout=args.http_timeout), report)
+        for day in verified_days:
+            http_require(verify_release(args.posts, day, base_url=args.base_url, timeout=args.http_timeout), report)
         ensure_head(args.repo, commit)
         if RECEIPT not in existing or remote_hash(ftp, RECEIPT) != sha256(receipt):
             store(ftp, RECEIPT, receipt)
@@ -350,6 +364,7 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--action-bundle", type=Path, required=True)
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--publication-date", default="")
     parser.add_argument("--port", type=int, default=21)
     parser.add_argument("--timeout", type=float, default=FTP_TIMEOUT)
     parser.add_argument("--http-timeout", type=float, default=HTTP_TIMEOUT)

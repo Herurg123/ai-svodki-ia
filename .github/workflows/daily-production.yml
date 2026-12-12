@@ -89,6 +89,7 @@ jobs:
     uses: ./.github/workflows/deploy-posts.yml
     with:
       ref: ${{ needs.gate.outputs.main_sha }}
+      publication_date: ${{ needs.gate.outputs.publication_date }}
     secrets: inherit
   production:
     needs: gate
