@@ -56,6 +56,7 @@
 | Production summary | `scripts/summarize_production_status.py` | pipeline status + Discovery Health в Actions Summary |
 | Site | `scripts/build_site.py` + validators | canonical article/image site и RSS; публикационный подвал с ИИ-поиском, ссылками подписки и баннером только для новых выпусков |
 | Content cleanup | `scripts/cleanup_repository_content.py`, `cleanup_public_posts.py` | 32-day tracked/public retention |
+| FTP delivery/recovery | `scripts/publication_gate.py`, `scripts/deploy_posts.py` | независимое подтверждение сайта, три попытки и redeploy без API |
 | FTP video cleanup | `scripts/cleanup_video_ftp.py` | strict remote `video/` exact-pattern retention |
 | GitHub hygiene | `scripts/repository_hygiene.py` | policy-based cleanup только GitHub objects |
 
@@ -163,6 +164,10 @@ Source Pulse, Event Freshness, regional/agency viability, Discovery Health и
 диагностические reducers не добавляют Web Search/OpenAI calls. P3b может занять
 только существующий optional seventh Coverage slot; восьмой Coverage search не
 разрешён.
+
+### FTP-восстановление
+
+Если выпуск уже в GitHub, но сайт не подтверждён, следующий daily/backup вызывает только deploy. Ручной запуск: **Deploy posts to rybalka.one**, `ref=main`; не запускайте повторно старый production run. Итог и попытки находятся в Summary и artifact `ftp-publication-*`. Спецификация: [FTP publication recovery](specs/ftp-publication-recovery.md).
 
 ### Coverage и publication gates
 

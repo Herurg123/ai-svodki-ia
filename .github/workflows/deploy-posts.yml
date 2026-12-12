@@ -7,127 +7,116 @@ on:
         description: "Точный commit SHA или ref для развёртывания"
         required: true
         type: string
+      publication_date:
+        description: "Дата выпуска для дополнительной публичной проверки"
+        required: false
+        default: ""
+        type: string
   workflow_dispatch:
     inputs:
       ref:
-        description: "Commit SHA или ref для развёртывания"
+        description: "Актуальный commit SHA или main для развёртывания"
         required: false
         default: main
+        type: string
+
+      publication_date:
+        description: "Необязательная дата выпуска YYYY-MM-DD"
+        required: false
+        default: ""
         type: string
 
 permissions:
   contents: read
 
+# Manual deploys must share the outer writer lock. Reusable calls already
+# hold that lock through daily/cleanup, so use the independent FTP boundary.
 concurrency:
-  group: deploy-posts-production
+  group: ${{ github.workflow == 'Deploy posts to rybalka.one' && 'daily-production-main' || 'deploy-posts-production' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Checkout repository revision
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
           ref: ${{ inputs.ref || github.sha }}
+
+      - name: Check out pinned FTP action bundle
+        # SamKirkland/FTP-Deploy-Action@v4.4.0, unchanged upstream executable.
+        uses: actions/checkout@v7
+        with:
+          repository: SamKirkland/FTP-Deploy-Action
+          ref: 110f9186c050f71550953127052e77650219c287
+          path: .ftp-action
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
 
       - name: Validate production branch and payload
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
-            echo "FTP-развёртывание разрешено только из main." >&2
+          test "${GITHUB_REF}" = refs/heads/main
+          actual="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$(git rev-parse HEAD)" != "$actual" ]]; then
+            echo "::error::main изменился; устаревший commit не развёртывается. Используйте ref=main."
             exit 1
           fi
-          if [[ ! -d "posts" ]]; then
-            echo "Локальный каталог posts/ отсутствует." >&2
-            exit 1
-          fi
-          if [[ ! -f "posts/_footer-scr.png" ]]; then
-            echo "Постоянный файл posts/_footer-scr.png отсутствует." >&2
-            exit 1
-          fi
+          test -f posts/_footer-scr.png
+          test "$(git -C .ftp-action hash-object dist/index.js)" = b6ee5717d164f6394319d78ae58be8c6e5612ee9
           echo "Разворачивается commit $(git rev-parse HEAD)"
 
-      - name: Deploy posts through FTP
+      - name: Deploy and verify posts
         id: ftp_deploy
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          port: 21
-          local-dir: ./posts/
-          server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-
-      - name: Verify permanent footer asset on FTP
-        id: footer_asset
-        if: steps.ftp_deploy.outcome == 'success'
-        shell: bash
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          PUBLICATION_DATE: ${{ inputs.publication_date || '' }}
+          REPORT_PATH: ${{ runner.temp }}/ftp-publication.json
         run: |
           set -euo pipefail
-          remote_url="ftp://${FTP_SERVER}:21/_footer-scr.png"
-          curl_args=(
-            --fail
-            --silent
-            --show-error
-            --user "${FTP_USERNAME}:${FTP_PASSWORD}"
-          )
+          python automation/scripts/deploy_posts.py --action-bundle .ftp-action/dist/index.js --report "${REPORT_PATH}" --publication-date "${PUBLICATION_DATE}"
 
-          if curl "${curl_args[@]}" "${remote_url}" --output /dev/null; then
-            echo "footer_repaired=false" >> "${GITHUB_OUTPUT}"
-            echo "Постоянный файл footer присутствует на FTP."
-          else
-            echo "Постоянный файл footer отсутствует на FTP; выполняется восстановление."
-            curl "${curl_args[@]}" \
-              --upload-file "posts/_footer-scr.png" \
-              "${remote_url}"
-            echo "footer_repaired=true" >> "${GITHUB_OUTPUT}"
-          fi
-
-          curl "${curl_args[@]}" "${remote_url}" --output /dev/null
-          echo "Наличие постоянного файла footer на FTP подтверждено."
+      - name: Upload FTP diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ftp-publication-${{ github.run_id }}
+          path: ${{ runner.temp }}/ftp-publication.json
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Показать итог FTP-синхронизации
         if: always()
         shell: bash
         env:
           DEPLOY_OUTCOME: ${{ steps.ftp_deploy.outcome }}
-          DEPLOY_REF: ${{ inputs.ref || github.sha }}
-          FOOTER_OUTCOME: ${{ steps.footer_asset.outcome }}
-          FOOTER_REPAIRED: ${{ steps.footer_asset.outputs.footer_repaired }}
         run: |
           {
             echo "# FTP-синхронизация posts"
-            echo
-            if [[ "${DEPLOY_OUTCOME}" == "success" && "${FOOTER_OUTCOME}" == "success" ]]; then
-              echo "✅ FTP приведён к состоянию commit \`${DEPLOY_REF}\`."
-              echo
-              echo "Новые и изменённые файлы загружены, а ранее синхронизированные файлы, которых больше нет в \`posts/\`, удалены с сервера."
-              if [[ "${FOOTER_REPAIRED}" == "true" ]]; then
-                echo
-                echo "Постоянный файл \`_footer-scr.png\` отсутствовал на FTP и был восстановлен."
-              else
-                echo
-                echo "Наличие постоянного файла \`_footer-scr.png\` на FTP подтверждено."
-              fi
+            echo "Commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
+            if [[ "${DEPLOY_OUTCOME}" == "success" ]]; then
+              echo "✅ Публичная целостность подтверждена."
             else
-              echo "❌ FTP-синхронизация commit \`${DEPLOY_REF}\` не подтверждена полностью."
-              echo
-              echo "GitHub остаётся источником правильного состояния; этот же ref можно безопасно развернуть повторно."
+              echo "❌ Публичная доставка не подтверждена; запустите Deploy posts to rybalka.one с ref=main."
+              echo "Повторная платная генерация не нужна."
             fi
           } >> "${GITHUB_STEP_SUMMARY}"
-          if [[ "${DEPLOY_OUTCOME}" != "success" || "${FOOTER_OUTCOME}" != "success" ]]; then
-            echo "::error title=Ошибка FTP-синхронизации::FTP-развёртывание не подтверждено полностью. GitHub остаётся источником правильного состояния; тот же ref можно безопасно развернуть повторно."
+          if [[ "${DEPLOY_OUTCOME}" != "success" ]]; then
+            echo "::error title=Ошибка FTP::Публичная доставка не подтверждена; безопасное восстановление через deploy-posts.yml с ref=main."
           fi

@@ -358,6 +358,12 @@ but must not silently repoll mutable sources.
   `archive/search-baseline-pre-hybrid-2026-08-09`; do not move, repurpose or
   delete it.
 - `posts/_footer-scr.png` is a permanent production asset.
+- Git publication and verified FTP delivery are independent. An existing canonical
+  release with incomplete/unconfirmed public delivery must enter only the deploy
+  recovery path, never a paid stage. The deploy must pin current main, preserve
+  the shared writer boundary, verify actual bytes (not only the FTP manifest),
+  and publish a tree-bound receipt only after content and managed cleanup checks.
+  Never test mutations against production FTP without explicit owner approval.
 - `posts/rss.xml` must remain free of local video payloads/URLs.
 - Repository hygiene may mutate only explicitly classified ephemeral GitHub objects
   and must not edit tracked project files, `main`, releases, tags, permanent
