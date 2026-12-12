@@ -15,6 +15,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -79,6 +80,7 @@ class PublicationFixture(unittest.TestCase):
         self.requests = []
         self.overrides = {}
         self.paid_requests = []
+        self.http_barrier = None
         case = self
 
         class HTTP(BaseHTTPRequestHandler):
@@ -95,6 +97,8 @@ class PublicationFixture(unittest.TestCase):
                 if not path or path.endswith("/"):
                     path += "index.html"
                 case.requests.append((path, parts.query, self.headers.get("Cache-Control")))
+                if case.http_barrier is not None:
+                    case.http_barrier(path)
                 if path in case.overrides:
                     status, payload, headers = case.overrides[path]
                 elif (case.remote / path).is_file():
@@ -322,22 +326,23 @@ class PublicationFtpTests(PublicationFixture):
         self.ftp.close_all()
         self.ftp_thread.join(3)
 
-    def deploy(self, expected=0, password="offline-password"):
-        report = self.root / "deploy-report.json"
+    def deploy(self, expected=0, password="offline-password", repo=None, publication_date=""):
+        repo = repo or self.repo
+        report = self.root / f"deploy-report-{repo.name}.json"
         report.unlink(missing_ok=True)
         env = self.env()
         env.update(FTP_SERVER="127.0.0.1", FTP_USERNAME="offline-user", FTP_PASSWORD=password)
         result = subprocess.run(
-            [sys.executable, str(SCRIPTS / "deploy_posts.py"), "--repo", str(self.repo),
+            [sys.executable, str(SCRIPTS / "deploy_posts.py"), "--repo", str(repo),
              "--action-bundle", BUNDLE, "--port", str(self.ftp_port),
              "--base-url", self.base, "--timeout", "3", "--http-timeout", "3",
-             "--retry-delays", "0", "0", "--report", str(report)],
-            cwd=self.repo, env=env, text=True, capture_output=True, timeout=80,
+             "--retry-delays", "0", "0", "--report", str(report), "--publication-date", publication_date],
+            cwd=repo, env=env, text=True, capture_output=True, timeout=80,
         )
         self.assertNotIn(password, result.stdout + result.stderr)
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         parsed = json.loads(report.read_text())
-        self.assertEqual(parsed["commit"], self.sha)
+        self.assertEqual(parsed["commit"], git(repo, "rev-parse", "HEAD"))
         self.assertEqual(parsed["status"], "verified" if expected == 0 else "unverified")
         return parsed
 
@@ -474,6 +479,54 @@ class PublicationFtpTests(PublicationFixture):
         report = self.deploy(expected=1)
         self.assertEqual(len(report["attempts"]), 1)
         self.assertEqual(self.stores, previous)
+
+    def test_concurrent_cleanup_and_old_deploy_cannot_resurrect(self):
+        old_article = OLD + "/index.html"
+        old_cover = "images/ai-svodka-" + OLD + ".png"
+        put(self.posts, old_article, b"<html>old article</html>")
+        put(self.posts, old_cover, PNG)
+        for path, end, extra in (
+            ("index.html", b"</body>", f'<a href="./{OLD}/">Old</a>'.encode()),
+            ("rss.xml", b"</channel>", f'<item><link>{SITE_URL}{OLD}/</link></item>'.encode()),
+            ("sitemap.xml", b"</urlset>", f'<url><loc>{SITE_URL}{OLD}/</loc></url>'.encode()),
+        ):
+            put(self.posts, path, (self.posts / path).read_bytes().replace(end, extra + end))
+        git(self.repo, "add", "posts")
+        git(self.repo, "commit", "-m", "Old retained release")
+        git(self.repo, "push", "origin", "HEAD:refs/heads/main")
+        self.populate()
+        stale = self.root / "stale"
+        git(self.repo, "clone", "--branch", "main", str(self.origin), str(stale))
+        git(self.repo, "revert", "--no-edit", "HEAD")
+        git(self.repo, "push", "origin", "HEAD:refs/heads/main")
+        self.sha = git(self.repo, "rev-parse", "HEAD")
+        entered, release = threading.Event(), threading.Event()
+
+        def barrier(path):
+            if path == ARTICLE and not entered.is_set():
+                entered.set()
+                if not release.wait(15):
+                    raise RuntimeError("offline concurrency barrier timed out")
+
+        self.http_barrier = barrier
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            current = pool.submit(self.deploy)
+            try:
+                self.assertTrue(entered.wait(15), "cleanup deploy did not reach HTTP check")
+                before = (self.sessions, list(self.stores), list(self.deletes))
+                report = self.deploy(expected=1, repo=stale)
+                self.assertFalse(report["attempts"][0]["retryable"])
+                self.assertEqual((self.sessions, self.stores, self.deletes), before)
+            finally:
+                release.set()
+            current.result(timeout=60)
+        self.http_barrier = None
+        self.assertFalse((self.remote / old_article).exists())
+        self.assertFalse((self.remote / old_cover).exists())
+        before = (self.sessions, list(self.stores), list(self.deletes))
+        self.deploy(expected=1, repo=stale)
+        self.assertEqual((self.sessions, self.stores, self.deletes), before)
+        self.assert_synced()
 
     def test_cleanup_access_denied_leaves_unconfirmed_receipt(self):
         self.populate()
