@@ -185,7 +185,7 @@ def action_reason(raw: str) -> DeliveryError:
         return DeliveryError("FTP action: конфигурация/DNS/TLS", False)
     if codes:
         return DeliveryError("FTP action: temporary FTP " + ",".join(map(str, sorted(codes))), True)
-    match = re.search(r"Timeout \((?:control|data) socket\)|\b(?:ETIMEDOUT|ECONNRESET|ECONNREFUSED|ECONNABORTED|EPIPE|EAI_AGAIN|ENETUNREACH|EHOSTUNREACH)\b|Connection closed", raw, re.I)
+    match = re.search(r"Timeout \((?:control|data) socket\)|\b(?:ETIMEDOUT|ECONNRESET|ECONNREFUSED|ECONNABORTED|EPIPE|EAI_AGAIN|ENETUNREACH|EHOSTUNREACH)\b|Connection closed|Server sent FIN packet unexpectedly|Server closed connection unexpectedly|Socket closed due to transmission error", raw, re.I)
     if match:
         # The regex matches only fixed error categories, never server text.
         return DeliveryError("FTP action: " + match.group(0), True)

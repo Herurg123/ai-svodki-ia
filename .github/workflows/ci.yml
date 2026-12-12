@@ -40,12 +40,33 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check out pinned FTP action for loopback integration
+        uses: actions/checkout@v7
+        with:
+          repository: SamKirkland/FTP-Deploy-Action
+          ref: 110f9186c050f71550953127052e77650219c287
+          path: .ftp-action
+          persist-credentials: false
+
+      - name: Set up Node for the real FTP action
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Install pinned offline FTP server fixture
+        run: |
+          set -euo pipefail
+          test "$(git -C .ftp-action hash-object dist/index.js)" = b6ee5717d164f6394319d78ae58be8c6e5612ee9
+          python -m pip install pyftpdlib==2.0.1
+
       - name: Compile Python sources
         run: |
           set -euo pipefail
           python -m compileall -q automation/scripts automation/tests
 
-      - name: Run unit tests
+      - name: Run unit tests including real loopback FTP publication
+        env:
+          FTP_ACTION_BUNDLE: ${{ github.workspace }}/.ftp-action/dist/index.js
         run: |
           set -euo pipefail
           python -m unittest discover -s automation/tests -v

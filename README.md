@@ -113,7 +113,7 @@ GitHub Actions ZIP, их SHA-256 и сроки хранения.
 - `ci.yml` — Main CI для основного production-кода;
 - `video-ci.yml` — отдельный Video CI для NotebookLM-video;
 - `daily-production.yml` — ежедневный выпуск;
-- `deploy-posts.yml` — синхронизация выбранного `posts/` commit на FTP;
+- `deploy-posts.yml` — проверяемая синхронизация актуального `posts/` commit на FTP с повторами; готовый выпуск при ошибке FTP не генерируется заново;
 - `repository-cleanup.yml` — 32-дневная очистка tracked/public content и
   отдельная FTP-video retention стадия;
 - `repository-hygiene.yml` — безопасная уборка классифицированных GitHub

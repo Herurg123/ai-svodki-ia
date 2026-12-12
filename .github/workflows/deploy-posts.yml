@@ -61,6 +61,7 @@ jobs:
           set -euo pipefail
           test "${GITHUB_REF}" = refs/heads/main
           test -f posts/_footer-scr.png
+          test "$(git -C .ftp-action hash-object dist/index.js)" = b6ee5717d164f6394319d78ae58be8c6e5612ee9
           echo "Разворачивается commit $(git rev-parse HEAD)"
 
       - name: Deploy and verify posts
