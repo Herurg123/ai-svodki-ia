@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-13",
+  "slug": "2026-12-13",
+  "title": "ИИ-Сводка на 13 декабря 2026",
+  "description": "Мэриленд ввёл режим чрезвычайной ситуации из-за AI-driven киберинцидентов, NVIDIA меняет модель поставок Vera Rubin, OpenAI представила GPT‑6.3 Astra, а Яндекс сообщил об успехе студентов на олимпиаде по ИИ.",
+  "published_at": "2026-12-13T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-13.png",
+  "topics": [
+    "кибербезопасность ИИ",
+    "Мэриленд",
+    "государственные цифровые сервисы",
+    "NVIDIA",
+    "Vera Rubin",
+    "экспортный контроль",
+    "облачная инфраструктура",
+    "OpenAI",
+    "GPT‑6.3 Astra",
+    "Яндекс",
+    "Сбер",
+    "образование в сфере ИИ"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-004."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: models_products_agents, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+    }
+  ]
+}

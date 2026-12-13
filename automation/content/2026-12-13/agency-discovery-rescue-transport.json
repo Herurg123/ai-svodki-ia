@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "publication_date": "2026-12-13",
+  "search_strategy": "agency_discovery_rescue",
+  "request_contract": {
+    "model": "gpt-5.6-terra",
+    "query": "latest AI models research chips infrastructure financing earnings business deals policy security",
+    "prompt_sha256": "cb154e471d88f7b841fa8a119559a58850f99b72ba4944f4f7d995a45e35c8a1",
+    "prompt_chars": 46007,
+    "tools": [
+      {
+        "type": "web_search",
+        "search_context_size": "high",
+        "return_token_budget": "default",
+        "filters": {
+          "allowed_domains": [
+            "reuters.com"
+          ]
+        }
+      }
+    ],
+    "tool_choice": "required",
+    "max_tool_calls": 4,
+    "include": [
+      "web_search_call.action.sources"
+    ],
+    "reasoning": {
+      "effort": "medium"
+    },
+    "max_output_tokens": 5000,
+    "response_schema_name": "daily_ai_agency_discovery_rescue",
+    "response_schema_sha256": "1d3914e62fb4bac24f1e17963a08cce48795be829f9361313f065da3624e8c3c",
+    "store": false,
+    "sdk_max_retries": 2
+  },
+  "transport_state": "response_saved",
+  "response_parse_status": "parsed_valid",
+  "raw_response_saved_before_parse": true,
+  "response": {
+    "sha256": "1fd5b620ce5549e7936a2cb88360235ef0b898ee4bf8bb36e3944518acb4928a",
+    "bytes": 14505,
+    "truncated": false,
+    "raw": {
+      "id": "resp_0d52369105ab9726016b1dfeb1584087d0b5fc56e31fda1cec",
+      "created_at": 1797127857.0,
+      "error": null,
+      "incomplete_details": null,
+      "instructions": null,
+      "metadata": {},
+      "model": "gpt-5.6-terra",
+      "object": "response",
+      "output": [
+        {
+          "id": "rs_0d52369105ab9726016b1dfeb2049087d09e3726f539577eb4",
+          "summary": [],
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrHf60GHOrdBAKTSUkz1cYvk8zKcJJzhdFJsHE-SOA6LODyMJdK7qO1P2x1zdMwG0ctKS9SWhliqEG1yyvRMLRBNbEnhlkR9pofRKf6F3LIsSq0TOTOUC5zRlW7Vf2bX82RwuMvxOX8MhWt-iBz7o_bJ-NrId6Fk_SlswDiTbOxOU40g4rGfgEk4m4ccdI7mBQOZgzLD3c_D3FL5BU61EV5rTWWCbQsf_eF4kl1ekCNuiFNX5ohoIHF2lx1U1GEXwFNUzCYWK7ZLMqS_5E_TQGGzZ1VjlUQz155wfHN6l6LCrLKpL2FXSp-6s6JnBD_ilouv9HDSvHDeAnaFvCQ_mTwnNCaYLwWs1x-_qlLIxT3VF0mJcEgKStEAAZ6G3xZ4M87_PVDC6DZBwdqTib2FptpH_H8sW5xZy59AQxJEGHwHR-XGzs2ySdoQvkPg3qh7BbULh9u0ivGEhoimqALhJ5cQBP6_N1k9i1N4MmaiCbVpEeYHk2FWcqinN5jQg4yv_QCvu_1FjYhLjEcMDawm3uBM9uXGbY5GQRE-aht5ijYL1gqfs8Tkha1Bg1DOv0ND3TQiht0QXyIqaL7nAT66yAJIZ5ILf1P_j8OUY_KUHffpl72Ob4EEPnZJLYOFYmwI9jyUOnrIbR0MDE0wGv9WGkOMKAIAfgKJrAdh1tCxdO2wkDtIkELjbeClwML2Kve9l60neEYomvF8uF9LX_ec59NjOlQv79pNt51CkjKY594ooBJNSJ4L-yznEPcOCHytzlZcVXH0UbW18nwShQq-6uTEQe1aL0Ox0r9pzXxJPpeCIY0iHykWx0LamRYudCo-H6UuCvMYPXK-NWPfAEaO9c82bRjMIJU12pwznMVj2jYeAgd0K88bihWvFVLy8fhCobVvgjMrRGAOYBc8kcoimN2BfqUj0ixV5A-6ftRBe2u3IVDUyLS_BS_nDaa9tLdWYoGgImb7g6d8I4cph-8qm7W6dJJLq9h_gdPu7TbR-djykUntnKHbPFqZGu3m167_6BnySNDBmwtVu8fhHBeMeL_L9-byUoVp9iPSJt98LLqQo7CNn1GV-FdHMcBDXTwz1ORCEB8rqzlV2TX23IXFQX_wV8n-RekKDubIpLCTYBD_hn-xjQzBTj6quY7FmJ0jpmeiVmecK9Qcx0YrpVYAJBBWXhgDrPyeUBg_ncE-ikgdNhN2RUwOmL29ycpooFOGHnNQ_aTZUg6nXBzL3vGmSmpKVoIxi-EWhuH-PGv-kGbJB9j11rzNoiIykLRgjwXJUmUlC9Ex4L4tu1epjQ2FdX5yaMbhfUHEIptoDtrxjQWnwRGFDN0teim8vns8msTc2NRzUALgggmjSm58ME1jNqfK1eE6udADwYtETHvN94DS0RvonKzo_LjSC79Ij12_yefNQXg18x_B2En3_4ZehUouA1OB_i9POt1DYHRCSyWai6o0nBMJKr7KRqUiM4QMEuADltKejTixThI8sEe6_r0sDXvrE8HNLA9WpsbTTp3mdkaCEqaI4Aoj0btRrHbLlmBauOBCmEyRxRGP9FYEYvqfyUos5T1ANdmD804kipCIEZzOuirm9jxWKj3aSAJ2t25aGHhFyRdWXX0UiZfjlC6IGynMyVGuDK-diselvJyeOhoSVg-L_OUD5JXoEM0DHzLjC-Vk8CusYvYSOy6HVE9jPd-U_hlCD0sVYoh-r0Zw4NtPP2PM4IGkYmZfIHGnvrge9EPJHey1uWQ6GTb8XxhzFXtthGgk7XBhOyxyBYtQ2oUi06-90sZIXKQ9j950d_o6wGlmcSF7F_sHPAc0wdSg5awYNFqwQ9HAaz6BHDUpQK2RUp2yxOrznzGxtS910OpSiEBPC3Ewhzp6RRyvJb6XWiVmNrWpvulvR4y19CHSCBFkaYTuJDeB-ksIUVAnk4uRGKA28746W99w3eWwSeyvYcB1x2-UzX2B2367kvRtXDgs8DoItIRfpXQZ2MDMTgN2j7jI7Zrdc3zU1vuJFSXSHgksDNx5gaBDCpmNAAyEuHm4KGbCRjHsL1Lgc0FRORMjzZQNbAVnwAHDSgDFzrBZHzbo64axcsk6QUGWVJeqqs85P4aMskSUe60vr14KCbcRoEoZ3EHXRHqi0XnmAkYt7rARA5ue0rpsIIJ85dXxs1yzeU8R8gKck0m4ILjMy94DnWoJrdVOxFgQKCLc4MFGUg5WBvvJsvWfIdJdrltFDgTXKR1YLs6j1685ywWzcmoPj2TwhcVZBWZmChkeHiOzhdoO5LY0QES9XH2Q8NX9F1ifbEeIfo8nVPb6mpeWjiffCqwyYvHt4f8N7DywuPYvbHKRbM6BM8HlbYygoXUoOxkqS5F7VEpujELHmzqvOQyNqyhBrMma-3nINW-j-iuZSo_Eo8CP-jeHGjw4NMGMV0JEV5VooKOOCcfSlvulvLPt38kLOAkP0XwlJ8Sx1R9IbQwITzDyRtUmlldxv4dUVqoHgr7DtxXSisXFTBS-jjiEu4nHs4BtYyJpMb-Rsd4MrZAw-NhzTNCNDaVkkjRiXJD2unS62hPgaaJbEOfIYU_ivrWTrMwWCB6ZopHDUgYXjI-1HufQpwCfyw-0nVcaN8rbVi5b2lpFHm2Drteg5k-IGTjWDkkyyEJ4DOrDySQrzcG9Aiz-XSBqbom-eIDTHBsW4t_wZjQOWPo1xbpT7vRMSLkGKMYv2NWCYWSLbp1q8bwewp_munqA-Cu1fAhY4Op3VkHgZZntNVl42rhYGlo22J1yVCl5FAJ3QeXkpKXUiTfTtbQnySoCAk2q2ItqCxPlrbZmUmdUW_u_aBaBUWnI4-hP61f26Kw2I-Z19OZPpVAlkEoZCAF2lDo_Nk6P3bqtSPoX8dLVzSl1cT-CBfuCrNeM2w5rmlZGcAOgw_xKeZC5wyNk70kIoQT7mXZlVsReL__xjhB1kMPqs4qPk9t7kuCimDXMqQQwJEZp2yaSzM6vTZnUqk7wXUfSwP-Lb2QMu0k4-E3x5LOsSeCPfQ5egwtljkfNnQ6nCUAj2DxFK-nfHl6HVHs4ns9lOlxQSrUS8=",
+          "status": null
+        },
+        {
+          "id": "ws_0d52369105ab9726016b1dfeb293ec87d0b0729f43b8601468",
+          "action": {
+            "type": "search",
+            "queries": [
+              "latest AI models research chips infrastructure financing earnings business deals policy security"
+            ],
+            "query": "latest AI models research chips infrastructure financing earnings business deals policy security",
+            "sources": null
+          },
+          "status": "completed",
+          "type": "web_search_call"
+        },
+        {
+          "id": "rs_0d52369105ab9726016b1dfeb3710887d0badd275c04a0fe22",
+          "summary": [],
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrHf60N7tXbP0rKPv3ZZmUXuPk9d4PxIdtyO_TpVRSy5j6LYvwtIF_G_Jcnc5em7Ss4cPyQ4ErUkPHZ9LFKTrqmmKO-_tkFKoNLBOk6pqwJCaNjc4QsWGaF17Atf6OA_iHbCz_jy92MPbdlfM-Ifot5sD9XM_TRuuTWfbcVuaoMqbF24foXkbArw9P0pOSaMCrlMD9tqBDXJ-3YJ6xwEXTfTJcp5_383fupczXXH0hwsbdk9G6yZVX8y4IZbePe5ktBCrW1MIfLHucvC9W93LNtr4qRrII_fzHPbWHIL3Mhp2ytOHF9JJC3XrKcQvvcvPWwPtIi7RP85fWLGIwh1aLAGChbJuIlTcuiLGNS1WNGDnYcLcLvpK2hBAIOlo8OMzz3sdpVUK1yEJPLy6KgLx5o5gWldDQcA4eU68OzR2zDZ3BjoGK707fD1F31wX4UYSOvZghR6wjX_KKHA_fJsVOe4_W5UKqcC017kzVDBz7DjXQeCGc8xngzH0LPE--CFxJ3MAfDheABruuSJn9y-6xNxFp-yjx2-f4vRkWoVvV0BjGozMvHmm9akdOIqIFr4xCBh5WZOhdHAtx2EDDWatHmZvj6R2LxUEhBB3Se7mh-4IcVjy_s43c0NukjTT-q-kj_eotbWfZJbCjLKdGYVPZwfN6sTw52Is2aL08ihqO-CtnR29QAZnhvPNKIuKWEHp-B3qhKz5NyGCi_KxKkHdOQhQ93rHwWbmD8PU9Kbk_SuAsYVAyKvb-499gneHBs1F0VWiWjTgo9ujnWMPf1Sz45d25MiwtjyxWF18rvUW5zaFwgONfZpg4rgRPcUrrRwieHcPemHThs-KkJL1qQTpxhuNvnUgUI531PEwKfRBGNDx_OBHWyLioNEqA84bxRt3gveC0ZrxvgjR4HKpQczsEF2xzweEs_zpMb2smayCrc2Jc7tQ1KmP-4N0MLnRS2DpCVUaqW9aXOha8sMFM_NFJQnX9Z7iGZx-Z4Bjx5mcw-w5wgOufWmk0A_-ICD4itZ2S7Ul8dmLb9fAM521tvqNpgkcJ1AaowJxCF85f1BZLG3g5tJKbdaVoGRYoALD1K-hLEkACXkz0QSKWhPYWmo2j6wzj0puYJRR6TEPPWmUs0T10MIuCAVrojAL405WPOf02ni331U-2VqNGFQ0UNPmw-xIS4_W2m8YZx0sZi5TwJvgx4TgGspa5cXWettMFa5mZzEfDxMRNrhNb68lMioZaBfzng9ft6xZ0accqKPvzw9EJcHybHY42VbWNX_eVJzKC_70_MnP-J2jXG98er4aaGMjDJCZFkCiFEFkFZvc1diwo8dvTA0mGxv_k4iSIAsd2R54TtgYRZT_Y1Hbg3SNlzzqbd_qu_WkRc0HVdAeLNWmRcVXOxW8IRMvc8EuO30wTBRlP9K2mm27QEY2sDCbnoDwi6N1eCpKVX0H1NrCs8IbKhqA34KQMHVQlZtSzJWP7jHzGbJAqAnhH4JhMAFtFyIOgN0dn2kQq-71VEuboB8bBoWfxOoTWilCkgWJZWKhXScIeX8jQnDOB--dbsaT0aJ0LK45liNizzaHlezN67xY94qgyv16J2XW9_hww7WsZs7n9V7CglZNLKh0DXaGd__7p959pmHkN-ciYojj-wkkr7xmm8WrRsK6bLhol5i5m2CU5WLEGC2VzeJQWQRSkaRRwK6DV-FYivUz3oYlXJABXEVWjlk_Rr00wOB-JAAXdfHdP9cCwmczN4yhmiPGzfNZ37jcHo1nXyJYCMQSo3snREJDBT_hPfYO-CyM5RfaUjUAj5eT4CrNSkpiw8T7WS3B9PUZHvySY9apfLdyaohc66FBQJf5Izfi_l0iOKhhOl1wcLvqsKS0zRGX0g9O5ElSDXLSB3kEo9_VfWbxE6UbQdCfNrN7cN6Bl7FP6ZUhm1QPb_sBZW8ekm7pZkjZ5yj5Czqmy-pCWpiZzMbJY03Nn7fiqQQppwj2VQaEk3-YhWWkjAEYZIVnX4u57DFJUbpowxcoUGwVL-yn5mizO07-WOISxIpcDT9LZjlXpIOyRnqi6b8r8ndkEpcrblxPh81_xG8GlXfnGhzUs-h03izYXEqDSSEFzDzOq_GZSzO29T43MQh7Nko0Kh1s-aWbTuxeD7ENSqesBCN6wbyCywpYau49kuzb06OJiUcLSofx9VALB6Jm9qvn-yktoC0TfXxYa66bimVRDdA4Brdpxj02JjQBJEAr_3Tv0-YOIf1W5aQZHwC1WOOwubwz_ix3XxDQTstpDEb_BJw4AJclQjd7BUUkGJtDdITcoPAWOu9t8KX6AUo13pvYfChD3NxXp1H8l1YEeXcRZugPNJO8IJbyxcco_xm2TBtv0dquiOlL8xRIxpcO0IU7Y1LzCNQlv5Dbx6ui6wcgWi1VZCjhnVQGOFbzilaG289H0Wnw0HO3SWLv9RuPzYFUIAHhuW_tBNm_k_ISvfxvDhtAUqJL81DsiM7duLt1yqZJ04I0YXHayShq9tZZkwwIJKE56YsBaWIDjpkjBAin_Ls3LSF8IsU2eZYKG7BzuWpAGZsjOAvXbZLbmSrMLdheDvgLOQr84jonvH1Uyl1Qu1zNbR3z_TD8a_FHlWSXIogUurkWEGnIiHRfdPKw6rC21yNeUUlwK9P960FIcwQp6Y06XCXnalMjJ3oHQ8Axy9gIom781-HSlKDm6Q-tmIkSZEf70KveR2OHCJdXICETCiKpyp-wxK6d6lx7PeiPi95r0hvMB6zltjd_I__VxDJM89Sgau3Q2kFQ42IeFjFgikOTdYBounZLhm-jxQzFNoISUHdAFgS8gQZv8RNv0gXBVaQvaFmgx6kFg9v8zw7U--lIIBvoD4Kfxxv3yDrJJp4SSDm7weTuiGVtUBM8GYY7y6Al1s6LtXi0F7egUh7NHcLjBpnbIj5wr8xRhKmTNfoknv_PDZO1Ws_NX2GCn2oehSUpCENMxiaW673AM8qc2tTVxq5b7nfQ7Y22XsGIOwou3GFT_1TTucrtgPf4OQxpos9pAngqDdplcZ9-75dk2Fqao_g3_3VeHV6IgQnBB8AUfVaU407kiK-9xmJYlix0_NYK4K9-raCVK8GpogBG1aPbl8IUCWaBCjGY=",
+          "status": null
+        },
+        {
+          "id": "msg_0d52369105ab9726016b1dfeb3e4e887d08f573bcd4104d10b",
+          "content": [
+            {
+              "annotations": [],
+              "text": "{\"status\":\"complete_with_gaps\",\"error_message\":null,\"direction_id\":\"agency_discovery_rescue\",\"candidates\":[],\"rejections\":[],\"notes\":\"Единственный разрешённый Reuters-only Web Search по точному обязательному query не вернул результатов. Поэтому не обнаружено ни одного нового самостоятельного AI-события с прямым Reuters URL и source timestamp в effective window.\"}",
+              "type": "output_text",
+              "logprobs": []
+            }
+          ],
+          "role": "assistant",
+          "status": "completed",
+          "type": "message",
+          "phase": "final_answer"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "temperature": 1.0,
+      "tool_choice": "required",
+      "tools": [
+        {
+          "type": "web_search",
+          "filters": {
+            "allowed_domains": [
+              "reuters.com"
+            ]
+          },
+          "search_context_size": "high",
+          "user_location": {
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null,
+            "type": "approximate"
+          },
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ]
+        }
+      ],
+      "top_p": 0.98,
+      "background": false,
+      "completed_at": 1797127860.0,
+      "conversation": null,
+      "max_output_tokens": 5000,
+      "max_tool_calls": 4,
+      "moderation": null,
+      "previous_response_id": null,
+      "prompt": null,
+      "prompt_cache_key": null,
+      "prompt_cache_options": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "generate_summary": null,
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "text": {
+        "format": {
+          "name": "daily_ai_agency_discovery_rescue",
+          "schema_": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "complete",
+                  "complete_with_gaps",
+                  "error"
+                ]
+              },
+              "error_message": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "direction_id": {
+                "type": "string",
+                "enum": [
+                  "agency_discovery_rescue"
+                ]
+              },
+              "candidates": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "organization": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "published_date": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    },
+                    "published_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "time_precision": {
+                      "type": "string",
+                      "enum": [
+                        "datetime",
+                        "date"
+                      ]
+                    },
+                    "topic": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "event_type": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "keywords": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 12,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "geography": {
+                      "type": "string",
+                      "enum": [
+                        "world",
+                        "russia"
+                      ]
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "models",
+                        "agents",
+                        "coding",
+                        "security",
+                        "research",
+                        "multimodal",
+                        "robotics",
+                        "infrastructure",
+                        "chips",
+                        "regulation",
+                        "enterprise",
+                        "open_source",
+                        "investment",
+                        "legal",
+                        "curiosity",
+                        "russia",
+                        "other"
+                      ]
+                    },
+                    "source_type": {
+                      "type": "string",
+                      "enum": [
+                        "official",
+                        "documentation",
+                        "research",
+                        "government",
+                        "regulator",
+                        "court",
+                        "news_agency",
+                        "technology_media",
+                        "business_media",
+                        "industry_media"
+                      ]
+                    },
+                    "primary_source": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "publisher": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "publisher",
+                        "url"
+                      ]
+                    },
+                    "supporting_sources": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "publisher": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "url": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "publisher",
+                          "url"
+                        ]
+                      }
+                    },
+                    "event_summary": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "verified_facts": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "significance": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "significance_score": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "limitations": {
+                      "type": "string"
+                    },
+                    "archive_status": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "update"
+                      ]
+                    },
+                    "archive_reason": {
+                      "type": "string"
+                    },
+                    "recommendation": {
+                      "type": "string",
+                      "enum": [
+                        "include",
+                        "consider",
+                        "exclude"
+                      ]
+                    },
+                    "verification_status": {
+                      "type": "string",
+                      "enum": [
+                        "verified",
+                        "unconfirmed",
+                        "contradicted"
+                      ]
+                    },
+                    "verification_notes": {
+                      "type": "string"
+                    },
+                    "freshness_status": {
+                      "type": "string",
+                      "enum": [
+                        "new_event",
+                        "material_update",
+                        "old_reprint"
+                      ]
+                    },
+                    "freshness_reason": {
+                      "type": "string"
+                    },
+                    "legal_scale": {
+                      "type": "string",
+                      "enum": [
+                        "not_applicable",
+                        "major",
+                        "minor"
+                      ]
+                    },
+                    "legal_scale_reason": {
+                      "type": "string"
+                    },
+                    "curiosity_eligible": {
+                      "type": "boolean"
+                    },
+                    "curiosity_verification": {
+                      "type": "string"
+                    },
+                    "event_date": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                      "description": "Calendar date of the event occurrence or first material public announcement/release. Never use a later article publication date."
+                    },
+                    "event_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Verified timezone-aware exact event-origin timestamp when available; otherwise null. Never invent a time."
+                    },
+                    "event_time_precision": {
+                      "type": "string",
+                      "enum": [
+                        "datetime",
+                        "date",
+                        "unknown"
+                      ],
+                      "description": "Precision of event_date/event_at, separate from source time."
+                    },
+                    "event_origin_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "URL that proves the event-origin date/timestamp, or null if unknown."
+                    },
+                    "event_evidence_kind": {
+                      "type": "string",
+                      "enum": [
+                        "official_announcement",
+                        "official_release",
+                        "official_research",
+                        "filing",
+                        "court_docket",
+                        "release_note",
+                        "changelog",
+                        "first_party_timestamp",
+                        "authoritative_secondary",
+                        "unknown"
+                      ],
+                      "description": "Reliability class of event-origin date evidence."
+                    },
+                    "event_date_evidence": {
+                      "type": "string",
+                      "description": "Concise evidence explaining where the event date came from; empty if unknown."
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "organization",
+                    "published_date",
+                    "published_at",
+                    "time_precision",
+                    "topic",
+                    "event_type",
+                    "keywords",
+                    "geography",
+                    "category",
+                    "source_type",
+                    "primary_source",
+                    "supporting_sources",
+                    "event_summary",
+                    "verified_facts",
+                    "significance",
+                    "significance_score",
+                    "limitations",
+                    "archive_status",
+                    "archive_reason",
+                    "recommendation",
+                    "verification_status",
+                    "verification_notes",
+                    "freshness_status",
+                    "freshness_reason",
+                    "legal_scale",
+                    "legal_scale_reason",
+                    "curiosity_eligible",
+                    "curiosity_verification",
+                    "event_date",
+                    "event_at",
+                    "event_time_precision",
+                    "event_origin_url",
+                    "event_evidence_kind",
+                    "event_date_evidence"
+                  ]
+                }
+              },
+              "rejections": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reason_code": {
+                      "type": "string",
+                      "enum": [
+                        "duplicate",
+                        "outside_window",
+                        "old_reprint",
+                        "insufficient_significance",
+                        "minor_legal_event",
+                        "unverified",
+                        "satire_or_fiction",
+                        "weak_source",
+                        "not_ai_news",
+                        "other"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "url",
+                    "reason_code",
+                    "reason"
+                  ]
+                }
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "error_message",
+              "direction_id",
+              "candidates",
+              "rejections",
+              "notes"
+            ]
+          },
+          "type": "json_schema",
+          "description": null,
+          "strict": true
+        },
+        "verbosity": "medium"
+      },
+      "top_logprobs": 0,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 17268,
+        "input_tokens_details": {
+          "cache_write_tokens": 17026,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 17026
+          }
+        },
+        "output_tokens": 228,
+        "output_tokens_details": {
+          "reasoning_tokens": 133
+        },
+        "total_tokens": 17496
+      },
+      "user": null,
+      "access_programs": null,
+      "billing": {
+        "payer": "openai"
+      },
+      "frequency_penalty": 0.0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "input_transformations": [],
+      "presence_penalty": 0.0,
+      "store": false,
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 1
+        }
+      }
+    }
+  },
+  "parsed_candidate_count": 0,
+  "parsed_model_rejection_count": 0
+}

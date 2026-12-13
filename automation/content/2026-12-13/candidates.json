@@ -1,0 +1,479 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2026-12-13",
+  "search_window": {
+    "start_at": "2026-12-11T05:06:21+03:00",
+    "end_at": "2026-12-13T05:06:36+03:00",
+    "latest_archive_at": "2026-12-12T05:06:21+03:00",
+    "start_date": "2026-12-11",
+    "end_date": "2026-12-13",
+    "latest_archive_date": "2026-12-12"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "major_agencies",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Губернатор Мэриленда объявил режим чрезвычайной ситуации из-за AI-driven киберинцидентов",
+      "organization": "Штат Мэриленд; офис губернатора Уэса Мура; Maryland Department of Information Technology; Maryland Department of Labor",
+      "published_date": "2026-12-12",
+      "published_at": "2026-12-12T20:46:28+00:00",
+      "time_precision": "datetime",
+      "topic": "AI-assisted cybersecurity; атаки на государственные системы; критическая цифровая инфраструктура; реагирование властей",
+      "event_type": "government emergency declaration",
+      "keywords": [
+        "AI-driven cyber incidents",
+        "state of emergency",
+        "Maryland",
+        "BEACON",
+        "unemployment insurance",
+        "government cybersecurity",
+        "critical infrastructure"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Maryland’s Cyber Emergency Highlights a Growing Threat to Government Systems",
+        "publisher": "TIME",
+        "url": "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/"
+      },
+      "supporting_sources": [
+        {
+          "title": "Governor Moore Declares State of Emergency to Protect Marylanders Against Recent AI-Driven Cyber Incidents",
+          "publisher": "The Office of Governor Wes Moore",
+          "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"
+        }
+      ],
+      "event_summary": "Губернатор Мэриленда Уэс Мур объявил режим чрезвычайной ситуации в ответ на AI-driven киберинциденты, затронувшие, в частности, государственную систему страхования по безработице BEACON. Штат мобилизует межведомственное реагирование, киберресурсы Национальной гвардии и меры по защите критических государственных систем.",
+      "verified_facts": [
+        "Официальный релиз штата датирован 11 декабря 2026 года и сообщает о введении режима чрезвычайной ситуации.",
+        "Мэриленд прямо характеризует инциденты как AI-driven и сообщает, что портал BEACON временно отключён для защиты данных и проведения расследования.",
+        "TIME сообщает, что связанные инциденты затронули государственные системы как минимум в 17 штатах, при этом связь между всеми эпизодами и ответственные лица остаются неустановленными."
+      ],
+      "significance": "Редкий масштабный случай, когда власти штата формально задействуют чрезвычайные полномочия в ответ на киберинциденты, которые официально связывают с применением ИИ. Сюжет иллюстрирует переход AI-assisted атак от отдельных инцидентов к нарушениям работы публичных сервисов.",
+      "significance_score": 4,
+      "limitations": "Атрибуция атак и степень связи между эпизодами в разных штатах публично не установлены. Описание «AI-driven» исходит от властей Мэриленда; независимые технические детали атак пока ограничены.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет опубликованного сюжета о чрезвычайном положении Мэриленда или связанных AI-driven атаках на государственные системы.",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Свежая публикация TIME подтверждена официальным релизом офиса губернатора Мэриленда. Официальный источник прямо фиксирует и решение о чрезвычайном положении, и заявленную связь с AI-driven киберинцидентами.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-12T20:46:28.000Z; timestamp проверен Python против effective window. Официальное объявление о режиме чрезвычайной ситуации опубликовано 11 декабря 2026 года; это новое самостоятельное событие в effective window и не является перепечаткой архивного материала.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это исполнительное чрезвычайное решение штата и киберинцидент, а не самостоятельное крупное судебное или регуляторное производство.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применяется: кандидат относится к значимому security/policy событию, а не к curiosity-рубрике.",
+      "event_date": "2026-12-11",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+      "event_evidence_kind": "official_announcement",
+      "event_date_evidence": "Официальный пресс-релиз офиса губернатора помечен «December 11, 2026» и сообщает, что губернатор в этот день объявил State of Emergency.",
+      "id": "cand-001",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/",
+      "source_published_date": "2026-12-12",
+      "source_published_at": "2026-12-12T20:46:28+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-12T20:46:28.000Z"
+    },
+    {
+      "title": "Трамп распорядился провести федеральный обзор кибербезопасности на фоне AI-усиленных атак",
+      "organization": "Администрация президента США; федеральные гражданские ведомства США; штаты США",
+      "published_date": "2026-12-12",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Федеральная кибербезопасность; AI-assisted cyberattacks; требования к получателям федеральных грантов; использование AI для защиты систем",
+      "event_type": "policy",
+      "keywords": [
+        "AI security",
+        "cybersecurity",
+        "federal policy",
+        "critical infrastructure",
+        "state grants",
+        "presidential memorandum"
+      ],
+      "geography": "world",
+      "category": "regulation",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "Trump orders federal cybersecurity review as AI-fueled attacks hit states",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6"
+      },
+      "supporting_sources": [],
+      "event_summary": "Президент США распорядился провести обзор кибербезопасности гражданских федеральных ведомств и увязал базовые требования безопасности для штатов-получателей части федеральных грантов с волной AI-усиленных кибератак. Мемо также предписывает использовать передовые AI-инструменты для укрепления защиты, модернизации устаревших систем и оценки необходимости отключения отдельных систем от интернета.",
+      "verified_facts": [
+        "AP сообщает, что президентский меморандум требует обзора кибербезопасности во всех гражданских федеральных ведомствах.",
+        "Мемо предусматривает базовые требования к безопасности для штатов, получающих часть федеральных грантов.",
+        "Документ предписывает администрации применять передовые AI-инструменты для укрепления киберзащиты и модернизации старых систем.",
+        "Меры были объявлены на фоне сбоев государственных payroll- и unemployment-систем более чем в дюжине штатов и введённого Мэрилендом режима чрезвычайной ситуации."
+      ],
+      "significance": "Это самостоятельная федеральная policy-реакция на AI-усиленные атаки против критически важных государственных цифровых систем. Она шире уже найденного сюжета о чрезвычайной ситуации в Мэриленде и может влиять на практики безопасности штатов, подрядчиков и федеральных агентств.",
+      "significance_score": 4,
+      "limitations": "Точная дата и время публикации AP на открытой странице не отображены; дата 2026-12-12 следует из результата поиска. Точный timestamp президентского меморандума не подтверждён в доступном материале.",
+      "archive_status": "none",
+      "archive_reason": "Архив содержит событие о режиме чрезвычайной ситуации в Мэриленде, но не отдельный федеральный меморандум и общенациональный обзор кибербезопасности.",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Открытая статья AP прямо описывает распоряжение, его ключевые требования и связь с AI-усиленными атаками.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это значимая исполнительная policy-мера, а не судебное или правоприменительное legal-событие.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не является curiosity-кандидатом: событие соответствует основному security/policy-мандату прохода.",
+      "event_date": "2026-12-11",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "AP указывает, что президент направил администрации распоряжение в пятницу; при авторитетном текущем времени задачи воскресенье, 13 декабря 2026 года, это соответствует 11 декабря 2026 года.",
+      "id": "cand-002",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "NVIDIA планирует сдавать системы Vera Rubin региональным облачным провайдерам по модели сохранения собственности",
+      "organization": "NVIDIA; региональные cloud-провайдеры; U.S. Department of Commerce",
+      "published_date": "2026-12-11",
+      "published_at": "2026-12-11T17:49:54+00:00",
+      "time_precision": "datetime",
+      "topic": "AI-чипы; облачная инфраструктура; экспортный контроль; compliance; NVIDIA Vera Rubin",
+      "event_type": "Изменение модели поставки AI-инфраструктуры",
+      "keywords": [
+        "NVIDIA",
+        "Vera Rubin",
+        "regional cloud providers",
+        "AI infrastructure",
+        "chip smuggling",
+        "export controls",
+        "leasing",
+        "compliance"
+      ],
+      "geography": "world",
+      "category": "infrastructure",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Nvidia to tackle chip smuggling by leasing advanced AI chips to regional cloud providers, rather than selling them",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-to-tackle-chip-smuggling-by-leasing-advanced-ai-chips-to-regional-cloud-providers-rather-than-selling-them-end-to-end-compliance-business-model-means-nvidia-will-retain-ownership-of-chips-for-entire-useful-lifespan-starting-with-vera-rubin"
+      },
+      "supporting_sources": [],
+      "event_summary": "Согласно подготовленным для слушаний в Палате представителей заявлениям Дженсена Хуанга, NVIDIA намерена предоставлять Vera Rubin региональным облачным провайдерам только по интегрированной модели, при которой компания сохраняет право собственности на системы на весь срок службы. Модель предусматривает физические инспекции, программную верификацию местонахождения систем, раскрытие конечных пользователей и лицензирование удалённого доступа.",
+      "verified_facts": [
+        "Tom's Hardware опубликовал материал 11 декабря 2026 года.",
+        "В процитированном заявлении NVIDIA говорит о сохранении собственности на поставляемые интегрированные AI-системы в течение всего срока их эксплуатации.",
+        "Сообщается, что подход стартует с систем Vera Rubin для региональных cloud-провайдеров.",
+        "Описанные меры включают контроль размещения систем и требования к спискам конечных пользователей и лицензированию удалённого доступа."
+      ],
+      "significance": "Это потенциально важное изменение коммерческой и операционной модели поставки высокопроизводительной AI-инфраструктуры: оно переносит часть контроля над оборудованием и доступом к вычислениям от покупателя к NVIDIA и может повлиять на региональные облака и соблюдение экспортных ограничений.",
+      "significance_score": 3,
+      "limitations": "Первичный публичный документ или полная стенограмма слушаний в ходе этого прохода не были подтверждены; факты опираются на авторитетный технологический репортаж, пересказывающий подготовленное заявление Хуанга.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет сюжета о переходе NVIDIA к модели сохранения собственности на Vera Rubin для региональных cloud-провайдеров.",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Источник открыт: он прямо приводит подготовленный текст заявления и описывает параметры новой compliance-модели. Публикация и событие не совпадают с известными архивными материалами.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-11T17:49:54Z; timestamp проверен Python против effective window. Цитируемая страница опубликована 11 декабря 2026 года, в effective window; в тексте говорится о немедленном начале применения модели к Vera Rubin.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Событие связано с экспортным compliance, но является прежде всего инфраструктурно-коммерческим изменением NVIDIA, а не самостоятельным крупным судебным или регуляторным актом.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не является curiosity-сюжетом; напрямую относится к поставкам и контролю AI-инфраструктуры.",
+      "event_date": "2026-12-11",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-to-tackle-chip-smuggling-by-leasing-advanced-ai-chips-to-regional-cloud-providers-rather-than-selling-them-end-to-end-compliance-business-model-means-nvidia-will-retain-ownership-of-chips-for-entire-useful-lifespan-starting-with-vera-rubin",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Материал Tom's Hardware от 11 декабря 2026 года сообщает, что NVIDIA планирует начать применять модель немедленно, начиная с Vera Rubin; первичная публикация заявления или стенограмма слушаний не подтверждены.",
+      "id": "cand-003",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-to-tackle-chip-smuggling-by-leasing-advanced-ai-chips-to-regional-cloud-providers-rather-than-selling-them-end-to-end-compliance-business-model-means-nvidia-will-retain-ownership-of-chips-for-entire-useful-lifespan-starting-with-vera-rubin",
+      "source_published_date": "2026-12-11",
+      "source_published_at": "2026-12-11T17:49:54+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-11T17:49:54Z"
+    },
+    {
+      "title": "11 декабря 2026Студенты совместной образовательной программы Яндекса и Сбера выиграли серебряные медали на международной олимпиаде по ИИ",
+      "organization": "Яндекс",
+      "published_date": "2026-12-11",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "11 декабря 2026Студенты совместной образовательной программы Яндекса и Сбера выиграли серебряные медали на международной олимпиаде по ИИ",
+      "event_type": "source_pulse_official_update",
+      "keywords": [
+        "11",
+        "декабря",
+        "2026Студенты",
+        "совместной",
+        "образовательной",
+        "программы",
+        "Яндекса",
+        "Сбера",
+        "выиграли",
+        "серебряные",
+        "медали",
+        "на"
+      ],
+      "geography": "russia",
+      "category": "investment",
+      "source_type": "official",
+      "primary_source": {
+        "title": "11 декабря 2026Студенты совместной образовательной программы Яндекса и Сбера выиграли серебряные медали на международной олимпиаде по ИИ",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=11-12-2026-04"
+      },
+      "supporting_sources": [],
+      "event_summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+      "verified_facts": [
+        "11 декабря 2026Студенты совместной образовательной программы Яндекса и Сбера выиграли серебряные медали на международной олимпиаде по ИИ",
+        "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках."
+      ],
+      "significance": "Source Pulse supplemental lead; значимость не повышалась автоматически и должна быть решена штатным editorial.",
+      "significance_score": 3,
+      "limitations": "Детерминированный source-aware lead без модельного semantic enrichment; при слабой содержательности editorial должен его отклонить.",
+      "archive_status": "none",
+      "archive_reason": "Точный URL не найден в недавнем архиве Source Pulse на этапе discovery.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Source Pulse v1.2 + Source Freshness Proof: meta:datepublished=2026-12-11; официальный Tier-A URL проверен без OpenAI/Web Search.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: yandex:url+visible-date=11 декабря 2026; timestamp проверен Python против effective window. Source Pulse v1.2 + Source Freshness Proof: meta:datepublished=2026-12-11; официальный Tier-A URL проверен без OpenAI/Web Search.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "audit_direction": "source_pulse_v12",
+      "id": "cand-004",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "event origin is missing, ambiguous, or lacks reliable evidence; recall is preserved and source freshness remains authoritative",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://ir.yandex.ru/press-releases?year=2026&id=11-12-2026-04",
+      "source_published_date": "2026-12-11",
+      "source_published_at": null,
+      "source_time_precision": "date",
+      "source_publication_evidence": "yandex:url+visible-date=11 декабря 2026"
+    },
+    {
+      "title": "Introducing GPT‑6.3 Astra",
+      "organization": "OpenAI",
+      "published_date": "2026-12-11",
+      "published_at": "2026-12-11T19:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Introducing GPT‑6.3 Astra",
+      "event_type": "source_pulse_official_update",
+      "keywords": [
+        "Introducing",
+        "GPT",
+        "6.3",
+        "Astra"
+      ],
+      "geography": "world",
+      "category": "other",
+      "source_type": "official",
+      "primary_source": {
+        "title": "Introducing GPT‑6.3 Astra",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+      },
+      "supporting_sources": [],
+      "event_summary": "OpenAI official artificial intelligence publication: Introducing GPT‑6.3 Astra",
+      "verified_facts": [
+        "Introducing GPT‑6.3 Astra",
+        "OpenAI official artificial intelligence publication: Introducing GPT‑6.3 Astra"
+      ],
+      "significance": "Source Pulse supplemental lead; значимость не повышалась автоматически и должна быть решена штатным editorial.",
+      "significance_score": 3,
+      "limitations": "Детерминированный source-aware lead без модельного semantic enrichment; при слабой содержательности editorial должен его отклонить.",
+      "archive_status": "none",
+      "archive_reason": "Точный URL не найден в недавнем архиве Source Pulse на этапе discovery.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Trusted first-party feed publication evidence v1: source=openai_news_rss; field=rss_pubdate; published_at=2026-12-11T19:00:00+00:00; exact same-host item URL. Source Pulse v1.2 + Source Freshness Proof: meta:article:published_time=2026-12-11T19:00:00+00:00; официальный Tier-A URL проверен без OpenAI/Web Search.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-11T19:00:00+00:00; timestamp проверен Python против effective window. Trusted first-party feed publication evidence v1: source=openai_news_rss; field=rss_pubdate; published_at=2026-12-11T19:00:00+00:00; exact same-host item URL. Source Pulse v1.2 + Source Freshness Proof: meta:article:published_time=2026-12-11T19:00:00+00:00; официальный Tier-A URL проверен без OpenAI/Web Search.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "audit_direction": "source_pulse_v12",
+      "id": "cand-005",
+      "trusted_feed_publication_evidence": {
+        "version": 1,
+        "kind": "trusted_first_party_feed",
+        "source_id": "openai_news_rss",
+        "feed_url": "https://openai.com/news/rss.xml",
+        "item_url": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "published_at": "2026-12-11T19:00:00+00:00",
+        "published_date": "2026-12-11",
+        "time_precision": "datetime",
+        "feed_date_field": "rss_pubdate",
+        "same_host_required": true,
+        "exact_item_url_required": true
+      },
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "event origin is missing, ambiguous, or lacks reliable evidence; recall is preserved and source freshness remains authoritative",
+      "event_freshness_rejection_code": null,
+      "source_freshness_evidence_kind": "trusted_first_party_feed",
+      "source_freshness_feed_source_id": "openai_news_rss",
+      "source_freshness_feed_date_field": "rss_pubdate",
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source_published_date": "2026-12-11",
+      "source_published_at": "2026-12-11T19:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "trusted_feed:openai_news_rss:rss_pubdate=2026-12-11T19:00:00+00:00"
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=4, validated unique=4, final candidates=4. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.\nTargeted coverage audit добавил кандидатов: 2.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [
+    {
+      "signal_id": "sig-global_breaking-03",
+      "version": 1,
+      "status": "unresolved",
+      "title": "DatologyAI raises $100m Series B",
+      "origin_direction": "global_breaking",
+      "reason_code": "unverified",
+      "evidence_reason": "Свежий newsletter упоминает раунд, но в рамках единственного broad retrieval не найден доступный первичный анонс или иной источник, позволяющий уверенно установить дату происхождения и детали сделки.",
+      "likely_significance_score": 4,
+      "entities": [
+        "DatologyAI",
+        "Series",
+        "B"
+      ],
+      "anchors": [
+        "$100m"
+      ],
+      "source_hint": null,
+      "resolution_required": true,
+      "query_terms_are_hints_not_filters": true
+    }
+  ],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}

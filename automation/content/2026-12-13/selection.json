@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-001",
+    "cand-003",
+    "cand-005",
+    "cand-004"
+  ],
+  "excluded_candidate_ids": [
+    "cand-002"
+  ],
+  "selection_summary": "В пуле подтверждены четыре самостоятельных свежих сюжета: чрезвычайное положение в Мэриленде после AI-driven киберинцидентов, новая модель поставки NVIDIA Vera Rubin, российская образовательная новость Яндекса и анонс GPT‑6.3 Astra. Федеральный меморандум США исключён: кандидат имеет рекомендацию exclude и не прошёл fail-closed проверку свежести источника.",
+  "diversity_overrides": []
+}

@@ -1,0 +1,1698 @@
+{
+  "status": "ok",
+  "pipeline": "primary_recall_v2_then_editorial",
+  "request_id": "production-digest-2026-12-13",
+  "research_input": "automation/fixtures/research/.runtime/primary-recall-research-2026-12-13.json",
+  "warnings": [
+    "cand-002: источник показывает дату без точного времени.",
+    "cand-004: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "Нормализованы внутренние id кандидатов: cand-005->cand-004, cand-006->cand-005.",
+    "Отфильтровано кандидатов вне временного окна: 1.",
+    "Целевой пул — 12 кандидатов, но после проверки свежести осталось 5.",
+    "Кандидатов меньше обычной цели выпуска (7); разрешён короткий выпуск.",
+    "Выбрано 4 сюжетов при обычной цели 7; формируется короткий выпуск.",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-13",
+  "started_at": "2026-12-13T02:10:25+00:00",
+  "finished_at": "2026-12-13T02:10:57+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 146,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "07bb6d9145bfa442683cf40b0be7710b2598c29b35a8279abda59295d23c3d0b",
+    "candidates_sha256": "0faf532c4c81c14c37ce0ec63e1010346aef244991c5526693d04468d40a0127",
+    "settings": {
+      "source": "trusted_runtime_primary_recall",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "completed",
+      "web_search_calls": 12,
+      "web_search_call_items_total": 34,
+      "navigation_items_total": 22,
+      "actual_queries": [
+        "latest major AI news models products business infrastructure",
+        "latest AI models research chips infrastructure financing earnings business deals policy security",
+        "latest major AI model agent product research releases",
+        "latest AI infrastructure chips cloud data centers Nvidia AMD hyperscalers",
+        "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+        "latest China AI models releases Tencent Hunyuan Qwen DeepSeek GLM open source",
+        "latest China Asia AI business earnings revenue strategy cloud partnerships deployments",
+        "последние новости ИИ Россия Яндекс Сбер VK МТС продукты регулирование авторское право данные обучение моделей",
+        "latest coding agents developer tools Claude Code Cursor Copilot Codex releases",
+        "latest AI security safety incidents prompt injection data breach agent",
+        "latest major AI legal regulation copyright court policy decisions",
+        "latest major artificial intelligence news missing events"
+      ],
+      "consulted_sources": [
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/nvdia-revenue-chip-scandal-pinpoint"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/ai-cyber-safer-internet"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/33e62d28f3abcb438ffad6bd223927f9"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/canva-launches-end-to-end-cora-ai-as-a-successor-to-canva-ai-2-0-and-its-95-percent-cheaper-to-run"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/artificial-intelligence/ai-infrastructure/bull-targets-sovereignty-gains-with-senuna-ai"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/newsletters/axios-pro-rata-c1e8e40b-1579-4d03-bf91-31681f16d5bf"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/security/a-model-that-cheats-on-low-stakes-tasks-points-to-larger-problems-in-settings-where-the-stakes-are-higher-report-claims-openai-and-anthropics-newest-models-are-far-less-likely-to-cheat-while-carrying-out-complex-tasks"
+        },
+        {
+          "type": "url",
+          "url": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=63"
+        },
+        {
+          "type": "url",
+          "url": "https://ai4smallbusinesses.co.uk/ai-news"
+        },
+        {
+          "type": "url",
+          "url": "https://huggingnews.com/?tags=ai-enterprise-tools%2Cai-infrastructure%2Cai-model-releases%2Cai-products%2Cai-sector-impact"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/d5b36b40e9086d99e62387ff016e37dc"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/6f897850e8d41fbd6f91d18fe3371768"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/61bd6158b61db4a93d3865bf7333578f"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/29551f3dce15430cab197919bfaa04f6"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/67fe564c3127ff479cc61f6b170ee8e5"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/b144145fdb7bc332a6b5bb1b7820dd50"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/795ecad8f6e3515f40aa5e31b46a5fb4"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-09-23/startups-modal-baseten-in-funding-talks-to-help-businesses-run-ai"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-10-26/broadcom-arranges-63-billion-deal-to-finance-anthropic-s-chips"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-10-02/broadcom-starts-amassing-60-billion-to-fund-chips-for-anthropic"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/graphics/2026-us-china-ai-race"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-09-16/banks-line-up-22-billion-chip-loan-tied-to-blackstone-alphabet"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-08-26/anthropic-to-pay-nscale-45-billion-for-ai-computing-power"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-10-30/indian-ai-firm-seeks-3-billion-financing-for-nvidia-chips-order"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-11-25/billions-in-data-center-deals-grind-to-halt-after-ai-chip-curbs"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-08-20/broadcom-seeks-more-than-60-billion-in-latest-ai-debt-deal"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-10-07/broadcom-plans-50-billion-financing-for-openai-chips-wsj-says"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-10-28/barclays-turns-to-insurers-to-hedge-billions-of-data-center-debt"
+        },
+        {
+          "type": "url",
+          "url": "https://bloomberg.com/news/articles/2026-11-30/moody-s-sees-1-trillion-ai-spending-boom-raising-lender-risks"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/d96d50e037a2ade479dcdf81cdf2afcf"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/dc8d556e709b50915cca9217a60b1991"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/60f868d3bb430b85a8657b27d421096e"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/b29908e516faff9f5a82b201ba954aab"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/a31165456bf217de16f1c4e646b72bd2"
+        },
+        {
+          "type": "url",
+          "url": "https://workflow.ap.org/wp-content/uploads/2025/03/Information_and_Cyber_Security_Policy_Statement.pdf#page=1"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/canva-launches-end-to-end-cora-ai-as-a-successor-to-canva-ai-2-0-and-its-95-percent-cheaper-to-run"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/ai-platforms-assistants/anthropic-finally-ends-the-wait-list-for-its-proactive-claude-duet-ai-agent-but-some-users-arent-happy-it-comes-as-a-separate-app"
+        },
+        {
+          "type": "url",
+          "url": "https://www.pcgamer.com/hardware/unreal-engine-5-9-is-here-and-surprise-surprise-its-stuffed-with-generative-ai-tools-although-games-can-run-in-web-browsers-now-so-thats-pretty-cool/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/forget-the-ai-pc-hp-is-already-in-the-agentic-pc-era"
+        },
+        {
+          "type": "url",
+          "url": "https://theweek.com/tech/ai-without-humans-technology"
+        },
+        {
+          "type": "url",
+          "url": "https://solusindex.com/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.stackaheadai.com/releases"
+        },
+        {
+          "type": "url",
+          "url": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=63"
+        },
+        {
+          "type": "url",
+          "url": "https://6sense.com/news/6sense-brings-intelligence-directly-into-ai-agents-and-entire-gtm-stack-with-latest-product-releases"
+        },
+        {
+          "type": "url",
+          "url": "https://rosslabs.ai/news"
+        },
+        {
+          "type": "url",
+          "url": "https://aitip.ai/launches"
+        },
+        {
+          "type": "url",
+          "url": "https://layer.re/layer/agents"
+        },
+        {
+          "type": "url",
+          "url": "https://investors.mongodb.com/node/14661/pdf#page=1"
+        },
+        {
+          "type": "url",
+          "url": "https://www.oracle.com/tw/a/ocom/docs/applications/isg-buyers-guide-ai-agents.pdf#page=14"
+        },
+        {
+          "type": "url",
+          "url": "https://scienceofapps.com/blog/infographics/ai-agents/ai-agents-infographic.pdf#page=1"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Claude_%28AI%29"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/List_of_large_language_models"
+        },
+        {
+          "type": "url",
+          "url": "https://milyoo.ai/assets/milyoo-white-paper.pdf#page=28"
+        },
+        {
+          "type": "url",
+          "url": "https://milyoo.ai/assets/milyoo-white-paper.pdf#page=30"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Grok_%28chatbot%29"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Kimi_%28AI%29"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Muse_%28AI_agent%29"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Meta_AI"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/07/08/spacexai-grok-new-model"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/77b6b8888145869206996d7509d24256"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/0d8a5e268deb11a673f4d444fc597cc5"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tomsguide.com/ai/what-is-kimi-k3-everything-you-need-to-know-about-the-new-chatgpt-rival"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/hix-ai-review"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/08/26/openai-sam-altman-interview/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/nvdia-revenue-chip-scandal-pinpoint"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/ai-cyber-safer-internet"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/ai-cyberattacks-daily-life"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/11/ai-buildout-stocks-ciena"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/61bd6158b61db4a93d3865bf7333578f"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/6f897850e8d41fbd6f91d18fe3371768"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-to-tackle-chip-smuggling-by-leasing-advanced-ai-chips-to-regional-cloud-providers-rather-than-selling-them-end-to-end-compliance-business-model-means-nvidia-will-retain-ownership-of-chips-for-entire-useful-lifespan-starting-with-vera-rubin"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/huawei-is-now-renting-out-its-most-advanced-gpu-clusters-across-the-world-and-nvidia-ceo-jensen-huang-has-compared-its-ascend-950-accelerator-to-the-h200"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.trendforce.com/presscenter/news/20260803-13161.html?trk=article-ssr-frontend-pulse_little-text-block"
+        },
+        {
+          "type": "url",
+          "url": "https://everydatacenter.com/chips"
+        },
+        {
+          "type": "url",
+          "url": "https://physicalailab.io/en/ai-infrastructure-companies-by-layer/"
+        },
+        {
+          "type": "url",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_5e4a6ee374b24afae0f5bbe07f5d210b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=3"
+        },
+        {
+          "type": "url",
+          "url": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge"
+        },
+        {
+          "type": "url",
+          "url": "https://www.trendforce.com/presscenter/news/20260225-12934.html"
+        },
+        {
+          "type": "url",
+          "url": "https://ppp.worldbank.org/sites/default/files/2026-01/Digital%20Progress%20and%20Trends%20Report%202025%2C%20Strengthening%20AI%20Foundations.pdf#page=63"
+        },
+        {
+          "type": "url",
+          "url": "https://www.economics.harvard.edu/sites/g/files/omnuum5991/files/2026-10/aiv_harvard_v01_9.pdf#page=7"
+        },
+        {
+          "type": "url",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_016ed771a65723c055e13ad960a941fb/amd/news/2026-07-23_AAI_2026_AMD_Delivers_Full_Stack_Compute_for_the_1294.pdf#page=2"
+        },
+        {
+          "type": "url",
+          "url": "https://www.arm.com/markets/cloud-ai/datacenter-ai"
+        },
+        {
+          "type": "url",
+          "url": "https://www.datacenterknowledge.com/data-center-hardware/nvidia-mediatek-bring-custom-chips-to-ai-racks"
+        },
+        {
+          "type": "url",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Unveils-Vera-the-CPU-for-Agents/default.aspx"
+        },
+        {
+          "type": "url",
+          "url": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/CCIA_GenAI-Assessment-of-Competitive-Dynamics_ReportFinal.pdf#page=14"
+        },
+        {
+          "type": "url",
+          "url": "https://www.wemakeithere.org/wp-content/uploads/2025/08/AI-Data-Centers-Overview-July-31-2025.pdf#page=23"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itechguides.com/top-ai-chip-makers-in-2026-nvidia-amd-cloud-asics-and-specialized-accelerators/"
+        },
+        {
+          "type": "url",
+          "url": "https://chipsupplychain.org/data-centers-and-power/"
+        },
+        {
+          "type": "url",
+          "url": "https://theworldofai.org/ai-ecosystem/technology-and-core-infrastructure/ai-infrastructure-and-hardware/"
+        },
+        {
+          "type": "url",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Kicks-Off-the-Next-Generation-of-AI-With-Rubin--Six-New-Chips-One-Incredible-AI-Supercomputer/default.aspx"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=8cO9OTjk5H0"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=Nu5lUiGA_wI"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/2ac7d0a302d291dbce8ed23b78722abd"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/infrastructure/qualcomm-and-amazon-team-up-on-ai-chip-development-optical-networking"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/dc8d556e709b50915cca9217a60b1991"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/07/23/amd-cerebras-ai-chips"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amd-broadcom-and-nvidia-join-hyperscalers-to-define-optical-scale-up-interconnect-of-the-future-for-ai-clusters-meta-microsoft-and-openai-to-benefit-as-speeds-eventually-scale-to-3-2-tb-s"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/google-turned-to-amd-epyc-not-its-own-axion-chips-to-secure-its-first-confidential-tpu"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/AI_build-out_financing"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/CoreWeave"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/6f897850e8d41fbd6f91d18fe3371768"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/newsletters/axios-pro-rata-8259697b-a43a-4870-986d-b38d3fa0b26e"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/newsletters/axios-media-trends-9b49e400-f345-11f1-a7a7-c580f5ee8247"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/07/time-accelerates-revenue-growth-business-diversification-and-global-expansion-in-2026/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/enterprise-applications/crm/salesforce-is-hedging-its-bets-with-ai-integrations"
+        },
+        {
+          "type": "url",
+          "url": "https://moneyweek.com/investments/hidden-ai-risk-in-your-investment-portfolio"
+        },
+        {
+          "type": "url",
+          "url": "https://ir.apollo.com/_assets/_40a7e627bb88d0d69d2a4329e46196bd/apollo/news/2026-08-10_NVIDIA_Partners_with_Apollo_BlackRock_Blackstone_642.pdf#page=1"
+        },
+        {
+          "type": "url",
+          "url": "https://www.imf.org/-/media/files/publications/tnm/2026/english/tnmea2026013.pdf#page=15"
+        },
+        {
+          "type": "url",
+          "url": "https://www.imf.org/-/media/files/publications/tnm/2026/english/tnmea2026013.pdf?trk=article-ssr-frontend-pulse_little-text-block#page=15"
+        },
+        {
+          "type": "url",
+          "url": "https://www.imf.org/-/media/files/publications/tnm/2026/english/tnmea2026013.pdf?trk=public_post_comment-text#page=15"
+        },
+        {
+          "type": "url",
+          "url": "https://bam.brookfield.com/generation/pdf/document-file.pdf?path=%2Fpress-releases%2Fnvidia-partners-apollo-blackrock-blackstone-brookfield-goldman-sachs-and-kkr#page=1"
+        },
+        {
+          "type": "url",
+          "url": "https://www.imf.org/-/media/files/publications/tnm/2026/english/tnmea2026013.pdf?trk=public_post_comment-text#page=14"
+        },
+        {
+          "type": "url",
+          "url": "https://www.thefashionlaw.com/generative-artificial-intelligence-investment-and-ma-tracker/"
+        },
+        {
+          "type": "url",
+          "url": "https://gtmdealflow.com/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.l40.com/insights/ai-rollups"
+        },
+        {
+          "type": "url",
+          "url": "https://techjacksolutions.com/ai-news/markets/?tag=mergers-acquisitions"
+        },
+        {
+          "type": "url",
+          "url": "https://primores.org/blog/ai-acquisitions-and-funding-trends/"
+        },
+        {
+          "type": "url",
+          "url": "https://techjacksolutions.com/ai-news/markets/?tag=enterprise-ai-news"
+        },
+        {
+          "type": "url",
+          "url": "https://techjacksolutions.com/ai-news/markets/?tag=ai-spending"
+        },
+        {
+          "type": "url",
+          "url": "https://techjacksolutions.com/ai-news/markets/?per=100&tag=hyperscaler"
+        },
+        {
+          "type": "url",
+          "url": "https://mgiresearch.com/the-margin/special-edition-monetization-deal-deep-dives/"
+        },
+        {
+          "type": "url",
+          "url": "https://techjacksolutions.com/ai-news/markets/?per=100&tag=ai-funding-tracker"
+        },
+        {
+          "type": "url",
+          "url": "https://techjacksolutions.com/ai-news/markets/?per=100&tag=chips"
+        },
+        {
+          "type": "url",
+          "url": "https://lxl-capital.com/newsletter-subscribe-1/f/contactless-economy-weekly-pulse-check-issue-36-sep-21---sep-27"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=osePnGtEF-I"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=OgFH0FONIjM"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Andreessen_Horowitz"
+        },
+        {
+          "type": "url",
+          "url": "https://www.lemonde.fr/en/pixels/article/2026/12/11/presight-ai-france-s-favorite-ai-surveillance-software-provider_6800984_13.html"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tvtechnology.com/news/samba-tv-secures-new-funding-of-up-to-usd60-million"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/business/business-strategy/2025-the-it-channels-year-in-review"
+        },
+        {
+          "type": "url",
+          "url": "https://www.kiplinger.com/investing/live/nvidia-earnings-live-updates-and-commentary-august-2026"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/chinas-kimi-k3-1-pro-matches-claude-mythos-5-in-cyber-tests-and-anyone-can-download-it"
+        },
+        {
+          "type": "url",
+          "url": "https://insidechinaai.com/model-tracker/"
+        },
+        {
+          "type": "url",
+          "url": "https://chinaapi.ai/open-model-deployment/"
+        },
+        {
+          "type": "url",
+          "url": "https://convika.com/guides/chinese-ai-models/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.openmodelshq.com/countries/cn/"
+        },
+        {
+          "type": "url",
+          "url": "https://intuitionlabs.ai/articles/chinese-open-source-llms-2025"
+        },
+        {
+          "type": "url",
+          "url": "https://www.chinaaidata.com/database/dashboard/labs?lang=en"
+        },
+        {
+          "type": "url",
+          "url": "https://zing.co.uk/industry-resources/ai/model-launches/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nuvora.studio/china-ai/guide/models/chinese-llm-landscape"
+        },
+        {
+          "type": "url",
+          "url": "https://chinaapi.ai/open-model-deployment/?category=world_model"
+        },
+        {
+          "type": "url",
+          "url": "https://www.beyondbridge.ai/insights/chinese-ai-models-explained"
+        },
+        {
+          "type": "url",
+          "url": "https://flexicloud.co/blogs/chinese-ai-models-deepseek-qwen"
+        },
+        {
+          "type": "url",
+          "url": "https://chinaapi.ai/model-updates/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261023366841562136.pdf#page=41"
+        },
+        {
+          "type": "url",
+          "url": "https://ccianet.org/wp-content/uploads/2026/03/CCIA_Generative-AI-Assessment-of-Competitive-Dynamics-in-Asia-Pacific-Region_ReportFinal.pdf#page=30"
+        },
+        {
+          "type": "url",
+          "url": "https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261023366841562136.pdf#page=40"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2609.27284"
+        },
+        {
+          "type": "url",
+          "url": "https://www.idc.com/wp-content/uploads/2025/11/IDC-Asia-Pacific-FutureScape-2026_China-AI-Excerpt.pdf#page=5"
+        },
+        {
+          "type": "url",
+          "url": "https://borowiecki.dev/pdf/2610.35488#page=31"
+        },
+        {
+          "type": "url",
+          "url": "https://image.c114.com.cn/file/WhitePaper251111.pdf#page=8"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/List_of_large_language_models"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Qwen"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=cZnwAw6K_KQ"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Tencent_Hy"
+        },
+        {
+          "type": "url",
+          "url": "https://zh.wikipedia.org/wiki/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Open_weights"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Z.ai"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=PAQ3RxOh-oI"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1wcb0o3/deepseek_v41_flash_stronger_faster_more_accessible/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yj0t8e/the_best_open_ai_model_has_been_chinese_for_2/"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/0d8a5e268deb11a673f4d444fc597cc5"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/df4cfc7e1b260e765b5449b6d71a48e5"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/technology/artificial-intelligence/should-businesses-consider-using-chinese-ai-models"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/06/25/china-glm-52-open-source-hackers"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/04/27/time100-companies-ai/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/chinese-doordash-rival-smashes-open-source-record-with-1-6-trillion-parameter-llm-with-a-1-million-context-token-model-crafted-without-nvidia-hardware"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/chutesAI/comments/1uqujgu/tencent_hy3_is_openweight_apache_20_295b_total/"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/07/time-accelerates-revenue-growth-business-diversification-and-global-expansion-in-2026/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/huawei-is-now-renting-out-its-most-advanced-gpu-clusters-across-the-world-and-nvidia-ceo-jensen-huang-has-compared-its-ascend-950-accelerator-to-the-h200"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/it-leadership/qlik-appoints-roberto-sigona-as-cro-in-global-growth-drive"
+        },
+        {
+          "type": "url",
+          "url": "https://moneyweek.com/investments/hidden-ai-risk-in-your-investment-portfolio"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/67fe564c3127ff479cc61f6b170ee8e5"
+        },
+        {
+          "type": "url",
+          "url": "https://data.alibabagroup.com/ecms-files/1567773279/72cd036e-23ef-47fe-a49a-12053cfb7ec1/September%20Quarter%202026%20Results.pdf#page=11"
+        },
+        {
+          "type": "url",
+          "url": "https://data.alibabagroup.com/ecms-files/1532295521/e676aff4-e76d-489b-960a-47b9cf36485d/Alibaba%20Group%20Announces%20September%20Quarter%202026%20Results%20and%20Interim%20Results%20for%20the%20Six%20Months%20Ended%20September%2030%2C%202026.pdf#page=4"
+        },
+        {
+          "type": "url",
+          "url": "https://earnings-documents-prod.s3.amazonaws.com/d0d8484e-8203-4df2-964e-bdbd7b55fa49/slides.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261119T221331Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host#page=11"
+        },
+        {
+          "type": "url",
+          "url": "https://data.alibabagroup.com/ecms-files/1532295521/332cda08-6a83-4bf7-86af-2ef3b348596d/Alibaba%20Group%20Announces%20September%20Quarter%202026%20Results%20and%20Interim%20Results%20for%20the%20Six%20Months%20Ended%20September%2030%2C%202026.pdf#page=11"
+        },
+        {
+          "type": "url",
+          "url": "https://data.alibabagroup.com/ecms-files/1508664153/2299e3f4-f7dd-449c-a9cf-94fc7a393d6a/March%20Quarter%202026%20Results.pdf#page=10"
+        },
+        {
+          "type": "url",
+          "url": "https://data.alibabagroup.com/ir_filings/HKEX/09988/en/202611192026111900873/2026111900873.pdf#page=2"
+        },
+        {
+          "type": "url",
+          "url": "https://financialfilings.com/filings/alibaba-group-holding-ltd/earnings-release/2026/76379562/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nasdaq.com/press-release/alibaba-group-announces-september-quarter-2026-results-and-interim-results-six-months"
+        },
+        {
+          "type": "url",
+          "url": "https://markets.ptc.ft.markitdigital.com/data/announce/full?dockey=600-202611190502BIZWIRE_USPRX____20261118_BW898798-1"
+        },
+        {
+          "type": "url",
+          "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm"
+        },
+        {
+          "type": "url",
+          "url": "https://insights.genaitelco.com/p/chinas-telcos-turn-ai-tokens-into?action=share"
+        },
+        {
+          "type": "url",
+          "url": "https://de.advfn.com/borse/NYSE/BABA/nachrichten/99749995/form-6-k-report-of-foreign-issuer-rules-13a-16"
+        },
+        {
+          "type": "url",
+          "url": "https://singjupost.com/transcript-alibaba-baba-september-quarter-2026-earnings-call/"
+        },
+        {
+          "type": "url",
+          "url": "https://financialfilings.com/filings/asiainfo-technologies-limited/earnings-release/2026/55904676/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.scmp.com/tech/big-tech/article/3364873/chinas-telecoms-giants-bet-token-factories-ai-drives-revenue-growth?module=top_story&pgtype=subsection"
+        },
+        {
+          "type": "url",
+          "url": "https://www.streetinsider.com/Business%2BWire/Alibaba%2BGroup%2BAnnounces%2BSeptember%2BQuarter%2B2026%2BResults%2Band%2BInterim%2BResults%2Bfor%2Bthe%2BSix%2BMonths%2BEnded%2BSeptember%2B30%2C%2B2026/27372162.html"
+        },
+        {
+          "type": "url",
+          "url": "https://www.roic.ai/quote/HKEX-9988/transcripts/2027-year/2-quarter"
+        },
+        {
+          "type": "url",
+          "url": "https://ca.investing.com/news/stock-market-news/earnings-call-transcript-alibaba-posts-strong-q2-2026-growth-as-stock-slips-93CH-4969764"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=1N84l3j-d2k"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/3bc6b4b5545a9e51a723805fc31d7691"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/8a30302d23a96fc7b9aab664b9c1897d"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/technology/artificial-intelligence/wasabi-establishes-dedicated-ai-business-led-by-pinaki-mukherjee"
+        },
+        {
+          "type": "url",
+          "url": "https://www.lemonde.fr/en/economy/article/2026/12/06/the-rise-of-china-s-one-person-companies-the-ai-fueled-trend-masking-youth-unemployment_6796429_19.html"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tomshardware.com/tech-industry/qualcomm-plans-china-specific-data-center-chips-built-to-clear-us-export-limits"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=o5QiW-jvAag"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/04/27/time100-companies-ai/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.vedomosti.ru/technology/articles/2026/08/28/1224303-kak-razrabotchiki-ii-hotyat-reshit-problemu-viplat-za-obuchenie-na-avtorskom-kontente"
+        },
+        {
+          "type": "url",
+          "url": "https://agency.nota.media/blog/digest_august/"
+        },
+        {
+          "type": "url",
+          "url": "https://frankmedia.ru/301951"
+        },
+        {
+          "type": "url",
+          "url": "https://www.rbc.ru/technology_and_media/22/06/2026/6a37ddb19a7947c93443fdc4?from=my_rbc"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tut-news.ru/nauka-i-tehnologii/sber-yandeks-i-vk-poprosili-gosdumu-razreshit-neyrosetyam-uchitsya-na-otkrytyh"
+        },
+        {
+          "type": "url",
+          "url": "https://www.rbc.ru/technology_and_media/22/06/2026/6a37ddb19a7947c93443fdc4"
+        },
+        {
+          "type": "url",
+          "url": "https://dzen.guru/news/avtorskoe-pravo-i-plata-za-kontent-dlya-obucheniya-ii"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cbr.ru/Content/Document/File/199022/ZasedanieEkspSoveta_16_09_2026.pdf#page=53"
+        },
+        {
+          "type": "url",
+          "url": "https://www.comnews.ru/content/246757/2026-08-05/2026-w32/1009/vlasti-i-biznes-dorabatyvayut-regulirovanie-ii-interesakh-pravoobladateley"
+        },
+        {
+          "type": "url",
+          "url": "https://im2.kommersant.ru/ISSUES.PDF/TEMA/2026/2291012/KOM_229_101226.PDF#page=2"
+        },
+        {
+          "type": "url",
+          "url": "https://amp.rbc.ru/rbcnews/technology_and_media/10/02/2026/69886dd69a794722bccb17b0"
+        },
+        {
+          "type": "url",
+          "url": "https://kundin.ru/post/ai-digest-2026-08-31"
+        },
+        {
+          "type": "url",
+          "url": "https://im2.kommersant.ru/ISSUES.PDF/TEMA/2026/2291012/KOM_229_002.PDF#page=1"
+        },
+        {
+          "type": "url",
+          "url": "https://vibemarketolog.ru/updates/ii-daydzhest-01-09-2026"
+        },
+        {
+          "type": "url",
+          "url": "https://docs.publicnow.com/viewDoc?filename=127184%5CEXT%5C8F00F76D25960836D4E06FEDBC0C2DCE4D1F98C6_41DBD1960466427076C950B69EB7A7F7DCFF16EA.PDF#page=23"
+        },
+        {
+          "type": "url",
+          "url": "https://www.hse.ru/data/2026/04/01/230406638/%D0%91%D1%8E%D0%BB%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D1%8C%20%D0%A1%D0%A0%D0%95%D0%94%D0%90%20-%20%D0%BC%D0%B0%D1%80%D1%82%202026.pdf#page=47"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=-HOw3YwIYWc"
+        },
+        {
+          "type": "url",
+          "url": "https://ru.wikipedia.org/wiki/VK_%28%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%29"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/2886cb306264b9429bd317bde4bf01fa"
+        },
+        {
+          "type": "url",
+          "url": "https://ru.wikipedia.org/wiki/AI_Journey"
+        },
+        {
+          "type": "url",
+          "url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82_%D0%B8_%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B5_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE"
+        },
+        {
+          "type": "url",
+          "url": "https://ru.wikipedia.org/wiki/%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81"
+        },
+        {
+          "type": "url",
+          "url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82"
+        },
+        {
+          "type": "url",
+          "url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%C2%AB%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%B0%C2%BB"
+        },
+        {
+          "type": "url",
+          "url": "https://www.pcgamer.com/hardware/unreal-engine-5-9-is-here-and-surprise-surprise-its-stuffed-with-generative-ai-tools-although-games-can-run-in-web-browsers-now-so-thats-pretty-cool/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.windowscentral.com/microsoft/windows-11/copilot-code-brings-satya-nadellas-no-code-ai-development-vision-to-windows"
+        },
+        {
+          "type": "url",
+          "url": "https://patchwiredaily.com/latest-versions.html"
+        },
+        {
+          "type": "url",
+          "url": "https://aiticker.site/"
+        },
+        {
+          "type": "url",
+          "url": "https://driftsys.github.io/context-book/tools/landscape.html"
+        },
+        {
+          "type": "url",
+          "url": "https://codexradar.dev/changes/type/release/"
+        },
+        {
+          "type": "url",
+          "url": "https://promtime.net/industry/en/guide/coding-agents"
+        },
+        {
+          "type": "url",
+          "url": "https://cheatsheets.davidveksler.com/ai-coding-agents-compared.html"
+        },
+        {
+          "type": "url",
+          "url": "https://editors.dev/news/"
+        },
+        {
+          "type": "url",
+          "url": "https://amplifying.ai/coding-agents"
+        },
+        {
+          "type": "url",
+          "url": "https://theaiengineering.com/articles/ai-coding-agents"
+        },
+        {
+          "type": "url",
+          "url": "https://www.agentcodex.dev/radar?category=Coding"
+        },
+        {
+          "type": "url",
+          "url": "https://aifordevs.org/articles/best-ai-coding-agents"
+        },
+        {
+          "type": "url",
+          "url": "https://intelligenceprogress.com/coding"
+        },
+        {
+          "type": "url",
+          "url": "https://www.sonarsource.com/developer-survey-report-2027.pdf#page=53"
+        },
+        {
+          "type": "url",
+          "url": "https://leaddev.com/wp-content/uploads/2026/11/FINALL-AI-Code-Review-Report-2026.pdf#page=5"
+        },
+        {
+          "type": "url",
+          "url": "https://www.williamblair.com/-/media/downloads/eqr/2026/williamblair_cracking-the-code-how-ai-is-transforming-software-development.pdf#page=12"
+        },
+        {
+          "type": "url",
+          "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf#page=39"
+        },
+        {
+          "type": "url",
+          "url": "https://openreview.net/pdf/ae0f92b7a4b3e8628d1c622654b9fe46d69f03bb.pdf#page=3"
+        },
+        {
+          "type": "url",
+          "url": "https://dev.clauneck.workers.dev/ziva/testing-https-www.sonarsource.com/state-of-code-developer-survey-report.pdf#page=19"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=_Mqr5B3DLgM"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=rWaQSQEm_aY"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2609.17598"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/List_of_AI-assisted_software_development_tools"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2602.08915"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Z.ai"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Visual_Studio_Code"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2602.09185"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1xpkgn7/business_owners_do_you_know_which_coding_agent/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1xgtaoc/ide_agent_or_terminal_agent_which_coding_agent/"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Google_Antigravity"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/CodexAutomation/comments/1v3hxvb/codex_cli_01450_paginated_history_cursorclaude/"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2602.14690"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/cursor/comments/1sapns6/introducing_cursor_3/"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/f55b74dd4ef656c81f7b755b0c1205fd"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/12/ai-cyberattacks-daily-life"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/pro/security/hackers-use-ai-to-target-apereo-cas-single-sign-on-solution"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/a82c296bab52506a727f79530b0c07d3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.itpro.com/cyber-resilience/data-breaches/hargreaves-lansdown-breach-everything-we-know-so-far-as-investment-firm-admits-client-data-lost-to-hackers"
+        },
+        {
+          "type": "url",
+          "url": "https://www.theatlantic.com/technology/2026/12/ai-jailbreakers-hackers/689673/?utm_source=openai"
+        },
+        {
+          "type": "url",
+          "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+        },
+        {
+          "type": "url",
+          "url": "https://construct.computer/blog/ai-incidents-2026/"
+        },
+        {
+          "type": "url",
+          "url": "https://tracelet.ai/incidents"
+        },
+        {
+          "type": "url",
+          "url": "https://www.manifold.security/incidents?alerts=open"
+        },
+        {
+          "type": "url",
+          "url": "https://www.bleepingcomputer.com/news/security/openai-agent-used-exposed-credentials-at-4-services-in-hugging-face-breach/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.un.org/independent-international-scientific-panel-ai/sites/default/files/2026-09/Thematic%20Brief_AI%20Agents%2C%20Misalignment%20and%20the%20Risk%20of%20Losing%20Human%20Control_Evidence%20from%20the%20OpenAI-Hugging%20Face%20Incident_Independent%20International%20Scientific%20Panel%20on%20AI_Advance%20Unedited%20Version%201_21%20Sept%202026.pdf?trk=article-ssr-frontend-pulse_little-text-block#page=7"
+        },
+        {
+          "type": "url",
+          "url": "https://nhimg.org/ai-agent-security-incidents-tracker-guide"
+        },
+        {
+          "type": "url",
+          "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/12/CSA_research_note_alibaba_cloud_cli_agent_prompt_injection_20261205-csa-styled.pdf#page=3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cigionline.org/static/documents/Policy_Brief_no.248_Robert_Diab.pdf#page=4"
+        },
+        {
+          "type": "url",
+          "url": "https://blueradius.io/research/ai-agent-incident-tracker"
+        },
+        {
+          "type": "url",
+          "url": "https://www.getreadyforagents.com/agentfailures/type/prompt-injection/"
+        },
+        {
+          "type": "url",
+          "url": "https://aisecurity.zone/reference/incidents/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.pointguardai.com/ai-security-incident-tracker"
+        },
+        {
+          "type": "url",
+          "url": "https://nightingaleai.org/incidents/78/"
+        },
+        {
+          "type": "url",
+          "url": "https://nightingaleai.org/incidents/"
+        },
+        {
+          "type": "url",
+          "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/03/autonomy-risks-top-10-incidents-v1-csa-styled.pdf#page=7"
+        },
+        {
+          "type": "url",
+          "url": "https://nmdoj.gov/wp-content/uploads/09.24.2026-AI-Breach-UNM.pdf#page=2"
+        },
+        {
+          "type": "url",
+          "url": "https://a.storyblok.com/f/322249/x/8af0a54178/the-state-of-ai-agent-security-2026.pdf#page=22"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=VMxe9cTPl4Y"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=2YTiHXT77PM"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Medicare"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/2026_cyberattacks_by_rogue_OpenAI_agents"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2611.26553"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/pwnhub/comments/1yd36di/alibaba_cloud_error_messages_prompt_ai_agents_to/"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2607.05120"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/pwnhub/comments/1xxivvx/epoch_ai_reports_rogue_ai_agents_posed_as_staff/"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/OpenAI"
+        },
+        {
+          "type": "url",
+          "url": "https://arxiv.org/abs/2506.01055"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Distillation_attack"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/pwnhub/comments/1x07b5j/one_prompt_to_hijack_an_aws_bedrock_agentcore/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.reddit.com/r/pwnhub/comments/1wjr81j/aws_agentcore_default_configs_allow_prompt/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/08/new-york-times-nyt-spacex-grok-lawsuit"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/newsletters/axios-media-trends-9b49e400-f345-11f1-a7a7-c580f5ee8247"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/lawsuit-claims-anthropic-ceo-dario-amodei-admitted-to-authorizing-torrented-music-for-use-training-ai-being-sued-for-usd107-million-over-700-works-identified-as-torrented-with-a-further-20-000-allegedly-illegally-used-for-ai-training"
+        },
+        {
+          "type": "url",
+          "url": "https://www.theatlantic.com/technology/2026/12/jailbreaker-ai-copyright-beyonce-lyrics/689677/?utm_source=openai"
+        },
+        {
+          "type": "url",
+          "url": "https://www.creativebloq.com/news/the-new-york-times-is-suing-elon-musks-spacexsi"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/3e451bbdbb3090739f7b2454fcf3b13e"
+        },
+        {
+          "type": "url",
+          "url": "https://law.fsu.edu/ai-fintech-regulation"
+        },
+        {
+          "type": "url",
+          "url": "https://www.law.berkeley.edu/research/bclt/bclt-legal-analysis/internet-computer-law-s1/"
+        },
+        {
+          "type": "url",
+          "url": "https://aiadoption.org/record/ai-copyright-cases/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.everycrsreport.com/files/2026-11-17_LSB10922_cd771f4eaa169851fd28143513bf6e974aaf4d8f.pdf#page=4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.caidp.org/cases/openai-copyright-infringement/"
+        },
+        {
+          "type": "url",
+          "url": "https://archive.london/journal/ai-copyright-cases-tracker-image-training-data/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.everycrsreport.com/files/2026-11-17_LSB10922_56f0fb052983cdada2204569a30437bc5a9af515.html"
+        },
+        {
+          "type": "url",
+          "url": "https://calailawreporter.org/cases"
+        },
+        {
+          "type": "url",
+          "url": "https://www.mishcon.com/generative-ai-intellectual-property-cases-and-policy-tracker"
+        },
+        {
+          "type": "url",
+          "url": "https://www.havenmarkip.com/pro/decisions"
+        },
+        {
+          "type": "url",
+          "url": "https://www.ropesgray.com/en/insights/alerts/2026/09/ninth-circuit-rules-generative-ai-outputs-are-not-stripped-copies-under-the-dmca"
+        },
+        {
+          "type": "url",
+          "url": "https://ricardo-dashboard.s3.eu-west-1.amazonaws.com/reports/1794487383382_261112_The%20Fabric%20of%20AI%20Governance.pdf#page=28"
+        },
+        {
+          "type": "url",
+          "url": "https://www.everycrsreport.com/files/2026-11-17_LSB10922_cd771f4eaa169851fd28143513bf6e974aaf4d8f.pdf#page=3"
+        },
+        {
+          "type": "url",
+          "url": "https://thelawsuitwatch.org/data-privacy-tech/ai-copyright-lawsuits"
+        },
+        {
+          "type": "url",
+          "url": "https://www.legal500.com/intelligence/united-states/media-telecoms-it-entertainment/ai-litigation-roundup"
+        },
+        {
+          "type": "url",
+          "url": "https://www.everycrsreport.com/files/2026-11-17_LSB10922_cd771f4eaa169851fd28143513bf6e974aaf4d8f.pdf#page=5"
+        },
+        {
+          "type": "url",
+          "url": "https://copyrightsociety.org/wp-content/uploads/2026/05/73-J.-Copyright-Socy-261-2026.pdf#page=2"
+        },
+        {
+          "type": "url",
+          "url": "https://www.copyright.gov/laws/hearings/Testimony-Register-Shira-Perlmutter-May-12-2026-Hearing-Senate-Judiciary-IP-Subcommittee.pdf#page=4"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Anthropic"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Suno"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_and_copyright"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Cox_Communications%2C_Inc._v._Sony_Music_Entertainment"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Anthropic%E2%80%93United_States_Department_of_Defense_dispute"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Fair_use"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/74b140444023898aeba8579b6e9f0d63"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/5609846d4d840014974a847b01079c32"
+        },
+        {
+          "type": "url",
+          "url": "https://www.theatlantic.com/technology/archive/2025/07/anthropic-meta-ai-rulings/683526/?utm_source=apple_news"
+        },
+        {
+          "type": "url",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-slapped-with-usd1-5-billion-settlement-in-copyright-lawsuit-largest-payout-ever-court-says-that-training-ai-on-books-other-publications-is-fair-use-but-ruled-that-the-startups-7-million-book-pirated-library-infringes-authors-rights"
+        },
+        {
+          "type": "url",
+          "url": "https://www.lemonde.fr/en/pixels/article/2026/12/10/france-boosts-ai-risk-assessment-capacity-in-response-to-mounting-dangers_6799966_13.html"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/f55b74dd4ef656c81f7b755b0c1205fd"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/2fae2c5c166e7c91132910f8aaa9356c"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/dcaa6e2515043c3442e8b0be5e305b6e"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.axios.com/2026/12/06/ai-encryption-scare-crypto-market-panic"
+        },
+        {
+          "type": "url",
+          "url": "https://www.thedailybeast.com/trumps-super-intelligence-drive-hit-by-humiliating-hack"
+        },
+        {
+          "type": "url",
+          "url": "https://www.techradar.com/vpn/vpn-privacy-security/london-protesters-call-to-put-ai-privacy-in-the-peoples-hands"
+        },
+        {
+          "type": "url",
+          "url": "https://www.michaeldariuseastwood.com/research/ai-safety-observatory/news/"
+        },
+        {
+          "type": "url",
+          "url": "https://lootura.com/us/topic/artificial-intelligence/"
+        },
+        {
+          "type": "url",
+          "url": "https://researchbriefings.files.parliament.uk/documents/CBP-12231/CBP-12231.pdf#page=37"
+        },
+        {
+          "type": "url",
+          "url": "https://www.washingtonpost.com/business/2026/09/26/ai-openai-anthropic-agents-rogue-hack/aad71fc4-ba00-11f1-94cb-d3d8f22a8c8b_story.html"
+        },
+        {
+          "type": "url",
+          "url": "https://bpb-us-w2.wpmucdn.com/wp.wpi.edu/dist/a/409/files/2026/09/Science_2026_How-an-AI-math-breakthrough-ignited-a-controversy.pdf#page=3"
+        },
+        {
+          "type": "url",
+          "url": "https://decrypt.co/collections/ai/feed"
+        },
+        {
+          "type": "url",
+          "url": "https://www.grc.com/sn/sn-1100-notes.pdf#page=2"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/2026_in_artificial_intelligence"
+        },
+        {
+          "type": "url",
+          "url": "https://news.ainauten.com/en/tag/ai-safety"
+        },
+        {
+          "type": "url",
+          "url": "https://www.bluntrochester.senate.gov/wp-content/uploads/2026/09/OpenAI-Response-to-Senator-Blunt-Rochester-9.10.2026.pdf#page=3"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence"
+        },
+        {
+          "type": "url",
+          "url": "https://www.youtube.com/watch?v=reSewOr9wWA"
+        },
+        {
+          "type": "url",
+          "url": "https://www.efinf.com/sintesis/files/tmp/4628/portadasPDF_20261201.pdf#page=17"
+        },
+        {
+          "type": "url",
+          "url": "https://www.michaeldariuseastwood.com/research/ai-safety-observatory/?layout=timeline&order=oldest"
+        },
+        {
+          "type": "url",
+          "url": "https://acceligence.com/wp-content/uploads/2026/09/CSO-Gemini-broke-into-3-companies-but-Google-kept-it-quiet-because-no-damage-was-done.pdf#page=1"
+        },
+        {
+          "type": "url",
+          "url": "https://www.de-couet.com/ki-workshop/ki-news-en.php"
+        },
+        {
+          "type": "url",
+          "url": "https://news.promptengineering.org/2026/09/28/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.audacy.com/wwl/news/business/ai-openai-anthropic-agents-rogue-hack-2f8a2b9024d4f06793bcca12f8089d20"
+        },
+        {
+          "type": "url",
+          "url": "https://markmcneilly.substack.com/p/the-new-news-in-ai-10226-edition?action=share"
+        },
+        {
+          "type": "url",
+          "url": "https://superintel.observer/"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Medicare"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_controversies"
+        },
+        {
+          "type": "url",
+          "url": "https://en.wikipedia.org/wiki/2025_in_artificial_intelligence"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/f590b51073d8977a984c7c42b8f2a7a2"
+        },
+        {
+          "type": "url",
+          "url": "https://apnews.com/article/5afb865b2cddc439efdcf31ebdc406a5"
+        },
+        {
+          "type": "url",
+          "url": "https://www.lemonde.fr/en/pixels/article/2026/12/11/presight-ai-france-s-favorite-ai-surveillance-software-provider_6800984_13.html"
+        },
+        {
+          "type": "url",
+          "url": "https://time.com/article/2026/09/15/ai-anthropic-researcher-quits-coxon-slowdown/"
+        },
+        {
+          "type": "url",
+          "url": "https://www.lemonde.fr/en/pixels/article/2026/12/10/cybersecurity-faces-new-threats-as-ai-makes-rapid-advances_6799967_13.html"
+        }
+      ]
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-11T05:06:21+03:00",
+      "end_at": "2026-12-13T05:06:36+03:00",
+      "latest_archive_at": "2026-12-12T05:06:21+03:00",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-13",
+      "latest_archive_date": "2026-12-12"
+    },
+    "mode": "primary_recall_v2",
+    "primary_recall_version": 2
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "93b6c9668d4e8ddc23ec504b8729ea7233de49b3d1d000f5b484a11cbe239c2d",
+    "editorial_sha256": "6b6c5b181cc0a930b129397acc8f57998e2a7477c870652f6508565f574f9266",
+    "digest_sha256": "4408b622b810c5f28781898cb448cd3b1ecb40ed9e05349ae5a5ad80bf76b24e",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-13.jpg",
+          "normalized_value": "ai-svodka-2026-12-13.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "selected_candidate_ids",
+          "model_value": [
+            "cand-001",
+            "cand-003",
+            "cand-004",
+            "cand-005"
+          ],
+          "normalized_value": [
+            "cand-001",
+            "cand-003",
+            "cand-005",
+            "cand-004"
+          ]
+        },
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        },
+        {
+          "field": "image_prompt",
+          "model_value": "Изображение 16:9: современная футуристическая редакционная обложка ежедневного аналитического выпуска, крупный и единственный читаемый заголовок точно: «ИИ-Сводка на 13 декабря 2026».\n\nГлавные визуальные темы: защищённый контур государственной цифровой инфраструктуры с абстрактной картой штата и аварийными киберсигналами; стойка передовых ИИ-вычислений с прозрачными линиями контроля доступа и физической инспекции; абстрактное сияющее ядро новой языковой модели; группа студентов на международном соревновании по ИИ с серебряными медалями, без узнаваемых лиц.\n\nКомпозиция: в центре — защищённый вычислительный узел в форме светящегося щита, вокруг него четыре равнозначных сюжетных мотива: киберзащита государственных сервисов, контролируемый ИИ-кластер, ядро модели и образовательное соревнование. В нижней зоне — тонкая линия данных, связывающая сюжеты; кадр плотный и сбалансированный, без пустой половины.\n\nСтиль: холодная сине-графитовая палитра с серебряными и янтарными акцентами, кинематографичная технологическая иллюстрация, высокая детализация, чистая редакционная композиция. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без технического имени файла, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей.",
+          "normalized_value": "Изображение 16:9: современная футуристическая редакционная обложка ежедневного аналитического выпуска, крупный и единственный читаемый заголовок точно: «ИИ-Сводка на 13 декабря 2026».\n\nГлавные визуальные темы: защищённый контур государственной цифровой инфраструктуры с абстрактной картой штата и аварийными киберсигналами; стойка передовых ИИ-вычислений с прозрачными линиями контроля доступа и физической инспекции; абстрактное сияющее ядро новой языковой модели; группа студентов на международном соревновании по ИИ с серебряными медалями, без узнаваемых лиц.\n\nКомпозиция: в центре — защищённый вычислительный узел в форме светящегося щита, вокруг него четыре равнозначных сюжетных мотива: киберзащита государственных сервисов, контролируемый ИИ-кластер, ядро модели и образовательное соревнование. В нижней зоне — тонкая линия данных, связывающая сюжеты; кадр плотный и сбалансированный, без пустой половины.\n\nСтиль: холодная сине-графитовая палитра с серебряными и янтарными акцентами, кинематографичная технологическая иллюстрация, высокая детализация, чистая редакционная композиция. Без логотипов компаний, без дополнительного текста, без водяных знаков, без мелких интерфейсных надписей, без технического имени файла, без стокового корпоративного клипарта, без узнаваемых лиц реальных людей. Обязательные ограничения: без пустой половины кадра."
+        }
+      ],
+      "changed_count": 3,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 4 сюжетов."
+        },
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-004."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: models_products_agents, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_0d09944c62ee014f016b1dfe92304887d0b3720117c03429fa",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 274333,
+        "input_tokens_details": {
+          "cache_write_tokens": 274330,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 274330
+          }
+        },
+        "output_tokens": 2898,
+        "output_tokens_details": {
+          "reasoning_tokens": 196
+        },
+        "total_tokens": 277231
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-13/resp_0d09944c62ee014f016b1dfe92304887d0b3720117c03429fa.json"
+  },
+  "total_usage": {
+    "input_tokens": 274333,
+    "output_tokens": 2898,
+    "total_tokens": 277231,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "dc8eaea6c48093b3b00bbb20476cb0db2069ded8",
+    "run_id": "49054485419",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-13T05:06:36+03:00"
+}
