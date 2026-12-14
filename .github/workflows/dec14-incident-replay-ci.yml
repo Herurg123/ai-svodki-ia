@@ -13,6 +13,10 @@ jobs:
     if: github.event.pull_request.head.ref == 'recovery/2026-12-14-reviewed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        axios_blocked: ['false', 'true']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -53,12 +57,14 @@ jobs:
           print("Пригодных кандидатов по текущим HTTP-данным:", proof["eligible_after"])
           PY
       - name: Exercise public recovery and editorial offline
+        env:
+          DEC14_TEST_AXIOS_BLOCKED: ${{ matrix.axios_blocked }}
         run: python automation/tests/dec14_original_replay.py
       - name: Save diagnostic reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: dec14-original-replay-diagnostics
+          name: dec14-original-replay-diagnostics-${{ matrix.axios_blocked }}
           path: |
             automation/preview/ci/dec14-live-freshness.json
             automation/preview/production-daily/dec14-reviewed-admission.json
