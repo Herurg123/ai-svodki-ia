@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-14",
+  "slug": "2026-12-14",
+  "title": "ИИ-Сводка на 14 декабря 2026",
+  "description": "Более 170 писателей, поэтов, авторов комиксов и переводчиков призвали платформы не относить полностью сгенерированные тексты к книгам и ясно обозначать их происхождение.",
+  "published_at": "2026-12-14T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-14.png",
+  "topics": [
+    "генеративный ИИ",
+    "издательский рынок",
+    "авторство",
+    "маркировка ИИ-контента",
+    "происхождение контента",
+    "книги"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: global_breaking, models_products_agents, infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation, independent_missing_events."
+    }
+  ]
+}

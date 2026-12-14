@@ -1,0 +1,309 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2026-12-14",
+  "search_window": {
+    "start_at": "2026-12-12T05:06:36+03:00",
+    "end_at": "2026-12-14T05:06:27+03:00",
+    "latest_archive_at": "2026-12-13T05:06:36+03:00",
+    "start_date": "2026-12-12",
+    "end_date": "2026-12-14",
+    "latest_archive_date": "2026-12-13"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "major_agencies",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Трамп распорядился провести федеральный обзор кибербезопасности и внедрить меры против AI-усиленных атак",
+      "organization": "Администрация президента США; федеральные гражданские агентства США; штаты США",
+      "published_date": "2026-12-12",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Federal cybersecurity policy; AI-assisted cyberattacks; critical infrastructure; security-information sharing",
+      "event_type": "policy",
+      "keywords": [
+        "AI-assisted cyberattacks",
+        "federal cybersecurity",
+        "presidential memorandum",
+        "critical infrastructure",
+        "state security requirements",
+        "AI safety information sharing"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "Trump orders federal cybersecurity review as AI-fueled attacks hit states",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6"
+      },
+      "supporting_sources": [],
+      "event_summary": "Президент США распорядился провести обзор кибербезопасности гражданских федеральных агентств и увязать часть федеральных грантов штатам с базовыми требованиями безопасности. Меморандум также предписывает использовать продвинутые ИИ-инструменты для укрепления защиты, модернизации устаревших систем и рассмотреть отключение отдельных систем от интернета; администрация намерена облегчить добровольный обмен safety-информацией между AI-компаниями.",
+      "verified_facts": [
+        "AP сообщает, что распоряжение требует от штатов, получающих часть федеральных грантов, соблюдать базовые протоколы кибербезопасности.",
+        "По данным AP, меморандум предписывает провести review кибербезопасности гражданских федеральных агентств.",
+        "Документ включает использование продвинутых AI-инструментов для укрепления защиты и модернизации устаревших систем.",
+        "AP сообщает, что администрация хочет снизить антимонопольные и иные регуляторные барьеры для добровольного обмена AI-компаниями информацией о безопасности."
+      ],
+      "significance": "Это самостоятельный федеральный policy-ответ на AI-усиленные киберриски, затрагивающий гражданскую инфраструктуру США, требования к штатам и практики обмена safety-информацией в AI-индустрии.",
+      "significance_score": 4,
+      "limitations": "AP-страница не показывает в доступном тексте точный timestamp публикации. Само распоряжение, согласно AP, было отдано в пятницу 11 декабря; это лежит в healing overlap и требует downstream-проверки на непубликацию в архиве и на точный origin документа.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве есть связанный сюжет о чрезвычайном положении Мэриленда после киберинцидентов, но нет отдельного материала о федеральном президентском меморандуме, требованиях к штатам и федеральном cybersecurity review.",
+      "recommendation": "exclude",
+      "verification_status": "verified",
+      "verification_notes": "Открыта и проверена публикация AP. Сюжет непосредственно описывает содержание меморандума и меры администрации; это не пересказ неподтвержденного заявления.",
+      "freshness_status": "old_reprint",
+      "freshness_reason": "Event Freshness Proof v1: reliable event date is outside the effective window; origin=https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6; event=2026-12-11.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это executive policy/cybersecurity measure, а не судебное или регуляторное legal-дело, для которого применялся бы major-legal threshold.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к curiosity-категории; relevance основана на самостоятельной policy и security значимости.",
+      "event_date": "2026-12-11",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "AP прямо указывает, что президент направил распоряжение в пятницу; для календаря декабря 2026 года это 11 декабря. Точный timestamp меморандума в проверенной странице не указан.",
+      "id": "cand-001",
+      "event_freshness_status": "stale",
+      "event_freshness_reason": "reliable event date is outside the effective window",
+      "event_freshness_rejection_code": "event_freshness_stale"
+    },
+    {
+      "title": "Axios проанализировал темп выпуска моделей OpenAI и Anthropic",
+      "organization": "Axios; OpenAI; Anthropic",
+      "published_date": "2026-12-12",
+      "published_at": "2026-12-12T10:00:11+00:00",
+      "time_precision": "datetime",
+      "topic": "Темп выпуска моделей и автоматизация исследований ИИ",
+      "event_type": "data analysis publication",
+      "keywords": [
+        "OpenAI",
+        "Anthropic",
+        "model releases",
+        "automated R&D"
+      ],
+      "geography": "world",
+      "category": "research",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Automated research is speeding up the AI model race",
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint"
+      },
+      "supporting_sources": [],
+      "event_summary": "Axios опубликовал собственный подсчёт релизов моделей двух лабораторий, выделяя отдельные версии и уровни в самостоятельные позиции.",
+      "verified_facts": [
+        "Методика опирается на объявления OpenAI и Anthropic о релизах.",
+        "Публикация выделяет сентябрь как месяц с максимальным числом релизов в рассмотренной выборке."
+      ],
+      "significance": "Новый журналистский анализ динамики разработки моделей; подходит для короткого выпуска при низком потоке ключевых событий.",
+      "significance_score": 3,
+      "limitations": "Это журналистский анализ, а не научный эксперимент, доказательство причинности или новый релиз модели. Раздельный подсчёт уровней влияет на результат.",
+      "archive_status": "none",
+      "archive_reason": "URL и именно эта публикация анализа не обнаружены в архиве на проверенном main 07a8581d03f76fc77fe380a23cb2b616a790ca17.",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Открыт материал Axios; индекс публикации содержит timestamp 12 декабря 2026 10:00:11 UTC. URL присутствует в сохранённой поисковой выдаче.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Не судебное дело.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не курьёз.",
+      "event_date": "2026-12-12",
+      "event_at": "2026-12-12T10:00:11+00:00",
+      "event_time_precision": "datetime",
+      "event_origin_url": "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint",
+      "event_evidence_kind": "first_party_timestamp",
+      "event_date_evidence": "Публикация собственного анализа Axios; индекс источника: Sat Dec 12 10:00:11 2026 UTC.",
+      "id": "cand-002",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable exact event timestamp is inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "Более 170 авторов призвали отделить сгенерированные ИИ тексты от книг",
+      "organization": "Коллектив писателей, поэтов, авторов комиксов и переводчиков",
+      "published_date": "2026-12-13",
+      "published_at": "2026-12-13T13:01:31+01:00",
+      "time_precision": "datetime",
+      "topic": "Маркировка сгенерированных текстов и издательский рынок",
+      "event_type": "collective public statement",
+      "keywords": [
+        "generative AI",
+        "publishing",
+        "human authorship",
+        "disclosure"
+      ],
+      "geography": "world",
+      "category": "other",
+      "source_type": "industry_media",
+      "primary_source": {
+        "title": "'AI-generated content are not books': Over 170 writers warn of threats to creation and knowledge",
+        "publisher": "Le Monde",
+        "url": "https://www.lemonde.fr/en/opinion/article/2026/12/13/ai-generated-content-are-not-books-over-170-writers-warn-of-threats-to-creation-and-knowledge_6802468_23.html"
+      },
+      "supporting_sources": [
+        {
+          "title": "Over 170 Writers Urge Platforms to Stop Labeling AI-Generated Content as Books",
+          "publisher": "Morocco World News",
+          "url": "https://www.moroccoworldnews.com/2026/12/350993/over-170-writers-urge-platforms-to-stop-labeling-ai-generated-content-as-books/"
+        }
+      ],
+      "event_summary": "В коллективном обращении, опубликованном Le Monde 13 декабря, авторы предложили отделять полностью машинные тексты от литературы и явно обозначать их происхождение.",
+      "verified_facts": [
+        "Обращение подписали более 170 представителей литературного сообщества.",
+        "Подписанты просят платформы не относить сгенерированный контент к категории книг и обозначать его происхождение."
+      ],
+      "significance": "Конкретное коллективное обращение о прозрачности использования генеративного ИИ на издательских площадках.",
+      "significance_score": 3,
+      "limitations": "Это обращение, не принятый закон, судебное решение или обязательное правило площадок. Полный текст Le Monde напрямую не открылся; факт и основные требования подтверждаются индексом публикации и независимым сообщением.",
+      "archive_status": "none",
+      "archive_reason": "URL и это коллективное обращение не обнаружены в архиве на проверенном main 07a8581d03f76fc77fe380a23cb2b616a790ca17.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Индекс Le Monde содержит дату 13 декабря 12:01:31 UTC и содержание обращения; Morocco World News подтверждает опубликованные требования. Оригинальный URL присутствует в сохранённой выдаче Coverage.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: jsonld:datePublished:depth=0=2026-12-13T13:01:31+01:00; timestamp проверен Python против effective window. Коллективное обращение опубликовано 13 декабря внутри исходного окна.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Общественное обращение, не судебное дело.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не курьёз.",
+      "event_date": "2026-12-13",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.lemonde.fr/en/opinion/article/2026/12/13/ai-generated-content-are-not-books-over-170-writers-warn-of-threats-to-creation-and-knowledge_6802468_23.html",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Le Monde и независимое сообщение от 13 декабря подтверждают дату коллективного обращения; точное время первого французского издания не установлено.",
+      "id": "cand-003",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.lemonde.fr/en/opinion/article/2026/12/13/ai-generated-content-are-not-books-over-170-writers-warn-of-threats-to-creation-and-knowledge_6802468_23.html",
+      "source_published_date": "2026-12-13",
+      "source_published_at": "2026-12-13T13:01:31+01:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "jsonld:datePublished:depth=0=2026-12-13T13:01:31+01:00"
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=1, validated unique=1, final candidates=1. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.\nРучной редакционный пересмотр выпуска 14 декабря: два материала из сохранённой выдачи. Независимая проверка публикаций; не результат нового вызова Terra. Исходное временное окно и исключения сохранены.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}

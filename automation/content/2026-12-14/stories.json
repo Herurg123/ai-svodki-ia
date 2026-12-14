@@ -1,0 +1,30 @@
+[
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Более 170 авторов призвали отделить сгенерированные ИИ тексты от книг",
+    "organization": "Коллектив писателей, поэтов, авторов комиксов и переводчиков",
+    "topic": "Маркировка сгенерированных текстов и издательский рынок",
+    "event_type": "collective public statement",
+    "status": "new",
+    "summary": "В коллективном обращении, опубликованном Le Monde 13 декабря, авторы предложили отделять полностью машинные тексты от литературы и явно обозначать их происхождение.",
+    "published_at": "2026-12-13T13:01:31+01:00",
+    "published_date": "2026-12-13",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "'AI-generated content are not books': Over 170 writers warn of threats to creation and knowledge",
+        "publisher": "Le Monde",
+        "url": "https://www.lemonde.fr/en/opinion/article/2026/12/13/ai-generated-content-are-not-books-over-170-writers-warn-of-threats-to-creation-and-knowledge_6802468_23.html"
+      }
+    ],
+    "keywords": [
+      "generative AI",
+      "publishing",
+      "human authorship",
+      "disclosure"
+    ],
+    "geography": "world",
+    "category": "other"
+  }
+]
