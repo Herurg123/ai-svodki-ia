@@ -35,12 +35,16 @@ import source_freshness as freshness
 
 root = Path(os.environ["DEC14_TEST_ROOT"])
 manifest = json.loads((root / "automation/fixtures/dec14-reviewed-admissions.json").read_text())
+axios_blocked = os.getenv("DEC14_TEST_AXIOS_BLOCKED") == "true"
+expected_ids = ["cand-003"] if axios_blocked else ["cand-002", "cand-003"]
 dates = {}
 for row in manifest["candidates"]:
     for source in [row["primary_source"], *row["supporting_sources"]]:
         dates[source["url"]] = row["published_at"] or row["published_date"]
 
 def fetch(url):
+    if axios_blocked and url == manifest["candidates"][0]["primary_source"]["url"]:
+        raise freshness.SourceFreshnessError("synthetic HTTP 403")
     if url not in dates:
         raise AssertionError("Unexpected test source HTTP request: " + url)
     return '<meta property="article:published_time" content="' + dates[url] + '">', url, 200
@@ -65,9 +69,10 @@ class Responses:
             raise AssertionError("Unexpected second transport")
         research = json.loads((root / "automation/preview/2026-12-14/candidates.json").read_text())
         rows = [r for r in research["candidates"] if r["recommendation"] in {"include", "consider"}]
-        assert [r["id"] for r in rows] == ["cand-002", "cand-003"], rows
+        assert [r["id"] for r in rows] == expected_ids, rows
         sources = [r["primary_source"] for r in rows]
-        blocks = ["<p>Сегодня публикуется сокращённый обзор двух подтверждённых материалов. Они посвящены темпу развития моделей и прозрачности использования искусственного интеллекта в издательском деле.</p>",
+        intro = ("<p>Сегодня публикуется сокращённый обзор одного подтверждённого материала. Он посвящён прозрачности использования искусственного интеллекта в издательском деле.</p>" if axios_blocked else "<p>Сегодня публикуется сокращённый обзор двух подтверждённых материалов. Они посвящены темпу развития моделей и прозрачности использования искусственного интеллекта в издательском деле.</p>")
+        blocks = [intro,
                   "<h2>Мировые лидеры ИИ</h2>"]
         for row in rows:
             source = row["primary_source"]
@@ -75,23 +80,24 @@ class Responses:
             blocks.append("<p>" + html.escape(row["event_summary"]) + ' По данным <a href="' + html.escape(source["url"], quote=True) + '">' + html.escape(source["publisher"]) + "</a>.</p>")
             blocks.append("<p>" + html.escape(" ".join(row["verified_facts"]) + " " + row["limitations"]) + "</p>")
         policy = json.loads((root / "automation/config/editorial.json").read_text())
-        blocks.extend(["<h2>Что это значит</h2><ol><li>Сопоставление релизов требует прозрачной методики подсчёта.</li><li>Для читателей важно явно указывать происхождение текстов.</li><li>Публикация анализа не доказывает причинную связь между автоматизацией исследований и скоростью релизов.</li><li>Коллективное обращение не означает принятия новых обязательных правил издательскими площадками.</li></ol>", policy["dzen"]["html"]])
+        conclusions = ("<h2>Что это значит</h2><ol><li>Для читателей важно явно указывать происхождение текстов.</li><li>Обращение не означает принятия новых обязательных правил издательскими площадками.</li><li>Платформы могут сообщать сведения об использовании ИИ в предлагаемом контенте.</li><li>При оценке новых правил следует отличать публичные предложения от фактически принятых обязательств.</li></ol>" if axios_blocked else "<h2>Что это значит</h2><ol><li>Сопоставление релизов требует прозрачной методики подсчёта.</li><li>Для читателей важно явно указывать происхождение текстов.</li><li>Публикация анализа не доказывает причинную связь между автоматизацией исследований и скоростью релизов.</li><li>Коллективное обращение не означает принятия новых обязательных правил издательскими площадками.</li></ol>")
+        blocks.extend([conclusions, policy["dzen"]["html"]])
         title = "ИИ-Сводка на 14 декабря 2026"
         editorial = {
             "status": "ok", "error_message": None,
             "selected_candidate_ids": [r["id"] for r in rows],
             "excluded_candidate_ids": [r["id"] for r in research["candidates"] if r not in rows],
-            "selection_summary": "Контрольный синтетический ответ для offline-проверки двух сюжетов.",
+            "selection_summary": "Контрольный синтетический ответ для offline-проверки.",
             "diversity_overrides": [],
             "digest": {
                 "status": "ok", "error_message": None, "date": "2026-12-14",
                 "slug": "2026-12-14", "title": title,
-                "description": "Сокращённый обзор: Axios представил анализ темпа выпуска моделей OpenAI и Anthropic, а коллектив писателей и переводчиков призвал издательские платформы обозначать тексты, созданные искусственным интеллектом.",
+                "description": ("Сокращённый обзор: коллектив писателей и переводчиков призвал издательские платформы явно обозначать тексты, созданные искусственным интеллектом, и отделять их от произведений, написанных людьми." if axios_blocked else "Сокращённый обзор: Axios представил анализ темпа выпуска моделей OpenAI и Anthropic, а коллектив писателей и переводчиков призвал издательские платформы обозначать тексты, созданные искусственным интеллектом."),
                 "published_at": "2026-12-14T06:00:00+03:00", "author": "ИИ-Сводка",
                 "cover_filename": "ai-digest-2026-12-14.jpg",
                 "article_html": "".join(blocks),
                 "image_prompt": "Изображение 16:9: «" + title + "».\nГлавные визуальные темы: модели ИИ, книги.\nКомпозиция: два связанных мотива.\nСтиль: редакционная технологическая иллюстрация.",
-                "topics": ["модели ИИ", "OpenAI", "Anthropic", "издательский рынок", "авторство"],
+                "topics": (["генеративный ИИ", "маркировка", "литература", "издательский рынок", "авторство"] if axios_blocked else ["модели ИИ", "OpenAI", "Anthropic", "издательский рынок", "авторство"]),
                 "sources": sources, "short_digest": True, "editorial_notes": [],
             },
         }
@@ -157,7 +163,8 @@ def main() -> None:
         report = reviewed.read(STATE / "coverage-audit.json")
         assert report["status"] == "ok" and report["prior_audit_reused"] is True, report
         assert report["editorial_completion_performed"] is True
-        assert [x["candidate_id"] for x in reviewed.read(ARTIFACT / "stories.json")] == ["cand-002", "cand-003"]
+        expected = ["cand-003"] if os.getenv("DEC14_TEST_AXIOS_BLOCKED") == "true" else ["cand-002", "cand-003"]
+        assert [x["candidate_id"] for x in reviewed.read(ARTIFACT / "stories.json")] == expected
         run("normalize_digest_artifact.py", "--artifact-dir", ARTIFACT, "--report", ARTIFACT / "artifact-normalization.json")
         run("validate_digest_artifact.py", "--artifact-dir", ARTIFACT, "--report", ARTIFACT / "artifact-validation.json")
         from editorial_repair_guard import journal_state, publication_safe
