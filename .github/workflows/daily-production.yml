@@ -178,7 +178,7 @@ jobs:
           set -euo pipefail
           prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec14-reviewed-admission-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec14-reviewed-admission-reservation") | .id')"
           [[ -z "${prior}" ]] || {
-            echo "::error::Dec14 reviewed recovery already reserved; inspect the saved journal and run before any further paid admission."
+            echo "::error::Пересмотр выпуска 14 декабря уже зарезервирован; проверьте журнал и предыдущий запуск перед новым платным вызовом."
             exit 1
           }
       - name: Resolve reusable artifact
