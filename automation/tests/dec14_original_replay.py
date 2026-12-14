@@ -75,7 +75,7 @@ class Responses:
             blocks.append("<p>" + html.escape(row["event_summary"]) + ' По данным <a href="' + html.escape(source["url"], quote=True) + '">' + html.escape(source["publisher"]) + "</a>.</p>")
             blocks.append("<p>" + html.escape(" ".join(row["verified_facts"]) + " " + row["limitations"]) + "</p>")
         policy = json.loads((root / "automation/config/editorial.json").read_text())
-        blocks.extend(["<h2>Что это значит</h2><ol><li>Сопоставление релизов требует прозрачной методики подсчёта.</li><li>Для читателей важно явно указывать происхождение текстов.</li></ol>", policy["dzen"]["html"]])
+        blocks.extend(["<h2>Что это значит</h2><ol><li>Сопоставление релизов требует прозрачной методики подсчёта.</li><li>Для читателей важно явно указывать происхождение текстов.</li><li>Публикация анализа не доказывает причинную связь между автоматизацией исследований и скоростью релизов.</li><li>Коллективное обращение не означает принятия новых обязательных правил издательскими площадками.</li></ol>", policy["dzen"]["html"]])
         title = "ИИ-Сводка на 14 декабря 2026"
         editorial = {
             "status": "ok", "error_message": None,
