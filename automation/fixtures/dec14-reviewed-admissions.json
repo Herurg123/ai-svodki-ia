@@ -1,0 +1,112 @@
+{
+  "publication_date": "2026-12-14",
+  "original_run_id": 49195996754,
+  "original_artifact_id": 16710269579,
+  "review_kind": "one_time_editorial_review",
+  "candidates": [
+    {
+      "title": "Axios проанализировал темп выпуска моделей OpenAI и Anthropic",
+      "organization": "Axios; OpenAI; Anthropic",
+      "published_date": "2026-12-12",
+      "published_at": "2026-12-12T10:00:11+00:00",
+      "time_precision": "datetime",
+      "topic": "Темп выпуска моделей и автоматизация исследований ИИ",
+      "event_type": "data analysis publication",
+      "keywords": [
+        "OpenAI",
+        "Anthropic",
+        "model releases",
+        "automated R&D"
+      ],
+      "geography": "world",
+      "category": "research",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Automated research is speeding up the AI model race",
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint"
+      },
+      "supporting_sources": [],
+      "event_summary": "Axios опубликовал собственный подсчёт релизов моделей двух лабораторий, выделяя отдельные версии и уровни в самостоятельные позиции.",
+      "verified_facts": [
+        "Методика опирается на объявления OpenAI и Anthropic о релизах.",
+        "Публикация выделяет сентябрь как месяц с максимальным числом релизов в рассмотренной выборке."
+      ],
+      "significance": "Новый журналистский анализ динамики разработки моделей; подходит для короткого выпуска при низком потоке ключевых событий.",
+      "significance_score": 3,
+      "limitations": "Это журналистский анализ, а не научный эксперимент, доказательство причинности или новый релиз модели. Раздельный подсчёт уровней влияет на результат.",
+      "archive_status": "none",
+      "archive_reason": "URL и именно эта публикация анализа не обнаружены в архиве на проверенном main 07a8581d03f76fc77fe380a23cb2b616a790ca17.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Открыт материал Axios; индекс публикации содержит timestamp 12 декабря 2026 10:00:11 UTC. URL присутствует в сохранённой поисковой выдаче.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Новое событие — выход оригинального анализа 12 декабря, не даты отдельных релизов моделей.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Не судебное дело.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не курьёз.",
+      "event_date": "2026-12-12",
+      "event_at": "2026-12-12T10:00:11+00:00",
+      "event_time_precision": "datetime",
+      "event_origin_url": "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint",
+      "event_evidence_kind": "first_party_timestamp",
+      "event_date_evidence": "Публикация собственного анализа Axios; индекс источника: Sat Dec 12 10:00:11 2026 UTC."
+    },
+    {
+      "title": "Более 170 авторов призвали отделить сгенерированные ИИ тексты от книг",
+      "organization": "Коллектив писателей, поэтов, авторов комиксов и переводчиков",
+      "published_date": "2026-12-13",
+      "published_at": "2026-12-13T12:01:31+00:00",
+      "time_precision": "datetime",
+      "topic": "Маркировка сгенерированных текстов и издательский рынок",
+      "event_type": "collective public statement",
+      "keywords": [
+        "generative AI",
+        "publishing",
+        "human authorship",
+        "disclosure"
+      ],
+      "geography": "world",
+      "category": "other",
+      "source_type": "industry_media",
+      "primary_source": {
+        "title": "'AI-generated content are not books': Over 170 writers warn of threats to creation and knowledge",
+        "publisher": "Le Monde",
+        "url": "https://www.lemonde.fr/en/opinion/article/2026/12/13/ai-generated-content-are-not-books-over-170-writers-warn-of-threats-to-creation-and-knowledge_6802468_23.html"
+      },
+      "supporting_sources": [
+        {
+          "title": "Over 170 Writers Urge Platforms to Stop Labeling AI-Generated Content as Books",
+          "publisher": "Morocco World News",
+          "url": "https://www.moroccoworldnews.com/2026/12/350993/over-170-writers-urge-platforms-to-stop-labeling-ai-generated-content-as-books/"
+        }
+      ],
+      "event_summary": "В коллективном обращении, опубликованном Le Monde 13 декабря, авторы предложили отделять полностью машинные тексты от литературы и явно обозначать их происхождение.",
+      "verified_facts": [
+        "Обращение подписали более 170 представителей литературного сообщества.",
+        "Подписанты просят платформы не относить сгенерированный контент к категории книг и обозначать его происхождение."
+      ],
+      "significance": "Конкретное коллективное обращение о прозрачности использования генеративного ИИ на издательских площадках.",
+      "significance_score": 3,
+      "limitations": "Это обращение, не принятый закон, судебное решение или обязательное правило площадок. Полный текст Le Monde напрямую не открылся; факт и основные требования подтверждаются индексом публикации и независимым сообщением.",
+      "archive_status": "none",
+      "archive_reason": "URL и это коллективное обращение не обнаружены в архиве на проверенном main 07a8581d03f76fc77fe380a23cb2b616a790ca17.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Индекс Le Monde содержит дату 13 декабря 12:01:31 UTC и содержание обращения; Morocco World News подтверждает опубликованные требования. Оригинальный URL присутствует в сохранённой выдаче Coverage.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Коллективное обращение опубликовано 13 декабря внутри исходного окна.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Общественное обращение, не судебное дело.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не курьёз.",
+      "event_date": "2026-12-13",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.lemonde.fr/en/opinion/article/2026/12/13/ai-generated-content-are-not-books-over-170-writers-warn-of-threats-to-creation-and-knowledge_6802468_23.html",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Le Monde и независимое сообщение от 13 декабря подтверждают дату коллективного обращения; точное время первого французского издания не установлено."
+    }
+  ]
+}
