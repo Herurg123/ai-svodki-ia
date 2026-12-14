@@ -30,6 +30,28 @@ jobs:
           path: automation/recovery/49195996754
           run-id: 49195996754
           github-token: ${{ github.token }}
+      - name: Check live source freshness before any paid attempt
+        run: |
+          set -euo pipefail
+          PYTHONPATH=automation/scripts python - <<'PY'
+          import json
+          from pathlib import Path
+          from story_coverage import merge_candidates
+          from source_freshness import verify_research_payload
+          research = json.loads(Path("automation/recovery/49195996754/2026-12-14/candidates.json").read_text())
+          manifest = json.loads(Path("automation/fixtures/dec14-reviewed-admissions.json").read_text())
+          merged, accepted, rejected = merge_candidates(research, manifest["candidates"])
+          assert len(accepted) == 2 and not rejected, rejected
+          verified, proof = verify_research_payload(merged)
+          path = Path("automation/preview/ci/dec14-live-freshness.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n")
+          for row in proof["candidates"]:
+              print(row["title"], row["status"])
+              for source in row["sources"]:
+                  print(" ", source.get("url"), source.get("status"), source.get("locator"), source.get("error"))
+          print("Пригодных кандидатов по текущим HTTP-данным:", proof["eligible_after"])
+          PY
       - name: Exercise public recovery and editorial offline
         run: python automation/tests/dec14_original_replay.py
       - name: Save diagnostic reports
@@ -38,6 +60,7 @@ jobs:
         with:
           name: dec14-original-replay-diagnostics
           path: |
+            automation/preview/ci/dec14-live-freshness.json
             automation/preview/production-daily/dec14-reviewed-admission.json
             automation/preview/production-daily/recovery.json
             automation/preview/production-daily/coverage-audit.json
