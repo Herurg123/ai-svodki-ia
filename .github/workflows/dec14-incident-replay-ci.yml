@@ -1,0 +1,48 @@
+name: Dec14 incident offline replay
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dec14-incident-test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    if: github.event.pull_request.head.ref == 'recovery/2026-12-14-reviewed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install pinned SDK for synthetic transport
+        run: python -m pip install --disable-pip-version-check openai==2.45.0
+      - name: Download exact original Dec14 evidence
+        uses: actions/download-artifact@v8
+        with:
+          name: daily-production-2026-12-14
+          path: automation/recovery/49195996754
+          run-id: 49195996754
+          github-token: ${{ github.token }}
+      - name: Exercise public recovery and editorial offline
+        run: python automation/tests/dec14_original_replay.py
+      - name: Save diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dec14-original-replay-diagnostics
+          path: |
+            automation/preview/production-daily/dec14-reviewed-admission.json
+            automation/preview/production-daily/recovery.json
+            automation/preview/production-daily/coverage-audit.json
+            automation/preview/production-daily/editorial-repair-2026-12-14.json
+            automation/preview/2026-12-14/run-info.json
+            automation/preview/2026-12-14/artifact-validation.json
+          if-no-files-found: warn
+          retention-days: 14
