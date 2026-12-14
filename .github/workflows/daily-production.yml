@@ -167,6 +167,20 @@ jobs:
             --posts-root posts \
             --publication-date "${{ steps.runtime.outputs.publication_date }}" \
             --output automation/preview/production-daily/previous-release.json
+      # Incident-only: fail closed if the owner-authorized reviewed attempt was
+      # already reserved. A lost runner must not cause another paid editorial.
+      - name: Check Dec14 reviewed recovery reservation
+        if: steps.runtime.outputs.publication_date == '2026-12-14'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec14-reviewed-admission-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec14-reviewed-admission-reservation") | .id')"
+          [[ -z "${prior}" ]] || {
+            echo "::error::Dec14 reviewed recovery already reserved; inspect the saved journal and run before any further paid admission."
+            exit 1
+          }
       - name: Resolve reusable artifact
         id: recovery_source
         shell: bash
@@ -677,6 +691,28 @@ jobs:
           path: |
             automation/preview/production-daily/
             automation/preview/${{ steps.runtime.outputs.publication_date }}/
+          if-no-files-found: error
+          retention-days: 14
+      # Explicit same-day owner recovery only. Ordinary scheduled runs do not
+      # change candidate admission. Reservation is persisted before paid work.
+      - name: Prepare Dec14 reviewed candidates
+        id: dec14_review
+        if: github.event_name == 'workflow_dispatch' && inputs.publication_date == '2026-12-14' && inputs.recovery_run_id == '49195996754' && inputs.publish == true && inputs.force_fresh_research != true && steps.recovery.outputs.reused == 'true'
+        shell: bash
+        env:
+          OPENAI_TEXT_MODEL: ${{ vars.OPENAI_TEXT_MODEL || 'gpt-5.6-terra' }}
+        run: |
+          set -euo pipefail
+          python automation/scripts/prepare_dec14_reviewed_recovery.py
+      - name: Reserve Dec14 reviewed editorial intent
+        if: steps.dec14_review.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dec14-reviewed-admission-reservation
+          path: |
+            automation/preview/production-daily/dec14-reviewed-admission.json
+            automation/preview/production-daily/editorial-repair-2026-12-14.json
+            automation/preview/production-daily/coverage-audit-merged-candidates-2026-12-14.json
           if-no-files-found: error
           retention-days: 14
       - name: Complete mandatory coverage audit for a short digest
