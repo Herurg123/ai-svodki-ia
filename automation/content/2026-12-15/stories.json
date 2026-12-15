@@ -1,0 +1,127 @@
+[
+  {
+    "candidate_id": "cand-006",
+    "section": "world",
+    "headline": "Kiro CLI 3.10.3 научила hooks возвращать модели результаты проверок и распараллеливать субагентов",
+    "organization": "Amazon Web Services; Kiro",
+    "topic": "CLI coding agents; hooks; subagents; agent orchestration; destructive-command safety",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "AWS обновила Kiro CLI до 3.10.3: postToolUse hooks теперь могут передавать модели findings, последовательные subagent calls могут запускаться параллельно, а CLI добавляет ограничения против рекурсивного удаления root/home-директорий.",
+    "published_at": "2026-12-14T00:00:00+00:00",
+    "published_date": "2026-12-14",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Hook Findings for the Model and Parallel Subagents",
+        "publisher": "Kiro",
+        "url": "https://kiro.dev/changelog/cli/3-10-3/"
+      }
+    ],
+    "keywords": [
+      "Kiro CLI",
+      "AWS",
+      "hooks",
+      "subagents",
+      "parallelism",
+      "agent orchestration",
+      "safety"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-007",
+    "section": "world",
+    "headline": "Claude Code 2.1.347 добавила eval-builder для проверки code review и защиту от опасных rm-команд",
+    "organization": "Anthropic; Claude Code",
+    "topic": "CLI coding agents; code review evaluation; sandboxing; MCP; enterprise identity",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "В релизе Claude Code 2.1.347 появились beta-инструмент /eval-builder для проверки качества /code-review на прежних pull request'ах и защита, отказывающаяся выполнять рекурсивное удаление домашней директории, корня диска и системных каталогов на macOS, Linux и WSL. Также добавлены MCP tasks в ряде режимов и корпоративный вход через managed device settings.",
+    "published_at": "2026-12-14T17:01:17+00:00",
+    "published_date": "2026-12-14",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Claude Code CHANGELOG",
+        "publisher": "Anthropic / GitHub",
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+      }
+    ],
+    "keywords": [
+      "Claude Code",
+      "code review",
+      "eval-builder",
+      "sandboxing",
+      "rm protection",
+      "MCP",
+      "enterprise"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-009",
+    "section": "world",
+    "headline": "GitHub Copilot CLI 1.0.126 получила GPT‑6.3 Astra и настройки summaries рассуждений",
+    "organization": "GitHub; Microsoft; OpenAI",
+    "topic": "CLI coding agents; model selection; reasoning controls; sandboxing; MCP",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "GitHub выпустил Copilot CLI 1.0.126: в model picker добавлена GPT‑6.3 Astra для аккаунтов с доступом, появились уровни reasoning summaries, повторное использование MCP OAuth-входов между headless-процессами и ряд усилений Windows sandboxing и policy behavior.",
+    "published_at": "2026-12-14T17:03:48+00:00",
+    "published_date": "2026-12-14",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Release 1.0.126",
+        "publisher": "GitHub",
+        "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.126"
+      }
+    ],
+    "keywords": [
+      "GitHub Copilot CLI",
+      "GPT-6.3 Astra",
+      "reasoning summaries",
+      "Windows sandbox",
+      "MCP",
+      "Copilot Fusion"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-011",
+    "section": "russia",
+    "headline": "Яндекс сообщил о создании ИИ-инструмента для развития и восстановления речи",
+    "organization": "Яндекс",
+    "topic": "14 декабря 2026Яндекс создал ИИ-инструмент для развития и восстановления речи",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+    "published_at": null,
+    "published_date": "2026-12-14",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "14 декабря 2026Яндекс создал ИИ-инструмент для развития и восстановления речи",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=14-12-2026"
+      }
+    ],
+    "keywords": [
+      "14",
+      "декабря",
+      "2026Яндекс",
+      "создал",
+      "ИИ-инструмент",
+      "для",
+      "развития",
+      "восстановления",
+      "речи"
+    ],
+    "geography": "russia",
+    "category": "investment"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-15",
+  "slug": "2026-12-15",
+  "title": "ИИ-Сводка на 15 декабря 2026",
+  "description": "Короткий выпуск об инструментах для агентной разработки: Kiro ускоряет работу субагентов, Claude Code тестирует качество ревью и защищает файловые операции, а GitHub Copilot CLI добавляет GPT‑6.3 Astra. В России Яндекс представил ИИ-инструмент для речи.",
+  "published_at": "2026-12-15T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-15.png",
+  "topics": [
+    "агенты ИИ",
+    "ИИ-кодинг",
+    "Kiro CLI",
+    "Claude Code",
+    "GitHub Copilot CLI",
+    "GPT‑6.3 Astra",
+    "MCP",
+    "sandboxing",
+    "code review",
+    "Яндекс",
+    "речевые ИИ-инструменты"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-011."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: infrastructure_chips_cloud, china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "Havoptic: Короткий подтверждённый пул содержит три самостоятельных релиза разных организаций — Kiro, Anthropic и GitHub. Все они имеют независимую практическую ценность для разработки агентов и подтверждены через связанные официальные changelog-источники."
+    }
+  ]
+}
