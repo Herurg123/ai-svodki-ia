@@ -1,0 +1,98 @@
+[
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Google запустила Gemini agent для фоновых задач в приложениях и вебе",
+    "organization": "Google; Gemini",
+    "topic": "Consumer AI; personal agents; Gemini app; background task execution; agentic commerce",
+    "event_type": "product launch",
+    "status": "new",
+    "summary": "Google объявила о запуске нового Gemini agent: он ведёт непрерывный контекстный диалог, может выполнять фоновые многошаговые поручения в сервисах Google и интернете, запрашивая подтверждение для критических действий. Стартовый rollout бесплатен для подходящих личных аккаунтов в США, Канаде, Австралии и Южной Корее на Android, iOS, вебе, macOS и Windows; одновременно Google расширяет агентные возможности Gemini Live.",
+    "published_at": null,
+    "published_date": "2026-12-14",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Meet the new Gemini agent, built to stay steps ahead",
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+      }
+    ],
+    "keywords": [
+      "Google",
+      "Gemini",
+      "AI agent",
+      "consumer AI",
+      "background tasks",
+      "Gemini Live",
+      "Google Pay",
+      "agentic commerce"
+    ],
+    "geography": "world",
+    "category": "agents"
+  },
+  {
+    "candidate_id": "cand-016",
+    "section": "world",
+    "headline": "NVIDIA, по данным Bloomberg, дала Amazon до 364 дней на оплату ИИ-ускорителей",
+    "organization": "NVIDIA; Amazon",
+    "topic": "Финансовые условия поставок AI-инфраструктуры; NVIDIA GPU; hyperscaler capex; Amazon AWS",
+    "event_type": "reported commercial terms",
+    "status": "new",
+    "summary": "Bloomberg сообщил со ссылкой на материал Financial Times и неназванные источники, что NVIDIA предоставила Amazon 364 дня на оплату поставок наиболее продвинутых GPU; по отдельной сделке Meta получила 90-дневную отсрочку. Это публично зафиксированное изменение условий расчётов с одним из ключевых покупателей AI-ускорителей.",
+    "published_at": "2026-12-15T06:55:51+00:00",
+    "published_date": "2026-12-15",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Nvidia Gives Amazon Up to a Year to Pay for AI Chips, Report Says",
+        "publisher": "Bloomberg",
+        "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-gives-amazon-pay-ai-065551225.html"
+      }
+    ],
+    "keywords": [
+      "NVIDIA",
+      "Amazon",
+      "AWS",
+      "GPU",
+      "AI chips",
+      "payment terms",
+      "accounts receivable",
+      "hyperscalers"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  },
+  {
+    "candidate_id": "cand-017",
+    "section": "world",
+    "headline": "Британский CMA предписал сохранить доступ сторонних агентов к WhatsApp на время проверки",
+    "organization": "UK Competition and Markets Authority; Meta; WhatsApp; Instinct",
+    "topic": "AI agents; platform competition; WhatsApp Business API; UK antitrust regulation",
+    "event_type": "interim competition-regulator direction",
+    "status": "new",
+    "summary": "Британский Competition and Markets Authority сообщил Meta, что компания должна допустить сторонних ИИ-агентов к WhatsApp, пока продолжается антимонопольная проверка ограничений WhatsApp Business API. Поводом стал в том числе случай с агентом Instinct, которому Meta ограничила работу через мессенджер.",
+    "published_at": "2026-12-15T12:41:58+00:00",
+    "published_date": "2026-12-15",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+        "publisher": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+      }
+    ],
+    "keywords": [
+      "CMA",
+      "Meta",
+      "WhatsApp",
+      "AI agents",
+      "Instinct",
+      "competition",
+      "Business API",
+      "UK"
+    ],
+    "geography": "world",
+    "category": "regulation"
+  }
+]

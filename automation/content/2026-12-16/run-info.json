@@ -1,0 +1,169 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-16",
+  "research_input": "automation/fixtures/research/.runtime/.coverage-audit-2026-12-16.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-002: источник показывает дату без точного времени.",
+    "cand-003: источник показывает дату без точного времени.",
+    "cand-004: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-007: источник показывает дату без точного времени.",
+    "cand-018: источник показывает дату без точного времени.",
+    "Одинаковые источники используются несколькими кандидатами: 1; это допустимо и будет проверено на редакторском этапе.",
+    "URL используется в нескольких кандидатах: https://www.axios.com/newsletters/axios-closer-51742b3c-86f0-49ec-b431-7d8b18d32288 (cand-001, cand-005, cand-006)",
+    "Исследовательский пул перегружен одним издателем: associated press (4), openai (7)",
+    "Исследовательский пул перегружен одной организацией: openai (7)",
+    "Выбрано 3 сюжетов при обычной цели 7; формируется короткий выпуск."
+  ],
+  "publication_date": "2026-12-16",
+  "started_at": "2026-12-16T02:19:52+00:00",
+  "finished_at": "2026-12-16T02:20:40+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 149,
+  "limits": {
+    "minimum_candidates": 7,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "30cecfc214a6cf29eb7c1fe4899ee3340eef0ac27d61c56998ba1a1cfae41592",
+    "candidates_sha256": "3e2aefdb1924ae1dcc16a89b8c360fd3496c4cb727ad8081b5cc5525c8d88428",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-14T05:06:34+03:00",
+      "end_at": "2026-12-16T05:06:20+03:00",
+      "latest_archive_at": "2026-12-15T05:06:34+03:00",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-16",
+      "latest_archive_date": "2026-12-15"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "aa916f2869feaae7811034b23a78e5c74ebdf17168cde68cc11471b8e24d5262",
+    "editorial_sha256": "c303aba9463cae2fa7fe62b5cd7022ecff87fd149c155bb13f47b9a13b035626",
+    "digest_sha256": "2fa142e6d11834ba34c35657eede32cd278abb1c3d31b7b2a65d0e8d57939f26",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "2026-12-16.webp",
+          "normalized_value": "ai-svodka-2026-12-16.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.meta_marking",
+          "model_value": "inconsistent",
+          "normalized_value": "first Meta*, subsequent Meta"
+        },
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        }
+      ],
+      "changed_count": 2,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 3 сюжетов."
+        },
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-003."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_0e8e9e0cf4b8cbb0016b21f54a010887d1b3983567f30c2911",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 289567,
+        "input_tokens_details": {
+          "cache_write_tokens": 21667,
+          "cached_tokens": 267897,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 21667
+          }
+        },
+        "output_tokens": 2508,
+        "output_tokens_details": {
+          "reasoning_tokens": 443
+        },
+        "total_tokens": 292075
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-16/resp_0e8e9e0cf4b8cbb0016b21f54a010887d1b3983567f30c2911.json"
+  },
+  "total_usage": {
+    "input_tokens": 289567,
+    "output_tokens": 2508,
+    "total_tokens": 292075,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "2aad52f5bc0fba5e3e75c89ac641ee07a0555af2",
+    "run_id": "49698360332",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-16T05:06:20+03:00"
+}

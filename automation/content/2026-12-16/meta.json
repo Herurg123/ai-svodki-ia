@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-16",
+  "slug": "2026-12-16",
+  "title": "ИИ-Сводка на 16 декабря 2026",
+  "description": "Google запускает Gemini agent для массовых пользователей, NVIDIA даёт Amazon длинную отсрочку оплаты ускорителей, а британский CMA вмешивается в доступ сторонних агентов к WhatsApp.",
+  "published_at": "2026-12-16T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-16.png",
+  "topics": [
+    "Gemini agent",
+    "агенты ИИ",
+    "Google",
+    "NVIDIA",
+    "Amazon",
+    "ИИ-ускорители",
+    "ИИ-инфраструктура",
+    "CMA",
+    "WhatsApp",
+    "антимонопольное регулирование"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-003."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation."
+    }
+  ]
+}
