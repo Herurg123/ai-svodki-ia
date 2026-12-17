@@ -184,7 +184,7 @@ def complete(root: Path, *, api_key: str, model: str) -> dict[str, Any]:
     plan = runtime._BASE_EXECUTE_AUDIT_PLAN(
         api_key=api_key, model=model,
         template=(root / "automation/prompts/coverage_audit.md").read_text(encoding="utf-8"),
-        publication_date=DATE, search_window=research["search_window"], missing_total=3,
+        publication_date=DATE, search_window=research["search_window"], missing_total=max(0, 7 - int(prior["candidate_pool_before"]["total"])),
         maximum_web_search_calls=8, existing_candidates=research["candidates"],
         archive=archive, prior_plan=prior, incident_extra_retry=True,
         incident_leads=untrusted_leads(bundle),
