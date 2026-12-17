@@ -60,7 +60,8 @@ class Response:
         self.id = identity
         self.model = model
         self.status = status
-        self.output = output
+        self.raw_output = output
+        self.output = [SimpleNamespace(**item) for item in output]
         self.output_text = json.dumps(payload, ensure_ascii=False) if payload is not None else '{"status":"complete"'
         self.usage = {"input_tokens": 100, "output_tokens": 100, "total_tokens": 200}
         self.incomplete_details = {"reason": reason} if reason else None
@@ -68,7 +69,7 @@ class Response:
         self.service_tier = "default"
     def model_dump(self):
         return {"id": self.id, "model": self.model, "status": self.status,
-                "output": self.output, "output_text": self.output_text, "usage": self.usage,
+                "output": self.raw_output, "output_text": self.output_text, "usage": self.usage,
                 "incomplete_details": self.incomplete_details, "error": None}
 
 class Responses:
@@ -161,7 +162,8 @@ def main():
         run("prepare_dec17_coverage_recovery.py", "prepare")
         assert not calls.exists(), "Preparation made an unexpected model call"
         # Baseline (unmodified seven-slot contract) must still reject exhausted audit.
-        run("prepare_dec17_coverage_recovery.py", "prepare", check=False)
+        duplicate = run("prepare_dec17_coverage_recovery.py", "prepare", check=False)
+        assert duplicate.returncode != 0
         assert not calls.exists(), "Duplicate reservation made a provider call"
         completed = run("prepare_dec17_coverage_recovery.py", "complete", check=False)
         assert len(calls.read_text().splitlines()) == 1
