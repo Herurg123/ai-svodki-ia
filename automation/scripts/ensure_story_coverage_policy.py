@@ -31,6 +31,9 @@ GENERATOR_PATH = REPOSITORY_ROOT / "automation/scripts/run_digest_preview.py"
 RUNTIME_RESEARCH_ROOT = REPOSITORY_ROOT / "automation/fixtures/research/.runtime"
 PERSISTED_RESEARCH_ROOT = REPOSITORY_ROOT / "automation/preview/production-daily"
 
+COVERAGE_OUTPUT_TOKENS = 8000
+COVERAGE_RETRY_OUTPUT_TOKENS = 12000
+
 ALLOWED_CATEGORIES = [
     "models",
     "agents",
@@ -646,10 +649,17 @@ def run_audit_request(
     prompt: str,
     maximum_web_search_calls: int,
     allowed_domains: list[str] | tuple[str, ...] | None = None,
+    output_token_limit: int = COVERAGE_OUTPUT_TOKENS,
+    strict_single_search: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     from openai import OpenAI
 
-    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=2)
+    if output_token_limit not in {COVERAGE_OUTPUT_TOKENS, COVERAGE_RETRY_OUTPUT_TOKENS}:
+        raise ValueError("Недопустимый лимит выходных токенов Coverage")
+    if strict_single_search and maximum_web_search_calls != 1:
+        raise ValueError("Аварийный поиск Coverage допускает один вызов")
+    client = OpenAI(api_key=api_key, timeout=1200.0,
+                    max_retries=0 if strict_single_search else 2)
     web_search_tool: dict[str, Any] = {
         "type": "web_search",
         "search_context_size": "medium",
@@ -667,7 +677,7 @@ def run_audit_request(
         max_tool_calls=maximum_web_search_calls,
         include=["web_search_call.action.sources"],
         reasoning={"effort": "medium"},
-        max_output_tokens=3500,
+        max_output_tokens=output_token_limit,
         text={
             "format": {
                 "type": "json_schema",
@@ -682,6 +692,11 @@ def run_audit_request(
         response,
         maximum_web_search_calls=maximum_web_search_calls,
     )
+    metadata["configured_output_token_limit"] = output_token_limit
+    if strict_single_search and metadata.get("web_search_calls_completed") != 1:
+        raise CoverageAuditResponseError(
+            "Аварийный проход Coverage должен завершить ровно одну поисковую операцию", metadata
+        )
     if metadata["output_item_limit_exceeded"]:
         print(
             "::notice title=Coverage audit tool trajectory::"
@@ -735,6 +750,48 @@ def run_audit_request(
     return payload, metadata
 
 
+def _output_limited(api: Any) -> bool:
+    return bool(isinstance(api, dict) and api.get("status") == "incomplete"
+                and isinstance(api.get("incomplete_details"), dict)
+                and api["incomplete_details"].get("reason") == "max_output_tokens")
+
+
+def superseded_output_limit_response_ids(attempts: list[dict[str, Any]]) -> list[str]:
+    """Only a later usable, same-direction response can supersede truncation.
+
+    Keep the raw failed responses, usage and search counts; never classify an
+    unfinished direction, a transport error or an overrun as a success.
+    """
+    latest: dict[str, dict[str, Any]] = {}
+    for item in attempts:
+        if isinstance(item, dict) and item.get("direction_id") in AUDIT_DIRECTION_IDS:
+            key = str(item["direction_id"])
+            if int(item.get("attempt", 0) or 0) >= int(latest.get(key, {}).get("attempt", 0) or 0):
+                latest[key] = item
+    superseded: list[str] = []
+    for item in attempts:
+        api = item.get("api") or {}
+        if not _output_limited(api) or item.get("status") != "error":
+            continue
+        if api.get("web_search_calls_completed") != 1 or api.get("budget_overrun"):
+            continue
+        later = latest.get(str(item.get("direction_id")), {})
+        new_api = later.get("api") or {}
+        old_id = api.get("response_id")
+        if (
+            isinstance(old_id, str) and old_id
+            and new_api.get("response_id") and new_api["response_id"] != old_id
+            and int(later.get("attempt", 0) or 0) > int(item.get("attempt", 0) or 0)
+            and later.get("status") in {"checked", "checked_with_gaps"}
+            and new_api.get("status") == "completed"
+            and new_api.get("web_search_calls_completed") == 1
+            and not new_api.get("budget_overrun")
+            and later.get("actual_queries")
+        ):
+            superseded.append(old_id)
+    return list(dict.fromkeys(superseded))
+
+
 def _aggregate_api_metadata(attempts: list[dict[str, Any]]) -> dict[str, Any]:
     responses = [
         item.get("api")
@@ -769,12 +826,15 @@ def _aggregate_api_metadata(attempts: list[dict[str, Any]]) -> dict[str, Any]:
                 if isinstance(value, (int, float)):
                     usage[key] = usage.get(key, 0) + int(value)
     response_statuses = [str(item.get("status") or "unknown") for item in responses]
+    superseded = superseded_output_limit_response_ids(attempts)
+    effective_complete = bool(responses) and all(
+        item.get("status") == "completed" or item.get("response_id") in superseded
+        for item in responses
+    )
     return {
-        "status": (
-            "completed"
-            if responses and all(status == "completed" for status in response_statuses)
-            else ("partial" if responses else "not_started")
-        ),
+        "status": "completed" if effective_complete else ("partial" if responses else "not_started"),
+        **({"historical_response_status": "partial",
+            "superseded_output_limit_response_ids": superseded} if superseded else {}),
         "responses_attempted": len(attempts),
         "responses": responses,
         "response_statuses": response_statuses,
@@ -812,8 +872,14 @@ def execute_audit_plan(
     existing_candidates: list[Any],
     archive: dict[str, Any],
     prior_plan: dict[str, Any] | None = None,
+    incident_extra_retry: bool = False,
+    incident_leads: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Run six explicit one-search passes plus at most one retry.
+
+    The hash-bound Dec17 operator recovery alone may add one third attempt
+    to the already exhausted general direction; its durable reservation is
+    owned by prepare_dec17_coverage_recovery.py. The regular CLI stays at 7.
 
     A separate Responses request per direction prevents a broad model answer
     from claiming that one generic query covered every required beat. The
@@ -830,6 +896,23 @@ def execute_audit_plan(
         )
 
     prior_plan = prior_plan if isinstance(prior_plan, dict) else {}
+    if incident_extra_retry:
+        budget = prior_plan.get("search_budget") or {}
+        old_attempts = prior_plan.get("attempts") or []
+        if not (
+            publication_date == "2026-12-17" and maximum_web_search_calls == 8
+            and prior_plan.get("publication_date") == publication_date
+            and prior_plan.get("audit_status") == "budget_exhausted"
+            and set(prior_plan.get("checked_directions") or ()) == set(AUDIT_DIRECTION_IDS) - {"general_coverage_gaps"}
+            and prior_plan.get("partial_directions") == ["general_coverage_gaps"]
+            and not prior_plan.get("unchecked_directions")
+            and budget.get("completed_calls") == budget.get("response_attempts") == len(old_attempts) == 7
+            and not budget.get("provider_overrun")
+            and len([item for item in old_attempts if item.get("direction_id") == "general_coverage_gaps"]) == 2
+            and all(_output_limited(item.get("api")) for item in old_attempts
+                    if item.get("direction_id") == "general_coverage_gaps")
+        ):
+            raise RuntimeError("Неподтверждённое аварийное продолжение Coverage")
     prior_attempts = prior_plan.get("attempts")
     attempts: list[dict[str, Any]] = copy.deepcopy(
         prior_attempts if isinstance(prior_attempts, list) else []
@@ -909,6 +992,18 @@ def execute_audit_plan(
             "api": None,
             "error": None,
         }
+        transport_options: dict[str, Any] = {}
+        if _output_limited(latest_by_direction.get(direction["id"], {}).get("api")):
+            transport_options["output_token_limit"] = COVERAGE_RETRY_OUTPUT_TOKENS
+        if incident_extra_retry:
+            if direction["id"] != "general_coverage_gaps" or attempt_number != 3 or response_attempts != 7:
+                raise RuntimeError("Аварийное продолжение допускает только один третий проход")
+            transport_options["strict_single_search"] = True
+            if incident_leads:
+                prompt += "\n\nНеподтверждённые зацепки из оборванных ответов того же выпуска. " \
+                    "Не считай их доказательством и не меняй обязательный поисковый запрос. " \
+                    "Допускай только заново подтверждённые события в исходном окне:\n" + compact_json(incident_leads)
+                record["prompt"] = prompt
         response_attempts += 1
         try:
             payload, metadata = run_audit_request(
@@ -918,6 +1013,7 @@ def execute_audit_plan(
                 # Every thematic pass gets exactly one search opportunity.
                 maximum_web_search_calls=1,
                 allowed_domains=direction.get("allowed_domains"),
+                **transport_options,
             )
         except CoverageAuditResponseError as exc:
             metadata = exc.metadata
@@ -1107,7 +1203,7 @@ def execute_audit_plan(
                     )
                     or 0
                 )
-                < 2
+                < (3 if incident_extra_retry else 2)
             ),
             None,
         )
@@ -1738,6 +1834,8 @@ def main() -> int:
         prior_complete = completed_prior_audit_for_source_health(
             prior_report, source_health_rescue_needed=source_health_rescue_needed
         )
+        if os.getenv("AI_DIGEST_DEC17_REUSE_ONLY") == "true" and not prior_complete:
+            raise RuntimeError("Аварийный Coverage не подтверждён; новый поиск запрещён")
         if report["audit_needed"] and not prior_complete:
             api_key = os.getenv("OPENAI_API_KEY", "").strip()
             if not api_key:
@@ -1859,6 +1957,11 @@ def main() -> int:
                         additional_candidates = raw_candidates
         elif report["audit_needed"] and prior_complete:
             report["prior_audit_reused"] = True
+            if (prior_report or {}).get("dec17_recovery") and args.publication_date == "2026-12-17":
+                report["dec17_recovery"] = copy.deepcopy(prior_report["dec17_recovery"])
+                report["maximum_audit_web_search_calls"] = 8
+                for evidence_key in ("api_attempts", "api_diagnostic_paths"):
+                    report[evidence_key] = copy.deepcopy(prior_report.get(evidence_key, []))
             report["temporal_anchor_version"] = (prior_report or {}).get(
                 "temporal_anchor_version"
             )

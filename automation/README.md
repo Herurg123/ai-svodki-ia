@@ -351,3 +351,7 @@ budget не используется для таких проверок без �
 доказательная информация остаётся в audits/fixtures/archive, а детальный
 current-state contract — в `ARCHITECTURE.md`; не следует снова размножать один
 и тот же implementation narrative по нескольким README.
+
+### Восстановление Coverage 17 декабря 2026
+
+После одобрения и слияния PR: ручной Daily production digest на main, `publication_date=2026-12-17`, `publish=true`, `recovery_run_id=49956226974`, `force_fresh_research=false`. Скрипт проверяет оригинал 17073026568 по SHA-256, резервирует ровно один дополнительный проход general_coverage_gaps и затем переходит к штатному Coverage/Editorial/Image/Publication. При ошибке после резервирования повтор не запускать; сначала проверить журнал. Обычный лимит поисков остаётся 7; новый предел ответа 8000, повтор при max_output_tokens — 12000. Полная архитектура — в `ARCHITECTURE.md`.
