@@ -72,6 +72,10 @@ def _parse_response(
         if maximum_web_search_calls == 1
         else maximum_web_search_calls
     )
+    # Historical raw replay must keep the original cap, not infer today's.
+    recorded_cap = raw_response.get("max_output_tokens") if isinstance(raw_response, dict) else None
+    if type(recorded_cap) is int and recorded_cap > 0:
+        metadata["configured_output_token_limit"] = recorded_cap
     metadata["configured_search_operations"] = maximum_web_search_calls
     metadata["configured_total_tool_calls"] = total_tool_calls
     metadata["navigation_tool_allowance"] = (
@@ -185,7 +189,7 @@ def protected_policy_audit_request(
         max_tool_calls=total_tool_calls,
         include=["web_search_call.action.sources"],
         reasoning={"effort": "medium"},
-        max_output_tokens=3500,
+        max_output_tokens=runtime.COVERAGE_OUTPUT_TOKENS,
         text={
             "format": {
                 "type": "json_schema",
@@ -205,6 +209,9 @@ def protected_policy_audit_request(
         maximum_web_search_calls=maximum_web_search_calls,
         raw_response=raw_response,
     )
+    # The protected slot has exactly one durable request and no SDK retry.
+    # Record the actual configured cap, without changing its search budget.
+    result.metadata["configured_output_token_limit"] = runtime.COVERAGE_OUTPUT_TOKENS
     reservation.save_result_snapshot(snapshot)
     return _raise_if_invalid(runtime, result)
 
