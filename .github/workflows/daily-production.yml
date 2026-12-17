@@ -186,11 +186,25 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_DATE: ${{ inputs.publication_date || '' }}
+          MANUAL_RUN: ${{ inputs.recovery_run_id || '' }}
+          MANUAL_PUBLISH: ${{ inputs.publish || 'false' }}
+          FORCE_FRESH: ${{ inputs.force_fresh_research || 'false' }}
         run: |
           set -euo pipefail
-          prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec17-coverage-recovery-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec17-coverage-recovery-reservation") | .id')"
-          [[ -z "${prior}" ]] || {
-            echo "::error::Аварийное продолжение Coverage за 17 декабря уже зарезервировано; проверьте предыдущий запуск, не повторяйте платный вызов."
+          [[ "${EVENT_NAME}" == workflow_dispatch && "${MANUAL_DATE}" == 2026-12-17 && "${MANUAL_RUN}" == 49991331954 && "${MANUAL_PUBLISH}" == true && "${FORCE_FRESH}" == false ]] || {
+            echo "::error::Поисковый бюджет 17 декабря использован; разрешено только ручное восстановление сохранённого ответа из run 49991331954."
+            exit 1
+          }
+          prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec17-coverage-recovery-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec17-coverage-recovery-reservation" and .expired == false) | .id')"
+          [[ "${prior}" == 17086288272 ]] || {
+            echo "::error::Не подтверждено исходное резервирование восьмого поиска."
+            exit 1
+          }
+          replay="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec17-coverage-replay-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec17-coverage-replay-reservation") | .id')"
+          [[ -z "${replay}" ]] || {
+            echo "::error::Редакторская попытка 17 декабря уже зарезервирована; повтор запрещён до проверки владельцем."
             exit 1
           }
       - name: Resolve reusable artifact
@@ -727,32 +741,21 @@ jobs:
             automation/preview/production-daily/coverage-audit-merged-candidates-2026-12-14.json
           if-no-files-found: error
           retention-days: 14
-      - name: Prepare Dec17 Coverage recovery
-        id: dec17_prepare
-        if: github.event_name == 'workflow_dispatch' && inputs.publication_date == '2026-12-17' && inputs.recovery_run_id == '49956226974' && inputs.publish == true && inputs.force_fresh_research != true && steps.recovery.outputs.reused == 'true'
+      - name: Replay saved Dec17 Coverage response
+        id: dec17_replay
+        if: github.event_name == 'workflow_dispatch' && inputs.publication_date == '2026-12-17' && inputs.recovery_run_id == '49991331954' && inputs.publish == true && inputs.force_fresh_research != true && steps.recovery.outputs.reused == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          python automation/scripts/prepare_dec17_coverage_recovery.py prepare
-      - name: Reserve Dec17 Coverage recovery
-        id: dec17_reservation
-        if: steps.dec17_prepare.outcome == 'success'
+          python automation/scripts/replay_dec17_saved_coverage.py
+      - name: Reserve Dec17 editorial continuation
+        if: steps.dec17_replay.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: dec17-coverage-recovery-reservation
-          path: automation/preview/production-daily/dec17-coverage-recovery-reservation.json
+          name: dec17-coverage-replay-reservation
+          path: automation/preview/production-daily/dec17-coverage-replay-reservation.json
           if-no-files-found: error
           retention-days: 14
-      - name: Complete Dec17 Coverage recovery
-        id: dec17_complete
-        if: steps.dec17_reservation.outcome == 'success'
-        shell: bash
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_TEXT_MODEL: ${{ vars.OPENAI_TEXT_MODEL || 'gpt-5.6-terra' }}
-        run: |
-          set -euo pipefail
-          python automation/scripts/prepare_dec17_coverage_recovery.py complete
       - name: Complete mandatory coverage audit for a short digest
         id: coverage
         if: steps.terminal_reuse.outputs.stop != 'true'
@@ -762,7 +765,7 @@ jobs:
         # technical partial/error exits before Image API, commit and deploy.
         shell: bash
         env:
-          AI_DIGEST_DEC17_REUSE_ONLY: ${{ steps.dec17_complete.outcome == 'success' && 'true' || 'false' }}
+          AI_DIGEST_DEC17_REUSE_ONLY: ${{ steps.runtime.outputs.publication_date == '2026-12-17' && 'true' || 'false' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_TEXT_MODEL: ${{ vars.OPENAI_TEXT_MODEL || 'gpt-5.6-terra' }}
           PUBLICATION_DATE: ${{ steps.runtime.outputs.publication_date }}
@@ -788,7 +791,7 @@ jobs:
           if report.get("dec17_recovery"):
               report["audit_notes"] = (
                   "Разрешённое владельцем одноразовое восстановление 17 декабря: "
-                  "семь исходных поисков сохранены, добавлен один завершённый проход; "
+                  "восемь ранее выполненных поисков сохранены; новых поисков нет; "
                   "обычный лимит Coverage остаётся семь."
               )
               path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

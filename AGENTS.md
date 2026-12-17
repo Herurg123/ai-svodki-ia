@@ -314,14 +314,14 @@ a same-direction retry after confirmed `max_output_tokens` uses 12000. A later
 complete same-direction response may supersede truncation, but original paid
 attempts, usage and diagnostics must remain intact.
 
-The explicitly owner-approved Dec17 incident continuation is a temporary,
-manual-only exception: publication_date=2026-12-17, recovery_run_id=49956226974,
-publish=true, force_fresh_research=false, original artifact 17073026568 verified
-by SHA-256. Reserve before transport, allow one additional general_coverage_gaps
-search (8 total for this incident only), no SDK retry and no uncertain repeat.
-Do not change normal scheduled ceilings, admit incomplete responses, or bypass
-ordinary freshness, editorial and publication gates. Remove this one-time
-entrypoint after verified publication in a separate PR; preserve evidence.
+The owner-approved Dec17 eighth search has already been spent. Only manual
+publication_date=2026-12-17, recovery_run_id=49991331954, publish=true,
+force_fresh_research=false may replay the exact saved response (artifact
+17086188557); require original reservation 17086288272, validate all pinned
+hashes, one completed search and matching provider meter, reserve editorial
+continuation before paid work. No ninth search, no uncertain repeat, no
+freshness/editorial/publication bypass. Preserve both original reports and
+all raw diagnostics. Remove the one-time ingress after verified publication.
 
 ## Event/source freshness boundary
 

@@ -372,3 +372,5 @@ The real run `43803313965` on PR #252 did not spend new API operations but faile
 
 ### 2026-12-17: Coverage output truncation
 Offline regressions must exercise a completed search with `incomplete_details.reason=max_output_tokens`, same-direction retry at the larger output cap, continued rejection of unfinished/foreign-direction/overrun responses, original attempt accounting, and the unchanged normal seven-search ceiling. The date/run/hash-bound incident continuation is a separate operator-approved eighth search, not a standing budget increase. It must preserve the five checked directions, both failed responses, the original editor evidence and all normal publication validators. No paid regression tests.
+
+Dec17 follow-up: replay exact eighth completed response with one search plus navigation and provider meter=1. Reject two searches, unknown actions, incomplete response, meter mismatch, hash drift, repeated editorial reservation. Run real recovery and publication validators on the saved bundle with zero search transports; synthetic editorial and HTTP controls are not live source verification.
