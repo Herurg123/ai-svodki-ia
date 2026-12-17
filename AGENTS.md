@@ -314,14 +314,13 @@ a same-direction retry after confirmed `max_output_tokens` uses 12000. A later
 complete same-direction response may supersede truncation, but original paid
 attempts, usage and diagnostics must remain intact.
 
-The owner-approved Dec17 eighth search has already been spent. Only manual
-publication_date=2026-12-17, recovery_run_id=49991331954, publish=true,
-force_fresh_research=false may replay the exact saved response (artifact
-17086188557); require original reservation 17086288272, validate all pinned
-hashes, one completed search and matching provider meter, reserve editorial
-continuation before paid work. No ninth search, no uncertain repeat, no
-freshness/editorial/publication bypass. Preserve both original reports and
-all raw diagnostics. Remove the one-time ingress after verified publication.
+Protected optional Coverage transport uses the same initial 8000-token cap,
+with exactly one durable reservation and no SDK retry. The ordinary retry
+alone may use 12000 after confirmed max_output_tokens. Hybrid has its own
+8000-token output cap; the search operation ceilings and routing are unchanged.
+Historical Dec14 and Dec17 incident ingress is retired after verified
+publication. Do not revive it; evidence and reproducibility references are in
+automation/audits/experiments/2026-12-14-17-incident-closure.md.
 
 ## Event/source freshness boundary
 

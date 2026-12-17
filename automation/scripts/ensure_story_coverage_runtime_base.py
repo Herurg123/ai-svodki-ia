@@ -77,7 +77,6 @@ def run_audit_request(
     maximum_web_search_calls: int,
     allowed_domains: list[str] | tuple[str, ...] | None = None,
     output_token_limit: int = COVERAGE_OUTPUT_TOKENS,
-    strict_single_search: bool = False,
 ) -> AuditRequestResult:
     global _LAST_AUDIT_RESULT
 
@@ -85,10 +84,7 @@ def run_audit_request(
 
     if output_token_limit not in {COVERAGE_OUTPUT_TOKENS, COVERAGE_RETRY_OUTPUT_TOKENS}:
         raise ValueError("Недопустимый лимит выходных токенов Coverage")
-    if strict_single_search and maximum_web_search_calls != 1:
-        raise ValueError("Аварийный поиск Coverage допускает один вызов")
-    client = OpenAI(api_key=api_key, timeout=1200.0,
-                    max_retries=0 if strict_single_search else 2)
+    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=2)
     web_search_tool: dict[str, Any] = {
         "type": "web_search",
         "search_context_size": "medium",
@@ -103,7 +99,7 @@ def run_audit_request(
     # Historical multi-search callers retain their old hard tool-call cap.
     total_tool_calls = (
         maximum_web_search_calls + COVERAGE_NAVIGATION_TOOL_ALLOWANCE
-        if maximum_web_search_calls == 1 and not strict_single_search
+        if maximum_web_search_calls == 1
         else maximum_web_search_calls
     )
     response = call_with_usage("coverage", client.responses.create,
@@ -134,18 +130,14 @@ def run_audit_request(
     metadata["configured_total_tool_calls"] = total_tool_calls
     metadata["navigation_tool_allowance"] = (
         COVERAGE_NAVIGATION_TOOL_ALLOWANCE
-        if maximum_web_search_calls == 1 and not strict_single_search
+        if maximum_web_search_calls == 1
         else 0
     )
     output_text = (getattr(response, "output_text", None) or "").strip()
     payload: Any = None
     validation_error: str | None = None
 
-    if strict_single_search and (metadata.get("web_search_calls_completed") != 1
-                                 or metadata.get("web_search_call_items_total") != 1
-                                 or metadata.get("budget_overrun")):
-        validation_error = "Аварийный проход Coverage должен завершить ровно одну поисковую операцию без иных tool calls"
-    elif metadata.get("web_search_calls_completed", 0) < 1:
+    if metadata.get("web_search_calls_completed", 0) < 1:
         validation_error = (
             "Coverage audit не завершил ни одной поисковой операции "
             "web_search action.type=search"

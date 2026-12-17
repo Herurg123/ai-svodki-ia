@@ -167,46 +167,6 @@ jobs:
             --posts-root posts \
             --publication-date "${{ steps.runtime.outputs.publication_date }}" \
             --output automation/preview/production-daily/previous-release.json
-      # Incident-only: fail closed if the owner-authorized reviewed attempt was
-      # already reserved. A lost runner must not cause another paid editorial.
-      - name: Check Dec14 reviewed recovery reservation
-        if: steps.runtime.outputs.publication_date == '2026-12-14'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec14-reviewed-admission-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec14-reviewed-admission-reservation") | .id')"
-          [[ -z "${prior}" ]] || {
-            echo "::error::Пересмотр выпуска 14 декабря уже зарезервирован; проверьте журнал и предыдущий запуск перед новым платным вызовом."
-            exit 1
-          }
-      - name: Check Dec17 Coverage recovery reservation
-        if: steps.runtime.outputs.publication_date == '2026-12-17'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
-          MANUAL_DATE: ${{ inputs.publication_date || '' }}
-          MANUAL_RUN: ${{ inputs.recovery_run_id || '' }}
-          MANUAL_PUBLISH: ${{ inputs.publish || 'false' }}
-          FORCE_FRESH: ${{ inputs.force_fresh_research || 'false' }}
-        run: |
-          set -euo pipefail
-          [[ "${EVENT_NAME}" == workflow_dispatch && "${MANUAL_DATE}" == 2026-12-17 && "${MANUAL_RUN}" == 49991331954 && "${MANUAL_PUBLISH}" == true && "${FORCE_FRESH}" == false ]] || {
-            echo "::error::Поисковый бюджет 17 декабря использован; разрешено только ручное восстановление сохранённого ответа из run 49991331954."
-            exit 1
-          }
-          prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec17-coverage-recovery-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec17-coverage-recovery-reservation" and .expired == false) | .id')"
-          [[ "${prior}" == 17086288272 ]] || {
-            echo "::error::Не подтверждено исходное резервирование восьмого поиска."
-            exit 1
-          }
-          replay="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec17-coverage-replay-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec17-coverage-replay-reservation") | .id')"
-          [[ -z "${replay}" ]] || {
-            echo "::error::Редакторская попытка 17 декабря уже зарезервирована; повтор запрещён до проверки владельцем."
-            exit 1
-          }
       - name: Resolve reusable artifact
         id: recovery_source
         shell: bash
@@ -719,43 +679,6 @@ jobs:
             automation/preview/${{ steps.runtime.outputs.publication_date }}/
           if-no-files-found: error
           retention-days: 14
-      # Explicit same-day owner recovery only. Ordinary scheduled runs do not
-      # change candidate admission. Reservation is persisted before paid work.
-      - name: Prepare Dec14 reviewed candidates
-        id: dec14_review
-        if: github.event_name == 'workflow_dispatch' && inputs.publication_date == '2026-12-14' && inputs.recovery_run_id == '49195996754' && inputs.publish == true && inputs.force_fresh_research != true && steps.recovery.outputs.reused == 'true'
-        shell: bash
-        env:
-          OPENAI_TEXT_MODEL: ${{ vars.OPENAI_TEXT_MODEL || 'gpt-5.6-terra' }}
-        run: |
-          set -euo pipefail
-          python automation/scripts/prepare_dec14_reviewed_recovery.py
-      - name: Reserve Dec14 reviewed editorial intent
-        if: steps.dec14_review.outcome == 'success'
-        uses: actions/upload-artifact@v7
-        with:
-          name: dec14-reviewed-admission-reservation
-          path: |
-            automation/preview/production-daily/dec14-reviewed-admission.json
-            automation/preview/production-daily/editorial-repair-2026-12-14.json
-            automation/preview/production-daily/coverage-audit-merged-candidates-2026-12-14.json
-          if-no-files-found: error
-          retention-days: 14
-      - name: Replay saved Dec17 Coverage response
-        id: dec17_replay
-        if: github.event_name == 'workflow_dispatch' && inputs.publication_date == '2026-12-17' && inputs.recovery_run_id == '49991331954' && inputs.publish == true && inputs.force_fresh_research != true && steps.recovery.outputs.reused == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          python automation/scripts/replay_dec17_saved_coverage.py
-      - name: Reserve Dec17 editorial continuation
-        if: steps.dec17_replay.outcome == 'success'
-        uses: actions/upload-artifact@v7
-        with:
-          name: dec17-coverage-replay-reservation
-          path: automation/preview/production-daily/dec17-coverage-replay-reservation.json
-          if-no-files-found: error
-          retention-days: 14
       - name: Complete mandatory coverage audit for a short digest
         id: coverage
         if: steps.terminal_reuse.outputs.stop != 'true'
@@ -765,7 +688,6 @@ jobs:
         # technical partial/error exits before Image API, commit and deploy.
         shell: bash
         env:
-          AI_DIGEST_DEC17_REUSE_ONLY: ${{ steps.runtime.outputs.publication_date == '2026-12-17' && 'true' || 'false' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_TEXT_MODEL: ${{ vars.OPENAI_TEXT_MODEL || 'gpt-5.6-terra' }}
           PUBLICATION_DATE: ${{ steps.runtime.outputs.publication_date }}
@@ -788,14 +710,7 @@ jobs:
           from pathlib import Path
           path = Path("automation/preview/production-daily/coverage-audit.json")
           report = json.loads(path.read_text(encoding="utf-8"))
-          if report.get("dec17_recovery"):
-              report["audit_notes"] = (
-                  "Разрешённое владельцем одноразовое восстановление 17 декабря: "
-                  "восемь ранее выполненных поисков сохранены; новых поисков нет; "
-                  "обычный лимит Coverage остаётся семь."
-              )
-              path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          elif report.get("audit_needed"):
+          if report.get("audit_needed"):
               report["audit_notes"] = (
                   "Шесть обязательных тематических проходов; седьмой слот "
                   "используется для повтора незавершённого направления, а при "
