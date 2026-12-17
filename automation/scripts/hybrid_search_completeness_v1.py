@@ -33,6 +33,7 @@ DEFAULT_MAXIMUM_SEARCH_CALLS = 4
 FIXED_SEARCH_CALLS = 3
 HYBRID_NAVIGATION_TOOL_ALLOWANCE = 3
 HYBRID_MAX_TOOL_CALLS_PER_PASS = 1 + HYBRID_NAVIGATION_TOOL_ALLOWANCE
+HYBRID_MAX_OUTPUT_TOKENS_PER_PASS = 8000
 
 COMPLETENESS_DIRECTIONS: tuple[dict[str, str], ...] = (
     {
@@ -266,7 +267,7 @@ def run_search_request(
         max_tool_calls=HYBRID_MAX_TOOL_CALLS_PER_PASS,
         include=["web_search_call.action.sources"],
         reasoning={"effort": "medium"},
-        max_output_tokens=3500,
+        max_output_tokens=HYBRID_MAX_OUTPUT_TOKENS_PER_PASS,
         text={
             "format": {
                 "type": "json_schema",
@@ -281,6 +282,7 @@ def run_search_request(
     metadata["configured_search_operations"] = 1
     metadata["configured_total_tool_calls"] = HYBRID_MAX_TOOL_CALLS_PER_PASS
     metadata["navigation_tool_allowance"] = HYBRID_NAVIGATION_TOOL_ALLOWANCE
+    metadata["configured_output_token_limit"] = HYBRID_MAX_OUTPUT_TOKENS_PER_PASS
     completed = int(metadata.get("web_search_calls_completed", 0) or 0)
     if completed != 1:
         raise CompletenessResponseError(
