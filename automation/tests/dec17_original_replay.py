@@ -75,6 +75,7 @@ class Response:
 class Responses:
     def __init__(self, client):
         self.client = client
+        self._client = client
     def create(self, **kwargs):
         name = kwargs.get("text", {}).get("format", {}).get("name")
         with calls.open("a", encoding="utf-8") as stream:
@@ -167,6 +168,8 @@ def main():
         assert not calls.exists(), "Duplicate reservation made a provider call"
         completed = run("prepare_dec17_coverage_recovery.py", "complete", check=False)
         assert len(calls.read_text().splitlines()) == 1
+        repeated = run("prepare_dec17_coverage_recovery.py", "complete", check=False)
+        assert repeated.returncode != 0 and len(calls.read_text().splitlines()) == 1
         report = recovery.read(STATE / "coverage-audit.json")
         assert len(report["attempts"]) == 8
         assert report["attempts"][:7] == recovery.read(BUNDLE / "production-daily/coverage-audit.json")["attempts"]
