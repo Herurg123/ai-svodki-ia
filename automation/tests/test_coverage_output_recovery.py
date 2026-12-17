@@ -41,19 +41,19 @@ def prior(failures=1, reason="max_output_tokens"):
                               "observed_call_items": len(records), "provider_overrun": False}}
 
 
-def execute(previous, *, maximum=7, incident=False):
+def execute(previous, *, maximum=7):
     return policy.execute_audit_plan(api_key="offline", model="gpt-5.6-terra",
         template="{{DIRECTION_ID}} attempt {{DIRECTION_ATTEMPT}}",
         publication_date="2026-12-17", search_window={"start_at": "2026-12-16T06:00:00+03:00",
                                                     "end_at": "2026-12-17T06:00:00+03:00"},
         missing_total=6, maximum_web_search_calls=maximum, existing_candidates=[],
-        archive={}, prior_plan=previous, incident_extra_retry=incident)
+        archive={}, prior_plan=previous)
 
 
 class CoverageOutputRecoveryTests(unittest.TestCase):
-    def test_normal_output_limit_and_strict_incident_transport(self):
-        for strict, limit, retries, tools in ((False, 8000, 2, 4), (True, 12000, 0, 1)):
-            with self.subTest(strict=strict):
+    def test_normal_output_limit_and_explicit_retry_transport(self):
+        for limit in (8000, 12000):
+            with self.subTest(limit=limit):
                 captured = {}
                 class Item:
                     type = "web_search_call"
@@ -79,14 +79,14 @@ class CoverageOutputRecoveryTests(unittest.TestCase):
                         self.responses = Responses()
                 fake = types.ModuleType("openai")
                 fake.OpenAI = Client
-                kwargs = {"output_token_limit": limit, "strict_single_search": True} if strict else {}
+                kwargs = {"output_token_limit": limit} if limit == 12000 else {}
                 with mock.patch.dict(sys.modules, {"openai": fake}):
                     result = runtime.run_audit_request(api_key="offline", model="gpt-5.6-terra",
                         prompt=GENERAL, maximum_web_search_calls=1, **kwargs)
                 self.assertIsNone(result.validation_error)
                 self.assertEqual(captured["max_output_tokens"], limit)
-                self.assertEqual(captured["max_tool_calls"], tools)
-                self.assertEqual(captured["retries"], retries)
+                self.assertEqual(captured["max_tool_calls"], 4)
+                self.assertEqual(captured["retries"], 2)
                 self.assertEqual(result.metadata["configured_output_token_limit"], limit)
 
     def test_adaptive_retry_keeps_history_and_seven_search_cap(self):
@@ -98,7 +98,6 @@ class CoverageOutputRecoveryTests(unittest.TestCase):
             result = execute(original)
         transport.assert_called_once()
         self.assertEqual(transport.call_args.kwargs["output_token_limit"], 12000)
-        self.assertNotIn("strict_single_search", transport.call_args.kwargs)
         self.assertEqual(original, before)
         self.assertEqual(result["search_budget"]["completed_calls"], 7)
         self.assertEqual(result["audit_status"], "complete_with_gaps")
@@ -132,26 +131,13 @@ class CoverageOutputRecoveryTests(unittest.TestCase):
         self.assertNotIn("output_token_limit", transport.call_args.kwargs)
         self.assertEqual(result["api"]["status"], "partial")
 
-    def test_incident_is_exactly_one_third_attempt_and_no_normal_extension(self):
-        original = prior(failures=2)
-        with mock.patch.object(policy, "run_audit_request",
-                return_value=({"direction_id": GENERAL, "status": "complete", "candidates": []},
-                              api("resp_third"))) as transport:
-            result = execute(original, maximum=8, incident=True)
-        transport.assert_called_once()
-        self.assertEqual(transport.call_args.kwargs["output_token_limit"], 12000)
-        self.assertIs(transport.call_args.kwargs["strict_single_search"], True)
-        self.assertEqual(result["attempts"][:7], original["attempts"])
-        self.assertEqual(result["attempts"][-1]["attempt"], 3)
-        self.assertEqual(result["search_budget"]["completed_calls"], 8)
-        self.assertEqual(result["search_budget"]["remaining_calls"], 0)
-        self.assertEqual(len(result["api"]["superseded_output_limit_response_ids"]), 2)
-        wrong = copy.deepcopy(original)
-        wrong["publication_date"] = "2026-12-16"
-        with mock.patch.object(policy, "run_audit_request") as transport:
-            with self.assertRaises(RuntimeError):
-                execute(wrong, maximum=8, incident=True)
-        transport.assert_not_called()
+    def test_no_eighth_search_even_in_low_level_plan(self):
+        for maximum in (8, 9):
+            with self.subTest(maximum=maximum):
+                with mock.patch.object(policy, "run_audit_request") as transport:
+                    with self.assertRaises(RuntimeError):
+                        execute(prior(failures=2), maximum=maximum)
+                    transport.assert_not_called()
 
 
 if __name__ == "__main__":
