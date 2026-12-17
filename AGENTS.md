@@ -307,8 +307,21 @@ are not active. They require future audit and explicit approval.
 The existing optional seventh Coverage search must use the same deterministic
 candidate-admission rules as the final merge when testing for a zero eligible
 pool. Raw `include|consider` labels alone cannot suppress the last recall.
-Never exceed 7 Coverage search operations, retry an uncertain paid operation,
-or replace the final freshness/source verification with this preflight.
+Never exceed 7 Coverage search operations in ordinary production. Never retry
+an uncertain paid operation or replace final freshness/source verification with
+this preflight. The ordinary Coverage response cap is 8000 output tokens; only
+a same-direction retry after confirmed `max_output_tokens` uses 12000. A later
+complete same-direction response may supersede truncation, but original paid
+attempts, usage and diagnostics must remain intact.
+
+The explicitly owner-approved Dec17 incident continuation is a temporary,
+manual-only exception: publication_date=2026-12-17, recovery_run_id=49956226974,
+publish=true, force_fresh_research=false, original artifact 17073026568 verified
+by SHA-256. Reserve before transport, allow one additional general_coverage_gaps
+search (8 total for this incident only), no SDK retry and no uncertain repeat.
+Do not change normal scheduled ceilings, admit incomplete responses, or bypass
+ordinary freshness, editorial and publication gates. Remove this one-time
+entrypoint after verified publication in a separate PR; preserve evidence.
 
 ## Event/source freshness boundary
 
