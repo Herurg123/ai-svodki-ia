@@ -1,0 +1,32 @@
+name: Dec17 saved response offline replay
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.head_ref == 'fix/dec17-saved-coverage-replay'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download exact original evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p automation/recovery/49991331954
+          gh run download 49991331954 --repo "${GITHUB_REPOSITORY}" --name daily-production-2026-12-17 --dir automation/recovery/49991331954
+      - name: Run offline replay
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'openai==2.45.0'
+          python -m unittest discover -s automation/tests -p test_dec17_saved_coverage_trajectory.py -v
+          python automation/tests/dec17_saved_response_replay.py
