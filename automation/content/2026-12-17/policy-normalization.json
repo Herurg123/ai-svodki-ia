@@ -1,0 +1,36 @@
+{
+  "status": "applied",
+  "changed_fields": [
+    {
+      "field": "article_html.section_fallback",
+      "candidate_id": "cand-008",
+      "model_value": "Мировые лидеры ИИ",
+      "normalized_value": "Мировые лидеры ИИ",
+      "reason": "asia_mentioned_without_clear_leading_actor"
+    },
+    {
+      "field": "article_html.short_digest_notice",
+      "model_value": null,
+      "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+    }
+  ],
+  "changed_count": 2,
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После проверки свежести и значимости выбрано 1 сюжетов."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: models_products_agents, business_investment_partnerships, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation."
+    },
+    {
+      "type": "section_fallback",
+      "area": "editorial",
+      "message": "Неоднозначная рубрика для cand-008: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "candidate_id": "cand-008",
+    "section": "world",
+    "headline": "NVIDIA, по данным Reuters, приостановила поставки части разрешённых ИИ-ускорителей в Китай",
+    "organization": "NVIDIA; ByteDance; Alibaba; Tencent; U.S. Bureau of Industry and Security",
+    "topic": "Экспорт AI-ускорителей в Китай; экспортный контроль; поставки GPU; облачная инфраструктура",
+    "event_type": "chip shipment suspension",
+    "status": "new",
+    "summary": "По сообщению Reuters, пересказанному Tom's Hardware, NVIDIA остановила поставки в Китай нескольких AI-GPU, которые формально соответствовали американским экспортным правилам, а также отменила планировавшиеся серверы RTX Pro 5500 с 256 GPU из-за превышения допустимых лимитов производительности.",
+    "published_at": "2026-12-15T11:55:26+00:00",
+    "published_date": "2026-12-15",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Nvidia suspends China shipments of AI chips permitted under US export rules, cancels planned RTX Pro 5500 servers",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business"
+      }
+    ],
+    "keywords": [
+      "NVIDIA",
+      "China",
+      "AI GPUs",
+      "export controls",
+      "L20",
+      "RTX Pro 5000",
+      "RTX Pro 6000D",
+      "RTX Pro 5500"
+    ],
+    "geography": "world",
+    "category": "chips"
+  }
+]

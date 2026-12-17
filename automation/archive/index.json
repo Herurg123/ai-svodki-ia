@@ -1,8 +1,62 @@
 {
   "version": 2,
-  "generated_at": "2026-12-16T02:23:14+00:00",
+  "generated_at": "2026-12-17T06:48:49+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-17T05:06:45+03:00",
+      "title": "ИИ-Сводка на 17 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-17/",
+      "summary": "Главные новости искусственного интеллекта за 17 декабря 2026 года Новостей сегодня меньше, чем обычно Главный подтверждённый сюжет выпуска — новые риски для поставок ИИ-ускорителей в Китай. Даже чипы, которые формально укладываются в действующие экспортные правила США, могут оказаться недоступны покупателям из-за более осторожной практики поставщика. Для рынка это сигнал, что планировать вычислительные мощности теперь нужно с учётом не только нормативных лимитов, но и коммерческих решений произв",
+      "topics": [
+        "NVIDIA",
+        "ИИ-ускорители",
+        "экспортный контроль",
+        "Китай",
+        "GPU",
+        "ИИ-инфраструктура",
+        "поставки чипов"
+      ],
+      "source_urls": [
+        "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-008",
+          "section": "world",
+          "headline": "NVIDIA, по данным Reuters, приостановила поставки части разрешённых ИИ-ускорителей в Китай",
+          "organization": "NVIDIA; ByteDance; Alibaba; Tencent; U.S. Bureau of Industry and Security",
+          "topic": "Экспорт AI-ускорителей в Китай; экспортный контроль; поставки GPU; облачная инфраструктура",
+          "event_type": "chip shipment suspension",
+          "status": "new",
+          "summary": "По сообщению Reuters, пересказанному Tom's Hardware, NVIDIA остановила поставки в Китай нескольких AI-GPU, которые формально соответствовали американским экспортным правилам, а также отменила планировавшиеся серверы RTX Pro 5500 с 256 GPU из-за превышения допустимых лимитов производительности.",
+          "published_at": "2026-12-15T11:55:26+00:00",
+          "published_date": "2026-12-15",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Nvidia suspends China shipments of AI chips permitted under US export rules, cancels planned RTX Pro 5500 servers",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business"
+            }
+          ],
+          "keywords": [
+            "NVIDIA",
+            "China",
+            "AI GPUs",
+            "export controls",
+            "L20",
+            "RTX Pro 5000",
+            "RTX Pro 6000D",
+            "RTX Pro 5500"
+          ],
+          "geography": "world",
+          "category": "chips"
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "published_at": "2026-12-16T06:00:00+03:00",
@@ -5439,10 +5493,10 @@
     {
       "date": "2026-11-14",
       "published_at": "2026-11-14T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-14T05:06:30+03:00",
+      "search_cutoff_at": "2026-11-14T06:00:00+03:00",
       "title": "ИИ-Сводка на 14 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-14/",
-      "summary": "Главные новости искусственного интеллекта за 14 ноября 2026 года Новостей сегодня меньше, чем обычно Свежая повестка вновь связывает развитие агентных систем с двумя дефицитными ресурсами: капиталом для создания новых моделей и доверием к средам, где агенты получают доступ к коду, инструментам и облачным учётным данным. Одновременно исследования и расследования показывают, что риски всё чаще возникают не только на уровне самой модели, но и в её данных, harness-обвязке и правах доступа. В центре ",
+      "summary": "Mirendil привлекает $1 млрд на агентную R&D-платформу, Microsoft предупреждает о бэкдорах в coding-агентах, а Unit 42 раскрывает автономную киберкампанию с DeepSeek и GLM. В России Яндекс обновил речевые модели для голосовых агентов.",
       "topics": [
         "Mirendil",
         "frontier AI",
@@ -5671,10 +5725,10 @@
     {
       "date": "2026-11-13",
       "published_at": "2026-11-13T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-13T05:06:19+03:00",
+      "search_cutoff_at": "2026-11-13T06:00:00+03:00",
       "title": "ИИ-Сводка на 13 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-13/",
-      "summary": "Главные новости искусственного интеллекта за 13 ноября 2026 года День принёс редкое сочетание корпоративного перелома, новых аппаратных платформ и продуктовых релизов моделей. NVIDIA меняет руководителя, AMD и Huawei наращивают альтернативы для крупных ИИ-кластеров, а Google и Baidu расширяют доступ к моделям для агентных и разработческих задач. Одновременно инцидент Fireworks AI показывает, что риски поставщиков ИИ-инфраструктуры быстро передаются их корпоративным клиентам. В России Алиса AI пе",
+      "summary": "NVIDIA меняет CEO, AMD и Huawei расширяют инфраструктурную гонку, Google и Baidu выпускают новые модели, а взлом Fireworks AI затрагивает переписки Notion AI. В России Алиса AI получает агентные действия.",
       "topics": [
         "NVIDIA",
         "смена CEO",

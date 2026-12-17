@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-008"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-002",
+    "cand-003",
+    "cand-004",
+    "cand-005",
+    "cand-006",
+    "cand-007",
+    "cand-009",
+    "cand-010",
+    "cand-011",
+    "cand-012",
+    "cand-013"
+  ],
+  "selection_summary": "В пуле нашёлся один подтверждённый и свежий сюжет, пригодный для публикации: Reuters, пересказанный Tom's Hardware, сообщил о приостановке NVIDIA поставок ряда формально экспортно-совместимых ИИ-ускорителей в Китай. Остальные кандидаты имеют рекомендацию exclude, не проходят требование verified/freshness либо содержат недостаточно конкретики для полноценного аналитического сюжета.",
+  "diversity_overrides": []
+}
