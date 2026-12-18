@@ -1,0 +1,165 @@
+[
+  {
+    "candidate_id": "cand-004",
+    "section": "world",
+    "headline": "STMicroelectronics заключила с AWS многолетний контракт на оптические компоненты для дата-центров",
+    "organization": "STMicroelectronics; Amazon Web Services",
+    "topic": "Оптические соединения для AI/HPC-дата-центров; энергоэффективность; networking",
+    "event_type": "commercial agreement",
+    "status": "new",
+    "summary": "STMicroelectronics и AWS объявили второй многолетний коммерческий контракт стоимостью в несколько миллиардов долларов. ST будет поставлять AWS лазерные компоненты для оптических соединений в дата-центрах; соглашение также предусматривает финансовые инструменты, по которым AWS сможет приобрести до 4,3% акций STMicroelectronics.",
+    "published_at": "2026-12-16T17:24:27+01:00",
+    "published_date": "2026-12-16",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "STMicroelectronics conclut un accord « à plusieurs milliards de dollars » pour muscler les data centers d’Amazon",
+        "publisher": "Le Monde",
+        "url": "https://www.lemonde.fr/economie/article/2026/12/16/stmicroelectronics-conclut-un-accord-a-plusieurs-milliards-de-dollars-pour-muscler-les-data-centers-d-amazon_6822237_3234.html"
+      }
+    ],
+    "keywords": [
+      "AWS",
+      "STMicroelectronics",
+      "optical interconnects",
+      "laser products",
+      "AI data centers",
+      "HPC",
+      "energy efficiency"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  },
+  {
+    "candidate_id": "cand-005",
+    "section": "world",
+    "headline": "Oracle объединила закупки OCI, AI Database и Fusion Cloud в систему Universal Credits",
+    "organization": "Oracle",
+    "topic": "Enterprise AI procurement; cloud credits; AI Database; OCI; Fusion Cloud; предсказуемые расходы на ИИ",
+    "event_type": "enterprise business decision",
+    "status": "new",
+    "summary": "Oracle представила Oracle Cloud Universal Credits — единую закупочную модель, объединяющую Oracle Cloud Infrastructure, Oracle AI Database и приложения Fusion Cloud. Компания заявляет, что единый контракт и заранее согласованное ценообразование должны упростить корпоративное развертывание ИИ и снизить риск непредсказуемых расходов.",
+    "published_at": "2026-12-16T11:55:58+00:00",
+    "published_date": "2026-12-16",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Oracle simplifies AI pricing in customer adoption drive",
+        "publisher": "IT Pro",
+        "url": "https://www.itpro.com/it-infrastructure/cloud-services/oracle-simplifies-ai-pricing-in-customer-adoption-drive"
+      }
+    ],
+    "keywords": [
+      "Oracle Cloud Universal Credits",
+      "enterprise AI",
+      "OCI",
+      "AI Database",
+      "Fusion Cloud",
+      "pricing",
+      "procurement"
+    ],
+    "geography": "world",
+    "category": "enterprise"
+  },
+  {
+    "candidate_id": "cand-013",
+    "section": "world",
+    "headline": "Сенат США публично проверил действия Commerce Department по поставкам ускорителей NVIDIA в Китай",
+    "organization": "Сенат США; Министерство торговли США; NVIDIA; Megaspeed",
+    "topic": "Экспортный контроль ИИ-чипов; предполагаемый обход ограничений через Юго-Восточную Азию; национальная безопасность США и Китай",
+    "event_type": "congressional hearing",
+    "status": "new",
+    "summary": "На слушании банковского комитета Сената министр торговли Говард Латник отвечал на двухпартийную критику действий ведомства по предполагаемому перенаправлению передовых ускорителей NVIDIA в Китай. Слушание акцентировало задержки с внесением Megaspeed в Entity List и разногласия внутри администрации о мерах экспортного контроля.",
+    "published_at": "2026-12-17T14:42:51+00:00",
+    "published_date": "2026-12-17",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "‘You’re Hurting Your Country’: Lutnick Draws Bipartisan Fire Over Nvidia Scandal",
+        "publisher": "TIME",
+        "url": "https://time.com/article/2026/12/17/howard-lutnick-senate-testimony-nvidia-chip-diversions-to-china/"
+      }
+    ],
+    "keywords": [
+      "NVIDIA",
+      "China",
+      "export controls",
+      "Senate Banking Committee",
+      "Commerce Department",
+      "AI chips",
+      "Megaspeed"
+    ],
+    "geography": "world",
+    "category": "regulation"
+  },
+  {
+    "candidate_id": "cand-008",
+    "section": "russia",
+    "headline": "Алиса AI для бизнеса получила сценарии маркетолога, бухгалтера и юриста",
+    "organization": "Яндекс",
+    "topic": "17 декабря 2026Алиса AI для бизнеса освоила профессии маркетолога, бухгалтера и юриста",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+    "published_at": null,
+    "published_date": "2026-12-17",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "17 декабря 2026Алиса AI для бизнеса освоила профессии маркетолога, бухгалтера и юриста",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=17-12-2026-01"
+      }
+    ],
+    "keywords": [
+      "17",
+      "декабря",
+      "2026Алиса",
+      "для",
+      "бизнеса",
+      "освоила",
+      "профессии",
+      "маркетолога",
+      "бухгалтера",
+      "юриста"
+    ],
+    "geography": "russia",
+    "category": "investment"
+  },
+  {
+    "candidate_id": "cand-010",
+    "section": "russia",
+    "headline": "Люмен появился в Кинопоиске, Яндекс Музыке и Яндекс Книгах",
+    "organization": "Яндекс",
+    "topic": "17 декабря 2026Люмен, личный ИИ-компаньон в мире развлечений, теперь есть в Кинопоиске, Яндекс Музыке и Яндекс Книгах",
+    "event_type": "source_pulse_official_update",
+    "status": "new",
+    "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+    "published_at": null,
+    "published_date": "2026-12-17",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "17 декабря 2026Люмен, личный ИИ-компаньон в мире развлечений, теперь есть в Кинопоиске, Яндекс Музыке и Яндекс Книгах",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=17-12-2026-03"
+      }
+    ],
+    "keywords": [
+      "17",
+      "декабря",
+      "2026Люмен",
+      "личный",
+      "ИИ-компаньон",
+      "мире",
+      "развлечений",
+      "теперь",
+      "есть",
+      "Кинопоиске",
+      "Яндекс",
+      "Музыке"
+    ],
+    "geography": "russia",
+    "category": "investment"
+  }
+]

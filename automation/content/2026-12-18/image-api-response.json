@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "cd3fa17c38274cbdacf22d5fdd10821c",
+  "request_id": "production-image-2026-12-18",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_b98ec022a7354c8186acb345fe856ddc",
+  "source_editorial_request_id": "production-digest-2026-12-18",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "9faf41b8381e75091ca955e363c35a560184cdb07a4bd3d5b491ef812d0c8128"
+  },
+  "response": {
+    "created": 1797560417,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 374,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 374
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4686
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "c842156f80811d5a73dead42c21dacbeec06dd867e357de629fd39b076afd684",
+  "cover_bytes": 2305470,
+  "base64_stored": false,
+  "copied_source_files": [
+    "agency-discovery-rescue.json",
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-18T02:18:57+00:00",
+  "finished_at": "2026-12-18T02:20:17+00:00"
+}
