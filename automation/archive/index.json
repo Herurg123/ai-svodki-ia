@@ -1,8 +1,333 @@
 {
   "version": 2,
-  "generated_at": "2026-12-18T02:20:20+00:00",
+  "generated_at": "2026-12-19T02:18:28+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-19T05:06:33+03:00",
+      "title": "ИИ-Сводка на 19 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-19/",
+      "summary": "Главные новости искусственного интеллекта за 19 декабря 2026 года В сегодняшней повестке ИИ сошлись три контура: производство памяти для ускорителей, новые модели для агентных задач и продукты, которые переводят агентов из чата в голосовые, инженерные и физические среды. Micron планирует крупное HBM-производство в США, Mistral выводит две открытые MoE-модели, а Thinking Machines и Perplexity расширяют выбор инструментов для взаимодействия и разработки. Одновременно киберинцидент, подтверждённый ",
+      "topics": [
+        "Micron",
+        "HBM",
+        "advanced packaging",
+        "ИИ-инфраструктура",
+        "кибербезопасность ИИ",
+        "Mistral 5",
+        "open-weight модели",
+        "GPT-Live-1.2",
+        "realtime ИИ",
+        "Thinking Machines",
+        "Perplexity for Engineering",
+        "ИИ-кодинг",
+        "Horizon Robotics",
+        "physical AI",
+        "автономное вождение",
+        "Яндекс",
+        "ИИ в образовании"
+      ],
+      "source_urls": [
+        "https://cincodias.elpais.com/companias/2026-12-18/micron-se-desploma-en-bolsa-tras-decepcionar-con-sus-previsiones-y-reabre-dudas-con-la-ia.html",
+        "https://www.itpro.com/cyber-resilience/cyber-attacks/nemesiis-fallout-continues-as-doj-confirms-attack",
+        "https://openai.com/index/introducing-gpt-live-1-2",
+        "https://mistral.ai/news/mistral-5/",
+        "https://www.tomshardware.com/tech-industry/semiconductors/micron-announces-usd25-billion-hbm-packaging-facility-in-new-york-state-site-expected-to-begin-production-in-2031-create-18-000-jobs",
+        "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
+        "https://siliconangle.com/2026/12/17/perplexity-moves-into-vibe-coding-with-its-rival-to-claude-code-and-cursor",
+        "https://www.ithome.com/1/043/914.htm",
+        "https://ir.yandex.ru/press-releases?year=2026&id=17-12-2026-02"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "Micron дала осторожный прогноз, но сохранила оценку сильного спроса на ИИ-память",
+          "organization": "Micron Technology",
+          "topic": "HBM и память для ИИ; спрос hyperscaler/cloud-провайдеров; инвестиции в AI-инфраструктуру",
+          "event_type": "earnings guidance",
+          "status": "new",
+          "summary": "Micron сообщила прогноз выручки на следующий финансовый квартал ниже части рыночных оценок, хотя одновременно указала на сохраняющийся сильный спрос со стороны поставщиков AI-вычислений. Компания также сообщила о росте продаж в завершившемся квартале и расширении программы обратного выкупа акций.",
+          "published_at": "2026-12-18T16:57:20+01:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Micron se desploma en Bolsa tras decepcionar con sus previsiones y reabre dudas con la IA",
+              "publisher": "Cinco Días",
+              "url": "https://cincodias.elpais.com/companias/2026-12-18/micron-se-desploma-en-bolsa-tras-decepcionar-con-sus-previsiones-y-reabre-dudas-con-la-ia.html"
+            }
+          ],
+          "keywords": [
+            "Micron",
+            "memory",
+            "HBM",
+            "AI infrastructure",
+            "cloud providers",
+            "earnings guidance",
+            "data centers"
+          ],
+          "geography": "world",
+          "category": "chips"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Обновление: Минюст США подтвердил атаку на выводимую из эксплуатации систему в кампании NemesIIS",
+          "organization": "U.S. Department of Justice; Microsoft; Gambit Security; Artex",
+          "topic": "AI-assisted cyberattacks; эксплуатация уязвимости Microsoft IIS; компрометация государственных систем; agentic offensive tooling",
+          "event_type": "Подтверждение нового пострадавшего и возможной утечки в кампании атак на государственные системы США",
+          "status": "update",
+          "summary": "Минюст США подтвердил кибератаку на устаревшую систему, которую ведомство уже выводило из эксплуатации. IT Pro сообщает, что исследователи связали инцидент с волной эксплуатации уязвимости Microsoft IIS; в оставленных злоумышленниками логах фигурировал Artex — инструмент для координации нескольких ИИ-моделей при атаках. По данным публикации, могли быть раскрыты номера телефонов и текстовые сообщения сотрудников.",
+          "published_at": "2026-12-17T15:47:53+00:00",
+          "published_date": "2026-12-17",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "NemesIIS fallout continues as DOJ confirms attack",
+              "publisher": "IT Pro",
+              "url": "https://www.itpro.com/cyber-resilience/cyber-attacks/nemesiis-fallout-continues-as-doj-confirms-attack"
+            }
+          ],
+          "keywords": [
+            "NemesIIS",
+            "Microsoft IIS",
+            "DOJ",
+            "Artex",
+            "AI-assisted attacks",
+            "government systems",
+            "data leak"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-013",
+          "section": "world",
+          "headline": "OpenAI представила GPT-Live-1.2 с full-duplex видео",
+          "organization": "OpenAI",
+          "topic": "Introducing GPT-Live-1.2 with full-duplex video",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: Introducing GPT-Live-1.2 with full-duplex video",
+          "published_at": "2026-12-18T08:00:00+00:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Introducing GPT-Live-1.2 with full-duplex video",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2"
+            }
+          ],
+          "keywords": [
+            "Introducing",
+            "GPT-Live-1.2",
+            "full-duplex",
+            "video"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-016",
+          "section": "world",
+          "headline": "Mistral AI показала preview открытых моделей Mistral 5 Nano и Flash",
+          "organization": "Mistral AI; NVIDIA; Nemotron Coalition",
+          "topic": "Open-weight foundation models; efficient mixture-of-experts models; self-hosting; AI agents; cybersecurity",
+          "event_type": "model_release",
+          "status": "new",
+          "summary": "Mistral AI анонсировала preview двух open-weight моделей семейства Mistral 5 — Nano и Flash, которые компания называет NemoChonks. Nano заявлена как 95B-параметровая MoE-модель с 7B активных параметров, доступная для запуска на одном NVIDIA Hopper GPU; Flash — как 422B-параметровая MoE-модель с 24B активных параметров. Разработка велась совместно с NVIDIA и Nemotron Coalition.",
+          "published_at": "2026-12-17T12:00:06+00:00",
+          "published_date": "2026-12-17",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Mistral 5. Nano and Flash",
+              "publisher": "Mistral AI",
+              "url": "https://mistral.ai/news/mistral-5/"
+            }
+          ],
+          "keywords": [
+            "Mistral 5",
+            "Mistral 5 Nano",
+            "Mistral 5 Flash",
+            "NemoChonks",
+            "open weights",
+            "MoE",
+            "NVIDIA",
+            "Nemotron Coalition"
+          ],
+          "geography": "world",
+          "category": "models"
+        },
+        {
+          "candidate_id": "cand-017",
+          "section": "world",
+          "headline": "Micron вложит $25 млрд в производство advanced packaging для HBM в Нью-Йорке",
+          "organization": "Micron Technology; Wolfspeed; штат Нью-Йорк",
+          "topic": "HBM; advanced packaging; локализация цепочки поставок AI-памяти в США",
+          "event_type": "capital investment / semiconductor manufacturing expansion",
+          "status": "new",
+          "summary": "Micron объявила о намерении инвестировать $25 млрд в площадку advanced packaging в Марси, штат Нью-Йорк, ориентированную на память HBM для AI-инфраструктуры. Начало выпуска запланировано на 2031 год; параллельно компания намерена использовать cleanroom-площади Wolfspeed для пилотной линии к 2028 году.",
+          "published_at": "2026-12-17T20:00:00+00:00",
+          "published_date": "2026-12-17",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Micron announces $25 billion HBM packaging facility in New York state — site expected to begin production in 2031, create 18,000 jobs",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/semiconductors/micron-announces-usd25-billion-hbm-packaging-facility-in-new-york-state-site-expected-to-begin-production-in-2031-create-18-000-jobs"
+            }
+          ],
+          "keywords": [
+            "Micron",
+            "HBM",
+            "advanced packaging",
+            "New York",
+            "AI chips",
+            "semiconductors",
+            "Wolfspeed"
+          ],
+          "geography": "world",
+          "category": "chips"
+        },
+        {
+          "candidate_id": "cand-019",
+          "section": "world",
+          "headline": "Thinking Machines открыла ограниченный preview realtime-модели Inkling Interaction",
+          "organization": "Thinking Machines Lab",
+          "topic": "Realtime multimodal models; speech-to-speech interaction; voice agents; video; screen sharing",
+          "event_type": "model_preview",
+          "status": "new",
+          "summary": "Thinking Machines Lab, по данным TechCrunch и AI Agent News, открыла ограниченный публичный preview Inkling Interaction — мультимодальной realtime-модели, которая одновременно работает с голосом, видео и демонстрацией экрана. В США доступна бесплатная веб-демонстрация; для разработчиков доступ пока организован через waitlist.",
+          "published_at": "2026-12-18T01:32:25+00:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Thinking Machines launches its real-time AI model in limited preview",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it"
+            }
+          ],
+          "keywords": [
+            "Thinking Machines Lab",
+            "Inkling Interaction",
+            "realtime",
+            "voice",
+            "video",
+            "screen sharing",
+            "multimodal",
+            "voice agents"
+          ],
+          "geography": "world",
+          "category": "multimodal"
+        },
+        {
+          "candidate_id": "cand-020",
+          "section": "world",
+          "headline": "Perplexity вышла на рынок агентной разработки с Perplexity for Engineering",
+          "organization": "Perplexity",
+          "topic": "Coding agents; agentic software development; remote development; persistent agents; multi-model orchestration",
+          "event_type": "product_launch",
+          "status": "new",
+          "summary": "Perplexity представила Perplexity for Engineering — coding-агента в Mac-приложении и CLI для подписчиков Pro, Max и Enterprise. Продукт объединяет работу на локальной машине, удалённых серверах и в облаке; включает persistent-агентов Teammates, подключение устройств и серверов, а также импорт части конфигураций SSH, MCP и навыков из других coding-инструментов.",
+          "published_at": "2026-12-18T02:54:27+00:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Perplexity moves into vibe coding with its rival to Claude Code and Cursor",
+              "publisher": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/17/perplexity-moves-into-vibe-coding-with-its-rival-to-claude-code-and-cursor"
+            }
+          ],
+          "keywords": [
+            "Perplexity for Engineering",
+            "coding agent",
+            "CLI",
+            "Mac app",
+            "Teammates",
+            "Connected Devices",
+            "remote development",
+            "MCP"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Horizon Robotics представила BPU Riemann, Journey 7P и новую модель автономного вождения",
+          "organization": "Horizon Robotics",
+          "topic": "Physical AI; автономное вождение; end-to-end driving model; AI chips",
+          "event_type": "model and chip platform launch",
+          "status": "new",
+          "summary": "Horizon Robotics на технологической конференции 18 декабря представила BPU Riemann — архитектуру вычислений для physical AI, которая впервые будет применена в чипе Journey 7P. Компания также анонсировала HSD Next Version: энд-ту-энд модель автономного вождения на 3–5 млрд параметров с заявленной системной задержкой 100 мс; единая базовая модель должна использоваться для развития функций L2 и L4.",
+          "published_at": "2026-12-18T13:46:43+08:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "国内首个物理 AI 原生智能计算架构：地平线推出“BPU 黎曼”，征程 7P 首搭",
+              "publisher": "IT之家",
+              "url": "https://www.ithome.com/1/043/914.htm"
+            }
+          ],
+          "keywords": [
+            "Horizon Robotics",
+            "HSD Next Version",
+            "BPU Riemann",
+            "Journey 7P",
+            "physical AI",
+            "autonomous driving",
+            "L2",
+            "L4"
+          ],
+          "geography": "world",
+          "category": "robotics"
+        },
+        {
+          "candidate_id": "cand-008",
+          "section": "russia",
+          "headline": "Яндекс: каждый второй учитель регулярно использует ИИ после обучения по программе компании",
+          "organization": "Яндекс",
+          "topic": "17 декабря 2026Каждый второй учитель стал регулярно использовать ИИ в работе после обучения по программе Яндекса",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+          "published_at": null,
+          "published_date": "2026-12-17",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "17 декабря 2026Каждый второй учитель стал регулярно использовать ИИ в работе после обучения по программе Яндекса",
+              "publisher": "Яндекс",
+              "url": "https://ir.yandex.ru/press-releases?year=2026&id=17-12-2026-02"
+            }
+          ],
+          "keywords": [
+            "17",
+            "декабря",
+            "2026Каждый",
+            "второй",
+            "учитель",
+            "стал",
+            "регулярно",
+            "использовать",
+            "ИИ",
+            "работе",
+            "после",
+            "обучения"
+          ],
+          "geography": "russia",
+          "category": "investment"
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "published_at": "2026-12-18T06:00:00+03:00",
@@ -5503,10 +5828,10 @@
     {
       "date": "2026-11-16",
       "published_at": "2026-11-16T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-16T05:06:21+03:00",
+      "search_cutoff_at": "2026-11-16T06:00:00+03:00",
       "title": "ИИ-Сводка на 16 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-16/",
-      "summary": "Главные новости искусственного интеллекта за 16 ноября 2026 года Новостей сегодня меньше, чем обычно Сегодня в фокусе — обновление среды агентной разработки Google Antigravity CLI. Релиз показывает, что инструменты для программирования движутся от одиночного диалога с моделью к воспроизводимым процессам с несколькими субагентами, централизованными политиками и более строгой защитой интеграций. Для команд это означает, что скорость параллельной работы агентов всё теснее связана с качеством оркест",
+      "summary": "Google обновила Antigravity CLI: инструмент получил встроенные workflow для параллельных субагентов, корпоративные ограничения плагинов и исправление безопасности MCP-перенаправлений.",
       "topics": [
         "Google",
         "Antigravity CLI",

@@ -1,0 +1,167 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-19",
+  "research_input": "automation/fixtures/research/.runtime/hybrid-completeness-merged-2026-12-19.json",
+  "warnings": [
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-008: источник показывает дату без точного времени.",
+    "cand-015: источник показывает дату без точного времени.",
+    "cand-018: источник показывает дату без точного времени.",
+    "Унифицированы метаданные одинаковых URL источников: 1.",
+    "Одинаковые источники используются несколькими кандидатами: 1; это допустимо и будет проверено на редакторском этапе.",
+    "URL используется в нескольких кандидатах: https://www.rosslabs.ai/news (cand-015, cand-016)",
+    "Исследовательский пул перегружен одним издателем: associated press (4), openai (6)",
+    "Исследовательский пул перегружен одной организацией: openai (6)",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-19",
+  "started_at": "2026-12-19T02:16:03+00:00",
+  "finished_at": "2026-12-19T02:17:07+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 152,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "3369cb4200d748ddc0ac3b66e7e469187a9dc75fc515af9a77fc3f6ca3412afb",
+    "candidates_sha256": "aff1e1dbfd11c256b2703c6558517bbded13e351232fab79b9f585c3f236499e",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-17T05:06:24+03:00",
+      "end_at": "2026-12-19T05:06:33+03:00",
+      "latest_archive_at": "2026-12-18T05:06:24+03:00",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-19",
+      "latest_archive_date": "2026-12-18"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "07d70d21623b421bd36a453bd8dcfaf347ad4357676a926fe726c011df2d7268",
+    "editorial_sha256": "797ae57104876ef2550db1a49988a706f84ed356d22b84baf1d949c319713346",
+    "digest_sha256": "656004418bd80ce39b2591030420b9b7a835b5bed42bdb481a3a43f5d9348fcb",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-19.jpg",
+          "normalized_value": "ai-svodka-2026-12-19.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.story_section",
+          "candidate_id": "cand-003",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ"
+        },
+        {
+          "field": "article_html.empty_section",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": null
+        }
+      ],
+      "changed_count": 2,
+      "short_digest": false,
+      "editorial_notes": [
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-008."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: models_products_agents, business_investment_partnerships, china_asia_integrations, russia, developer_tools, legal_regulation, independent_missing_events."
+        },
+        {
+          "type": "section_placement",
+          "area": "editorial",
+          "message": "Раздел для cand-003 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_0b561349bc3fdee8016b25e8e3c05087d1b2615f66a6f3841e",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 296301,
+        "input_tokens_details": {
+          "cache_write_tokens": 24923,
+          "cached_tokens": 271375,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 24923
+          }
+        },
+        "output_tokens": 4611,
+        "output_tokens_details": {
+          "reasoning_tokens": 469
+        },
+        "total_tokens": 300912
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-19/resp_0b561349bc3fdee8016b25e8e3c05087d1b2615f66a6f3841e.json"
+  },
+  "total_usage": {
+    "input_tokens": 296301,
+    "output_tokens": 4611,
+    "total_tokens": 300912,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "c469182d787083b023cd88e6274d1d07e5559ffc",
+    "run_id": "50429346368",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-19T05:06:33+03:00"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-19",
+  "slug": "2026-12-19",
+  "title": "ИИ-Сводка на 19 декабря 2026",
+  "description": "Micron строит HBM-производство в США, Mistral и OpenAI выпускают новые модели, а Thinking Machines и Perplexity расширяют рынок агентных интерфейсов и разработки.",
+  "published_at": "2026-12-19T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-19.png",
+  "topics": [
+    "Micron",
+    "HBM",
+    "advanced packaging",
+    "ИИ-инфраструктура",
+    "кибербезопасность ИИ",
+    "Mistral 5",
+    "open-weight модели",
+    "GPT-Live-1.2",
+    "realtime ИИ",
+    "Thinking Machines",
+    "Perplexity for Engineering",
+    "ИИ-кодинг",
+    "Horizon Robotics",
+    "physical AI",
+    "автономное вождение",
+    "Яндекс",
+    "ИИ в образовании"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-008."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: models_products_agents, business_investment_partnerships, china_asia_integrations, russia, developer_tools, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "section_placement",
+      "area": "editorial",
+      "message": "Раздел для cand-003 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+    }
+  ]
+}

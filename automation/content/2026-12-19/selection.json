@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-002",
+    "cand-004",
+    "cand-013",
+    "cand-016",
+    "cand-017",
+    "cand-019",
+    "cand-020",
+    "cand-003",
+    "cand-008"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-005",
+    "cand-006",
+    "cand-007",
+    "cand-009",
+    "cand-010",
+    "cand-011",
+    "cand-012",
+    "cand-014",
+    "cand-015",
+    "cand-018"
+  ],
+  "selection_summary": "Выбраны девять подтверждённых свежих сюжетов: инвестиции Micron в HBM-упаковку и рыночный сигнал по памяти, подтверждённый инцидент DOJ в AI-assisted кампании, новые модели Mistral и OpenAI, realtime-модель Thinking Machines, выход Perplexity в агентную разработку, китайская автомобильная physical AI-платформа и российский образовательный кейс Яндекса. Исключены кандидаты с рекомендацией exclude, старый судебный иск, а также менее содержательные публикации OpenAI из source pulse и сюжеты со слабой проверкой свежести.",
+  "diversity_overrides": []
+}
