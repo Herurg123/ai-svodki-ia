@@ -173,33 +173,56 @@ def record_check(root, tracked, errors):
     return records, duplicates, conflicts
 
 
-def evidence_check(root, tracked, errors):
+def evidence_registry(read_json, source_check):
+    """Read registry identity independently of file bytes (also works on a Git tree)."""
     expected = {}
-    verified = []
-    external_ids = set()
+    external = {}
 
     def register(path, sha):
         if not isinstance(sha, str) or not SHA.fullmatch(sha) or not isinstance(path, str):
             raise ValueError("invalid digest reference")
+        pp = PurePosixPath(path)
+        if pp.is_absolute() or ".." in pp.parts or "\\" in path or pp.as_posix() != path:
+            raise ValueError("invalid evidence path")
+        if not path.startswith(("automation/audits/", "knowledge/evidence/")):
+            raise ValueError("evidence outside allowed storage")
         if path in expected and expected[path] != sha:
             raise ValueError("inconsistent evidence digest")
         expected[path] = sha
 
+    index = read_json("knowledge/evidence.json")
+    if (not isinstance(index, dict) or index.get("version") != 1
+            or set(index) - {"version", "original_manifests", "originals", "external"}):
+        raise ValueError("evidence version or fields")
+    if not str_list(index["original_manifests"]):
+        raise ValueError("invalid original manifest list")
+    for manifest in index["original_manifests"]:
+        for row in read_json(manifest)["originals"]:
+            register(row["repo_path"], row["sha256"])
+    if not isinstance(index["originals"], list) or not isinstance(index.get("external", []), list):
+        raise ValueError("invalid evidence list")
+    for row in index["originals"]:
+        source_check(row["source"])
+        register(row["path"], row["sha256"])
+    for row in index.get("external", []):
+        rid = row["id"]
+        if (not text_field(rid) or rid in external or not text_field(row["location"])
+                or not isinstance(row["sha256"], str) or not SHA.fullmatch(row["sha256"])
+                or not text_field(row["availability"])):
+            raise ValueError("external evidence metadata")
+        external[rid] = row["sha256"]
+    return expected, external
+
+
+def evidence_check(root, tracked, errors):
+    expected, external = {}, {}
+    verified = []
     try:
-        index = load(root, "knowledge/evidence.json", tracked)
-        if index["version"] != 1:
-            raise ValueError("evidence version")
-        for manifest in index["original_manifests"]:
-            for row in load(root, manifest, tracked)["originals"]:
-                register(row["repo_path"], row["sha256"])
-        for row in index["originals"]:
-            safe_file(root, row["source"], tracked)
-            register(row["path"], row["sha256"])
-        for row in index.get("external", []):
-            rid = row["id"]
-            if not text_field(rid) or rid in external_ids or not text_field(row["location"]) or not SHA.fullmatch(row["sha256"]) or not text_field(row["availability"]):
-                raise ValueError("external evidence metadata")
-            external_ids.add(rid)
+        index_file = safe_file(root, "knowledge/evidence.json", tracked)
+        if SECRET.search(read_text(index_file)):
+            raise ValueError("possible secret; review privately")
+        expected, external = evidence_registry(lambda p: load(root, p, tracked),
+                                               lambda p: safe_file(root, p, tracked))
     except (ValueError, KeyError, TypeError, OSError) as exc:
         errors.append({"check": "evidence_manifest", "error_type": type(exc).__name__})
     for path, sha in sorted(expected.items()):
@@ -211,10 +234,61 @@ def evidence_check(root, tracked, errors):
                 verified.append({"path": path, "sha256": actual})
         except (ValueError, OSError):
             errors.append({"check": "missing_evidence", "path": path})
-    for path in sorted(p for p in tracked if p.startswith(("automation/audits/", "knowledge/evidence/"))
-                       and p.lower().endswith(".zip") and p not in expected):
-        errors.append({"check": "unregistered_zip", "path": path})
-    return verified, set(expected), external_ids
+    for path in sorted(p for p in tracked if
+                       (p.startswith("knowledge/evidence/") or
+                        (p.startswith("automation/audits/") and p.lower().endswith(".zip")))
+                       and p not in expected):
+        errors.append({"check": "unregistered_evidence", "path": path})
+    return verified, expected, external
+
+
+def prior_registry(root, base, old_files):
+    if "knowledge/evidence.json" not in old_files:
+        return {}, {}
+
+    def source_check(path):
+        if not isinstance(path, str) or path not in old_files:
+            raise ValueError("invalid prior source")
+
+    def read_json(path):
+        source_check(path)
+        data = git(root, "show", base + ":" + path)
+        if len(data) > LIMIT:
+            raise ValueError("prior manifest size limit")
+        return json.loads(data, object_pairs_hook=unique_object)
+
+    return evidence_registry(read_json, source_check)
+
+
+def task_timestamp(value):
+    if not isinstance(value, str):
+        raise ValueError("task timestamp")
+    parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("task timestamp without timezone")
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def task_inventory(tasks_file, since):
+    if tasks_file is None:
+        return None, None, "not_available"
+    tasks = json.loads(tasks_file.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if not isinstance(tasks, list):
+        raise ValueError("task metadata shape")
+    seen = set()
+    for task in tasks:
+        if (not isinstance(task, dict) or set(task) != {"number", "state", "updated_at", "kind"}
+                or type(task["number"]) is not int or task["number"] <= 0
+                or task["number"] in seen or task["state"] not in {"open", "closed"}
+                or task["kind"] not in {"issue", "pr"}):
+            raise ValueError("task metadata shape")
+        task_timestamp(task["updated_at"])
+        seen.add(task["number"])
+    tasks.sort(key=lambda t: t["number"])
+    if since is None:
+        return tasks, tasks, "full"
+    boundary = task_timestamp(since)
+    return tasks, [t for t in tasks if task_timestamp(t["updated_at"]) >= boundary], "incremental"
 
 
 def markdown_links(root, tracked, errors):
@@ -249,7 +323,7 @@ def changes(root, base, head, tracked):
     return "full", sorted(tracked)
 
 
-def check(root, out, base=None, tasks_file=None):
+def check(root, out, base=None, tasks_file=None, tasks_since=None, require_base=False):
     root, out = root.resolve(), out.resolve()
     if out == root or (root in out.parents and out != root / "automation/preview/knowledge"):
         raise ValueError("report output must be outside repo or dedicated preview directory")
@@ -258,6 +332,8 @@ def check(root, out, base=None, tasks_file=None):
     mode, changed = changes(root, base, head, tracked)
     relevant = [p for p in changed if engineering_path(p)]
     errors = []
+    if require_base and mode != "incremental":
+        errors.append({"check": "required_base_unavailable"})
     records, duplicates, conflicts = record_check(root, tracked, errors)
     verified, evidence_paths, external_ids = evidence_check(root, tracked, errors)
     markdown_links(root, tracked, errors)
@@ -267,20 +343,30 @@ def check(root, out, base=None, tasks_file=None):
                 errors.append({"check": "unregistered_evidence_reference", "id": rid})
     if mode == "incremental":
         old_files = {p.decode() for p in git(root, "ls-tree", "-r", "--name-only", "-z", base).split(b"\0") if p}
+        prior, prior_external = {}, {}
+        try:
+            prior, prior_external = prior_registry(root, base, old_files)
+        except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
+            errors.append({"check": "prior_evidence_manifest", "error_type": type(exc).__name__})
+        for path, sha in sorted(prior.items()):
+            if evidence_paths.get(path) != sha:
+                errors.append({"check": "immutable_registration_changed", "path": path})
+        for rid, sha in sorted(prior_external.items()):
+            if external_ids.get(rid) != sha:
+                errors.append({"check": "immutable_external_identity_changed", "id": rid})
         for path in relevant:
-            if path in old_files and (path in evidence_paths or
+            if path in old_files and (path in evidence_paths or path in prior or
                 (path.startswith(("automation/audits/", "knowledge/evidence/")) and path.lower().endswith(".zip"))):
                 errors.append({"check": "immutable_original_changed", "path": path})
+        for path in sorted(old_files - tracked):
+            if path.startswith("knowledge/records/") and path.endswith(".json"):
+                errors.append({"check": "record_removed_instead_of_archived", "path": path})
     generated = sorted(p for p in tracked if catalog_path(p))
     try:
         previous = load(root, "knowledge/CATALOG.json", tracked)
     except (ValueError, OSError):
         previous = None
-    tasks = None
-    if tasks_file is not None:
-        tasks = json.loads(tasks_file.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-        if not isinstance(tasks, list) or not all(isinstance(t, dict) and set(t) == {"number","state","updated_at","kind"} for t in tasks):
-            raise ValueError("task metadata shape")
+    tasks, updated_tasks, task_mode = task_inventory(tasks_file, tasks_since if mode == "incremental" else None)
     report = {"head": head, "base": base if mode == "incremental" else None,
               "requested_base": base, "mode": mode, "tracked_count": len(tracked),
               "changed_count": len(changed), "engineering_changes": relevant,
@@ -288,8 +374,10 @@ def check(root, out, base=None, tasks_file=None):
               "catalog_update_needed": previous != generated, "errors": errors,
               "duplicate_candidates": duplicates, "structured_conflict_candidates": conflicts,
               "verified_originals": verified, "external_evidence_metadata_only": sorted(external_ids),
-              "tasks": tasks, "semantic_review": "not_performed",
-              "review_required": bool(relevant or previous != generated or duplicates or conflicts)}
+              "tasks": tasks, "updated_tasks": updated_tasks, "task_scan_mode": task_mode,
+              "tasks_since": tasks_since if task_mode == "incremental" else None,
+              "semantic_review": "not_performed",
+              "review_required": bool(errors or relevant or previous != generated or duplicates or conflicts or updated_tasks)}
     out.mkdir(parents=True, exist_ok=True)
     (out / "CATALOG.json").write_text(dump(generated), encoding="utf-8")
     (out / "report.json").write_text(dump(report), encoding="utf-8")
@@ -324,6 +412,8 @@ def main():
     scan.add_argument("--out", type=Path, required=True)
     scan.add_argument("--base")
     scan.add_argument("--tasks-file", type=Path)
+    scan.add_argument("--tasks-since")
+    scan.add_argument("--require-base", action="store_true")
     find = sub.add_parser("search")
     find.add_argument("query")
     find.add_argument("--limit", type=int, default=15)
@@ -331,7 +421,7 @@ def main():
     if args.command == "search":
         print(dump(search(args.root, args.query, max(1, min(args.limit, 50)))))
         return 0
-    report = check(args.root, args.out, args.base, args.tasks_file)
+    report = check(args.root, args.out, args.base, args.tasks_file, args.tasks_since, args.require_base)
     print("Проверка памяти: записей=%d, оригиналов=%d, ошибок=%d, режим=%s" %
           (report["record_count"], len(report["verified_originals"]), len(report["errors"]), report["mode"]))
     return int(bool(report["errors"]))

@@ -89,6 +89,78 @@ class KnowledgeTests(unittest.TestCase):
         report = km.check(self.root,self.out,base)
         self.assertEqual({e["check"] for e in report["errors"]},{"sha256","immutable_original_changed"})
 
+    def test_nonzip_evidence_cannot_be_unregistered_or_replaced(self):
+        path = "knowledge/evidence/frozen.json"
+        self.write(path, '{"frozen": true}')
+        original = {"path":path,"sha256":km.digest(self.root/path),"source":"README.md"}
+        external = {"id":"ext-1","location":"immutable-object-1","sha256":"a"*64,"availability":"permanent"}
+        self.write("knowledge/evidence.json",km.dump({"version":1,"original_manifests":[],
+                   "originals":[original],"external":[external]}))
+        base = self.commit()
+        self.assertFalse(km.check(self.root,self.out)["errors"])
+        (self.root/path).unlink()
+        self.write("knowledge/evidence.json",km.dump({"version":1,"original_manifests":[],
+                   "originals":[],"external":[]}))
+        self.commit()
+        checks = {e["check"] for e in km.check(self.root,self.out,base)["errors"]}
+        self.assertTrue({"immutable_registration_changed","immutable_original_changed",
+                         "immutable_external_identity_changed"} <= checks)
+
+    def test_rehash_does_not_authorize_overwrite(self):
+        path = "knowledge/evidence/frozen.json"
+        self.write(path, '{"frozen": true}')
+        def register():
+            self.write("knowledge/evidence.json",km.dump({"version":1,"original_manifests":[],
+                "originals":[{"path":path,"sha256":km.digest(self.root/path),"source":"README.md"}]}))
+        register()
+        base = self.commit()
+        self.write(path, '{"frozen": false}')
+        register()
+        self.commit()
+        checks = {e["check"] for e in km.check(self.root,self.out,base)["errors"]}
+        self.assertEqual(checks,{"immutable_registration_changed","immutable_original_changed"})
+
+    def test_record_delete_is_not_archive(self):
+        self.record("lesson-one")
+        base = self.commit()
+        (self.root/"knowledge/records/lesson-one.json").unlink()
+        self.commit()
+        self.assertIn("record_removed_instead_of_archived",
+                      {e["check"] for e in km.check(self.root,self.out,base)["errors"]})
+
+    def test_task_updates_without_git_changes_and_missed_run(self):
+        self.commit()
+        self.write("knowledge/CATALOG.json",(self.out/"CATALOG.json").read_text()
+                   if (self.out/"CATALOG.json").exists() else
+                   km.dump(sorted(p for p in km.paths(self.root) if km.catalog_path(p))))
+        base = self.commit()
+        tasks = self.out.parent/"tasks.json"
+        tasks.write_text(km.dump([
+            {"number":1,"state":"closed","kind":"issue","updated_at":"2026-12-19T10:00:00Z"},
+            {"number":2,"state":"closed","kind":"pr","updated_at":"2026-12-20T10:00:00Z"},
+            {"number":3,"state":"open","kind":"issue","updated_at":"2026-12-20T11:00:00Z"}]))
+        report = km.check(self.root,self.out,base,tasks,"2026-12-20T10:00:00Z")
+        self.assertEqual(report["engineering_changes"],[])
+        self.assertEqual(report["task_scan_mode"],"incremental")
+        self.assertEqual([x["number"] for x in report["updated_tasks"]],[2,3])
+        self.assertTrue(report["review_required"])
+        self.assertEqual(km.check(self.root,self.out,base,tasks,"2026-12-21T00:00:00Z")["updated_tasks"],[])
+        full = km.check(self.root,self.out,"0"*40,tasks,"2026-12-20T10:00:00Z")
+        self.assertEqual(full["task_scan_mode"],"full")
+        self.assertEqual(len(full["updated_tasks"]),3)
+
+    def test_required_base_does_not_silently_pass(self):
+        self.commit()
+        self.assertIn("required_base_unavailable",
+            {e["check"] for e in km.check(self.root,self.out,"0"*40,require_base=True)["errors"]})
+
+    def test_real_repository_memory_validates(self):
+        # The existing Main CI is the mandatory PR gate for engineering changes.
+        # A stale generated catalog is only a maintenance candidate, not an error.
+        result = km.check(ROOT,self.out)
+        self.assertEqual(result["errors"],[])
+        self.assertGreaterEqual(len(result["verified_originals"]),11)
+
     def test_missing_source_and_link(self):
         self.record("lesson-one")
         self.write("knowledge/INDEX.md","[missing](missing.md)\n")
@@ -107,6 +179,9 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn("OPENAI_API_KEY",workflow)
         self.assertNotIn("git push",workflow)
         self.assertNotIn("MAIN_PUSH_DEPLOY_KEY",workflow)
+        self.assertIn('"automation/audits/**"',workflow)
+        self.assertIn("--require-base",workflow)
+        self.assertIn("--tasks-since",workflow)
 
     def test_catalog_is_stable_and_excludes_daily_publication(self):
         self.write("posts/one.md", "public")

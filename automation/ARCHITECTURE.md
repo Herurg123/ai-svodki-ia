@@ -2496,3 +2496,5 @@ digests и формирует candidate catalog/report; не заявляет se
 Предыдущий successful main-run — контрольная точка; full fallback при её
 отсутствии. Смысловые изменения проходят обычный PR/CI и отдельный review.
 Подробный operational contract: [maintenance](../knowledge/maintenance/OPERATIONS.md).
+
+Уточнение инженерной памяти (повторный аудит 20.12.2026): отдельная PR-проверка охватывает изменения канонических документов, specs, audit/evidence; Main CI проверяет текущее дерево. Проверяется предыдущий реестр оригиналов (все форматы, включая non-ZIP), запрещается удаление records вместо архивирования. Daily tasks delta использует run_started_at последнего успешного schedule/manual main-run с включительной границей; изменение задач не требует нового Git commit для обнаружения.

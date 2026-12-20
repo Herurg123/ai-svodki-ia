@@ -13,6 +13,13 @@ on:
     branches: [main]
     paths:
       - "knowledge/**"
+      - "automation/audits/**"
+      - "automation/specs/**"
+      - "automation/archive/search-baselines/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "automation/ARCHITECTURE.md"
+      - "automation/README.md"
       - "automation/scripts/knowledge_maintenance.py"
       - "automation/tests/test_knowledge_maintenance.py"
       - ".github/workflows/knowledge-maintenance.yml"
@@ -51,13 +58,16 @@ jobs:
           set -euo pipefail
           mkdir -p automation/preview/knowledge
           base=""
+          since=""
           if [[ "$EVENT" == "pull_request" ]]; then
             base="$PR_BASE"
             [[ "$base" =~ ^[0-9a-f]{40}$ ]]
             git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$base"
           else
             if [[ "$FULL_SCAN" != "true" && "$GITHUB_REF" == "refs/heads/main" ]]; then
-              base="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/knowledge-maintenance.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')"
+              checkpoint="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/knowledge-maintenance.yml/runs?branch=main&status=success&per_page=20" --jq '.workflow_runs | map(select(.event == "schedule" or .event == "workflow_dispatch")) | .[0] // {}')"
+              base="$(jq -r '.head_sha // ""' <<< "$checkpoint")"
+              since="$(jq -r '.run_started_at // ""' <<< "$checkpoint")"
               if [[ -n "$base" && "$base" =~ ^[0-9a-f]{40}$ ]]; then
                 if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
                   if ! git fetch --no-tags --depth=1 origin "$base"; then
@@ -71,18 +81,24 @@ jobs:
             fi
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '[.[][] | {number,state,updated_at,kind:(if .pull_request then "pr" else "issue" end)}]' > "$RUNNER_TEMP/knowledge-tasks.json"
           fi
+          [[ -n "$base" ]] || since=""
           echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "since=$since" >> "$GITHUB_OUTPUT"
       - name: Validate memory and propose catalog
         shell: bash
         env:
           BASE: ${{ steps.context.outputs.base }}
+          SINCE: ${{ steps.context.outputs.since }}
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           set --
           [[ -z "$BASE" ]] || set -- "$@" --base "$BASE"
-          if [[ "$EVENT" != "pull_request" ]]; then
+          if [[ "$EVENT" == "pull_request" ]]; then
+            set -- "$@" --require-base
+          else
             set -- "$@" --tasks-file "$RUNNER_TEMP/knowledge-tasks.json"
+            [[ -z "$SINCE" ]] || set -- "$@" --tasks-since "$SINCE"
           fi
           python automation/scripts/knowledge_maintenance.py check --out automation/preview/knowledge "$@"
       - name: Upload review candidate
@@ -118,6 +134,7 @@ jobs:
               print(f"- Изменений инженерных путей: {len(x['engineering_changes'])}")
               print(f"- Кандидаты дублей: {len(x['duplicate_candidates'])}; структурных конфликтов: {len(x['structured_conflict_candidates'])}")
               print(f"- Нужно обновить каталог: {'да' if x['catalog_update_needed'] else 'нет'}")
+              print(f"- Режим проверки задач: {x['task_scan_mode']}; новых/изменённых: {len(x['updated_tasks'] or [])}")
               print("- Смысловой анализ не выполнялся. Подробности в knowledge-report.")
           else:
               print("Отчёт не создан; проверь шаг, завершившийся ошибкой.")
