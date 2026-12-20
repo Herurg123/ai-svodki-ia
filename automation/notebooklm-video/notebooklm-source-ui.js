@@ -22,26 +22,33 @@ function urlInputLocators(page) {
   ];
 }
 
+// Since December 2026 Studio also has a "Сайты" generator button.
+// A matching label on the notebook page is NOT a source-import option.
+// Only search inside visible source chooser dialogs, never in Studio/chat.
+const SOURCE_CHOOSER_MARKER = /(?:Загрузить файлы|Upload files|Скопированный текст|Copied text|Paste text|Добавить источники|Add sources|Создавайте аудиопересказы и видеообзоры|Create audio and video overviews)/i;
+
 function websiteOptionLocators(page) {
-  return [
-    page.getByRole("button", { name: WEBSITE_SOURCE_LABEL }),
-    page.locator('button:visible').filter({ hasText: WEBSITE_SOURCE_LABEL }),
-    page.locator('[role="button"]:visible').filter({ hasText: WEBSITE_SOURCE_LABEL }),
-    page.getByText(WEBSITE_SOURCE_LABEL),
-  ];
+  const scopes = [
+    page.getByRole("dialog"),
+    page.locator("mat-dialog-container:visible"),
+    page.locator(".cdk-overlay-pane:visible"),
+    page.locator('[role="dialog"]:visible'),
+  ].map((scope) => scope.filter({ hasText: SOURCE_CHOOSER_MARKER }));
+  return scopes.flatMap((scope) => [
+    scope.getByRole("button", { name: WEBSITE_SOURCE_LABEL }),
+    scope.locator("button:visible").filter({ hasText: WEBSITE_SOURCE_LABEL }),
+    scope.locator('[role="button"]:visible').filter({ hasText: WEBSITE_SOURCE_LABEL }),
+    scope.getByText(WEBSITE_SOURCE_LABEL),
+  ]);
 }
 
 function sourceOpenLocators(page) {
   return [
-    // Gemini Notebook 2026: + Источники in the left sources panel.
-    // Gemini renders a Material icon as literal text "add_2 Источники".
-    // Accessible names may include the icon ligature, not just "Источники".
-    page.getByRole("button", { name: /^(?:(?:add_2|add|\+)\s*)?Источники$/i }),
-    page.locator('button:visible').filter({ hasText: /^\s*(?:(?:add_2|add|\+)\s*)?Источники\s*$/i }),
-    page.getByRole("button", { name: /^(?:Добавить источники|Add sources)$/i }),
-    page.locator('button:visible').filter({ hasText: /^(?:Добавить источники|Add sources)$/i }),
-    page.locator('[role="button"]:visible').filter({ hasText: /^(?:Добавить источники|Add sources)$/i }),
-    page.getByText(/^(?:Добавить источники|Add sources)$/i),
+    page.getByRole("button", { name: SOURCE_OPEN_LABEL }),
+    page.locator("button:visible").filter({ hasText: SOURCE_OPEN_LABEL }),
+    page.locator('[role="button"]:visible').filter({ hasText: SOURCE_OPEN_LABEL }),
+    page.getByRole("button", { name: /^Add a source$/i }),
+    page.getByText(/^Add a source$/i),
   ];
 }
 
