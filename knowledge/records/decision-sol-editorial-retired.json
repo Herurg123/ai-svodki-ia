@@ -1,0 +1,24 @@
+{
+  "id": "decision-sol-editorial-retired",
+  "type": "decision",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "author": "ChatGPT; repository-source review",
+  "scope": "production-model-routing",
+  "summary": "Sol 6.1 Editorial shadow закрыт 1 ноября 2026, ежедневный production остаётся Terra 5.6. Новое включение только с отдельным разрешением владельца, PR и offline CI.",
+  "sources": [
+    "AGENTS.md",
+    "automation/audits/experiments/2026-10-29-sol61-editorial-shadow/RESULTS_AND_RESTART.md"
+  ],
+  "code_version": "c95acac6b8b634061fa04b68be71a68344cc961c",
+  "claims": [
+    {
+      "subject": "daily-production",
+      "key": "sol-editorial-active",
+      "value": false
+    }
+  ]
+}

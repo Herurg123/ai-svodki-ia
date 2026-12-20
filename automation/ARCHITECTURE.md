@@ -408,7 +408,7 @@ mutation scope не входит.
 
 ## 4. GitHub Actions
 
-Постоянный workflow inventory состоит из семи файлов.
+Постоянный workflow inventory состоит из восьми файлов.
 
 | Workflow | Ответственность | Может менять production state |
 |---|---|---|
@@ -419,6 +419,7 @@ mutation scope не входит.
 | `deploy-posts.yml` | FTP-синхронизация точного `posts/` выбранного commit | Да, только public deploy |
 | `repository-cleanup.yml` | 32-day repository/public cleanup и отдельная FTP-video retention стадия | Да, только documented retention scope |
 | `repository-hygiene.yml` | Уборка безопасно классифицированных GitHub objects | Да, только GitHub-object policy scope |
+| `knowledge-maintenance.yml` | Read-only инженерная память, формальные проверки и review candidate | Нет |
 
 Operator-facing слой Actions стандартизирован на русском языке. Названия workflow,
 jobs/steps, технические идентификаторы и сырые сообщения GitHub/сторонних actions
@@ -2476,3 +2477,24 @@ to `PUBLISHED`; an uncertain click cannot authorize another upload/click.
 Hybrid использует 8000 выходных токенов вместо прежних 3500 в общем действующем транспорте. Число проходов, навигационный allowance, критерии допуска, маршрутизация и обработка ошибок не изменены. Primary (6000) и Agency (5000) остаются без изменений: отдельные контракты.
 
 Одноразовые механизмы 14 и 17 декабря выведены из рабочего кода после подтверждённой публикации. Обычный publication gate no-op/redeploy продолжает защищать уже опубликованные выпуски. Исторические PR, replay, SHA-256, артефакты и границы доказательства перечислены в [отчёте закрытия](audits/experiments/2026-12-14-17-incident-closure.md).
+
+## 15. Инженерная долговременная память
+
+Корневой [knowledge/INDEX.md](../knowledge/INDEX.md) агрегирует навигацию,
+ссылки на канонические документы/аудиты и дополнительные typed records.
+Это отдельный engineering/maintenance контур, не вход/выход/зависимость
+retrieval, editorial, publication, FTP, cleanup или Windows runtime.
+Редакционный archive/index.json остаётся в своей прежней роли. Оригиналы
+экспериментов и archive refs не переносятся и не изменяются. AGENTS остаётся
+единственным repository-wide prescriptive contract; records — данные.
+
+Knowledge maintenance имеет отдельный read-only token, независимое
+concurrency, 09:13 UTC schedule и ручной/PR validation режим. Не получает
+production secrets и не создаёт main commit. Проверяет Git delta,
+локальные ссылки, schema/ID, structured conflicts, известные evidence
+digests и формирует candidate catalog/report; не заявляет semantic review.
+Предыдущий successful main-run — контрольная точка; full fallback при её
+отсутствии. Смысловые изменения проходят обычный PR/CI и отдельный review.
+Подробный operational contract: [maintenance](../knowledge/maintenance/OPERATIONS.md).
+
+Уточнение инженерной памяти (повторный аудит 20.12.2026): отдельная PR-проверка охватывает изменения канонических документов, specs, audit/evidence; Main CI проверяет текущее дерево. Проверяется предыдущий реестр оригиналов (все форматы, включая non-ZIP), запрещается удаление records вместо архивирования. Daily tasks delta использует run_started_at последнего успешного schedule/manual main-run с включительной границей; изменение задач не требует нового Git commit для обнаружения.

@@ -20,6 +20,7 @@ class WorkflowInventoryTests(unittest.TestCase):
                 "deploy-posts.yml",
                 "repository-cleanup.yml",
                 "repository-hygiene.yml",
+                "knowledge-maintenance.yml",
             },
         )
 

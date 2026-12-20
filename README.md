@@ -107,7 +107,7 @@ GitHub Actions ZIP, их SHA-256 и сроки хранения.
 
 ## CI и production
 
-В репозитории семь постоянных GitHub Actions workflow:
+В репозитории восемь постоянных GitHub Actions workflow:
 
 - `pr-gate.yml` — always-on PR Gate и единый `Required PR Gate`;
 - `ci.yml` — Main CI для основного production-кода;
@@ -117,7 +117,8 @@ GitHub Actions ZIP, их SHA-256 и сроки хранения.
 - `repository-cleanup.yml` — 32-дневная очистка tracked/public content и
   отдельная FTP-video retention стадия;
 - `repository-hygiene.yml` — безопасная уборка классифицированных GitHub
-  objects.
+  objects;
+- `knowledge-maintenance.yml` — отдельная read-only проверка инженерной памяти, без production API.
 
 Video-only PR не должен тянуть Main CI; mixed/cross-cutting изменение проходит
 оба домена. Подробная ownership boundary находится в
@@ -261,3 +262,11 @@ Runner универсален: не ожидает CAPTCHA и прочих пр�
 ### Надёжность коротких выпусков
 
 Coverage сохраняет обычный предел семи поисковых операций. Начальный предел ответа — 8000 выходных токенов, включая защищённый дополнительный проход; повтор того же направления после подтверждённого `max_output_tokens` получает 12000. Защищённый слот не повторяет неопределённый платный вызов. Hybrid использует 8000 выходных токенов без изменения числа поисков. Оборванные ответы не используются как подтверждение полноты. Одноразовые механизмы 14 и 17 декабря сняты после публикации; история и доказательства указаны в [отчёте закрытия инцидентов](automation/audits/experiments/2026-12-14-17-incident-closure.md).
+
+## Долговременная память проекта
+
+[knowledge/INDEX.md](knowledge/INDEX.md) — навигатор по каноническим
+источникам, записям, состоянию и handoff. Это не редакционный archive/dedupe
+и не зависимость production. Формальная ежедневная проверка и отдельный
+смысловой review описаны в [регламенте](knowledge/maintenance/OPERATIONS.md).
+Изменения знаний проходят обычный PR/CI; schedule активируется после merge.
