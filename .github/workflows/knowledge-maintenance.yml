@@ -79,8 +79,11 @@ jobs:
                 base=""
               fi
             fi
-            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '[.[][] | {number,state,updated_at,kind:(if .pull_request then "pr" else "issue" end)}]' > "$RUNNER_TEMP/knowledge-tasks.json"
           fi
+          # gh forbids combining --slurp with --jq. Use the same live read-only
+          # inventory path in PR CI as in schedule/manual runs.
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" |
+            jq -e 'if type == "array" and all(.[]; type == "array") then [.[][] | {number,state,updated_at,kind:(if .pull_request then "pr" else "issue" end)}] else error("invalid task pages") end' > "$RUNNER_TEMP/knowledge-tasks.json"
           [[ -n "$base" ]] || since=""
           echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "since=$since" >> "$GITHUB_OUTPUT"
@@ -94,10 +97,10 @@ jobs:
           set -euo pipefail
           set --
           [[ -z "$BASE" ]] || set -- "$@" --base "$BASE"
+          set -- "$@" --tasks-file "$RUNNER_TEMP/knowledge-tasks.json"
           if [[ "$EVENT" == "pull_request" ]]; then
             set -- "$@" --require-base
           else
-            set -- "$@" --tasks-file "$RUNNER_TEMP/knowledge-tasks.json"
             [[ -z "$SINCE" ]] || set -- "$@" --tasks-since "$SINCE"
           fi
           python automation/scripts/knowledge_maintenance.py check --out automation/preview/knowledge "$@"
