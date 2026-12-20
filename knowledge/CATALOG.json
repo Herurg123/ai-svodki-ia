@@ -187,9 +187,14 @@
   "knowledge/evidence.json",
   "knowledge/handoffs/TEMPLATE.md",
   "knowledge/maintenance/2026-12-20-audit.md",
+  "knowledge/maintenance/2026-12-20-first-operational-audit.md",
   "knowledge/maintenance/OPERATIONS.md",
   "knowledge/records/architecture-production-boundaries.json",
   "knowledge/records/decision-sol-editorial-retired.json",
+  "knowledge/records/lesson-coverage-validated-pool.json",
+  "knowledge/records/lesson-editorial-retention-replay.json",
   "knowledge/records/lesson-immutable-experiment-evidence.json",
+  "knowledge/records/lesson-sol-editorial-comparison-design.json",
+  "knowledge/records/lesson-video-notebook-create-recovery.json",
   "knowledge/schemas/record.schema.json"
 ]

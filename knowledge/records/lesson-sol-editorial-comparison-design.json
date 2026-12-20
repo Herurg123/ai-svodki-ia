@@ -1,0 +1,19 @@
+{
+  "id": "lesson-sol-editorial-comparison-design",
+  "type": "lesson",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "author": "ChatGPT; first inline semantic source review",
+  "scope": "historical-model-experiments",
+  "summary": "Sol Editorial V1 и V2 нельзя объединять в единую сравнительную серию: V1 использовал иной сокращённый prompt и ошибочный хвост reverse-chronological archive (в основном июль); V2 имел точные замороженные входы Terra и прошёл изолированную editorial-валидацию, но не Site/FTP, Coverage или полный recovery. Не считать совпадения выбора оценкой точности или полноценным A/B.",
+  "sources": [
+    "automation/audits/experiments/2026-10-29-sol61-editorial-shadow/RESULTS_AND_RESTART.md"
+  ],
+  "related": [
+    "decision-sol-editorial-retired"
+  ],
+  "code_version": "9c1a8e7cb7d3f2bc88c9213d3679a5509fd8087b"
+}
