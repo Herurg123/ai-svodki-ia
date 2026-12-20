@@ -4,47 +4,67 @@ const fs=require("node:fs");
 const path=require("node:path");
 const ui=require("../notebooklm-source-ui");
 
+// Scope-aware fake: Studio Sites is present on every notebook page,
+// including while a real source chooser is open.
 function surface(mode){
   const state={chooser:mode==="legacy",input:false,clicks:[]};
-  const names=()=>{
-    if(state.input)return [];
-    if(state.chooser)return mode==="legacy"?["Сайты"]:mode==="gemini"?["Сайты"]:["Другое"];
-    return mode==="gemini"?["add_2 Источники","add_2 Заметка"]:["+ Источники","Добавить источники"];
+  const opener=mode==="legacy"?"Добавить источники":mode==="long"?"add_2 Добавить источники":mode==="direct"?"+ Источники":"add_2 Источники";
+  const names=(scope)=>{
+    if(scope==="url")return [];
+    if(scope==="chooser")return state.chooser&&!state.input?[
+      "Загрузить файлы",mode==="unknown"?"Другое":"Сайты"
+    ]:[];
+    return [opener,"add_2 Заметка","Сайты"];
   };
-  const targets=(type,pattern)=>{
-    if(type==="input-scoped")return state.input?["URL textarea in exact dialog"]:[];
-    if(type==="input"||type==="textbox")return state.input&&mode!=="gemini"?["URL input"]:[];
-    return names().filter(x=>pattern.test(x));
+  const targets=(loc)=>{
+    if(loc.type==="scope")return [];
+    if(loc.type==="input-scoped")return state.input&&loc.scope==="url"?["URL textarea in exact dialog"]:[];
+    if(loc.type==="input"||loc.type==="textbox")return state.input&&mode==="direct"?["URL input"]:[];
+    return names(loc.scope).filter(x=>loc.pattern.test(x)).map(name=>({
+      name,id:name==="Сайты"?(loc.scope==="chooser"?"source-sites":"studio-sites"):name
+    }));
   };
   class Loc{
-    constructor(type,pattern){this.type=type;this.pattern=pattern;}
-    filter({hasText}){return new Loc(this.type,hasText);}
-    locator(sel){return new Loc(/textarea/.test(sel)?"input-scoped":"input",/./);}
-    count(){return Promise.resolve(targets(this.type,this.pattern).length);}
-    nth(n){const name=targets(this.type,this.pattern)[n];return {
-      isVisible:async()=>Boolean(name),isEnabled:async()=>Boolean(name),
+    constructor(type,pattern,scope="page"){this.type=type;this.pattern=pattern;this.scope=scope;}
+    filter({hasText}){
+      if(this.type==="scope") {
+        const scope=hasText.test("Загрузить файлы Скопированный текст")?"chooser":
+          hasText.test("Ссылки на видео YouTube и сайты")?"url":"unrelated";
+        return new Loc("scope",hasText,scope);
+      }
+      return new Loc(this.type,hasText,this.scope);
+    }
+    locator(sel){
+      if(/mat-dialog-container|cdk-overlay-pane|\[role="dialog"\]/.test(sel))return new Loc("scope",/./);
+      return new Loc(/textarea/.test(sel)&&this.scope!=="page"?"input-scoped":/input|textarea|formcontrolname/.test(sel)?"input":"button",/./,this.scope);
+    }
+    getByRole(role,{name}={}){
+      return new Loc(role==="dialog"?"scope":role==="textbox"?"textbox":"button",name||/$^/,this.scope);
+    }
+    getByText(p){return new Loc("button",p,this.scope);}
+    count(){return Promise.resolve(targets(this).length);}
+    nth(n){const item=targets(this)[n];return {
+      isVisible:async()=>Boolean(item),isEnabled:async()=>Boolean(item),
       getAttribute:async()=>null,click:async()=>{
-        state.clicks.push(name);
-        if(["+ Источники","add_2 Источники","Добавить источники"].includes(name)){
+        const id=typeof item==="string"?item:item.id;
+        state.clicks.push(id);
+        if(id===opener){
           state.chooser=true;
           if(mode==="direct")state.input=true;
         }
-        if(["Сайты","Ссылки"].includes(name))state.input=true;
+        if(id==="source-sites")state.input=true;
+        if(id==="studio-sites")throw Error("WRONG: Studio website generation clicked");
       }
     };}
   }
-  const page={
-    locator:s=>new Loc(/input|textarea|formcontrolname/.test(s)?"input":"button",/./),
-    getByRole:(role,{name}={})=>new Loc(role==="textbox"?"textbox":role==="dialog"?"dialog":"button",name||/$^/),
-    getByText:p=>new Loc("button",p),
-  };
-  return {page,state};
+  return {page:new Loc("page",/./),state};
 }
 
 (async()=>{
   for(const [mode,expected] of [
-    ["legacy",["Сайты"]],
-    ["gemini",["add_2 Источники","Сайты"]],
+    ["legacy",["source-sites"]],
+    ["gemini",["add_2 Источники","source-sites"]],
+    ["long",["add_2 Добавить источники","source-sites"]],
     ["direct",["+ Источники"]]
   ]){
     const x=surface(mode);
@@ -55,6 +75,7 @@ function surface(mode){
   const invalid=surface("unknown");
   await assert.rejects(ui.openWebsiteSourceInput(invalid.page,50),/нет выбора веб-сайта или URL/);
   assert(!invalid.state.clicks.includes("Другое"),"Unrelated source controls never clicked");
+  assert(!invalid.state.clicks.includes("studio-sites"),"Studio Sites never clicked, even if the source chooser lacks Sites");
   assert(ui.WEBSITE_URL_DIALOG_TITLE.test("Ссылки на видео YouTube и сайты"));
   assert(ui.SOURCE_OPEN_LABEL.test("add_2 Источники"));
   assert(!ui.SOURCE_OPEN_LABEL.test("add_2 Заметка"));
