@@ -1,0 +1,125 @@
+name: Knowledge maintenance
+
+on:
+  schedule:
+    - cron: "13 09 * * *"
+  workflow_dispatch:
+    inputs:
+      full_scan:
+        description: "Полная проверка без предыдущей контрольной точки"
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+    paths:
+      - "knowledge/**"
+      - "automation/scripts/knowledge_maintenance.py"
+      - "automation/tests/test_knowledge_maintenance.py"
+      - ".github/workflows/knowledge-maintenance.yml"
+
+permissions:
+  contents: read
+  actions: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: knowledge-maintenance-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Checkpoint and task inventory
+        id: context
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          FULL_SCAN: ${{ inputs.full_scan }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p automation/preview/knowledge
+          base=""
+          if [[ "$EVENT" == "pull_request" ]]; then
+            base="$PR_BASE"
+            [[ "$base" =~ ^[0-9a-f]{40}$ ]]
+            git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$base"
+          else
+            if [[ "$FULL_SCAN" != "true" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+              base="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/knowledge-maintenance.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')"
+              if [[ -n "$base" && "$base" =~ ^[0-9a-f]{40}$ ]]; then
+                if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+                  if ! git fetch --no-tags --depth=1 origin "$base"; then
+                    echo "::warning::Предыдущий commit недоступен; будет полная проверка."
+                    base=""
+                  fi
+                fi
+              else
+                base=""
+              fi
+            fi
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '[.[][] | {number,state,updated_at,kind:(if .pull_request then "pr" else "issue" end)}]' > "$RUNNER_TEMP/knowledge-tasks.json"
+          fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - name: Validate memory and propose catalog
+        shell: bash
+        env:
+          BASE: ${{ steps.context.outputs.base }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          set --
+          [[ -z "$BASE" ]] || set -- "$@" --base "$BASE"
+          if [[ "$EVENT" != "pull_request" ]]; then
+            set -- "$@" --tasks-file "$RUNNER_TEMP/knowledge-tasks.json"
+          fi
+          python automation/scripts/knowledge_maintenance.py check --out automation/preview/knowledge "$@"
+      - name: Upload review candidate
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: knowledge-report
+          path: automation/preview/knowledge/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Итог проверки памяти
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          {
+            echo "# Проверка долговременной памяти"
+            if [[ "$JOB_STATUS" == "success" ]]; then
+              echo "Формальная проверка успешна; смысловой аудит выполняется отдельно."
+            else
+              echo "Проверка завершилась ошибкой или отменена. Контрольная точка не продвинута."
+              echo "::error::Проверка памяти не завершена успешно." >&2
+            fi
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("automation/preview/knowledge/report.json")
+          if p.exists():
+              x = json.loads(p.read_text(encoding="utf-8"))
+              print(f"- Режим: {x['mode']}; проверено оригиналов: {len(x['verified_originals'])}")
+              print(f"- Записей: {x['record_count']}; ошибок: {len(x['errors'])}")
+              print(f"- Изменений инженерных путей: {len(x['engineering_changes'])}")
+              print(f"- Кандидаты дублей: {len(x['duplicate_candidates'])}; структурных конфликтов: {len(x['structured_conflict_candidates'])}")
+              print(f"- Нужно обновить каталог: {'да' if x['catalog_update_needed'] else 'нет'}")
+              print("- Смысловой анализ не выполнялся. Подробности в knowledge-report.")
+          else:
+              print("Отчёт не создан; проверь шаг, завершившийся ошибкой.")
+          PY
+          } >> "$GITHUB_STEP_SUMMARY"
