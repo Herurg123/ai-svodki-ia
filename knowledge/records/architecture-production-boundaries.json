@@ -1,0 +1,18 @@
+{
+  "id": "architecture-production-boundaries",
+  "type": "architecture",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "author": "ChatGPT; repository-source review",
+  "scope": "repository-architecture",
+  "summary": "Два технически независимых контура: nightly production и локальный Windows NotebookLM-video. Редакционный archive/dedupe не является инженерной памятью.",
+  "sources": [
+    "automation/ARCHITECTURE.md",
+    "AGENTS.md",
+    "automation/notebooklm-video/README.md"
+  ],
+  "code_version": "c95acac6b8b634061fa04b68be71a68344cc961c"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "lesson-immutable-experiment-evidence",
+  "type": "lesson",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "author": "ChatGPT; repository-source review",
+  "scope": "historical-model-experiments",
+  "summary": "Не заменять оригиналы реконструкцией. Полный исходный baseline ZIP Terra 5.6 от 28 октября документирован как отсутствующий; три оригинальных checkpoints не равны полному ZIP.",
+  "sources": [
+    "AGENTS.md",
+    "automation/audits/experiments/2026-10-28-terra56-vs-terra61/RESULT.md",
+    "automation/audits/experiments/2026-10-28-terra56-vs-terra61/original-evidence/MANIFEST.json"
+  ],
+  "code_version": "c95acac6b8b634061fa04b68be71a68344cc961c"
+}

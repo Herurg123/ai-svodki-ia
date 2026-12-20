@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "original_manifests": [
+    "automation/audits/experiments/terra-sol-primary-2026-10-22-24/ORIGINAL_ZIP_MANIFEST.json"
+  ],
+  "originals": [
+    {
+      "path": "automation/audits/experiments/2026-10-28-terra56-vs-terra61/original-evidence/terra28-original-evidence-bundle-2026-11-08.zip",
+      "sha256": "a55ea17c0cab6cb013e5c2409cfe3cfab9d6e06dd4ae7b68bf30518c501dcc95",
+      "source": "AGENTS.md"
+    },
+    {
+      "path": "automation/audits/experiments/2026-10-29-sol61-editorial-shadow/original-evidence/sol61-editorial-evidence-2026-10-29_2026-11-01.zip",
+      "sha256": "5a6fb1ce1dd0c01c747c3c851e7cf4384c19dd9a5f3ddfc9a076c1bc60c19c84",
+      "source": "AGENTS.md"
+    }
+  ],
+  "external": []
+}
