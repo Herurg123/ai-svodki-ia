@@ -13,6 +13,11 @@
       "path": "automation/audits/experiments/2026-10-29-sol61-editorial-shadow/original-evidence/sol61-editorial-evidence-2026-10-29_2026-11-01.zip",
       "sha256": "5a6fb1ce1dd0c01c747c3c851e7cf4384c19dd9a5f3ddfc9a076c1bc60c19c84",
       "source": "AGENTS.md"
+    },
+    {
+      "path": "knowledge/evidence/2026-12-20-pr268-knowledge-report.zip",
+      "sha256": "a2852147c6e1b115ddac3aa92953c25dc0bdecfdfad88218c88b3a39d2a5ffa1",
+      "source": "knowledge/maintenance/2026-12-20-audit.md"
     }
   ],
   "external": []
