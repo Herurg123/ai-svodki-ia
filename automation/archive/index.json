@@ -1,8 +1,161 @@
 {
   "version": 2,
-  "generated_at": "2026-12-19T02:18:28+00:00",
+  "generated_at": "2026-12-20T02:08:37+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-20T04:56:14+03:00",
+      "title": "ИИ-Сводка на 20 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-20/",
+      "summary": "Главные новости искусственного интеллекта за 20 декабря 2026 года Новостей сегодня меньше, чем обычно Свежая повестка показывает, что конкуренция в ИИ одновременно упирается в физические компоненты и в управляемость программных систем. Huawei, по данным Reuters, сталкивается с дефицитом HBM, Cohere выводит платформу для контролируемой агентной разработки, а OpenAI отдельно разбирает интерфейсы и человеческий надзор за исследованиями с агентами. Для компаний общий практический вывод: модель и аге",
+      "topics": [
+        "HBM",
+        "Huawei",
+        "ИИ-ускорители",
+        "Cohere North Code",
+        "агенты ИИ",
+        "ИИ-кодинг",
+        "sovereign AI",
+        "ChatGPT",
+        "Intelligent UI",
+        "человеческий надзор",
+        "безопасность ИИ"
+      ],
+      "source_urls": [
+        "https://www.itpro.com/software-engineering/cohere-just-unveiled-a-new-sovereign-ai-coding-platform",
+        "https://openai.com/index/how-we-built-intelligent-ui",
+        "https://openai.com/index/human-oversight-of-ai-research",
+        "https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Cohere запустила North Code — sovereign-платформу для агентной разработки",
+          "organization": "Cohere",
+          "topic": "Enterprise coding agents; sovereign AI; генерация кода; PR review; тестирование; поиск уязвимостей; централизованное управление",
+          "event_type": "product launch",
+          "status": "new",
+          "summary": "Cohere запустила North Code — корпоративную платформу агентной разработки для организаций с требованиями к суверенитету данных. По сообщению IT Pro, сервис объединяет coding agents, опциональный security review для pull request, генерацию тестов, сканирование репозиториев на уязвимости и единый слой политик и аудита; заявлена модельная независимость, включая маршрутизацию к Bedrock, Vertex AI и Azure.",
+          "published_at": "2026-12-18T12:24:03+00:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Cohere just unveiled a new sovereign AI coding platform",
+              "publisher": "IT Pro",
+              "url": "https://www.itpro.com/software-engineering/cohere-just-unveiled-a-new-sovereign-ai-coding-platform"
+            }
+          ],
+          "keywords": [
+            "Cohere",
+            "North Code",
+            "coding agents",
+            "code review",
+            "security review",
+            "sovereign AI",
+            "governance",
+            "model-agnostic"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-006",
+          "section": "world",
+          "headline": "OpenAI рассказала о создании Intelligent UI в ChatGPT",
+          "organization": "OpenAI",
+          "topic": "How we built Intelligent UI in ChatGPT",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: How we built Intelligent UI in ChatGPT",
+          "published_at": "2026-12-18T08:00:00+00:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "How we built Intelligent UI in ChatGPT",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/how-we-built-intelligent-ui"
+            }
+          ],
+          "keywords": [
+            "How",
+            "we",
+            "built",
+            "Intelligent",
+            "UI",
+            "ChatGPT"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "OpenAI предложила измерять человеческий надзор за исследованиями с агентами",
+          "organization": "OpenAI",
+          "topic": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "published_at": "2026-12-18T11:30:00+00:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/human-oversight-of-ai-research"
+            }
+          ],
+          "keywords": [
+            "Staying",
+            "loop",
+            "Measuring",
+            "human",
+            "oversight",
+            "agent-mediated",
+            "research"
+          ],
+          "geography": "world",
+          "category": "agents"
+        },
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "Huawei, по данным Reuters, просит заказчиков самостоятельно обеспечивать HBM для ИИ-ускорителей",
+          "organization": "Huawei; CXMT; китайские производители HBM; NVIDIA",
+          "topic": "HBM-память; китайские AI-ускорители; экспортные ограничения; supply chain для дата-центров",
+          "event_type": "supply_chain_strategy",
+          "status": "new",
+          "summary": "Reuters сообщил, что Huawei просит некоторых заказчиков поставлять собственную HBM-память для заказов её AI-ускорителей. Компания ориентируется на поставки 2 млн AI-чипов в 2027 году, однако локального выпуска HBM3E, по оценке Morgan Stanley, может хватить лишь примерно на 800 тыс. ускорителей.",
+          "published_at": "2026-12-18T13:20:37+00:00",
+          "published_date": "2026-12-18",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "China's Huawei asks customers to bring their own HBM memory as Nvidia pauses shipments",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000"
+            }
+          ],
+          "keywords": [
+            "Huawei",
+            "HBM3E",
+            "AI chips",
+            "China",
+            "export controls",
+            "CXMT",
+            "NVIDIA"
+          ],
+          "geography": "world",
+          "category": "chips"
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "published_at": "2026-12-19T06:00:00+03:00",
@@ -5576,10 +5729,10 @@
     {
       "date": "2026-11-17",
       "published_at": "2026-11-17T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-17T05:06:36+03:00",
+      "search_cutoff_at": "2026-11-17T06:00:00+03:00",
       "title": "ИИ-Сводка на 17 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-17/",
-      "summary": "Главные новости искусственного интеллекта за 17 ноября 2026 года Свежая повестка показывает, что конкуренция в ИИ всё сильнее зависит от полного технологического контура: ускорителей, сетей, измеримой производительности и прикладных рабочих процессов. Одновременно разработчики моделей переносят агентов в чувствительные сферы — от науки и здравоохранения до встроенных оценок безопасности. Главный практический сигнал дня: компаниям важно оценивать не только возможности модели или чипа по отдельнос",
+      "summary": "NVIDIA выводит Rubin HPC и Vera Rubin в бенчмарки, OpenAI расширяет научные, медицинские и safety-направления, а Яндекс открывает каталог плагинов для Алисы AI.",
       "topics": [
         "NVIDIA Rubin HPC",
         "Vera Rubin",

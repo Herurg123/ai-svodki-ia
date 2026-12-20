@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-20",
+  "slug": "2026-12-20",
+  "title": "ИИ-Сводка на 20 декабря 2026",
+  "description": "Huawei сталкивается с дефицитом HBM, Cohere выводит sovereign-платформу для агентной разработки, а OpenAI публикует материалы о интерфейсе ChatGPT и человеческом контроле исследований с агентами.",
+  "published_at": "2026-12-20T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-20.png",
+  "topics": [
+    "HBM",
+    "Huawei",
+    "ИИ-ускорители",
+    "Cohere North Code",
+    "агенты ИИ",
+    "ИИ-кодинг",
+    "sovereign AI",
+    "ChatGPT",
+    "Intelligent UI",
+    "человеческий надзор",
+    "безопасность ИИ"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: major_agencies, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, legal_regulation."
+    }
+  ]
+}
