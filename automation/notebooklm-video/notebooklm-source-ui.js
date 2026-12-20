@@ -48,7 +48,7 @@ function sourceOpenLocators(page) {
     page.locator("button:visible").filter({ hasText: SOURCE_OPEN_LABEL }),
     page.locator('[role="button"]:visible').filter({ hasText: SOURCE_OPEN_LABEL }),
     page.getByRole("button", { name: /^Add a source$/i }),
-    page.getByText(/^Add a source$/i),
+    page.getByText(/^(?:(?:add_2|add|\+)\s*)?(?:Добавить источники|Add sources|Add a source)$/i),
   ];
 }
 
