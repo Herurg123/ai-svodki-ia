@@ -108,11 +108,19 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn("git push",workflow)
         self.assertNotIn("MAIN_PUSH_DEPLOY_KEY",workflow)
 
-    def test_catalog_matches_tracked_paths_and_seed_records(self):
-        report = km.check(ROOT,self.out)
-        self.assertEqual(report["errors"],[])
-        self.assertFalse(report["catalog_update_needed"])
-        self.assertGreaterEqual(len(report["verified_originals"]),10)
+    def test_catalog_is_stable_and_excludes_daily_publication(self):
+        self.write("posts/one.md", "public")
+        self.write("automation/content/one.json", "{}")
+        self.commit()
+        first = km.check(self.root,self.out)
+        candidate = (self.out/"CATALOG.json").read_text()
+        self.assertNotIn("posts/one.md",candidate)
+        self.assertNotIn("automation/content/one.json",candidate)
+        self.write("knowledge/CATALOG.json",candidate)
+        base = self.commit()
+        second = km.check(self.root,self.out,base)
+        self.assertFalse(second["catalog_update_needed"])
+        self.assertFalse(second["review_required"])
 
 
 if __name__ == "__main__":

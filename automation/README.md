@@ -355,3 +355,11 @@ current-state contract — в `ARCHITECTURE.md`; не следует снова 
 ### Лимиты вывода и восстановление
 
 Обычный лимит Coverage — семь поисковых операций; начальный предел 8000 выходных токенов, включая защищённый дополнительный слот. Повтор того же направления после `max_output_tokens` — 12000, только если остаётся обычный поисковый слот. Защищённый слот не повторяется автоматически, старый raw replay сохраняет исходный cap. Hybrid использует предел 8000 без расширения поискового бюджета. Разовые механизмы 14/17 декабря закрыты; см. [доказательства и историю](audits/experiments/2026-12-14-17-incident-closure.md).
+
+## Инженерная память
+
+[knowledge/INDEX.md](../knowledge/INDEX.md) — внешний к production контур.
+scripts/knowledge_maintenance.py выполняет offline check/search без
+вызовов моделей, а knowledge-maintenance.yml формирует ежедневный
+read-only отчёт. См. [регламент](../knowledge/maintenance/OPERATIONS.md).
+Не путать с редакционным archive/index.json.
