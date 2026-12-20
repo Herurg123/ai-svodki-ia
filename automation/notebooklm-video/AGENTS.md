@@ -148,6 +148,13 @@ preserving unknown files.
 
 ## Gemini Notebook source-import safety
 
+Since 2026-12-20 Studio exposes its own `Сайты` / `Website` generator.
+Never search for a website source option at page scope: accept the exact
+label only inside a recognized visible source chooser dialog (source-specific
+upload/copied-text/chooser markers). Otherwise open the named sources control;
+if no confirmed import dialog or direct URL field appears, fail closed. Never
+click the Studio generator or use chat/research as a source import fallback.
+
 The canonical `worker.js` is a browser automation of Gemini Notebook
 (formerly NotebookLM). It must only enter the exact requested publication URL
 in a confirmed web-URL import form, never in the general Internet/Drive
