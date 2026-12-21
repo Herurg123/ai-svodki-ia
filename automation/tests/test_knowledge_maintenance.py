@@ -1,5 +1,9 @@
 from __future__ import annotations
 import subprocess
+import os
+import json
+import shutil
+import textwrap
 import sys
 import tempfile
 import unittest
@@ -182,6 +186,77 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn('"automation/audits/**"',workflow)
         self.assertIn("--require-base",workflow)
         self.assertIn("--tasks-since",workflow)
+
+    def _run_context_step(self, event, full_scan, *, failed=False, bad_pages=False):
+        # Execute the actual workflow shell, not a reimplementation of it.
+        workflow = (ROOT/".github/workflows/knowledge-maintenance.yml").read_text()
+        block = workflow.split("      - name: Checkpoint and task inventory\n",1)[1]
+        shell = textwrap.dedent(block.split("        run: |\n",1)[1].split(
+            "      - name: Validate memory and propose catalog\n",1)[0])
+        base = self.git("rev-parse","HEAD")
+        runner = self.out.parent/"runner"
+        runner.mkdir(exist_ok=True)
+        bin_dir = self.out.parent/"bin"
+        bin_dir.mkdir(exist_ok=True)
+        gh = bin_dir/"gh"
+        gh.write_text("#!/usr/bin/env python3\n" + textwrap.dedent("""
+            import json, os, sys
+            args = sys.argv[1:]
+            if "--slurp" in args and "--jq" in args:
+                sys.exit("the --slurp option is not supported with --jq")
+            if any("/issues?" in a for a in args):
+                if os.environ["STUB_FAIL"] == "1":
+                    sys.exit("simulated task API failure")
+                if os.environ["STUB_BAD_PAGES"] == "1":
+                    print('{"unexpected":"object"}')
+                    sys.exit(0)
+                assert "--paginate" in args and "--slurp" in args
+                print(json.dumps([
+                    [{"number":1,"state":"closed","updated_at":"2026-12-19T10:00:00Z","body":"not copied"}],
+                    [{"number":2,"state":"open","updated_at":"2026-12-20T10:00:00Z","pull_request":{"url":"not copied"}}]
+                ]))
+            elif any("/runs?" in a for a in args):
+                assert "--jq" in args
+                print(json.dumps({"head_sha":os.environ["PR_BASE"],"run_started_at":"2026-12-20T09:00:00Z"}))
+            else:
+                sys.exit("unexpected endpoint")
+            """), encoding="utf-8")
+        gh.chmod(0o755)
+        output = runner/"output"
+        output.unlink(missing_ok=True)
+        env = dict(os.environ, PATH=str(bin_dir)+os.pathsep+os.environ["PATH"],
+                   EVENT=event, FULL_SCAN=full_scan, PR_BASE=base,
+                   GITHUB_REPOSITORY="fixture/repo", GITHUB_REF="refs/heads/main",
+                   GITHUB_OUTPUT=str(output), RUNNER_TEMP=str(runner),
+                   STUB_FAIL=str(int(failed)), STUB_BAD_PAGES=str(int(bad_pages)))
+        result = subprocess.run(["bash","-e","-o","pipefail","-c",shell],
+                                cwd=self.root,env=env,capture_output=True,text=True)
+        return result, output, runner/"knowledge-tasks.json"
+
+    @unittest.skipUnless(shutil.which("bash") and shutil.which("jq"), "requires workflow bash/jq")
+    def test_context_real_shell_full_schedule_pr_and_fail_closed(self):
+        base = self.commit()
+        for event, full, expected_base, expected_since in [
+            ("workflow_dispatch","true","",""),
+            ("schedule","false",base,"2026-12-20T09:00:00Z"),
+            ("pull_request","false",base,""),
+        ]:
+            with self.subTest(event=event):
+                result, output, tasks = self._run_context_step(event,full)
+                self.assertEqual(result.returncode,0,result.stderr)
+                self.assertEqual(output.read_text(),f"base={expected_base}\nsince={expected_since}\n")
+                rows = json.loads(tasks.read_text())
+                self.assertEqual([x["kind"] for x in rows],["issue","pr"])
+                self.assertEqual([x["number"] for x in rows],[1,2])
+                self.assertTrue(all(set(x)=={"number","state","updated_at","kind"} for x in rows))
+                report = km.check(self.root,self.out,expected_base or None,tasks,expected_since or None)
+                self.assertFalse(report["errors"])
+                self.assertEqual(len(report["tasks"]),2)
+        for kwargs in [{"failed":True},{"bad_pages":True}]:
+            with self.subTest(kwargs=kwargs):
+                result, output, _ = self._run_context_step("workflow_dispatch","true",**kwargs)
+                self.assertNotEqual(result.returncode,0)
+                self.assertFalse(output.exists(), "failed inventory must not advance checkpoint")
 
     def test_catalog_is_stable_and_excludes_daily_publication(self):
         self.write("posts/one.md", "public")

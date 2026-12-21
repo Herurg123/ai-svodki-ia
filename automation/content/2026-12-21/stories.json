@@ -1,0 +1,105 @@
+[
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Обновление: NVIDIA ввела для ИИ-облаков дополнительные проверки конечных арендаторов GPU",
+    "organization": "NVIDIA; AI cloud providers",
+    "topic": "AI infrastructure; GPU cloud; экспортный контроль; KYC; удалённый доступ китайских клиентов",
+    "event_type": "Infrastructure compliance policy",
+    "status": "update",
+    "summary": "NVIDIA ввела дополнительные compliance-требования для AI cloud-провайдеров: они должны проверять не только прямых клиентов, но и конечных получателей вычислительной мощности, хранить документацию и сообщать NVIDIA о выявленных либо потенциальных нарушениях экспортных ограничений. Мера нацелена на предотвращение удалённого доступа китайских субъектов к передовым американским ускорителям.",
+    "published_at": "2026-12-19T15:50:00+00:00",
+    "published_date": "2026-12-19",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Nvidia’s new rules force AI clouds to track who really rents their AI GPUs",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
+      }
+    ],
+    "keywords": [
+      "NVIDIA",
+      "neoclouds",
+      "GPU",
+      "export controls",
+      "China",
+      "customer verification",
+      "remote access"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  },
+  {
+    "candidate_id": "cand-004",
+    "section": "world",
+    "headline": "Сенат США одобрил пакет мер по ужесточению экспортного контроля над передовыми ИИ-чипами",
+    "organization": "Сенат США; NVIDIA; Министерство торговли США",
+    "topic": "Экспортный контроль ИИ-ускорителей и оборудования для производства полупроводников",
+    "event_type": "regulatory action",
+    "status": "new",
+    "summary": "Сенат США в ночном заседании единогласно одобрил три законопроекта, усиливающих контроль над экспортом передовых ИИ-чипов, оборудования для производства полупроводников и поставок в страны риска. Пакет включает требования к проверке местонахождения экспортируемых чипов, более жёсткие ограничения для поставок advanced AI chips в Китай и координацию с союзниками по контролю за оборудованием.",
+    "published_at": "2026-12-20T22:07:53+01:00",
+    "published_date": "2026-12-20",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/nvidia-lutnick-huang-export-controls-ai-chips-154d0d0aa1d72b540fdd49ca5e1e7cac"
+      }
+    ],
+    "keywords": [
+      "AI chips",
+      "NVIDIA",
+      "export controls",
+      "China",
+      "Chip Security Act",
+      "AI Overwatch Act",
+      "semiconductor equipment"
+    ],
+    "geography": "world",
+    "category": "regulation"
+  },
+  {
+    "candidate_id": "cand-006",
+    "section": "world",
+    "headline": "OpenAI опубликовала математические артефакты, а MIT подтвердил формальную проверку weak BSD",
+    "organization": "OpenAI; MIT",
+    "topic": "ИИ для математики; формальная верификация доказательств; Lean; гипотеза Бёрча—Свиннертон‑Дайера",
+    "event_type": "public release and independent formal verification",
+    "status": "new",
+    "summary": "OpenAI публично разместила репозиторий математических рукописей и артефактов доказательств, созданных неназванной внутренней моделью. Самый необычный проверяемый элемент сюжета — независимая страница математика MIT Эндрю Сазерленда: она сообщает, что формализованное доказательство weak BSD над рациональными числами и связанные утверждения прошли 48 из 48 изолированных проверок несколькими инструментами Lean. Это не следует подавать как окончательное академическое закрытие полной гипотезы Бёрча—Свиннертон‑Дайера: проверенная формализация относится к явно указанной weak BSD и ограниченному набору формальных утверждений.",
+    "published_at": "2026-12-20T18:54:14+01:00",
+    "published_date": "2026-12-20",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "OpenAI anuncia la resolución del tercer problema matemático del milenio en apenas tres meses",
+        "publisher": "EL PAÍS",
+        "url": "https://elpais.com/ciencia/2026-12-20/openai-anuncia-la-tercera-resolucion-de-uno-de-los-problemas-matematicos-del-milenio-en-apenas-tres-meses.html"
+      },
+      {
+        "title": "openai/math",
+        "publisher": "OpenAI on GitHub",
+        "url": "https://github.com/openai/math"
+      },
+      {
+        "title": "Lean exports of OpenAI’s proofs of weak BSD and related results",
+        "publisher": "MIT Mathematics / Andrew Sutherland",
+        "url": "https://math.mit.edu/~drew/openai-bsd/"
+      }
+    ],
+    "keywords": [
+      "OpenAI",
+      "mathematics",
+      "Lean",
+      "formal verification",
+      "Birch and Swinnerton-Dyer",
+      "weak BSD",
+      "Millennium Prize Problems"
+    ],
+    "geography": "world",
+    "category": "curiosity"
+  }
+]

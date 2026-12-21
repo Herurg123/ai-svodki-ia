@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-21",
+  "slug": "2026-12-21",
+  "title": "ИИ-Сводка на 21 декабря 2026",
+  "description": "Сенат США усиливает экспортный контроль над ИИ-чипами, NVIDIA переносит compliance на облачных операторов, а OpenAI публикует математические артефакты с независимой формальной проверкой в Lean.",
+  "published_at": "2026-12-21T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-21.png",
+  "topics": [
+    "экспортный контроль",
+    "ИИ-чипы",
+    "NVIDIA",
+    "GPU-облака",
+    "compliance",
+    "Сенат США",
+    "формальная верификация",
+    "OpenAI",
+    "Lean",
+    "weak BSD"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: models_products_agents, infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation, independent_missing_events."
+    }
+  ]
+}

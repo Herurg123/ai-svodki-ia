@@ -2498,3 +2498,5 @@ digests и формирует candidate catalog/report; не заявляет se
 Подробный operational contract: [maintenance](../knowledge/maintenance/OPERATIONS.md).
 
 Уточнение инженерной памяти (повторный аудит 20.12.2026): отдельная PR-проверка охватывает изменения канонических документов, specs, audit/evidence; Main CI проверяет текущее дерево. Проверяется предыдущий реестр оригиналов (все форматы, включая non-ZIP), запрещается удаление records вместо архивирования. Daily tasks delta использует run_started_at последнего успешного schedule/manual main-run с включительной границей; изменение задач не требует нового Git commit для обнаружения.
+
+Эксплуатационное уточнение 20.12.2026: Knowledge maintenance собирает только метаданные Issues/PR через paginated read-only GitHub API, с отдельным jq после `gh api --paginate --slurp`; живой вызов выполняется также при PR-проверке. Ошибка получения/разбора блокирует успешную контрольную точку. Production не зависит от этого вызова.

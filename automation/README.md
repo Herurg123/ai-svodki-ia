@@ -363,3 +363,5 @@ scripts/knowledge_maintenance.py выполняет offline check/search без
 вызовов моделей, а knowledge-maintenance.yml формирует ежедневный
 read-only отчёт. См. [регламент](../knowledge/maintenance/OPERATIONS.md).
 Не путать с редакционным archive/index.json.
+
+Knowledge maintenance: инвентаризация метаданных Issues/PR использует `gh api --paginate --slurp | jq` (отдельный процесс jq). Тот же read-only этап выполняется в PR, manual и schedule; ошибка API/JSON блокирует успешный checkpoint. Регрессия выполняет фактический shell-блок workflow на fixture.
