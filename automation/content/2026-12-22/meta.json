@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-22",
+  "slug": "2026-12-22",
+  "title": "ИИ-Сводка на 22 декабря 2026",
+  "description": "Amazon закрепляет атомную генерацию для дата-центров, Anthropic и OpenAI обновляют модели и режимы доступа, а российский рынок спорит о правилах суверенного ИИ. Также — бенчмарк coding-агентов и агентная коммерция.",
+  "published_at": "2026-12-22T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-22.png",
+  "topics": [
+    "атомная энергетика",
+    "дата-центры",
+    "Amazon",
+    "Anthropic",
+    "Claude 5.6",
+    "OpenAI",
+    "GPT-6.2 Cyber",
+    "киберзащита",
+    "агенты ИИ",
+    "агентная коммерция",
+    "coding-агенты",
+    "Modal-Bench",
+    "alignment",
+    "суверенный ИИ",
+    "Минцифры"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-013."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: models_products_agents, business_investment_partnerships, china_asia_models, china_asia_integrations, developer_tools, security_safety, legal_regulation."
+    }
+  ]
+}

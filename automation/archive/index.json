@@ -1,8 +1,292 @@
 {
   "version": 2,
-  "generated_at": "2026-12-21T02:18:29+00:00",
+  "generated_at": "2026-12-22T02:19:02+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-22T05:06:37+03:00",
+      "title": "ИИ-Сводка на 22 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-22/",
+      "summary": "Главные новости искусственного интеллекта за 22 декабря 2026 года Свежая повестка показывает, что конкуренция в ИИ всё заметнее определяется не только качеством моделей. На первый план выходят энергия для дата-центров, режимы контролируемого доступа к сильным кибервозможностям, проверка агентных систем на реальных инфраструктурных задачах и правила использования моделей в чувствительных секторах. Одновременно Anthropic и OpenAI расширяют модельные линейки, а платформы потребительских агентов пер",
+      "topics": [
+        "атомная энергетика",
+        "дата-центры",
+        "Amazon",
+        "Anthropic",
+        "Claude 5.6",
+        "OpenAI",
+        "GPT-6.2 Cyber",
+        "киберзащита",
+        "агенты ИИ",
+        "агентная коммерция",
+        "coding-агенты",
+        "Modal-Bench",
+        "alignment",
+        "суверенный ИИ",
+        "Минцифры"
+      ],
+      "source_urls": [
+        "https://www.aboutamazon.com/news/sustainability/amazon-renewable-energy-updates",
+        "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+        "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+        "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/",
+        "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+        "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+        "https://www.anthropic.com/research/aligning-claude",
+        "https://www.vedomosti.ru/technology/articles/2026/12/21/1422428-sluchayah-primeneniya-suverennogo-ii"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Amazon закрепляет атомную генерацию и поддерживает проект малых реакторов",
+          "organization": "Amazon; AWS; Vistra; X-energy; Beaver Valley Nuclear Power Plant",
+          "topic": "Энергоснабжение дата-центров; ядерная энергетика; SMR; долгосрочный PPA; AI-инфраструктура",
+          "event_type": "energy infrastructure agreement",
+          "status": "new",
+          "summary": "Amazon сообщила, что финансирует раннюю разработку площадки из 12 малых модульных реакторов X-energy на действующей АЭС Beaver Valley компании Vistra в Пенсильвании, потенциальной мощностью до 960 МВт. Компания также заключила 20-летнее соглашение на покупку всей электроэнергии двух действующих реакторов Beaver Valley совокупной мощностью 1,872 ГВт.",
+          "published_at": "2026-12-21T10:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "How Amazon is preparing for the energy needs of the future",
+              "publisher": "Amazon",
+              "url": "https://www.aboutamazon.com/news/sustainability/amazon-renewable-energy-updates"
+            }
+          ],
+          "keywords": [
+            "Amazon",
+            "AWS",
+            "nuclear power",
+            "SMR",
+            "X-energy",
+            "Vistra",
+            "Beaver Valley",
+            "data centers",
+            "PPA"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "Anthropic обновила Claude Opus и Sonnet до версии 5.6 и добавила работу с 3D-моделями",
+          "organization": "Anthropic",
+          "topic": "Frontier models; coding; legal AI; 3D generation; model safeguards",
+          "event_type": "model release",
+          "status": "new",
+          "summary": "Anthropic выпустила Claude Opus 5.6 и Sonnet 5.6, ориентированные на задачи программирования и юридической работы. Обновление добавляет артефакт 3D Build для создания и экспорта редактируемых 3D-моделей, сохраняет цены и усиливает safeguards для cyber, biology, cryptography и LLM-pretraining сценариев.",
+          "published_at": "2026-12-21T19:30:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+            }
+          ],
+          "keywords": [
+            "Anthropic",
+            "Claude Opus 5.6",
+            "Claude Sonnet 5.6",
+            "3D Builds",
+            "coding",
+            "LLM pretraining restrictions"
+          ],
+          "geography": "world",
+          "category": "models"
+        },
+        {
+          "candidate_id": "cand-006",
+          "section": "world",
+          "headline": "OpenAI открыла GPT-6.2 Cyber для проверенных киберзащитников",
+          "organization": "OpenAI",
+          "topic": "AI cybersecurity; red teaming; модели для защитников; controlled access",
+          "event_type": "product launch",
+          "status": "new",
+          "summary": "OpenAI выпустила ориентированную на кибербезопасность модель GPT-6.2 Cyber для отобранных команд программы Daybreak Red и сообщила о смягчении части ограничений, мешавших защитникам использовать модели для авторизованного red teaming. Компания также намерена расширять Daybreak Blue и пилотировать отдельный доступ для исследований криптографии.",
+          "published_at": "2026-12-21T21:35:40+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+            }
+          ],
+          "keywords": [
+            "OpenAI",
+            "GPT-6.2 Cyber",
+            "Daybreak Red",
+            "Daybreak Blue",
+            "red teaming",
+            "cybersecurity"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "Meta запустила Muse Network для координации персональных агентов",
+          "organization": "Meta",
+          "topic": "Персональные AI-агенты; межагентное взаимодействие; планирование; privacy",
+          "event_type": "product launch",
+          "status": "new",
+          "summary": "Meta представила Muse Network: функция позволяет персональному агенту пользователя взаимодействовать с агентами доверенных контактов для координации общих задач, например расписаний и поездок. Сервис доступен в приложении Muse; интеграция с WhatsApp заявлена как следующий этап без названного срока.",
+          "published_at": "2026-12-21T23:50:55+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Meta launches Muse Network, letting users' personal AI agents work together",
+              "publisher": "Engadget",
+              "url": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/"
+            }
+          ],
+          "keywords": [
+            "Meta",
+            "Muse Network",
+            "personal AI agents",
+            "agent-to-agent",
+            "WhatsApp",
+            "privacy"
+          ],
+          "geography": "world",
+          "category": "agents"
+        },
+        {
+          "candidate_id": "cand-008",
+          "section": "world",
+          "headline": "Amazon впервые подключает внешнего shopping-агента Instinct к Alexa AI",
+          "organization": "Amazon; Instinct",
+          "topic": "AI shopping; agentic commerce; Alexa AI; MCP; e-commerce integrations",
+          "event_type": "partnership",
+          "status": "new",
+          "summary": "Amazon объявила партнёрство со стартапом Instinct: его агент может показывать рекомендации Amazon через Alexa AI, а пользователь завершает покупку в приложении или на сайте Amazon. Интеграция использует MCP, но не передаёт стороннему агенту право оформлять заказ.",
+          "published_at": "2026-12-21T14:22:15+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Amazon partners with Instinct, its first external AI shopping deal",
+              "publisher": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+            }
+          ],
+          "keywords": [
+            "Amazon",
+            "Instinct",
+            "Alexa AI",
+            "shopping agent",
+            "MCP",
+            "agentic commerce"
+          ],
+          "geography": "world",
+          "category": "enterprise"
+        },
+        {
+          "candidate_id": "cand-013",
+          "section": "world",
+          "headline": "Modal представила Modal-Bench для coding-агентов на production cloud-задачах",
+          "organization": "Modal",
+          "topic": "Бенчмарк coding agents для развертывания и эксплуатации production cloud-нагрузок",
+          "event_type": "research release",
+          "status": "new",
+          "summary": "Modal опубликовала Modal-Bench — открытый бенчмарк для сквозной проверки coding-агентов на 16 production-подобных задачах в inference, sandboxing, обучении и batch-обработке. Оценка основана на реально развернутых сервисах и включает корректность, задержки, пропускную способность, надежность и стоимость.",
+          "published_at": null,
+          "published_date": "2026-12-21",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Modal-Bench: measuring coding agent performance on production cloud workloads",
+              "publisher": "Modal",
+              "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads"
+            }
+          ],
+          "keywords": [
+            "coding agents",
+            "benchmark",
+            "cloud workloads",
+            "agent evaluation",
+            "open source",
+            "Modal-Bench"
+          ],
+          "geography": "world",
+          "category": "research"
+        },
+        {
+          "candidate_id": "cand-014",
+          "section": "world",
+          "headline": "Anthropic раскрыла актуальный pipeline alignment-обучения Claude",
+          "organization": "Anthropic",
+          "topic": "Прозрачность alignment training и evaluation frontier-моделей",
+          "event_type": "research publication",
+          "status": "new",
+          "summary": "Anthropic опубликовала два технических отчета, описывающих текущий процесс alignment-обучения Claude и подходы к оценке его поведения. Компания раскрыла меры на этапах pretraining, supervised fine-tuning и reinforcement learning, а также признала ограничения собственных оценок, включая трудность обнаружения редких и тонких сбоев.",
+          "published_at": "2026-12-21T00:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Sharing our current approach to aligning Claude",
+              "publisher": "Anthropic",
+              "url": "https://www.anthropic.com/research/aligning-claude"
+            }
+          ],
+          "keywords": [
+            "Anthropic",
+            "Claude",
+            "alignment",
+            "RLHF",
+            "reinforcement learning",
+            "safety evaluations",
+            "reward hacking",
+            "transparency"
+          ],
+          "geography": "world",
+          "category": "research"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "russia",
+          "headline": "Сбер, Яндекс и Минцифры спорят о случаях обязательного применения суверенного ИИ",
+          "organization": "Сбер; Яндекс; Минцифры России; MWS AI (МТС)",
+          "topic": "Регулирование суверенных и национальных фундаментальных ИИ-моделей; господдержка; отраслевые субсидии",
+          "event_type": "policy dispute / draft regulation",
+          "status": "new",
+          "summary": "«Ведомости» сообщили, что Минцифры, Сбер, Яндекс и региональные власти пока не согласовали подзаконный акт о случаях обязательного применения суверенных и национальных ИИ-моделей. Сбер предлагает увязать отраслевые субсидии с использованием суверенных моделей, тогда как Яндекс выступает за выбор решения заказчиком; MWS AI предлагает определять потребность в суверенной модели по конкретной задаче.",
+          "published_at": "2026-12-21T00:41:05+03:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Власти и бизнес не могут договориться о случаях применения суверенного ИИ",
+              "publisher": "Ведомости",
+              "url": "https://www.vedomosti.ru/technology/articles/2026/12/21/1422428-sluchayah-primeneniya-suverennogo-ii"
+            }
+          ],
+          "keywords": [
+            "суверенный ИИ",
+            "национальные модели",
+            "Минцифры",
+            "Сбер",
+            "Яндекс",
+            "госсубсидии",
+            "регулирование",
+            "MWS AI"
+          ],
+          "geography": "russia",
+          "category": "regulation"
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "published_at": "2026-12-21T06:00:00+03:00",

@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "792008fb32c54522bc48d275f40bab74",
+  "request_id": "production-image-2026-12-22",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_de0a8697b8494624be168b23c4f71441",
+  "source_editorial_request_id": "production-digest-2026-12-22",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "673c36f6fb0b58030eb367087c8621dea584efa5a50184d613d989dffcfbe110"
+  },
+  "response": {
+    "created": 1797905939,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 361,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 361
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4673
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "8912856ce97ee794a99210478e577c95513acd54bc38caa6916e47f9d7ed8054",
+  "cover_bytes": 2235152,
+  "base64_stored": false,
+  "copied_source_files": [
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-22T02:17:40+00:00",
+  "finished_at": "2026-12-22T02:18:59+00:00"
+}
