@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-23",
+  "slug": "2026-12-23",
+  "title": "ИИ-Сводка на 23 декабря 2026",
+  "description": "OpenAI выводит GPT-Ada в закрытый контур для науки и индустрии, SAP ведёт переговоры о покупке Pigment, а корпоративный ИИ всё заметнее собирается вокруг специализированных продуктов, контроля рисков и моделей прогнозирования.",
+  "published_at": "2026-12-23T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-23.png",
+  "topics": [
+    "OpenAI Voyager",
+    "GPT-Ada",
+    "ИИ для науки",
+    "safety cases",
+    "ChatGPT for Financial Services",
+    "GPT-6.3 Astra",
+    "SAP",
+    "Pigment",
+    "корпоративное планирование",
+    "DALPHA",
+    "модели поведения",
+    "корпоративный ИИ"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "OpenAI: Четыре выбранных публикации OpenAI относятся к самостоятельным событиям разных типов — доступ к frontier-модели, научный кейс, safety-подход и отраслевой финансовый продукт. При коротком подтверждённом пуле их исключение только ради лимита издателя снизило бы содержательную полноту выпуска."
+    },
+    {
+      "type": "diversity_override",
+      "area": "organization",
+      "message": "OpenAI: Четыре независимых сюжета OpenAI отражают плотный цикл значимых официальных анонсов за 21–22 декабря. Превышение мягкого лимита допустимо для короткого выпуска, поскольку альтернативный подтверждённый пул ограничен."
+    }
+  ]
+}

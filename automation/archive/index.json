@@ -1,8 +1,219 @@
 {
   "version": 2,
-  "generated_at": "2026-12-22T02:19:02+00:00",
+  "generated_at": "2026-12-23T02:22:35+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-23T05:06:45+03:00",
+      "title": "ИИ-Сводка на 23 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-23/",
+      "summary": "Главные новости искусственного интеллекта за 23 декабря 2026 года Новостей сегодня меньше, чем обычно Повестка последних дней показывает, что развитие ИИ всё сильнее расходится по специализированным контурам. OpenAI ограниченно открывает доступ к GPT-Ada для сложных научных и инженерных задач, одновременно уточняя подход к safety cases и расширяя отраслевые продукты. На корпоративном рынке заметны две параллельные линии: консолидация платформ планирования вокруг SAP и Pigment и появление новых м",
+      "topics": [
+        "OpenAI Voyager",
+        "GPT-Ada",
+        "ИИ для науки",
+        "safety cases",
+        "ChatGPT for Financial Services",
+        "GPT-6.3 Astra",
+        "SAP",
+        "Pigment",
+        "корпоративное планирование",
+        "DALPHA",
+        "модели поведения",
+        "корпоративный ИИ"
+      ],
+      "source_urls": [
+        "https://openai.com/index/voyager",
+        "https://openai.com/index/gpt-ada-physics",
+        "https://openai.com/index/openai-safety-cases-update",
+        "https://openai.com/index/chatgpt-financial-services-updates",
+        "https://cincodias.elpais.com/companias/2026-12-22/sap-negocia-la-compra-de-pigment-por-2800-millones-para-hacer-frente-al-riesgo-de-la-ia.html",
+        "https://www.prnewswire.com/news-releases/dalpha-raises-35-million-in-series-a-funding-to-develop-ai-that-predicts-human-behavior-302972581.html"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-011",
+          "section": "world",
+          "headline": "OpenAI представила Voyager — ограниченную программу доступа к GPT-Ada",
+          "organization": "OpenAI",
+          "topic": "Introducing OpenAI Voyager",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: Introducing OpenAI Voyager",
+          "published_at": "2026-12-21T14:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Introducing OpenAI Voyager",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/voyager"
+            }
+          ],
+          "keywords": [
+            "Introducing",
+            "OpenAI",
+            "Voyager"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-010",
+          "section": "world",
+          "headline": "GPT-Ada помогает физикам продвигаться в давних исследовательских задачах",
+          "organization": "OpenAI",
+          "topic": "GPT-Ada helps physicists make progress on decades-old problems",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: GPT-Ada helps physicists make progress on decades-old problems",
+          "published_at": "2026-12-21T06:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "GPT-Ada helps physicists make progress on decades-old problems",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/gpt-ada-physics"
+            }
+          ],
+          "keywords": [
+            "GPT-Ada",
+            "helps",
+            "physicists",
+            "make",
+            "progress",
+            "decades-old",
+            "problems"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-013",
+          "section": "world",
+          "headline": "OpenAI обновила подход к safety cases",
+          "organization": "OpenAI",
+          "topic": "An update on OpenAI’s approach to safety cases",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: An update on OpenAI’s approach to safety cases",
+          "published_at": "2026-12-22T12:00:00+00:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "An update on OpenAI’s approach to safety cases",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/openai-safety-cases-update"
+            }
+          ],
+          "keywords": [
+            "OpenAI",
+            "approach",
+            "safety",
+            "cases"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-014",
+          "section": "world",
+          "headline": "ChatGPT for Financial Services получил GPT-6.3 Astra",
+          "organization": "OpenAI",
+          "topic": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "published_at": "2026-12-22T19:00:00+00:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/chatgpt-financial-services-updates"
+            }
+          ],
+          "keywords": [
+            "ChatGPT",
+            "Financial",
+            "Services",
+            "gets",
+            "smarter",
+            "GPT-6.3",
+            "Astra"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "SAP начала эксклюзивные переговоры о покупке Pigment",
+          "organization": "SAP; Pigment",
+          "topic": "Enterprise AI; AI-native planning; autonomous enterprise; M&A",
+          "event_type": "acquisition negotiations",
+          "status": "new",
+          "summary": "SAP и французская Pigment объявили о начале эксклюзивных переговоров о покупке Pigment, разработчика AI-native платформы корпоративного планирования. Условия официально не раскрыты; источники, на которые ссылается Cinco Días, оценивают возможную сделку примерно в $3 млрд. SAP планирует интегрировать Pigment с SAP Business Data Cloud, Joule и своей стратегией «автономного предприятия».",
+          "published_at": "2026-12-22T12:29:49+01:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "SAP negocia la compra de Pigment por 2.800 millones para hacer frente al riesgo de la IA",
+              "publisher": "Cinco Días",
+              "url": "https://cincodias.elpais.com/companias/2026-12-22/sap-negocia-la-compra-de-pigment-por-2800-millones-para-hacer-frente-al-riesgo-de-la-ia.html"
+            }
+          ],
+          "keywords": [
+            "SAP",
+            "Pigment",
+            "M&A",
+            "enterprise AI",
+            "AI-native planning",
+            "Joule",
+            "Business Data Cloud"
+          ],
+          "geography": "world",
+          "category": "investment"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "DALPHA привлекла $35 млн на модели прогнозирования поведения",
+          "organization": "DALPHA",
+          "topic": "Финансирование enterprise AI; Social World Models; моделирование и прогнозирование поведения для бизнес-решений",
+          "event_type": "Series A financing",
+          "status": "new",
+          "summary": "Сеульская enterprise-AI компания DALPHA объявила о привлечении $35 млн в Series A. Средства предназначены для найма исследователей и инженеров, развития Social World Models для моделирования реакций людей на решения бизнеса и расширения вычислительной инфраструктуры.",
+          "published_at": "2026-12-21T13:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "DALPHA Raises $35 Million in Series A Funding to Develop AI That Predicts Human Behavior",
+              "publisher": "DALPHA via PR Newswire",
+              "url": "https://www.prnewswire.com/news-releases/dalpha-raises-35-million-in-series-a-funding-to-develop-ai-that-predicts-human-behavior-302972581.html"
+            }
+          ],
+          "keywords": [
+            "DALPHA",
+            "Series A",
+            "$35 million",
+            "enterprise AI",
+            "Social World Models",
+            "human behavior prediction",
+            "South Korea"
+          ],
+          "geography": "world",
+          "category": "investment"
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "published_at": "2026-12-22T06:00:00+03:00",
@@ -5567,10 +5778,10 @@
     {
       "date": "2026-11-19",
       "published_at": "2026-11-19T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-19T05:06:46+03:00",
+      "search_cutoff_at": "2026-11-19T06:00:00+03:00",
       "title": "ИИ-Сводка на 19 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-19/",
-      "summary": "Главные новости искусственного интеллекта за 19 ноября 2026 года Повестка дня показывает, что конкурентоспособность ИИ всё сильнее определяется не одной моделью, а всей средой её работы: специализированным железом, безопасной изоляцией, управлением рисками и надёжными агентными инструментами. OpenAI одновременно раскрывает несколько частей этого контура, а разработчики CLI-агентов усиливают защиту локальных данных и автоматизацию рабочих процессов. Для команд практический вывод прост: расширение",
+      "summary": "OpenAI раскрывает подходы к проектированию чипов, безопасности моделей и песочнице Codex; Google и OpenCode обновляют защиту и автоматизацию coding-агентов. Также — партнёрство OpenAI с Le Figaro.",
       "topics": [
         "OpenAI",
         "Google Antigravity CLI",
