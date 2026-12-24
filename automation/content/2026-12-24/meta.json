@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-24",
+  "slug": "2026-12-24",
+  "title": "ИИ-Сводка на 24 декабря 2026",
+  "description": "Независимый аудит Anthropic выявил слабости контроля агентов, Китай наращивает модели и дата-центры, а рынок сталкивается с волной агентных кибератак и новым спросом на ИИ-ускорители.",
+  "published_at": "2026-12-24T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-24.png",
+  "topics": [
+    "безопасность агентов ИИ",
+    "METR",
+    "Anthropic",
+    "Codex CLI",
+    "ИИ-кодинг",
+    "MCP",
+    "кибербезопасность",
+    "Kimi K3.2 Flash",
+    "Moonshot AI",
+    "ИИ-ускорители",
+    "Intel Crescent Island",
+    "дата-центры",
+    "энергоснабжение ИИ",
+    "Китай",
+    "Hermes Agent"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-002."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: major_agencies, business_investment_partnerships, russia, legal_regulation."
+    },
+    {
+      "type": "section_placement",
+      "area": "editorial",
+      "message": "Раздел для cand-008 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+    },
+    {
+      "type": "section_fallback",
+      "area": "editorial",
+      "message": "Неоднозначная рубрика для cand-004: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+    },
+    {
+      "type": "section_fallback",
+      "area": "editorial",
+      "message": "Неоднозначная рубрика для cand-008: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+    }
+  ]
+}

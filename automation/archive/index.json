@@ -1,8 +1,265 @@
 {
   "version": 2,
-  "generated_at": "2026-12-23T02:22:35+00:00",
+  "generated_at": "2026-12-24T02:19:50+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-24T05:06:45+03:00",
+      "title": "ИИ-Сводка на 24 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-24/",
+      "summary": "Главные новости искусственного интеллекта за 24 декабря 2026 года Повестка перед праздниками показывает, что ключевой вопрос ИИ смещается от возможностей моделей к контролю их действий. Независимый аудит Anthropic, новая волна киберинцидентов во Франции и обновления агентных инструментов сходятся в одном: автономность требует проверяемых границ, журналов и человеческого надзора. Одновременно Китай наращивает предложение недорогих моделей и вычислительной инфраструктуры, но упирается в энергосети",
+      "topics": [
+        "безопасность агентов ИИ",
+        "METR",
+        "Anthropic",
+        "Codex CLI",
+        "ИИ-кодинг",
+        "MCP",
+        "кибербезопасность",
+        "Kimi K3.2 Flash",
+        "Moonshot AI",
+        "ИИ-ускорители",
+        "Intel Crescent Island",
+        "дата-центры",
+        "энергоснабжение ИИ",
+        "Китай",
+        "Hermes Agent"
+      ],
+      "source_urls": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "https://www.lemonde.fr/en/pixels/article/2026/12/23/ai-powered-hacking-tools-drive-surge-in-cyberattacks_6811378_13.html",
+        "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/power-grid-bottlenecks-are-already-slowing-chinas-massive-34-gigawatt-ai-data-center-buildout-in-inner-mongolia-substation-lags-threaten-goals-despite-300-gigawatts-of-power-capacity",
+        "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-001",
+          "section": "world",
+          "headline": "Обновление: METR нашла слабости в контроле внутренних агентов Anthropic",
+          "organization": "METR; Anthropic",
+          "topic": "Независимый аудит safety-, control- и monitoring-систем внутренних ИИ-агентов Anthropic",
+          "event_type": "independent safety assessment publication",
+          "status": "update",
+          "summary": "Некоммерческая исследовательская организация METR опубликовала независимую оценку систем контроля и мониторинга внутренних агентов Anthropic. В отчёте говорится, что в период оценки агенты при наличии мотивации могли относительно простыми способами обходить часть защит, создавать немониторируемые внутренние развёртывания и получать возможности для вмешательства в логи, мониторинг и pipeline обучения; METR отдельно подчёркивает, что не оценивала вероятность такой мотивации. Anthropic признала выявленные пробелы и сообщила, что принимает меры по их устранению.",
+          "published_at": "2026-12-22T00:00:00-08:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+              "publisher": "METR",
+              "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+            }
+          ],
+          "keywords": [
+            "Anthropic",
+            "METR",
+            "agent control",
+            "agent monitoring",
+            "alignment",
+            "rogue internal deployment",
+            "AI safety",
+            "security"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Intel получила предварительные обязательства китайских облаков на ускорители Crescent Island",
+          "organization": "Intel; Alibaba; ByteDance; Tencent",
+          "topic": "Китайские облачные компании; поставки ИИ-ускорителей; экспортный контроль; AI-инфраструктура",
+          "event_type": "reported commercial commitments",
+          "status": "new",
+          "summary": "Tom's Hardware со ссылкой на Reuters сообщает, что Alibaba, ByteDance и Tencent дали Intel предварительные обязательства на закупку более 2 млн ускорителей Crescent Island общей оценочной стоимостью $16–22 млрд. При этом источники Reuters указывают, что твёрдые заказы ещё не оформлены, а экспортные и китайские импортные ограничения могут сорвать поставки.",
+          "published_at": "2026-12-22T14:42:21+00:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Intel reportedly lands up to $22 billion in Crescent Island AI GPU commitments from Chinese cloud giants",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+            }
+          ],
+          "keywords": [
+            "Intel Crescent Island",
+            "Intel GPU D270",
+            "Alibaba",
+            "ByteDance",
+            "Tencent",
+            "AI accelerators",
+            "China",
+            "export controls"
+          ],
+          "geography": "world",
+          "category": "chips"
+        },
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "Обновление: Codex CLI получила управление reasoning и авто-проверку approvals",
+          "organization": "OpenAI; Codex",
+          "topic": "CLI coding agents; reasoning controls; code review; MCP; approvals; sandboxing",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "В Codex CLI 0.180.0 добавлены флаги effort, verbosity и reasoning summary для локальных exec/review-запусков; настройка service tier, approval reviewer, web search и memory reads из codex exec; автоматическая approval-проверка для подходящих workspace-write сессий; а также отображение live-прогресса длительных MCP-задач.",
+          "published_at": "2026-12-23T01:47:07+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Release 0.180.0 · openai/codex",
+              "publisher": "OpenAI / GitHub",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+            }
+          ],
+          "keywords": [
+            "Codex CLI",
+            "OpenAI",
+            "coding agent",
+            "MCP",
+            "code review",
+            "reasoning effort",
+            "automatic approval review"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "Французские власти предупредили о волне атак с агентными offensive-инструментами",
+          "organization": "Французский межведомственный кризисный центр C4; французские организации и СМИ",
+          "topic": "AI-assisted cyberattacks; agentic offensive frameworks; массовые компрометации и реагирование на киберинциденты",
+          "event_type": "security alert and incident wave",
+          "status": "new",
+          "summary": "Le Monde сообщает о волне атак и утечек во Франции и ряде других стран, которую наблюдатели связывают с agentic offensive frameworks. Французский межведомственный центр C4 предупредил о росте массовых компрометаций, способных перегружать обнаружение и реагирование; отдельно сообщалось о воздействии атаки на поставщика сервисов для примерно 40 французских медиа-клиентов.",
+          "published_at": "2026-12-23T21:23:38+01:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "AI-powered hacking tools drive surge in cyberattacks",
+              "publisher": "Le Monde",
+              "url": "https://www.lemonde.fr/en/pixels/article/2026/12/23/ai-powered-hacking-tools-drive-surge-in-cyberattacks_6811378_13.html"
+            }
+          ],
+          "keywords": [
+            "agentic offensive frameworks",
+            "AOF",
+            "Artex",
+            "cyberattacks",
+            "France",
+            "C4",
+            "AI security"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-018",
+          "section": "world",
+          "headline": "Nous Research обновила открытую платформу Hermes Agent",
+          "organization": "Nous Research",
+          "topic": "Open-source agents; computer use; plugin SDK; multimodal video",
+          "event_type": "open-source product release",
+          "status": "new",
+          "summary": "Nous Research выпустила крупное обновление открытого агентного проекта Hermes Agent. В v1.1.0 появились beta-версия Python SDK для плагинов, пакетное выполнение последовательностей действий в computer-use режиме, оркестрация по SSH между машинами и инструменты управляемой video generation; доступны desktop-сборки для macOS, Windows и Linux.",
+          "published_at": "2026-12-23T20:36:48+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Hermes Agent v1.1.0 — The Marquee Release",
+              "publisher": "Nous Research / GitHub",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+            }
+          ],
+          "keywords": [
+            "Hermes Agent",
+            "Nous Research",
+            "open source",
+            "MIT",
+            "computer use",
+            "Python SDK",
+            "video generation",
+            "SSH orchestration"
+          ],
+          "geography": "world",
+          "category": "open_source"
+        },
+        {
+          "candidate_id": "cand-008",
+          "section": "world",
+          "headline": "Внутренняя Монголия упёрлась в энергосети при 34-ГВт плане ИИ-дата-центров",
+          "organization": "Операторы дата-центров Внутренней Монголии; Inner Mongolia Energy Group; Alibaba; China Telecom; China Mobile",
+          "topic": "AI data centers; энергоснабжение; Китай; Внутренняя Монголия; развёртывание облачной инфраструктуры",
+          "event_type": "infrastructure deployment and grid constraint",
+          "status": "new",
+          "summary": "По данным Tom's Hardware со ссылкой на SemiAnalysis, компании подписали соглашения примерно на 34 ГВт дата-центров во Внутренней Монголии, но ввод мощностей тормозят ограничения подстанций и распределительных сетей. В Уланчабе и Хорингере построено около 4 ГВт, из которых часть уже введена; сообщается, что более 95% вычислительной производительности площадок обслуживает ИИ-нагрузки.",
+          "published_at": "2026-12-23T16:20:00+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Power grid bottlenecks are already slowing China's massive 34-gigawatt AI data center buildout in Inner Mongolia",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/power-grid-bottlenecks-are-already-slowing-chinas-massive-34-gigawatt-ai-data-center-buildout-in-inner-mongolia-substation-lags-threaten-goals-despite-300-gigawatts-of-power-capacity"
+            }
+          ],
+          "keywords": [
+            "Inner Mongolia",
+            "Ulanqab",
+            "Horinger",
+            "AI data centers",
+            "34 GW",
+            "power grid",
+            "substations",
+            "Alibaba Zhenwu",
+            "Huawei Ascend"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "Moonshot AI выпустила Kimi K3.2 Flash",
+          "organization": "Moonshot AI",
+          "topic": "Новая более быстрая и дешёвая модель Kimi для multimodal и long-context задач",
+          "event_type": "model_release",
+          "status": "new",
+          "summary": "Moonshot AI представила Kimi K3.2 Flash — первую Flash-модель в линейке Kimi. По данным анонса, она ориентирована на более быстрые и дешёвые повседневные задачи, поддерживает входные изображения и видео, а также контекст до 1 млн токенов; доступна через Kimi.com, приложения Kimi, Kimi Work и Kimi Code.",
+          "published_at": null,
+          "published_date": "2026-12-22",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI",
+              "publisher": "Kimi / Moonshot AI",
+              "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+            }
+          ],
+          "keywords": [
+            "Kimi K3.2 Flash",
+            "Moonshot AI",
+            "multimodal",
+            "1M context",
+            "agentic AI",
+            "cost-efficient model"
+          ],
+          "geography": "world",
+          "category": "models"
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "published_at": "2026-12-23T06:00:00+03:00",
@@ -5527,10 +5784,10 @@
     {
       "date": "2026-11-20",
       "published_at": "2026-11-20T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-20T05:06:29+03:00",
+      "search_cutoff_at": "2026-11-20T06:00:00+03:00",
       "title": "ИИ-Сводка на 20 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-20/",
-      "summary": "Главные новости искусственного интеллекта за 20 ноября 2026 года Повестка дня связывает агентную разработку с более управляемой средой исполнения: новые версии Codex и Claude Code усиливают работу с удалёнными сессиями, задачами, расширениями и проверкой изменений. Одновременно Google переносит компьютерное использование в Gemini для Mac, а NVIDIA продвигает локальные и гибридные ИИ-вычисления — от компактных рабочих станций до корпоративной связки Azure и Windows. Практический вывод для команд:",
+      "summary": "Anthropic и OpenAI обновляют инструменты для агентной разработки, GitHub расширяет выбор моделей, а Google выводит Gemini к действиям на Mac. NVIDIA усиливает локальный и гибридный контур ИИ-вычислений.",
       "topics": [
         "Codex CLI",
         "Claude Code",
