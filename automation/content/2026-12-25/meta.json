@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-25",
+  "slug": "2026-12-25",
+  "title": "ИИ-Сводка на 25 декабря 2026",
+  "description": "OpenAI расширяет инженерных агентов, Vercel и JFrog предупреждают о вредоносных skills, Cohere завершает объединение с Aleph Alpha, а Tencent и SenseTime открывают новые модели для агентов и локального ИИ.",
+  "published_at": "2026-12-25T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-25.png",
+  "topics": [
+    "агенты ИИ",
+    "Vending-Bench 3",
+    "GPT-6.3 Astra",
+    "безопасность skills",
+    "supply-chain атаки",
+    "OpenAI Agents API",
+    "code review",
+    "Cohere",
+    "Aleph Alpha",
+    "sovereign AI",
+    "Okta",
+    "кибербезопасность ИИ",
+    "Tencent Hy4.1 Flash",
+    "SenseNova Decision 4B",
+    "open-weight модели",
+    "мультимодальные модели"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-005, cand-003."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, legal_regulation, independent_missing_events."
+    }
+  ]
+}

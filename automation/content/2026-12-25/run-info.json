@@ -1,0 +1,150 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-25",
+  "research_input": "automation/fixtures/research/.runtime/hybrid-completeness-merged-2026-12-25.json",
+  "warnings": [
+    "cand-003: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-008: источник показывает дату без точного времени.",
+    "cand-009: источник показывает дату без точного времени.",
+    "Нормализованы внутренние id кандидатов: cand-009->cand-008, cand-010->cand-009, cand-011->cand-010.",
+    "Отфильтровано кандидатов вне временного окна: 1.",
+    "Целевой пул — 12 кандидатов, но после проверки свежести осталось 10.",
+    "Редактор не выбрал российские кандидаты cand-006; региональная квота публикации не применяется.",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-25",
+  "started_at": "2026-12-25T02:16:25+00:00",
+  "finished_at": "2026-12-25T02:17:08+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 158,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "379d8ba45312f71986de8433623b7f8f5e6f7fd493ff3166155ac0cf2563c198",
+    "candidates_sha256": "4ba7e8c266364622cb7e6c598b2a1c51b4f59a6dc712e0fb6634a53bc6ffff5c",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-23T05:06:45+03:00",
+      "end_at": "2026-12-25T05:06:39+03:00",
+      "latest_archive_at": "2026-12-24T05:06:45+03:00",
+      "start_date": "2026-12-23",
+      "end_date": "2026-12-25",
+      "latest_archive_date": "2026-12-24"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "7507813c9df2e2708d5823c232fbafdf2a61596f9e9dac89076b1fb93b1fc746",
+    "editorial_sha256": "9324e5379f1f21a8d4a09f4c7a6c06e96a3801f86e6160ebb63b00049bcabedb",
+    "digest_sha256": "100d5501113729c37be31e3bfebe4d89a4a4fd33bf9bd810d4f24e4d716cfaf0",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-25.jpg",
+          "normalized_value": "ai-svodka-2026-12-25.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [],
+      "changed_count": 0,
+      "short_digest": false,
+      "editorial_notes": [
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-005, cand-003."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, legal_regulation, independent_missing_events."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_02804758483bd467016b2dd1f9c20887d1a6cd5d45e1d3eae8",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 299602,
+        "input_tokens_details": {
+          "cache_write_tokens": 15174,
+          "cached_tokens": 284425,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 15174
+          }
+        },
+        "output_tokens": 3976,
+        "output_tokens_details": {
+          "reasoning_tokens": 371
+        },
+        "total_tokens": 303578
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-25/resp_02804758483bd467016b2dd1f9c20887d1a6cd5d45e1d3eae8.json"
+  },
+  "total_usage": {
+    "input_tokens": 299602,
+    "output_tokens": 3976,
+    "total_tokens": 303578,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "1c525dfcc8f81884d3398c3788098eb1763e9e62",
+    "run_id": "51706544935",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-25T05:06:39+03:00"
+}

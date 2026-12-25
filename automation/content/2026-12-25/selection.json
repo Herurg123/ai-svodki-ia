@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-001",
+    "cand-004",
+    "cand-005",
+    "cand-009",
+    "cand-010",
+    "cand-003",
+    "cand-007"
+  ],
+  "excluded_candidate_ids": [
+    "cand-002",
+    "cand-006",
+    "cand-008"
+  ],
+  "selection_summary": "Выбраны семь подтверждённых свежих сюжетов: оценка автономных агентов, новая supply-chain кампания против skills для агентов, готовые инженерные агенты OpenAI, завершённое объединение Cohere и Aleph Alpha, новое threat-intelligence раскрытие Okta, а также два самостоятельных китайских open-weight релиза. Выпуск достиг обычного минимального объёма без добавления слабого source-pulse кандидата Яндекса и кандидатов с недостаточно подтверждённой свежестью.",
+  "diversity_overrides": []
+}

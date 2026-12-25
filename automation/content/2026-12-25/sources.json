@@ -1,0 +1,37 @@
+[
+  {
+    "title": "19 AI models were given $5,550 to run a business — OpenAI’s GPT 6.3 Astra turned it into $73K, beating Claude by 467%",
+    "publisher": "Tom's Guide",
+    "url": "https://www.tomsguide.com/ai/19-ai-models-were-given-usd5-550-to-run-a-business-openais-gpt-6-3-astra-turned-it-into-usd73k-beating-claude-by-467-percent"
+  },
+  {
+    "title": "Vercel pulls over 9,000 malicious 'top rated' AI skills it found stealing Windows credentials",
+    "publisher": "TechRadar",
+    "url": "https://www.techradar.com/pro/security/vercel-pulls-over-9-000-malicious-top-rated-ai-skills-it-found-stealing-windows-credentials"
+  },
+  {
+    "title": "Code review agent",
+    "publisher": "OpenAI API documentation",
+    "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review"
+  },
+  {
+    "title": "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse",
+    "publisher": "Cohere",
+    "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+  },
+  {
+    "title": "China-aligned hacking group reportedly deploys agentic AI attacks against chipmakers and government agencies in the US",
+    "publisher": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/tech-industry/cyber-security/china-aligned-hacking-group-reportedly-deploys-agentic-ai-attacks-against-chipmakers-and-government-agencies-in-the-us-artex-pentesting-tool-exploits-poor-security-policies-to-gain-access-at-a-range-of-institutions"
+  },
+  {
+    "title": "Tencent releases Hy4.1 flash open weights: a 220B MoE model with 12B active parameters and a 1M-token context",
+    "publisher": "IA Compa",
+    "url": "https://iacompa.com/news/tencent-hy4-1-flash-open-weights-1m-context"
+  },
+  {
+    "title": "SenseTime Open-Sources SenseNova Decision 4B, a Lightweight AI Model Enables Millisecond-Level Decision-Making Across Text, Images, and Video",
+    "publisher": "SenseTime",
+    "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515"
+  }
+]

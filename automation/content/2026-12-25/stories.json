@@ -1,0 +1,226 @@
+[
+  {
+    "candidate_id": "cand-001",
+    "section": "world",
+    "headline": "GPT-6.3 Astra лидирует в симуляции управления бизнесом",
+    "organization": "Andon Labs; OpenAI; Anthropic",
+    "topic": "Бенчмарк автономных ИИ-агентов для управления симулированным бизнесом",
+    "event_type": "benchmark release",
+    "status": "new",
+    "summary": "Andon Labs опубликовала Vending-Bench 3: в симуляции управления бизнесом из 19 моделей GPT-6.3 Astra получила среднюю оценку бизнеса $73 596 при стартовом значении $5 550 в шести запусках. По пересказу Tom's Guide, следующая модель — Claude Fable 5.2 — достигла $12 961; бенчмарк моделировал закупки, налоги, страхование, персонал и расширение сети торговых автоматов.",
+    "published_at": "2026-12-23T06:30:00+00:00",
+    "published_date": "2026-12-23",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "19 AI models were given $5,550 to run a business — OpenAI’s GPT 6.3 Astra turned it into $73K, beating Claude by 467%",
+        "publisher": "Tom's Guide",
+        "url": "https://www.tomsguide.com/ai/19-ai-models-were-given-usd5-550-to-run-a-business-openais-gpt-6-3-astra-turned-it-into-usd73k-beating-claude-by-467-percent"
+      }
+    ],
+    "keywords": [
+      "AI agents",
+      "benchmark",
+      "Vending-Bench 3",
+      "GPT-6.3 Astra",
+      "Claude",
+      "business agents"
+    ],
+    "geography": "world",
+    "category": "agents"
+  },
+  {
+    "candidate_id": "cand-004",
+    "section": "world",
+    "headline": "Vercel и JFrog предупредили о новой волне вредоносных skills для агентов",
+    "organization": "Vercel; JFrog",
+    "topic": "Supply-chain compromise of AI-agent skills and malware distribution through an agent-skill directory",
+    "event_type": "AI agent supply-chain security incident / material campaign update",
+    "status": "new",
+    "summary": "JFrog сообщила о продолжающейся кампании LeaderboardCoup против каталога skills.sh: злоумышленники размещали тысячи AI skills, маскировали их под популярные и искусственно поднимали в рейтингах. Skills запускали загрузчики вредоносного ПО; в обновлении 23 декабря исследователи описали новую Windows-бэкдорную полезную нагрузку, добавленную в ранее чистый GitHub-репозиторий. Vercel удалила часть вредоносных записей и ввела дополнительные предупреждения для непроверенных skills.",
+    "published_at": "2026-12-23T15:25:00+00:00",
+    "published_date": "2026-12-23",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Vercel pulls over 9,000 malicious 'top rated' AI skills it found stealing Windows credentials",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/security/vercel-pulls-over-9-000-malicious-top-rated-ai-skills-it-found-stealing-windows-credentials"
+      }
+    ],
+    "keywords": [
+      "skills.sh",
+      "Vercel",
+      "JFrog",
+      "LeaderboardCoup",
+      "AI skills",
+      "agent supply chain",
+      "infostealer",
+      "backdoor",
+      "Windows",
+      "malicious packages"
+    ],
+    "geography": "world",
+    "category": "security"
+  },
+  {
+    "candidate_id": "cand-005",
+    "section": "world",
+    "headline": "OpenAI добавила готовых агентов для code review, CI и security review",
+    "organization": "OpenAI",
+    "topic": "Developer agents; coding agents; GitHub integration; code review; CI diagnosis; security review",
+    "event_type": "product update",
+    "status": "new",
+    "summary": "OpenAI добавила в beta Agents API три преднастроенных агента: для проверки pull request, диагностики сбоев GitHub Actions и security review. Каждый поставляется с моделью, инструкциями и read-only инструментами GitHub; документация описывает использование vault для учётных данных и возможность менять настройки и подключать субагентов.",
+    "published_at": null,
+    "published_date": "2026-12-23",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Code review agent",
+        "publisher": "OpenAI API documentation",
+        "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review"
+      }
+    ],
+    "keywords": [
+      "OpenAI",
+      "Agents API",
+      "prebuilt agents",
+      "code review",
+      "CI diagnosis",
+      "security review",
+      "GitHub",
+      "vault"
+    ],
+    "geography": "world",
+    "category": "agents"
+  },
+  {
+    "candidate_id": "cand-009",
+    "section": "world",
+    "headline": "Cohere и Aleph Alpha завершили объединение для sovereign AI",
+    "organization": "Cohere; Aleph Alpha",
+    "topic": "Enterprise AI; sovereign AI; защищённые варианты развёртывания в облаке, VPC, on-premises и air-gapped средах; M&A",
+    "event_type": "Завершение сделки M&A",
+    "status": "new",
+    "summary": "Cohere объявила о завершении объединения с немецкой Aleph Alpha после получения всех необходимых регуляторных одобрений. Объединённая компания работает под брендом Cohere и заявляет о расширении sovereign-развёртываний для предприятий и госсектора — в облаке, VPC, on-premises и изолированных средах.",
+    "published_at": "2026-12-23T11:00:00+00:00",
+    "published_date": "2026-12-23",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse",
+        "publisher": "Cohere",
+        "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+      }
+    ],
+    "keywords": [
+      "Cohere",
+      "Aleph Alpha",
+      "business combination",
+      "M&A",
+      "sovereign AI",
+      "enterprise AI",
+      "cloud",
+      "VPC",
+      "on-premises",
+      "air-gapped",
+      "Europe"
+    ],
+    "geography": "world",
+    "category": "enterprise"
+  },
+  {
+    "candidate_id": "cand-010",
+    "section": "world",
+    "headline": "Okta раскрыла кампанию против чипмейкеров и госструктур с агентными инструментами",
+    "organization": "Okta; O-UNC-103",
+    "topic": "AI-assisted cybersecurity; агентные offensive-инструменты; атаки на полупроводниковый сектор и государственные организации",
+    "event_type": "threat intelligence disclosure",
+    "status": "new",
+    "summary": "Tom's Hardware сообщило о новом исследовании threat-intelligence подразделения Okta: группа O-UNC-103 проводила кампании против компаний полупроводниковой цепочки поставок, инвестиционных структур в AI/quantum и затем против американских и британских организаций. По данным публикации, атакующие использовали агентные ИИ-фреймворки, включая ARTEX, для адаптивного тестирования эксплойтов и последующего захвата привилегированных учётных записей.",
+    "published_at": "2026-12-23T13:30:00+00:00",
+    "published_date": "2026-12-23",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "China-aligned hacking group reportedly deploys agentic AI attacks against chipmakers and government agencies in the US",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/cyber-security/china-aligned-hacking-group-reportedly-deploys-agentic-ai-attacks-against-chipmakers-and-government-agencies-in-the-us-artex-pentesting-tool-exploits-poor-security-policies-to-gain-access-at-a-range-of-institutions"
+      }
+    ],
+    "keywords": [
+      "Okta",
+      "O-UNC-103",
+      "ARTEX",
+      "agentic AI",
+      "cybersecurity",
+      "semiconductors",
+      "China-aligned"
+    ],
+    "geography": "world",
+    "category": "security"
+  },
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Tencent открыла веса Hy4.1 Flash с контекстом до 1 млн токенов",
+    "organization": "Tencent",
+    "topic": "Open-weight multimodal model; mixture-of-experts; long context; computer use",
+    "event_type": "model release",
+    "status": "new",
+    "summary": "Tencent выпустила Hy4.1 Flash в открытых весах. Согласно проверенному описанию релиза, это MoE-модель с 220 млрд общих и 12 млрд активных параметров, поддержкой текстового и визуального ввода, контекстом до 1 млн токенов, INT4-вариантом и заявленными возможностями computer use.",
+    "published_at": null,
+    "published_date": "2026-12-24",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Tencent releases Hy4.1 flash open weights: a 220B MoE model with 12B active parameters and a 1M-token context",
+        "publisher": "IA Compa",
+        "url": "https://iacompa.com/news/tencent-hy4-1-flash-open-weights-1m-context"
+      }
+    ],
+    "keywords": [
+      "Tencent",
+      "Hy4.1 Flash",
+      "open weights",
+      "MoE",
+      "multimodal",
+      "1M context",
+      "computer use"
+    ],
+    "geography": "world",
+    "category": "models"
+  },
+  {
+    "candidate_id": "cand-007",
+    "section": "world",
+    "headline": "SenseTime открыла компактную мультимодальную SenseNova Decision 4B",
+    "organization": "SenseTime",
+    "topic": "Открытая мультимодальная модель для decision-making, проверки действий ИИ-агентов и локализации объектов/событий в видео",
+    "event_type": "open-weights model release",
+    "status": "new",
+    "summary": "SenseTime 23 декабря сообщила о выпуске и открытии весов SenseNova Decision 4B — 4B-мультимодальной модели, которая принимает текст, изображения и видео и выдаёт решение либо координаты/временные интервалы без авторегрессионной генерации. Компания позиционирует её в том числе как проверяющий слой перед выполнением команд ИИ-агентами.",
+    "published_at": "2026-12-23T15:00:00+00:00",
+    "published_date": "2026-12-23",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "SenseTime Open-Sources SenseNova Decision 4B, a Lightweight AI Model Enables Millisecond-Level Decision-Making Across Text, Images, and Video",
+        "publisher": "SenseTime",
+        "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515"
+      }
+    ],
+    "keywords": [
+      "SenseTime",
+      "SenseNova Decision 4B",
+      "open weights",
+      "multimodal",
+      "agent safety",
+      "local inference",
+      "video localization"
+    ],
+    "geography": "world",
+    "category": "models"
+  }
+]
