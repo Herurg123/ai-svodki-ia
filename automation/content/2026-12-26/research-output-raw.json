@@ -1,0 +1,586 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2026-12-26",
+  "search_window": {
+    "start_at": "2026-12-24T05:06:39+03:00",
+    "end_at": "2026-12-26T05:06:43+03:00",
+    "latest_archive_at": "2026-12-25T05:06:39+03:00",
+    "start_date": "2026-12-24",
+    "end_date": "2026-12-26",
+    "latest_archive_date": "2026-12-25"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=3, accepted=1, rejected=2."
+    },
+    {
+      "area": "major_agencies",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=0, rejected=1."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=2, accepted=2, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=0, rejected=1."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Palo Alto Networks договорилась о покупке Terra Security для агентного тестирования атак",
+      "organization": "Palo Alto Networks; Terra Security; Unit 42; Cortex",
+      "published_date": "2026-12-24",
+      "published_at": "2026-12-24T01:18:00-08:00",
+      "time_precision": "datetime",
+      "topic": "AI cybersecurity; autonomous penetration testing; M&A; security agents",
+      "event_type": "acquisition agreement",
+      "keywords": [
+        "Palo Alto Networks",
+        "Terra Security",
+        "Cortex",
+        "Unit 42",
+        "AI agents",
+        "penetration testing",
+        "cybersecurity"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "industry_media",
+      "primary_source": {
+        "title": "Palo Alto Networks agrees to buy Terra Security for AI-powered attack testing",
+        "publisher": "Superpower Daily",
+        "url": "https://superpowerdaily.com/posts/palo-alto-networks-agrees-to-buy-terra-security-for-ai-powered-attack-testing"
+      },
+      "supporting_sources": [],
+      "event_summary": "Palo Alto Networks договорилась приобрести Terra Security, разработчика системы тестирования защищённости с ИИ-агентами и участием специалистов. После закрытия сделки Palo Alto планирует интегрировать продукт в Cortex; финансовые условия компании не раскрыли, а оценки цены в $500–550 млн остаются сообщениями СМИ.",
+      "verified_facts": [
+        "Palo Alto Networks и Terra Security достигли соглашения о покупке, а не сообщили о уже завершённом закрытии сделки.",
+        "Terra тестирует веб-приложения, облачные сервисы, сети, идентификационные системы, API и AI systems.",
+        "Для потенциально разрушительных действий и операций с чувствительными данными Terra предусматривает человеческое одобрение.",
+        "Ожидаемый срок закрытия — третий финансовый квартал Palo Alto Networks 2027 года, при выполнении обычных условий."
+      ],
+      "significance": "Покупка расширяет консолидацию рынка AI-native defensive security: крупный поставщик SOC-платформы получает агентный слой для непрерывного attack-surface и penetration testing.",
+      "significance_score": 3,
+      "limitations": "Стоимость сделки не подтверждена сторонами; характеристики и safeguards продукта преимущественно описаны компаниями, без независимой оценки эффективности.",
+      "archive_status": "none",
+      "archive_reason": "В архиве есть сюжеты об AI-assisted атаках и безопасности агентов, но нет истории о соглашении Palo Alto Networks и Terra Security.",
+      "recommendation": "exclude",
+      "verification_status": "verified",
+      "verification_notes": "Цитируемая страница фиксирует соглашение, дату события, предполагаемую интеграцию в Cortex и статус незакрытой сделки; неподтверждённая цена отделена от проверенных фактов.",
+      "freshness_status": "old_reprint",
+      "freshness_reason": "Event Freshness Proof v1: reliable event date is outside the effective window; origin=https://superpowerdaily.com/posts/palo-alto-networks-agrees-to-buy-terra-security-for-ai-powered-attack-testing; event=2026-12-23.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Корпоративная M&A-сделка, не правовое событие.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применяется: кандидат относится к рынку кибербезопасности и агентных продуктов.",
+      "event_date": "2026-12-23",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://superpowerdaily.com/posts/palo-alto-networks-agrees-to-buy-terra-security-for-ai-powered-attack-testing",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Цитируемый материал прямо сообщает, что Palo Alto Networks agreed on December 23, 2026 to acquire Terra Security.",
+      "id": "cand-001",
+      "event_freshness_status": "stale",
+      "event_freshness_reason": "reliable event date is outside the effective window",
+      "event_freshness_rejection_code": "event_freshness_stale"
+    },
+    {
+      "title": "Новый анализ насчитал 130 газовых электростанций, предложенных для энергоснабжения дата-центров ИИ в США",
+      "organization": "Environmental Integrity Project; разработчики дата-центров в США",
+      "published_date": "2026-12-25",
+      "published_at": "2026-12-25T00:40:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Энергоснабжение AI-дата-центров; природный газ; электросетевые ограничения; экологические последствия расширения вычислительной инфраструктуры",
+      "event_type": "research report / infrastructure assessment",
+      "keywords": [
+        "AI data centers",
+        "natural gas",
+        "power generation",
+        "energy infrastructure",
+        "United States",
+        "Environmental Integrity Project",
+        "191 GW"
+      ],
+      "geography": "world",
+      "category": "infrastructure",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "US AI data centers are lining up 130 new gas power plants — enough to match Canada's entire 2024 greenhouse gas emissions",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada"
+      },
+      "supporting_sources": [],
+      "event_summary": "TechRadar сообщила о новом анализе Environmental Integrity Project: для дата-центров предложены 130 газовых энергопроектов с совокупной потенциальной мощностью 191 ГВт. Оценка предполагает, что при полном вводе и непрерывной работе выбросы могли бы сопоставиться с годовыми выбросами Канады за 2024 год; это сценарная, а не гарантированная величина.",
+      "verified_facts": [
+        "Страница TechRadar опубликована 25 декабря 2026 года.",
+        "В материале говорится о 130 предложенных газовых энергопроектах, предназначенных для дата-центров.",
+        "Указанная совокупная потенциальная генерирующая мощность составляет 191 ГВт.",
+        "Материал прямо оговаривает, что максимальная оценка выбросов зависит от одобрения, строительства и непрерывной работы всех проектов."
+      ],
+      "significance": "Это потенциально самостоятельный индикатор масштаба энергетического узкого места AI-инфраструктуры в США: речь идёт не об одном дата-центре или контракте, а о национальном пуле проектов генерации. Нужна последующая редакционная проверка исходного отчёта EIP и методологии расчёта.",
+      "significance_score": 2,
+      "limitations": "Цифры взяты из вторичного технологического материала; первичный отчёт Environmental Integrity Project в рамках этого прохода не был открыт. Оценка выбросов является сценарной и не доказывает, что все объекты будут одобрены или построены.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет этого исследования или идентичного сюжета о 130 газовых проектах и 191 ГВт.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Дата публикации и ключевые утверждения проверены на открытой странице TechRadar. Для финального материала желательно подтвердить данные по первичному отчёту Environmental Integrity Project.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-25T00:40:00Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-12-25T00:40:00Z; timestamp проверен Python против effective window. Цитируемая страница опубликована внутри effective window, 25 декабря 2026 года; в архиве нет ранее опубликованного идентичного исследования.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это исследование инфраструктурных и экологических последствий, а не судебное либо регуляторное решение.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не является curiosity-кандидатом: тема непосредственно относится к энергетике AI-дата-центров.",
+      "event_date": "2026-12-25",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "TechRadar датирует публикацию 25 декабря 2026 года и описывает её как новый анализ EIP; первичная датированная публикация EIP в этом проходе не установлена.",
+      "id": "cand-002",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada",
+      "source_published_date": "2026-12-25",
+      "source_published_at": "2026-12-25T00:40:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-25T00:40:00Z"
+    },
+    {
+      "title": "Devin Desktop 3.18.13 добавила запуск Devin Local на Windows-хостах через Remote SSH",
+      "organization": "Cognition; Devin",
+      "published_date": "2026-12-25",
+      "published_at": "2026-12-25T00:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Agent-native IDE; локальные coding agents; Remote SSH; review agent edits",
+      "event_type": "product release",
+      "keywords": [
+        "Devin Desktop",
+        "Devin Local",
+        "Remote SSH",
+        "Windows",
+        "coding agent",
+        "agent edit review"
+      ],
+      "geography": "world",
+      "category": "coding",
+      "source_type": "documentation",
+      "primary_source": {
+        "title": "Devin Desktop v3.18.13 release notes: what changed (Dec 25, 2026)",
+        "publisher": "Havoptic",
+        "url": "https://www.havoptic.com/r/windsurf-3.18.13"
+      },
+      "supporting_sources": [
+        {
+          "title": "Devin Desktop Changelog",
+          "publisher": "Devin Docs",
+          "url": "https://docs.devin.ai/desktop/changelog"
+        }
+      ],
+      "event_summary": "Cognition выпустила Devin Desktop 3.18.13: Devin Local теперь запускается при подключении к Windows-хосту по Remote SSH. Релиз также исправляет доставку файлов и изображений в ответы локальному агенту и меняет Reject File/Reject all так, чтобы откатывать только правки агента, сохраняя изменения разработчика на других строках.",
+      "verified_facts": [
+        "Официальный changelog датирует версию 3.18.13 25 декабря 2026 года.",
+        "Devin Local sessions теперь стартуют при соединении с Windows-хостом через Remote SSH.",
+        "Функции Reject File и Reject all в панели review сохраняют собственные изменения пользователя на других строках.",
+        "Релиз также снижает CPU usage при работе сессии и улучшает reconnect/stream resume."
+      ],
+      "significance": "Это прикладное улучшение для команд, использующих локального coding-агента в смешанных Windows/remote-development окружениях, но по масштабу это инкрементальный релиз, а не новый продукт или модель.",
+      "significance_score": 2,
+      "limitations": "Релиз преимущественно состоит из исправлений и UX-улучшений; независимой оценки эффекта на качество разработки нет.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет истории о Devin Desktop 3.18.13 или о запуске Devin Local на Windows через Remote SSH.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Дата и изменения подтверждены официальным changelog Devin; агрегатор релизов указывает на ту же официальную страницу и дату релиза.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-25T00:00:00.000Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-12-25T00:00:00.000Z; timestamp проверен Python против effective window. Официальный changelog фиксирует релиз 25 декабря 2026 года, внутри effective editorial window.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Юридического или регуляторного события нет.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не является curiosity-сюжетом; это релиз developer tool.",
+      "event_date": "2026-12-25",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://docs.devin.ai/desktop/changelog",
+      "event_evidence_kind": "release_note",
+      "event_date_evidence": "В официальном Devin Desktop Changelog у версии v3.18.13 указана дата December 25, 2026.",
+      "id": "cand-003",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.havoptic.com/r/windsurf-3.18.13",
+      "source_published_date": "2026-12-25",
+      "source_published_at": "2026-12-25T00:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-25T00:00:00.000Z"
+    },
+    {
+      "title": "Factory Droid 1.42.0 улучшила GitLab review и compaction контекста coding-агента",
+      "organization": "Factory; Droid",
+      "published_date": "2026-12-25",
+      "published_at": "2026-12-25T00:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Coding agents; GitLab merge-request review; context compaction; enterprise session privacy",
+      "event_type": "product release",
+      "keywords": [
+        "Factory Droid",
+        "GitLab",
+        "merge requests",
+        "code review",
+        "context compaction",
+        "coding agent",
+        "session privacy"
+      ],
+      "geography": "world",
+      "category": "coding",
+      "source_type": "documentation",
+      "primary_source": {
+        "title": "Factory Droid v1.42.0 release notes: what changed (Dec 25, 2026)",
+        "publisher": "Havoptic",
+        "url": "https://www.havoptic.com/r/factory-droid-1.42.0"
+      },
+      "supporting_sources": [
+        {
+          "title": "Full Changelog",
+          "publisher": "Factory Docs",
+          "url": "https://docs.factory.com/changelog/release-notes"
+        }
+      ],
+      "event_summary": "Factory выпустила Droid 1.42.0 для CLI и Desktop. Обновление позволяет открывать merge requests из несинхронизированных self-hosted GitLab-проектов через собственное подключение, сохраняет наиболее свежие tool calls и результаты при compaction, а также исправляет несколько проблем GitLab code review, прокси-авторизации и видимости worktree-сессий.",
+      "verified_facts": [
+        "Версия Droid 1.42.0 обозначена как выпущенная 25 декабря 2026 года.",
+        "Релиз добавляет открытие merge requests из unsynced self-hosted GitLab projects через пользовательское подключение.",
+        "Compaction теперь сохраняет новейшие tool calls и результаты, чтобы агент не исследовал репозиторий заново.",
+        "Исправлены отображение крупных GitLab merge-request diffs и часть сценариев record/requested changes.",
+        "В security-изменениях видимость держателя worktree при branch conflict ограничена собственной организацией."
+      ],
+      "significance": "Релиз заметен для enterprise-команд с self-hosted GitLab и длительными агентными сессиями: он затрагивает review workflow, управление контекстом и изоляцию данных. Однако это последовательное обновление существующего инструмента без крупного нового capability layer.",
+      "significance_score": 2,
+      "limitations": "Факты о релизе исходят из документации производителя; публичных данных об охвате пользователей или влиянии на производительность нет.",
+      "archive_status": "none",
+      "archive_reason": "В переданном архиве нет Factory Droid 1.42.0 и совпадающего сюжета о self-hosted GitLab review или compaction.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Список изменений сверён с официальной документацией Factory; supporting page воспроизводит релизные примечания и ведёт на первичный changelog.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-25T00:00:00.000Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-12-25T00:00:00.000Z; timestamp проверен Python против effective window. Релиз датирован 25 декабря 2026 года и не совпадает с архивными сюжетами.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Юридического или регуляторного события нет.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не является curiosity-сюжетом; это инкрементальный релиз coding agent.",
+      "event_date": "2026-12-25",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://docs.factory.com/changelog/release-notes",
+      "event_evidence_kind": "release_note",
+      "event_date_evidence": "Официальные release notes Factory для v1.42.0 описывают функции GitLab review, compaction и privacy; датировка 25 декабря подтверждена индексом релизов, ведущим на этот официальный источник.",
+      "id": "cand-004",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.havoptic.com/r/factory-droid-1.42.0",
+      "source_published_date": "2026-12-25",
+      "source_published_at": "2026-12-25T00:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-25T00:00:00.000Z"
+    },
+    {
+      "title": "24 декабря 2026Алиса AI научилась управлять Яндекс Браузером",
+      "organization": "Яндекс",
+      "published_date": "2026-12-24",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "24 декабря 2026Алиса AI научилась управлять Яндекс Браузером",
+      "event_type": "source_pulse_official_update",
+      "keywords": [
+        "24",
+        "декабря",
+        "2026Алиса",
+        "научилась",
+        "управлять",
+        "Яндекс",
+        "Браузером"
+      ],
+      "geography": "russia",
+      "category": "investment",
+      "source_type": "official",
+      "primary_source": {
+        "title": "24 декабря 2026Алиса AI научилась управлять Яндекс Браузером",
+        "publisher": "Яндекс",
+        "url": "https://ir.yandex.ru/press-releases?year=2026&id=24-12-2026-01"
+      },
+      "supporting_sources": [],
+      "event_summary": "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках.",
+      "verified_facts": [
+        "24 декабря 2026Алиса AI научилась управлять Яндекс Браузером",
+        "Сайт для частных инвесторов Яндекса содержит информацию про бизнесы и технологии компании, а также географию присутствия, финансовые результаты, важные новости и многое другое о компании и её рынках."
+      ],
+      "significance": "Source Pulse supplemental lead; значимость не повышалась автоматически и должна быть решена штатным editorial.",
+      "significance_score": 3,
+      "limitations": "Детерминированный source-aware lead без модельного semantic enrichment; при слабой содержательности editorial должен его отклонить.",
+      "archive_status": "none",
+      "archive_reason": "Точный URL не найден в недавнем архиве Source Pulse на этапе discovery.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Source Pulse v1.2 + Source Freshness Proof: meta:datepublished=2026-12-24; официальный Tier-A URL проверен без OpenAI/Web Search.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: yandex:url+visible-date=24 декабря 2026; timestamp проверен Python против effective window. Source Freshness Proof v1: yandex:url+visible-date=24 декабря 2026; timestamp проверен Python против effective window. Source Pulse v1.2 + Source Freshness Proof: meta:datepublished=2026-12-24; официальный Tier-A URL проверен без OpenAI/Web Search.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "audit_direction": "source_pulse_v12",
+      "id": "cand-005",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "event origin is missing, ambiguous, or lacks reliable evidence; recall is preserved and source freshness remains authoritative",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://ir.yandex.ru/press-releases?year=2026&id=24-12-2026-01",
+      "source_published_date": "2026-12-24",
+      "source_published_at": null,
+      "source_time_precision": "date",
+      "source_publication_evidence": "yandex:url+visible-date=24 декабря 2026"
+    },
+    {
+      "title": "SK hynix направит $10 млрд в фонд инвестиций в ИИ и полупроводники",
+      "organization": "SK hynix",
+      "published_date": "2026-12-24",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Инвестиции производителя HBM-памяти в ИИ- и полупроводниковую экосистему",
+      "event_type": "investment",
+      "keywords": [
+        "SK hynix",
+        "HBM",
+        "AI chips",
+        "semiconductors",
+        "investment fund",
+        "AI infrastructure"
+      ],
+      "geography": "world",
+      "category": "investment",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "SK Hynix says it will invest $10 billion in AI, semiconductors",
+        "publisher": "Reuters",
+        "url": "https://www.reuters.com/technology/sk-hynix-says-it-will-invest-10-billion-ai-semiconductors-2026-12-23/"
+      },
+      "supporting_sources": [
+        {
+          "title": "SK Hynix To Commit $10 Billion to AI, Semiconductor Fund",
+          "publisher": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund"
+        },
+        {
+          "title": "SK Hynix Plans $10B AI and Semiconductor Fund",
+          "publisher": "TEXXR",
+          "url": "https://texxr.com/1302283/sk-hynix-invests-10b-ai-chip-fund"
+        }
+      ],
+      "event_summary": "SK hynix планирует вложить 13,4 трлн вон (около $10 млрд) в отдельный фонд для инвестиций в ИИ и полупроводники; денежные взносы предполагаются ежеквартально в течение 2027 года.",
+      "verified_facts": [
+        "Reuters и Bloomberg независимо сообщили о плане SK hynix выделить около $10 млрд на новый фонд для ИИ и полупроводников.",
+        "Указанный размер обязательства составляет 13,4 трлн вон.",
+        "Средства должны перечисляться ежеквартальными денежными взносами в 2027 году.",
+        "Это отдельный инвестиционный механизм помимо прямых расходов SK hynix на производство памяти и advanced packaging."
+      ],
+      "significance": "Один из ключевых поставщиков HBM переводит часть AI-стратегии из прямого расширения мощностей в крупный внешний инвестиционный механизм. Размер в $10 млрд делает решение заметным сигналом для цепочки поставок ИИ-чипов, памяти и инфраструктурных стартапов.",
+      "significance_score": 4,
+      "limitations": "Публичные сообщения описывают размер и график финансирования, но не раскрывают мандат фонда, управляющего, целевые компании и распределение капитала по направлениям.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет этого решения SK hynix о новом инвестиционном фонде; прежние материалы касались других HBM- и производственных инвестиций компании.",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Факт и сумма подтверждены Reuters и Bloomberg; агрегированная карточка TEXXR дополнительно фиксирует публикацию в рамках редакционного окна и связывает сообщения с компанией и фондом.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к curiosity-материалам: это самостоятельное значимое корпоративное инвестиционное событие.",
+      "event_date": "2026-12-24",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.reuters.com/technology/sk-hynix-says-it-will-invest-10-billion-ai-semiconductors-2026-12-23/",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Авторитетные вторичные источники Reuters/Bloomberg сообщили о решении в период 23–24 декабря; доступная индексная запись Reuters для события датирует его 24 декабря 2026 года, точный timestamp не подтверждён.",
+      "audit_direction": "hybrid_infrastructure_business",
+      "id": "cand-006",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "Сэм Альтман призвал создать отдельное федеральное агентство США для надзора за передовым ИИ",
+      "organization": "OpenAI; федеральное правительство США",
+      "published_date": "2026-12-25",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Регулирование frontier AI; safety cases; федеральный надзор за системами с потенциально катастрофическим риском",
+      "event_type": "policy proposal",
+      "keywords": [
+        "OpenAI",
+        "Sam Altman",
+        "frontier AI",
+        "federal regulation",
+        "AI safety",
+        "safety cases",
+        "superintelligence"
+      ],
+      "geography": "world",
+      "category": "regulation",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "OpenAI's Altman warns AI has reached a turning point, urges stronger federal oversight",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/3d10f19c663c16ac63dac554bcf4830f"
+      },
+      "supporting_sources": [],
+      "event_summary": "Гендиректор OpenAI Сэм Альтман публично заявил, что возможности ИИ достигли качественно нового уровня, и предложил создать отдельный федеральный орган США для надзора за наиболее мощными системами. В изложении AP, он призвал ограничить сферу такого органа моделями, способными причинить катастрофический вред, и увязать дальнейшее развитие с общими capability limits и safety cases.",
+      "verified_facts": [
+        "AP сообщило 25 декабря 2026 года, что Альтман призвал к более сильному федеральному надзору за ИИ.",
+        "По данным AP, Альтман предложил отдельное агентство, сфокусированное на наиболее передовых системах и риске катастрофического вреда.",
+        "AP передало, что OpenAI, по словам Альтмана, добровольно замедлила темп наращивания возможностей, чтобы сосредоточиться на safety и security."
+      ],
+      "significance": "Это заметное публичное ужесточение позиции руководителя одного из ведущих разработчиков frontier-моделей: речь идёт не об общем призыве к регулированию, а о специализированном федеральном надзоре, лимитах возможностей и safety-case-подходе. Однако это предложение компании, а не действие регулятора или принятый правовой акт.",
+      "significance_score": 4,
+      "limitations": "Первичный пост Альтмана в доступной выдаче не был доступен для независимой проверки точного времени и полного текста; факты подтверждены авторитетным вторичным источником AP. Это policy proposal, а не введённое регулирование.",
+      "archive_status": "none",
+      "archive_reason": "В недавнем архиве есть обновление OpenAI о safety cases от 23 декабря, но новый публичный призыв к созданию федерального агентства является самостоятельной стадией и отдельным policy-событием.",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Дата публикации AP — 25 декабря 2026 года, внутри effective window. Сообщение AP описывает новый публичный призыв Альтмана и его конкретные регуляторные предложения.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к категории curiosity: это значимый, но пока непроцессуальный policy-сигнал.",
+      "event_date": "2026-12-25",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://apnews.com/article/3d10f19c663c16ac63dac554bcf4830f",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "AP опубликовало материал 25 декабря 2026 года и описало публичный пост Альтмана как источник события.",
+      "audit_direction": "hybrid_safety_policy_regions",
+      "id": "cand-007",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=8, validated unique=4, final candidates=4. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.\nTargeted coverage audit добавил кандидатов: 1.\nTargeted coverage audit добавил кандидатов: 2.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}

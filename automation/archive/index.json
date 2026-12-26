@@ -1,8 +1,129 @@
 {
   "version": 2,
-  "generated_at": "2026-12-25T02:18:34+00:00",
+  "generated_at": "2026-12-26T02:18:01+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-26T05:06:43+03:00",
+      "title": "ИИ-Сводка на 26 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-26/",
+      "summary": "Главные новости искусственного интеллекта за 26 декабря 2026 года Новостей сегодня меньше, чем обычно Повестка дня связана с двумя уровнями развития ИИ: физической инфраструктурой и инструментами, через которые команды поручают работу агентам ИИ. Новый анализ газовых проектов в США показывает масштаб энергетического давления со стороны дата-центров, а обновления Devin Desktop и Factory Droid уточняют повседневные механизмы удалённой разработки, ревью и управления контекстом. Это короткий выпуск:",
+      "topics": [
+        "ИИ-дата-центры",
+        "энергоснабжение",
+        "газовая генерация",
+        "ИИ-инфраструктура",
+        "Devin Desktop",
+        "Devin Local",
+        "coding-агенты",
+        "Remote SSH",
+        "Factory Droid",
+        "GitLab",
+        "code review",
+        "управление контекстом"
+      ],
+      "source_urls": [
+        "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "Новый анализ насчитал 130 газовых электростанций, предложенных для энергоснабжения дата-центров ИИ в США",
+          "organization": "Environmental Integrity Project; разработчики дата-центров в США",
+          "topic": "Энергоснабжение AI-дата-центров; природный газ; электросетевые ограничения; экологические последствия расширения вычислительной инфраструктуры",
+          "event_type": "research report / infrastructure assessment",
+          "status": "new",
+          "summary": "TechRadar сообщила о новом анализе Environmental Integrity Project: для дата-центров предложены 130 газовых энергопроектов с совокупной потенциальной мощностью 191 ГВт. Оценка предполагает, что при полном вводе и непрерывной работе выбросы могли бы сопоставиться с годовыми выбросами Канады за 2024 год; это сценарная, а не гарантированная величина.",
+          "published_at": "2026-12-25T00:40:00+00:00",
+          "published_date": "2026-12-25",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "US AI data centers are lining up 130 new gas power plants — enough to match Canada's entire 2024 greenhouse gas emissions",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada"
+            }
+          ],
+          "keywords": [
+            "AI data centers",
+            "natural gas",
+            "power generation",
+            "energy infrastructure",
+            "United States",
+            "Environmental Integrity Project",
+            "191 GW"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Devin Desktop 3.18.13 добавила запуск Devin Local на Windows-хостах через Remote SSH",
+          "organization": "Cognition; Devin",
+          "topic": "Agent-native IDE; локальные coding agents; Remote SSH; review agent edits",
+          "event_type": "product release",
+          "status": "new",
+          "summary": "Cognition выпустила Devin Desktop 3.18.13: Devin Local теперь запускается при подключении к Windows-хосту по Remote SSH. Релиз также исправляет доставку файлов и изображений в ответы локальному агенту и меняет Reject File/Reject all так, чтобы откатывать только правки агента, сохраняя изменения разработчика на других строках.",
+          "published_at": "2026-12-25T00:00:00+00:00",
+          "published_date": "2026-12-25",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Devin Desktop Changelog",
+              "publisher": "Devin Docs",
+              "url": "https://docs.devin.ai/desktop/changelog"
+            }
+          ],
+          "keywords": [
+            "Devin Desktop",
+            "Devin Local",
+            "Remote SSH",
+            "Windows",
+            "coding agent",
+            "agent edit review"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Factory Droid 1.42.0 улучшила GitLab review и compaction контекста coding-агента",
+          "organization": "Factory; Droid",
+          "topic": "Coding agents; GitLab merge-request review; context compaction; enterprise session privacy",
+          "event_type": "product release",
+          "status": "new",
+          "summary": "Factory выпустила Droid 1.42.0 для CLI и Desktop. Обновление позволяет открывать merge requests из несинхронизированных self-hosted GitLab-проектов через собственное подключение, сохраняет наиболее свежие tool calls и результаты при compaction, а также исправляет несколько проблем GitLab code review, прокси-авторизации и видимости worktree-сессий.",
+          "published_at": "2026-12-25T00:00:00+00:00",
+          "published_date": "2026-12-25",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Full Changelog",
+              "publisher": "Factory Docs",
+              "url": "https://docs.factory.com/changelog/release-notes"
+            }
+          ],
+          "keywords": [
+            "Factory Droid",
+            "GitLab",
+            "merge requests",
+            "code review",
+            "context compaction",
+            "coding agent",
+            "session privacy"
+          ],
+          "geography": "world",
+          "category": "coding"
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "published_at": "2026-12-25T06:00:00+03:00",
@@ -5696,10 +5817,10 @@
     {
       "date": "2026-11-22",
       "published_at": "2026-11-22T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-22T08:55:20+03:00",
+      "search_cutoff_at": "2026-11-22T06:00:00+03:00",
       "title": "ИИ-Сводка на 22 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-22/",
-      "summary": "Главные новости искусственного интеллекта за 22 ноября 2026 года Новостей сегодня меньше, чем обычно Сегодняшняя повестка сосредоточена на среде, в которой ИИ переходит от одиночного диалога к совместной и управляемой работе. ChatGPT расширяет рабочее пространство на массовый платный тариф, а инструменты для разработки усиливают контроль над агентами, сессиями и корпоративной эксплуатацией. Практический сигнал для команд: ценность всё чаще создаёт не только модель, но и слой вокруг неё — докумен",
+      "summary": "ChatGPT Space приходит на Plus, Claude Code усиливает корпоративное администрирование, а Qwen Code развивает интеграции GitHub и связь между агентными сессиями.",
       "topics": [
         "ChatGPT Space",
         "ChatGPT Plus",
