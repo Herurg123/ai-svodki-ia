@@ -1,0 +1,21 @@
+{
+  "id": "lesson-video-notebook-create-recovery",
+  "type": "lesson",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "author": "ChatGPT; first inline semantic source review",
+  "scope": "notebooklm-video",
+  "summary": "С 20.12.2026 одноимённая кнопка Сайты в Studio не является импортом. URL вводить только в подтверждённом диалоге источников; persist create/submit checkpoints до remote click. При неоднозначном результате не повторять submit, а recovery create допускает максимум один дополнительный click при нуле подходящих кандидатов; третий запрещён. Локальный runtime оператора в данном аудите не проверялся.",
+  "sources": [
+    "automation/notebooklm-video/AGENTS.md",
+    "automation/notebooklm-video/worker.js",
+    "automation/ARCHITECTURE.md"
+  ],
+  "related": [
+    "architecture-production-boundaries"
+  ],
+  "code_version": "9c1a8e7cb7d3f2bc88c9213d3679a5509fd8087b"
+}

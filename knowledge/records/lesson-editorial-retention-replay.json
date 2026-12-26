@@ -1,0 +1,18 @@
+{
+  "id": "lesson-editorial-retention-replay",
+  "type": "lesson",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "author": "ChatGPT; first inline semantic source review",
+  "scope": "production-editorial-recovery",
+  "summary": "В recovery 16.11 первоначальная симуляция удаления строки не воспроизвела реальный retention: число строк осталось 121, а у старой строки RSS fallback изменил только summary и search_cutoff_at. Допускается только доказанный retention-only drift при совпадении sealed SHA, независимых metadata и истории; неизвестный provider outcome, новые/изменённые истории и неподтверждённые inputs блокируют retry. Не выдавать offline replay за успешный оплаченный Editorial.",
+  "sources": [
+    "automation/audits/experiments/2026-11-16-safe-editorial-archive-replay/RESULTS.md",
+    "automation/scripts/editorial_repair_guard.py",
+    "AGENTS.md"
+  ],
+  "code_version": "9c1a8e7cb7d3f2bc88c9213d3679a5509fd8087b"
+}
