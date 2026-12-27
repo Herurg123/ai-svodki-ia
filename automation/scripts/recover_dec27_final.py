@@ -215,6 +215,17 @@ def run(root: Path) -> int:
             "изменена модель или рабочий план")
     require(not list(state.glob("editorial-repair-*")) and not (artifact / "stories.json").exists(),
             "неожиданное состояние редактора")
+    original, _, _ = first.paths(root)
+    for filename in ("candidates.json", "run-info.json", "editorial-output-raw.json", "research-output-raw.json"):
+        require(digest(artifact / filename) == digest(original / DATE / filename),
+                "восстановленный исходный файл изменён перед отправкой: " + filename)
+    # Verify the archive of the previous paid journal remains byte-exact,
+    # including the previous editorial response and coverage send.
+    source = latest(root)
+    with zipfile.ZipFile(state / "dec27-final-previous-evidence.zip") as evidence:
+        names = sorted(p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file())
+        require(sorted(evidence.namelist()) == names and all(evidence.read(name) == (source / name).read_bytes() for name in names),
+                "архив доказательств предыдущей попытки изменён")
     require(read(root / "automation/archive/index.json") == read(latest(root) / f"production-daily/editorial-repair-{DATE}.archive.json"),
             "архив изменён")
     write(state / "dec27-final-recovery-started.json", marker, exclusive=True)
