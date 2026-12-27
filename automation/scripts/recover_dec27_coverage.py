@@ -63,7 +63,9 @@ def prepare(root: Path) -> None:
                 require(digest(target) == digest(path), "конфликт исходных доказательств: " + str(target))
             else:
                 target.write_bytes(path.read_bytes())
-    for name in ("primary-recall-2026-12-27.json", "primary-recall-research-2026-12-27.json"):
+    for name in ("primary-recall-2026-12-27.json", "primary-recall-research-2026-12-27.json",
+                 "agency-discovery-rescue-2026-12-27.json",
+                 "agency-discovery-rescue-transport-2026-12-27.json"):
         target = state / name
         if target.exists():
             require(digest(target) == digest(source / name), "конфликт Primary evidence")
@@ -101,6 +103,7 @@ def run(root: Path) -> int:
         "--model", MODEL, "--usual-total", "7", "--minimum-publishable", "1",
         "--maximum-audit-web-search-calls", "7", "--maximum-candidates", "20",
         "--maximum-selected-stories", "12", "--report", str(state / "coverage-audit.json")]
+    scope.reuse_completed_agency()  # prove earlier paid stage before any transport
     token = SCOPE.set(scope)
     code = 1
     try:

@@ -219,6 +219,7 @@ def main():
         records=[json.loads(line) for line in calls.read_text().splitlines()]
         search=[r for r in records if r["schema"]=="daily_ai_targeted_coverage_audit"]
         editor=[r for r in records if r["schema"]=="daily_ai_editorial_digest"]
+        assert len(records)==len(search)+len(editor), records
         assert all(r["max_retries"]==0 and r["tool_cap"]==1 for r in search)
         assert len(search)==(2 if scenario=="zero" else 1), records
         assert len(editor)==(1 if scenario=="positive" else 0), records

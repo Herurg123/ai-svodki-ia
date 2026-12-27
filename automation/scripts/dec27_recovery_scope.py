@@ -99,6 +99,31 @@ class RecoveryScope:
             require(prior.get(key) == self.original.get(key), "исходный план изменён: " + key)
         self.ready = True
 
+    def reuse_completed_agency(self) -> dict[str, Any]:
+        # The exact original bundle proves the pre-Hybrid Reuters search ran
+        # and admitted nothing. The generic recovery bridge did not restore
+        # this journal when the artifact was classified research_only.
+        report_path = self.state / f"agency-discovery-rescue-{DATE}.json"
+        transport_path = self.state / f"agency-discovery-rescue-transport-{DATE}.json"
+        require(digest(report_path) == "72bb3765bb179ddf8daaf47d0a53d933a1d06b34a6d686a38394d0bcad3a37d9"
+                and digest(transport_path) == "1a04bf325b502fc5c6d2fb5ba9f70c95e711d47041557188618ebc9f7ec90437",
+                "не сохранён точный исходный Agency Rescue")
+        report = read(report_path)
+        transport = read(transport_path)
+        api = report["api"]
+        raw = transport["response"]["raw"]
+        require(report["state"] == "completed_no_addition" and report["status"] == "complete"
+                and report["executed"] is True and report["added_count"] == 0
+                and report["accepted_candidates"] == [] and report["raw_candidates"] == []
+                and api["web_search_calls_completed"] == 1 and not api["budget_overrun"]
+                and transport["transport_state"] == "response_saved"
+                and transport["response_parse_status"] == "parsed_valid"
+                and raw["id"] == api["response_id"] and raw["status"] == "completed",
+                "Agency Rescue не подтверждён как завершённый без добавлений")
+        return {**report, "coverage_recovery_entry": True, "recovered_from_artifact": True,
+                "resumed": True, "coverage_recovery_editorial_rerun": "not_needed",
+                "search_performed": False, "dec27_exact_saved_agency_reused": True}
+
     def send(self, usage_call: Callable[..., Any], callback: Callable[..., Any],
              **kwargs: Any) -> tuple[Any, list[dict[str, Any]]]:
         # A second wire send is possible only for the ordinary zero-pool
