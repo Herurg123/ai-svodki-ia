@@ -333,10 +333,10 @@ remains single-send. Historical SDK-retried 429 text is not proof of all wire
 outcomes and must not refund an old attempt automatically.
 
 
-The owner explicitly approved a one-time Dec27 recovery despite two unknown
-historical SDK outcomes. Only manual main dispatch with date 2026-12-27,
-run 52041968923, publish=true, force_fresh_research=false, attempt 1 and
-original artifact 17949152638 is authorized. Verify the exact 78-file manifest,
+Historical, consumed authorization (do not dispatch again): the owner approved
+one-time Dec27 recovery despite two unknown historical SDK outcomes. The prior
+manual main dispatch used date 2026-12-27, run 52041968923, publish=true,
+force_fresh_research=false, attempt 1 and original artifact 17949152638. Verify the exact 78-file manifest,
 preserve seven original attempt records and five completed searches, reserve
 durably before transport, admit at most two new SDK sends with no retries and
 one configured search per send. Only missing general_coverage_gaps and the
@@ -345,6 +345,10 @@ editorial, quality and publication gates remain mandatory. No automatic replay
 of unknown outcomes. Retire this temporary ingress after verified closure. A proven zero-pool
 editorial_stop without a repair journal or release files is a no-publication
 terminal state, not permission to bypass the publication seal.
+
+
+
+**Последнее продолжение 27 декабря (после run 52078421131).** Предыдущий этап использовал один из двух разрешённых поисков; единственный кандидат не прошёл Source Freshness (HTTP 403), а сохранённый редакторский ответ завершился пустым пулом. Только ручной main dispatch `publication_date=2026-12-27`, `recovery_run_id=52078421131`, `publish=true`, `force_fresh_research=false`, attempt 1. Пин последнего artifact 17963112457 и SHA-256 manifest 94 файлов, в том числе исходные 78 файлов внутри сохранённого ZIP. Сохранить восемь попыток и шесть подтверждённых поисков, прежний редакторский журнал/ответ и учёт расходов. Резервировать ровно одну новую отправку до API; только штатный нулевой recall sentinel, без SDK/429-повторов. Старый кандидат исключается только по точному совпадению с сохранённой проверкой; новый редакторский intent разрешён только после проверки нового ненулевого пула. При нуле после последнего поиска не вызывать редактор/обложку/публикацию. Не повторять dispatch. Обычная архитектура и лимиты не меняются; временный вход удалить после закрытия.
 
 ## Event/source freshness boundary
 

@@ -167,7 +167,7 @@ jobs:
             --posts-root posts \
             --publication-date "${{ steps.runtime.outputs.publication_date }}" \
             --output automation/preview/production-daily/previous-release.json
-      - name: Authorize one-time Dec27 recovery before any paid stage
+      - name: Authorize final one-time Dec27 recovery before any paid stage
         if: steps.runtime.outputs.publication_date == '2026-12-27'
         shell: bash
         env:
@@ -179,18 +179,19 @@ jobs:
           FORCE_FRESH: ${{ inputs.force_fresh_research || 'false' }}
         run: |
           set -euo pipefail
-          [[ "${EVENT_NAME}" == workflow_dispatch && "${MANUAL_DATE}" == 2026-12-27 && "${MANUAL_RUN}" == 52041968923 && "${MANUAL_PUBLISH}" == true && "${FORCE_FRESH}" == false && "${GITHUB_RUN_ATTEMPT}" == 1 ]] || {
-            echo "::error::27 декабря разрешено только однократное ручное восстановление исходного run 52041968923; новый research и повтор задания запрещены."
+          [[ "${EVENT_NAME}" == workflow_dispatch && "${MANUAL_DATE}" == 2026-12-27 && "${MANUAL_RUN}" == 52078421131 && "${MANUAL_PUBLISH}" == true && "${FORCE_FRESH}" == false && "${GITHUB_RUN_ATTEMPT}" == 1 ]] || {
+            echo "::error::27 декабря разрешено только однократное ручное продолжение run 52078421131; новый research и повтор задания запрещены."
             exit 1
           }
-          prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec27-bounded-recovery-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec27-bounded-recovery-reservation") | .id')"
+          prior="$(gh api --paginate --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts" -f name=dec27-final-recovery-reservation -f per_page=100 --jq '.artifacts[] | select(.name == "dec27-final-recovery-reservation") | .id')"
           [[ -z "${prior}" ]] || {
-            echo "::error::Восстановление 27 декабря уже зарезервировано. Не повторять до проверки результатов владельцем."
+            echo "::error::Последний поиск 27 декабря уже зарезервирован. Повтор запрещён."
             exit 1
           }
-          original="$(gh api --method GET "/repos/${GITHUB_REPOSITORY}/actions/runs/52041968923/artifacts?per_page=100" --jq '.artifacts[] | select(.id == 17949152638 and .name == "daily-production-2026-12-27" and .expired == false) | .id')"
-          [[ "${original}" == 17949152638 ]] || {
-            echo "::error::Не подтверждён исходный артефакт 17949152638."
+          last="$(gh api --method GET "/repos/${GITHUB_REPOSITORY}/actions/runs/52078421131/artifacts?per_page=100" --jq '.artifacts[] | select(.id == 17963112457 and .name == "daily-production-2026-12-27" and .expired == false) | .id')"
+          old_reservation="$(gh api --method GET "/repos/${GITHUB_REPOSITORY}/actions/runs/52078421131/artifacts?per_page=100" --jq '.artifacts[] | select(.id == 17963616810 and .name == "dec27-bounded-recovery-reservation") | .id')"
+          [[ "${last}" == 17963112457 && "${old_reservation}" == 17963616810 ]] || {
+            echo "::error::Не подтверждены точный предыдущий артефакт и его резервирование."
             exit 1
           }
       - name: Resolve reusable artifact
@@ -352,7 +353,7 @@ jobs:
           RECOVERY_ARTIFACT_NAME: ${{ steps.recovery_source.outputs.artifact_name }}
         run: |
           set -euo pipefail
-          [[ "${RECOVERY_RUN_ID}" == 52041968923 && "${RECOVERY_ARTIFACT_NAME}" == daily-production-2026-12-27 ]] || {
+          [[ "${RECOVERY_RUN_ID}" == 52078421131 && "${RECOVERY_ARTIFACT_NAME}" == daily-production-2026-12-27 ]] || {
             echo "::error::Выбран не утверждённый полный исходный артефакт 27 декабря; платные вызовы запрещены."
             exit 1
           }
@@ -365,6 +366,12 @@ jobs:
           path: automation/recovery/${{ steps.recovery_source.outputs.run_id }}
           run-id: ${{ steps.recovery_source.outputs.run_id }}
           github-token: ${{ github.token }}
+      - name: Verify final Dec27 artifact and unpack immutable original
+        if: steps.runtime.outputs.publication_date == '2026-12-27'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python automation/scripts/recover_dec27_final.py unpack
       - name: Reuse completed editorial stop without paid APIs
         id: terminal_reuse
         if: steps.recovery_source.outputs.run_id != ''
@@ -456,6 +463,11 @@ jobs:
           RECOVERY_RANK: ${{ steps.recovery_source.outputs.rank }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ "${PUBLICATION_DATE}" == 2026-12-27 && "${RECOVERY_RUN_ID}" == 52078421131 ]]; then
+            # The exact immutable original is reconstructed from the last
+            # artifact. The latest run remains intact for evidence/accounting.
+            RECOVERY_RUN_ID=52041968923
+          fi
           set +e
           python automation/scripts/recover_digest_artifact.py \
             --recovery-root "automation/recovery/${RECOVERY_RUN_ID}" \
@@ -726,13 +738,13 @@ jobs:
         run: |
           set -euo pipefail
           [[ "${RECOVERY_REUSED}" == true ]] || { echo "::error::Исходный платный артефакт не восстановлен."; exit 1; }
-          python automation/scripts/recover_dec27_coverage.py prepare
+          python automation/scripts/recover_dec27_final.py prepare
       - name: Reserve Dec27 continuation before paid Coverage
         if: steps.dec27_prepare.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
-          name: dec27-bounded-recovery-reservation
-          path: automation/preview/production-daily/dec27-recovery-reservation.json
+          name: dec27-final-recovery-reservation
+          path: automation/preview/production-daily/dec27-final-recovery-reservation.json
           if-no-files-found: error
           retention-days: 14
       - name: Complete mandatory coverage audit for a short digest
@@ -751,7 +763,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${PUBLICATION_DATE}" == 2026-12-27 ]]; then
-            python automation/scripts/recover_dec27_coverage.py continue
+            python automation/scripts/recover_dec27_final.py continue
           else
             python automation/scripts/ensure_story_coverage.py \
               --artifact-dir "automation/preview/${PUBLICATION_DATE}" \
@@ -770,7 +782,14 @@ jobs:
           from pathlib import Path
           path = Path("automation/preview/production-daily/coverage-audit.json")
           report = json.loads(path.read_text(encoding="utf-8"))
-          if report.get("dec27_recovery"):
+          if report.get("dec27_final_recovery"):
+              report["audit_notes"] = (
+                  "Сохранены восемь прежних попыток и шесть подтверждённых поисков; "
+                  "выполнен один последний контрольный поиск. Предыдущий пустой "
+                  "редакторский ответ сохранён, повтор его intent запрещён."
+              )
+              path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          elif report.get("dec27_recovery"):
               report["audit_notes"] = (
                   "Исторические семь попыток и пять подтверждённых поисков сохранены; "
                   "два старых SDK-исхода неизвестны. Владелец разрешил до двух новых "
