@@ -333,10 +333,10 @@ remains single-send. Historical SDK-retried 429 text is not proof of all wire
 outcomes and must not refund an old attempt automatically.
 
 
-The owner explicitly approved a one-time Dec27 recovery despite two unknown
-historical SDK outcomes. Only manual main dispatch with date 2026-12-27,
-run 52041968923, publish=true, force_fresh_research=false, attempt 1 and
-original artifact 17949152638 is authorized. Verify the exact 78-file manifest,
+Historical, consumed authorization (do not dispatch again): the owner approved
+one-time Dec27 recovery despite two unknown historical SDK outcomes. The prior
+manual main dispatch used date 2026-12-27, run 52041968923, publish=true,
+force_fresh_research=false, attempt 1 and original artifact 17949152638. Verify the exact 78-file manifest,
 preserve seven original attempt records and five completed searches, reserve
 durably before transport, admit at most two new SDK sends with no retries and
 one configured search per send. Only missing general_coverage_gaps and the
