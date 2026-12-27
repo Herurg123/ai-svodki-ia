@@ -18,8 +18,12 @@ class RateLimitRetryConfigurationTests(unittest.TestCase):
         self.assertNotIn('"max_retries": 0', generator)
         self.assertIn("max_retries=2", generator)
         self.assertEqual(generator.count('"max_retries": 2'), 2)
-        self.assertNotIn("max_retries=0", coverage)
-        self.assertIn("max_retries=2", coverage)
+        self.assertIn("max_retries=0", coverage)
+        for name in ("ensure_story_coverage_policy.py", "ensure_story_coverage_runtime_base.py"):
+            transport = (ROOT / "automation/scripts" / name).read_text(encoding="utf-8")
+            self.assertIn("max_retries=0", transport)
+            self.assertNotIn("max_retries=2", transport)
+            self.assertIn("call_coverage_with_rate_limit_retry(", transport)
         self.assertIn(
             "max_tool_calls=args.maximum_research_web_search_calls",
             generator,

@@ -86,7 +86,7 @@ class CoverageOutputRecoveryTests(unittest.TestCase):
                 self.assertIsNone(result.validation_error)
                 self.assertEqual(captured["max_output_tokens"], limit)
                 self.assertEqual(captured["max_tool_calls"], 4)
-                self.assertEqual(captured["retries"], 2)
+                self.assertEqual(captured["retries"], 0)
                 self.assertEqual(result.metadata["configured_output_token_limit"], limit)
 
     def test_adaptive_retry_keeps_history_and_seven_search_cap(self):

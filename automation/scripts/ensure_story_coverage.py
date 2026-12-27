@@ -8,9 +8,8 @@ v4/v3 keep historical compatibility seams, v2 preserves the first substantive
 Astra exact-binding repairs, v1 is retained for forensic comparison, and
 ``ensure_story_coverage_p3a.py`` preserves the exact pre-P3b behavior. Direct
 imports and the CLI enter the same hardened execute path. The ordinary Coverage
-text client still inherits the preserved ``max_retries=2`` policy; protected
-optional-slot retry semantics remain isolated in the dedicated slot transport
-module.
+text client uses explicit bounded retries only for structured TPM admission
+refusals (SDK max_retries=0); protected optional-slot transport stays single-send.
 """
 from __future__ import annotations
 

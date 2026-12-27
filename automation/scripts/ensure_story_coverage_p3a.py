@@ -71,8 +71,8 @@ _CURRENT_PUBLICATION_DATE: contextvars.ContextVar[str | None] = contextvars.Cont
 )
 
 # Ordinary Coverage transport in the preserved runtime remains
-# OpenAI(..., max_retries=2). Only the protected optional-slot transport uses 0.
-# max_retries=2
+# OpenAI(..., max_retries=0). Only explicit ordinary TPM refusals are retried.
+# max_retries=0
 
 _DELEGATE_EXCLUSIONS = {
     "main",
