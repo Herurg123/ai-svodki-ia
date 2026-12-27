@@ -322,6 +322,16 @@ Historical Dec14 and Dec17 incident ingress is retired after verified
 publication. Do not revive it; evidence and reproducibility references are in
 automation/audits/experiments/2026-12-14-17-incident-closure.md.
 
+
+Ordinary Coverage SDK retries are disabled. Within one logical search attempt,
+only a structured HTTP 429 token-rate-limit refusal without response evidence
+may be resent (at most three wire sends total; full server delay plus margin,
+65 s per wait and 120 s total). Unknown transport outcomes, exhausted admission
+retries, quota and other errors must not be automatically resent. Keep refusal
+metadata and all prior attempt/usage records. Protected optional-slot transport
+remains single-send. Historical SDK-retried 429 text is not proof of all wire
+outcomes and must not refund an old attempt automatically.
+
 ## Event/source freshness boundary
 
 Event age and cited-source page age are separate contracts. Paid retrieval may

@@ -52,7 +52,7 @@ _policy.SOURCE_HEALTH_CONTRACT_VERSION = SOURCE_HEALTH_CONTRACT_VERSION
 
 # Transport remains implemented by the preserved runtime base. Keep this
 # literal here because the repository contract verifies transient retries at
-# the historical entry point too: OpenAI(..., max_retries=2).
+# the historical entry point too: OpenAI(..., max_retries=0).
 
 
 def _set_last_recall_sentinel(value: dict[str, Any] | None) -> None:

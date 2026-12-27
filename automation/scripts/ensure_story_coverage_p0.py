@@ -66,10 +66,10 @@ _LAST_RECALL_SENTINEL = getattr(_pre, "_LAST_RECALL_SENTINEL", None)
 _LAST_AGENCY_RESCUE = getattr(_pre, "_LAST_AGENCY_RESCUE", None)
 _ATTEMPTED_THIS_PROCESS = False
 
-# Stable Coverage transport remains OpenAI(..., max_retries=2). The P0 repair
+# Stable Coverage transport remains OpenAI(..., max_retries=0). The P0 repair
 # path alone clones the already-created SDK callback with retries disabled.
 # Keep this literal because the repository retry-contract test inspects it.
-# max_retries=2
+# max_retries=0
 
 _DELEGATE_EXCLUSIONS = {
     "main",

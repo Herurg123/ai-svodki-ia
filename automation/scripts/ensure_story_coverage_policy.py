@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from usage_observer import call_with_usage
+from coverage_rate_limit import call_coverage_with_rate_limit_retry, CoverageRateLimitDeferred, CoverageTransportUnknown
 from prompt_context import compact_json
 
 import argparse
@@ -655,7 +656,8 @@ def run_audit_request(
 
     if output_token_limit not in {COVERAGE_OUTPUT_TOKENS, COVERAGE_RETRY_OUTPUT_TOKENS}:
         raise ValueError("Недопустимый лимит выходных токенов Coverage")
-    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=2)
+    # No hidden SDK retries: only explicit pre-response TPM refusals are repeatable.
+    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=0)
     web_search_tool: dict[str, Any] = {
         "type": "web_search",
         "search_context_size": "medium",
@@ -665,7 +667,7 @@ def run_audit_request(
         web_search_tool["filters"] = {
             "allowed_domains": list(allowed_domains),
         }
-    response = call_with_usage("coverage", client.responses.create,
+    response, rate_limit_refusals = call_coverage_with_rate_limit_retry(call_with_usage, client.responses.create,
         model=model,
         input=prompt,
         tools=[web_search_tool],
@@ -689,6 +691,9 @@ def run_audit_request(
         maximum_web_search_calls=maximum_web_search_calls,
     )
     metadata["configured_output_token_limit"] = output_token_limit
+    metadata["wire_attempts"] = 1 + len(rate_limit_refusals)
+    if rate_limit_refusals:
+        metadata["rate_limit_refusals"] = rate_limit_refusals
     if metadata["output_item_limit_exceeded"]:
         print(
             "::notice title=Coverage audit tool trajectory::"
@@ -987,6 +992,17 @@ def execute_audit_plan(
                 if int(metadata.get("web_search_calls_completed", 0) or 0) > 0
                 else "search_not_completed"
             )
+        except CoverageRateLimitDeferred as exc:
+            metadata = {}
+            record["error"] = str(exc)
+            record["outcome"] = "rate_limit_deferred"
+            record["rate_limit_refusals"] = exc.refusals
+            record["rate_limit_stop_reason"] = exc.reason
+        except CoverageTransportUnknown as exc:
+            metadata = {}
+            record["error"] = str(exc)
+            record["outcome"] = "transport_error"
+            record["rate_limit_refusals"] = exc.refusals
         except Exception as exc:
             metadata = {}
             record["error"] = f"{type(exc).__name__}: {exc}"
@@ -1160,7 +1176,12 @@ def execute_audit_plan(
             (
                 direction
                 for direction in incomplete
-                if int(
+                # A wire failure may already have executed a paid search.
+                # Old SDK-era errors and exhausted admission retries remain
+                # fail-closed, including when a saved report is recovered.
+                if latest_by_direction.get(direction["id"], {}).get("outcome")
+                not in {"transport_error", "rate_limit_deferred"}
+                and int(
                     latest_by_direction.get(direction["id"], {}).get(
                         "attempt", 0
                     )
