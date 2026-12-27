@@ -164,6 +164,10 @@ class RecoveryScope:
         actions = [(x.get("action") or {}).get("type") for x in tools]
         searches = [x for x in tools if (x.get("action") or {}).get("type") == "search"]
         meter = ((raw.get("tool_usage") or {}).get("web_search") or {}).get("num_requests")
+        record.update(observed_completed_searches=sum(x.get("status") == "completed" for x in searches),
+                      observed_search_actions=len(searches), provider_search_count=meter,
+                      raw_sha256=digest(self.state / f"dec27-send-{index}-raw.json"))
+        write(self.state / f"dec27-send-{index}-observed.json", record, exclusive=True)
         require(len(searches) == 1 and searches[0].get("status") == "completed"
                 and all(a in {"search", "open_page", "find_in_page"} for a in actions)
                 and type(meter) is int and meter == 1,
@@ -187,7 +191,8 @@ class RecoveryScope:
             "historical_confirmed_searches": 5, "historical_ambiguous_sdk_attempts": 2,
             "historical_attempts_refunded": 0, "new_wire_send_limit": 2,
             "new_wire_sends": len(self.sends), "new_confirmed_searches": sum(
-                x.get("validated") is True for x in self.sends),
+                int(x.get("observed_completed_searches", 0)) for x in self.sends),
+            "new_validated_responses": sum(x.get("validated") is True for x in self.sends),
             "wire_attempts": self.sends, "sdk_retries": 0,
             "owner_authorized_uncertain_legacy_continuation": True,
         }

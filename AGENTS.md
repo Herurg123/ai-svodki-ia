@@ -342,7 +342,9 @@ durably before transport, admit at most two new SDK sends with no retries and
 one configured search per send. Only missing general_coverage_gaps and the
 ordinary conditional zero-pool recall sentinel are permitted; all source,
 editorial, quality and publication gates remain mandatory. No automatic replay
-of unknown outcomes. Retire this temporary ingress after verified closure.
+of unknown outcomes. Retire this temporary ingress after verified closure. A proven zero-pool
+editorial_stop without a repair journal or release files is a no-publication
+terminal state, not permission to bypass the publication seal.
 
 ## Event/source freshness boundary
 

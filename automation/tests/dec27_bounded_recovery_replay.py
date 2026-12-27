@@ -151,11 +151,11 @@ class Responses:
             excluded_candidate_ids=[r["id"] for r in research["candidates"] if r["id"] not in selected],
             selection_summary="Контрольный синтетический ответ.", diversity_overrides=[])
         digest = editorial["digest"]
-        block = "<p>Контрольный выпуск модели позволяет проверить штатный путь формирования короткой сводки.</p>"
+        block = "<p>Контрольный выпуск модели позволяет проверить штатный путь формирования короткой сводки. Этот пример проверяет сохранение источника при редакционной обработке.</p>"
         block += "<h2>Мировые лидеры ИИ</h2><h3>" + html.escape(row["title"]) + "</h3>"
         block += '<p>По данным <a href="' + html.escape(source["url"],quote=True) + '">' + html.escape(source["publisher"]) + "</a>, контрольная модель сопровождается описанием методики тестирования.</p>"
         block += "<p>" + html.escape(row["event_summary"] + " " + row["significance"]) + "</p>"
-        block += "<h2>Что это значит</h2><ol><li>Проверяется полнота штатной редакционной цепочки.</li><li>Проверяется связь выбранного кандидата с его источником.</li></ol>"
+        block += "<h2>Что это значит</h2><ol><li>Проверяется полнота штатной редакционной цепочки.</li><li>Проверяется связь выбранного кандидата с его источником.</li><li>Проверяется допуск только подтверждённых кандидатов.</li><li>Проверяется отсутствие лишнего платного запроса.</li></ol>"
         block += '<h2>Все ИИ-Сводки</h2><p><a href="https://dzen.ru/suite/7971db4c-2a4e-449f-b8bf-c3907486d6f1">Архив ИИ-Сводок</a></p>'
         digest.update(status="ok",error_message=None,cover_filename="ai-digest-2026-12-27.png",
             description="Контрольная лаборатория представила синтетическую модель искусственного интеллекта для проверки полного редакционного конвейера. Пример проверяет отбор новости и связь с источником.",
@@ -242,11 +242,21 @@ def main():
             assert report["search_budget"]["response_attempts"]==9
             assert report["search_budget"]["completed_calls"]==7
             assert not (ARTIFACT / "stories.json").exists()
+            # A healthy no-publish stop is not a publishable digest.
+            from editorial_repair_guard import publication_safe, EditorialRepairError
+            try:
+                publication_safe(ARTIFACT,STATE)
+            except EditorialRepairError:
+                pass
+            else:
+                raise AssertionError("zero-pool stop must never admit publication")
         else:
             assert code!=0 and report["audit_status"] not in {"complete","complete_with_gaps"}
             assert not (ARTIFACT / "stories.json").exists()
             if scenario=="overrun":
                 assert (STATE / "dec27-send-1-raw.json").is_file()
+                assert report["dec27_recovery"]["new_confirmed_searches"]==2
+                assert report["dec27_recovery"]["new_validated_responses"]==0
         assert recovery.verify_bundle(BUNDLE)==original
         print("DEC27 BOUNDED RECOVERY VERIFIED",scenario,"search sends",len(search),"editor",len(editor),
               "status",report["status"],"original preserved; real API calls=0")

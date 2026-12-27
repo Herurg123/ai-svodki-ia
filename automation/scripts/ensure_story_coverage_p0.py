@@ -418,6 +418,26 @@ def main() -> int:
         return result
 
     state = journal_state(STATE_DIR, publication_date)
+    report = _read_report(report_path) or {}
+    # A proven no-publication terminal result requires no editor or publication
+    # seal. Never turn a pending/ambiguous paid editorial journal into a stop.
+    # The publication_safe gate itself remains unchanged and fail-closed.
+    if (
+        state is None
+        and report.get("status") == "editorial_stop"
+        and report.get("editorial_stop") is True
+        and report.get("publication_mode") == "none"
+        and report.get("audit_state") == "completed_usable"
+        and not report.get("audit_error")
+        and not report.get("validation_error")
+        and not report.get("error")
+        and (report.get("candidate_pool_after") or {}).get("total") == 0
+        and _pre.completed_prior_audit(report)
+        and not any((_artifact_dir(publication_date) / name).exists()
+                    for name in ("stories.json", "digest.json", "article.html"))
+    ):
+        _finalize_report(report_path, publication_date)
+        return 0
     if state is not None and state != "validated":
         if _ATTEMPTED_THIS_PROCESS:
             error = EditorialRepairError(
