@@ -23,7 +23,9 @@ class RateLimitRetryConfigurationTests(unittest.TestCase):
             transport = (ROOT / "automation/scripts" / name).read_text(encoding="utf-8")
             self.assertIn("max_retries=0", transport)
             self.assertNotIn("max_retries=2", transport)
-            self.assertIn("call_coverage_with_rate_limit_retry(", transport)
+            self.assertIn("else call_coverage_with_rate_limit_retry", transport)
+            self.assertIn("transport(call_with_usage, client.responses.create,", transport)
+            self.assertIn("recovery.send if recovery is not None", transport)
         self.assertIn(
             "max_tool_calls=args.maximum_research_web_search_calls",
             generator,
