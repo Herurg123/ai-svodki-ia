@@ -239,6 +239,10 @@ def main():
         editor=[r for r in records if r["schema"]=="daily_ai_editorial_digest"]
         assert len(records)==len(search)+len(editor), records
         assert len(search)==1 and all(r["max_retries"]==0 and r["tool_cap"]==1 for r in search), records
+        print("REPLAY_RESULT", json.dumps({"scenario":scenario,"exit":code,
+            "status":report.get("status"),"error":report.get("error"),
+            "audit_error":report.get("audit_error"),"guard":report.get("editorial_repair_guard"),
+            "pool":report.get("candidate_pool_after"),"transports":records}, ensure_ascii=False))
         assert len(editor)==(1 if scenario in {"positive","baseline"} else 0), records
         assert report["attempts"][:7]==original["attempts"]
         if scenario == "baseline":
