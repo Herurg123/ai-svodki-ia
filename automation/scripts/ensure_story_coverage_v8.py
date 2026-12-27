@@ -754,6 +754,12 @@ def _validated_eligible_pool(
         if isinstance(item, dict)
         and item.get("recommendation") in {"include", "consider"}
     ]
+    # The exact Dec27 continuation has durable proof that its only prior
+    # candidate failed Source Freshness. Ordinary Coverage remains unchanged.
+    from dec27_recovery_scope import SCOPE as recovery_scope
+    scope = recovery_scope.get()
+    if scope is not None and hasattr(scope, "preflight_pool"):
+        eligible = scope.preflight_pool(eligible)
     return len(eligible), eligible
 
 

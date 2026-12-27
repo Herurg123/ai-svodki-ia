@@ -2051,6 +2051,11 @@ def main() -> int:
         report["audit_added_candidates"] = len(accepted)
         report["editorial_rerun_required"] = bool(accepted or source_corroborations)
         report["editorial_completion_required"] = artifact_mode != "complete"
+        # Exact Dec27 final continuation must check actual source freshness
+        # before creating a new editorial intent, not after spending tokens.
+        recovery = DEC27_RECOVERY_SCOPE.get()
+        if recovery is not None and hasattr(recovery, "final_pool"):
+            merged = recovery.final_pool(merged)
         report["candidate_pool_after"] = eligible_candidate_summary(merged["candidates"])
         pool_after = report["candidate_pool_after"]
         if pool_after["total"] < args.minimum_publishable:
