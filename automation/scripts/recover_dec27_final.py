@@ -126,6 +126,21 @@ def prior_plan(report: dict) -> dict:
     # logged count of one was before the authoritative Source Freshness gate.
     prior = copy.deepcopy(report)
     prior["candidate_pool_after"] = {"total": 0, "world": 0, "russia": 0}
+    # This is a new working Coverage plan, not an edited historical report.
+    # verify_latest proves the old journal is response_saved, the provider
+    # completed its empty-pool response, and there is no publication. The
+    # original report and pending flags are retained byte-for-byte in the
+    # evidence archive. Do not present them as a legacy ambiguous admission
+    # for the NEW nonempty research input; no old intent is retried.
+    prior["dec27_previous_editorial"] = {
+        "source_run_id": LAST_RUN,
+        "source_report_sha256": LAST_REPORT,
+        "state": "response_saved_empty_pool",
+        "original_flags": {k: v for k, v in report.items() if k.startswith("editorial_")},
+    }
+    for key in ("editorial_rerun_required", "editorial_rerun_performed",
+                "editorial_completion_required", "editorial_completion_performed"):
+        prior.pop(key, None)
     return prior
 
 
