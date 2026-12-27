@@ -108,6 +108,19 @@ def unpack(root: Path) -> None:
     verify_latest(root)
 
 
+def verify_archive(root: Path) -> None:
+    # The canonical Editorial Repair seal deliberately ignores the top-level
+    # generated_at timestamp, which bootstrap_archive regenerates on every run.
+    # All other metadata and all ordered archive rows must match exactly.
+    from editorial_repair_guard import _archive_semantic_value, canonical_sha256
+    current = read(root / "automation/archive/index.json")
+    saved = read(latest(root) / f"production-daily/editorial-repair-{DATE}.archive.json")
+    journal = read(latest(root) / f"production-daily/editorial-repair-{DATE}.json")
+    require(canonical_sha256(saved) == journal["archive_sha256"]
+            and _archive_semantic_value(current) == saved,
+            "содержимое архива изменилось после предыдущей редакторской попытки")
+
+
 def prior_plan(report: dict) -> dict:
     # Derived working plan, NOT a change to the original report. The previously
     # logged count of one was before the authoritative Source Freshness gate.
@@ -121,8 +134,7 @@ def prepare(root: Path) -> None:
     _, state, artifact, _ = first.validate_recovery(root)
     source = latest(root)
     require(not (state / RESERVATION).exists(), "повторное резервирование последнего поиска")
-    require(read(root / "automation/archive/index.json") == read(source / f"production-daily/editorial-repair-{DATE}.archive.json"),
-            "архив изменился после предыдущей редакторской попытки")
+    verify_archive(root)
     # Keep the whole prior run, including its response_saved journal, inert.
     # A new active journal may ONLY be created for a newly verified nonempty pool.
     with zipfile.ZipFile(state / "dec27-final-previous-evidence.zip", "x", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -226,8 +238,7 @@ def run(root: Path) -> int:
         names = sorted(p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file())
         require(sorted(evidence.namelist()) == names and all(evidence.read(name) == (source / name).read_bytes() for name in names),
                 "архив доказательств предыдущей попытки изменён")
-    require(read(root / "automation/archive/index.json") == read(latest(root) / f"production-daily/editorial-repair-{DATE}.archive.json"),
-            "архив изменён")
+    verify_archive(root)
     write(state / "dec27-final-recovery-started.json", marker, exclusive=True)
     research = read(artifact / "candidates.json")
     scope = FinalScope(state, report, research["search_window"], row, rejected)
