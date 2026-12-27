@@ -376,3 +376,6 @@ Permanent offline regressions exercise a completed search with `incomplete_detai
 
 ### Coverage TPM admission refusal (27 December 2026)
 Exercise structured HTTP 429 token-rate-limit refusal then success, milliseconds/seconds/headers, persistent refusal, stop header, excessive wait, insufficient quota, response evidence, unknown outcome after refusal and legacy exhausted recovery. Compare the same production-shaped saved mandatory directions on baseline and treatment; no new searches in recovery with ambiguous historical SDK sends. Assert unchanged seven logical attempt/search ceilings and unchanged protected slot semantics. Offline SDK/HTTP only; no paid regression calls.
+
+### Dec27 owner-authorized one-time continuation
+On the exact original saved 78-file bundle, test public recovery and Coverage CLI: preserve all seven original attempts, allow only missing general plus conditional zero-pool sentinel, at most two actual new sends with no SDK retry; reject wrong bundle, repeat reservation/start, wrong direction, provider overrun, incomplete/unknown response; test editorial/freshness and healthy zero-pool stop offline. No real paid regression transport.

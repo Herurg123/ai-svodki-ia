@@ -332,6 +332,20 @@ metadata and all prior attempt/usage records. Protected optional-slot transport
 remains single-send. Historical SDK-retried 429 text is not proof of all wire
 outcomes and must not refund an old attempt automatically.
 
+
+The owner explicitly approved a one-time Dec27 recovery despite two unknown
+historical SDK outcomes. Only manual main dispatch with date 2026-12-27,
+run 52041968923, publish=true, force_fresh_research=false, attempt 1 and
+original artifact 17949152638 is authorized. Verify the exact 78-file manifest,
+preserve seven original attempt records and five completed searches, reserve
+durably before transport, admit at most two new SDK sends with no retries and
+one configured search per send. Only missing general_coverage_gaps and the
+ordinary conditional zero-pool recall sentinel are permitted; all source,
+editorial, quality and publication gates remain mandatory. No automatic replay
+of unknown outcomes. Retire this temporary ingress after verified closure. A proven zero-pool
+editorial_stop without a repair journal or release files is a no-publication
+terminal state, not permission to bypass the publication seal.
+
 ## Event/source freshness boundary
 
 Event age and cited-source page age are separate contracts. Paid retrieval may

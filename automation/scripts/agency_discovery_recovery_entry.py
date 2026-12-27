@@ -132,6 +132,12 @@ def run_recovery_entry(
     rerun_editorial_fn: Callable[..., None],
 ) -> dict[str, Any]:
     """Run the recovered quality stage. Never raises for rescue-only failure."""
+    from dec27_recovery_scope import SCOPE
+    incident = SCOPE.get()
+    if incident is not None:
+        # Exact completed_no_addition report and raw transport were checked
+        # before the owner-authorized Coverage scope. No new Reuters request.
+        return incident.reuse_completed_agency()
     if not recovery_active():
         return {"status": "not_recovery", "search_performed": False}
 
