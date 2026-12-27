@@ -74,7 +74,7 @@ jobs:
           python -m unittest discover -s automation/tests -v
 
       - name: Replay exact Dec27 failed bundle without provider access
-        if: github.event_name == 'pull_request' && github.head_ref == 'fix/dec27-final-recovery'
+        if: github.event_name == 'pull_request' && hashFiles('automation/tests/dec27_final_recovery_replay.py') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
