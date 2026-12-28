@@ -1,0 +1,18 @@
+{
+  "id": "lesson-coverage-validated-pool",
+  "type": "lesson",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "author": "ChatGPT; first inline semantic source review",
+  "scope": "production-coverage",
+  "summary": "Решение о свободном optional seventh slot основывать на фактически допускаемом пуле через те же merge_candidates rules, а не на raw include/consider. В replay 02.11 после PR #238 исходный Work-кандидат действителен; нулевой пул проверяется контролируемым отрицательным случаем. Сохранять лимит 6 обязательных + максимум 1 optional и не превращать offline oracle в утверждение о live run.",
+  "sources": [
+    "automation/audits/experiments/2026-11-02-coverage-seventh-slot-eligibility/RESULTS.md",
+    "automation/scripts/ensure_story_coverage_v8.py",
+    "automation/ARCHITECTURE.md"
+  ],
+  "code_version": "9c1a8e7cb7d3f2bc88c9213d3679a5509fd8087b"
+}
