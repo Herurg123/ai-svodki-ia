@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from usage_observer import call_with_usage
-from dec27_recovery_scope import SCOPE as DEC27_RECOVERY_SCOPE, GENERAL as DEC27_GENERAL
 from coverage_rate_limit import call_coverage_with_rate_limit_retry, CoverageRateLimitDeferred, CoverageTransportUnknown
 from prompt_context import compact_json
 
@@ -668,9 +667,7 @@ def run_audit_request(
         web_search_tool["filters"] = {
             "allowed_domains": list(allowed_domains),
         }
-    recovery = DEC27_RECOVERY_SCOPE.get()
-    transport = recovery.send if recovery is not None else call_coverage_with_rate_limit_retry
-    response, rate_limit_refusals = transport(call_with_usage, client.responses.create,
+    response, rate_limit_refusals = call_coverage_with_rate_limit_retry(call_with_usage, client.responses.create,
         model=model,
         input=prompt,
         tools=[web_search_tool],
@@ -893,14 +890,6 @@ def execute_audit_plan(
         raise RuntimeError("Coverage audit допускает максимум семь поисковых операций")
 
     prior_plan = prior_plan if isinstance(prior_plan, dict) else {}
-    recovery = DEC27_RECOVERY_SCOPE.get()
-    response_attempt_limit = maximum_web_search_calls
-    if recovery is not None:
-        recovery.authorize_plan(publication_date=publication_date, model=model,
-            search_window=search_window, maximum_calls=maximum_web_search_calls, prior=prior_plan)
-        # Keep all seven historic attempts. The owner explicitly authorized up
-        # to two additional sends despite the two unknown SDK-era outcomes.
-        response_attempt_limit += 2
     prior_attempts = prior_plan.get("attempts")
     attempts: list[dict[str, Any]] = copy.deepcopy(
         prior_attempts if isinstance(prior_attempts, list) else []
@@ -1166,7 +1155,7 @@ def execute_audit_plan(
     for direction in AUDIT_DIRECTIONS:
         if direction["id"] in latest_by_direction:
             continue
-        if response_attempts >= response_attempt_limit:
+        if response_attempts >= maximum_web_search_calls:
             break
         if completed_searches >= maximum_web_search_calls:
             break
@@ -1180,7 +1169,7 @@ def execute_audit_plan(
     ]
     if (
         incomplete
-        and response_attempts < response_attempt_limit
+        and response_attempts < maximum_web_search_calls
         and completed_searches < maximum_web_search_calls
     ):
         retry_direction = next(
@@ -1190,9 +1179,8 @@ def execute_audit_plan(
                 # A wire failure may already have executed a paid search.
                 # Old SDK-era errors and exhausted admission retries remain
                 # fail-closed, including when a saved report is recovered.
-                if (latest_by_direction.get(direction["id"], {}).get("outcome")
-                    not in {"transport_error", "rate_limit_deferred"}
-                    or (recovery is not None and direction["id"] == DEC27_GENERAL))
+                if latest_by_direction.get(direction["id"], {}).get("outcome")
+                not in {"transport_error", "rate_limit_deferred"}
                 and int(
                     latest_by_direction.get(direction["id"], {}).get(
                         "attempt", 0
@@ -1234,7 +1222,7 @@ def execute_audit_plan(
         completed_searches >= maximum_web_search_calls
     )
     attempt_limit_exhausted = bool(partial or unchecked) and (
-        response_attempts >= response_attempt_limit
+        response_attempts >= maximum_web_search_calls
     )
     if len(checked) == len(AUDIT_DIRECTION_IDS):
         audit_status = (
@@ -2051,11 +2039,6 @@ def main() -> int:
         report["audit_added_candidates"] = len(accepted)
         report["editorial_rerun_required"] = bool(accepted or source_corroborations)
         report["editorial_completion_required"] = artifact_mode != "complete"
-        # Exact Dec27 final continuation must check actual source freshness
-        # before creating a new editorial intent, not after spending tokens.
-        recovery = DEC27_RECOVERY_SCOPE.get()
-        if recovery is not None and hasattr(recovery, "final_pool"):
-            merged = recovery.final_pool(merged)
         report["candidate_pool_after"] = eligible_candidate_summary(merged["candidates"])
         pool_after = report["candidate_pool_after"]
         if pool_after["total"] < args.minimum_publishable:
