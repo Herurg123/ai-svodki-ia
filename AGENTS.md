@@ -350,6 +350,8 @@ terminal state, not permission to bypass the publication seal.
 
 **Последнее продолжение 27 декабря (после run 52078421131).** Предыдущий этап использовал один из двух разрешённых поисков; единственный кандидат не прошёл Source Freshness (HTTP 403), а сохранённый редакторский ответ завершился пустым пулом. Только ручной main dispatch `publication_date=2026-12-27`, `recovery_run_id=52078421131`, `publish=true`, `force_fresh_research=false`, attempt 1. Пин последнего artifact 17963112457 и SHA-256 manifest 94 файлов, в том числе исходные 78 файлов внутри сохранённого ZIP. Сохранить восемь попыток и шесть подтверждённых поисков, прежний редакторский журнал/ответ и учёт расходов. Резервировать ровно одну новую отправку до API; только штатный нулевой recall sentinel, без SDK/429-повторов. Старый кандидат исключается только по точному совпадению с сохранённой проверкой; новый редакторский intent разрешён только после проверки нового ненулевого пула. При нуле после последнего поиска не вызывать редактор/обложку/публикацию. Не повторять dispatch. Обычная архитектура и лимиты не меняются; временный вход удалить после закрытия.
 
+Historical Dec27 CI replay must restore the exact journal-bound archive from artifact 17963112457 only inside a disposable detached linked worktree, after the 94-file manifest and canonical archive SHA are checked. Do not bootstrap the historical replay from current RSS/content. Keep the real production archive guard unchanged; a drifted test archive must fail before reservation/transport. This test-only fixture is not authorization for a production retry.
+
 ## Event/source freshness boundary
 
 Event age and cited-source page age are separate contracts. Paid retrieval may
