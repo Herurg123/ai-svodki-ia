@@ -22,3 +22,7 @@
 ## Граница уборки
 
 Удаляются специальные Dec27 ingress, scopes, transport hooks, одноразовые replays и зависимость CI от Actions ZIP. Обычные workflow, search/transport/repair paths восстановлены побайтно относительно pre-incident commit `18d0bf526389094df3bad2e583bee90fb2039d67`. Исключение: сохраняется универсальная защита P0 для доказанного editorial_stop без pending journal и release files; publication_safe остаётся неизменным. Добавлен постоянный offline regression. Контент, архив и FTP не изменяются. Не меняются критерии отбора, модели, поисковые бюджеты или календарь публикаций.
+
+## Изоляция исторической регрессии
+
+[PR 274](https://github.com/Herurg123/ai-svodki-ia/pull/274) был влит параллельно с подготовкой уборки. Он менял только временный replay и три документа: проверенный sealed archive (160 строк, canonical SHA-256 `3b9d2ea18fd59256dcc8e5ef38085589f5e9c0b167e18f2cd439e3590c47696c`) восстанавливался во временном worktree вместо bootstrap из текущего RSS; изменённая строка должна была блокировать штатный prepare до reservation/transport. При снятии временного теста сохраняем этот результат в истории; production seal и ежедневный bootstrap не затронуты. Само исправление теста остаётся доступным в истории PR 274.
