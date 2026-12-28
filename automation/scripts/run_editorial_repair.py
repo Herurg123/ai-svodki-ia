@@ -152,12 +152,6 @@ def main() -> int:
         # Source-Freshness pass on this transient file. Bind that exact pool now,
         # before request admission, without a duplicate fetch or search.
         bind_post_freshness_pool(context, runtime_research)
-        if publication_date == "2026-12-27" and (state_dir / "dec27-final-recovery-started.json").is_file():
-            import json
-            research = json.loads(runtime_research.read_text(encoding="utf-8"))
-            if not any(row.get("recommendation") in {"include", "consider"}
-                       for row in research["candidates"] if isinstance(row, dict)):
-                raise EditorialRepairError("Последний пул опустел после проверки свежести; платная редактура запрещена")
         binding = request_sha256(kwargs)
         replay = prepare_request(
             context,
