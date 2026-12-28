@@ -85,6 +85,43 @@ class EditorialStopRuntimeTests(unittest.TestCase):
             self.assertFalse(coverage._promote_completed_zero_pool_editorial_stop(report))
 
 
+class EditorialStopPublicationGuardTests(unittest.TestCase):
+    def test_p0_no_publication_terminal_is_not_a_publication_seal(self) -> None:
+        # Keep a reusable guard regression independent of any dated Actions
+        # artifact. Only a proven terminal result can bypass publication_safe
+        # in Coverage; it never creates release files or admits publication.
+        import ensure_story_coverage_p0 as p0
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            report = root / "coverage-audit.json"
+            artifact = root / "artifact"
+            artifact.mkdir()
+            payload = complete_zero_report()
+            payload.update(status="editorial_stop", editorial_stop=True,
+                           publication_mode="none", error=None)
+            report.write_text(json.dumps(payload), encoding="utf-8")
+            from contextlib import ExitStack
+            with ExitStack() as stack:
+                for name, value in {
+                    "_sync_p0": mock.Mock(), "_pull_runtime_state": mock.Mock(),
+                    "_arg": mock.Mock(return_value="2026-01-01"),
+                    "_report_path": mock.Mock(return_value=report),
+                    "_artifact_dir": mock.Mock(return_value=artifact),
+                    "journal_state": mock.Mock(return_value=None),
+                    "_finalize_report": mock.Mock(),
+                    "publication_safe": mock.Mock(side_effect=p0.EditorialRepairError("blocked")),
+                }.items():
+                    stack.enter_context(mock.patch.object(p0, name, value))
+                stack.enter_context(mock.patch.object(p0._pre, "main", return_value=0))
+                stack.enter_context(mock.patch.object(p0._pre, "completed_prior_audit", return_value=True))
+                self.assertEqual(p0.main(), 0)
+                p0.publication_safe.assert_not_called()
+                self.assertEqual(list(artifact.iterdir()), [])
+                (artifact / "stories.json").write_text("[]", encoding="utf-8")
+                self.assertEqual(p0.main(), 1)
+                p0.publication_safe.assert_called_once()
+
+
 class EditorialStopSummaryTests(unittest.TestCase):
     def test_successful_editorial_stop_has_non_error_summary(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

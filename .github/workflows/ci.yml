@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: main-ci-${{ github.ref }}
@@ -72,31 +71,6 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s automation/tests -v
-
-      - name: Replay exact Dec27 failed bundle without provider access
-        if: github.event_name == 'pull_request' && hashFiles('automation/tests/dec27_final_recovery_replay.py') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python -m pip install --disable-pip-version-check "openai==2.45.0"
-          evidence="$(mktemp -d)"
-          gh run download 52078421131 --repo "${GITHUB_REPOSITORY}" --name daily-production-2026-12-27 --dir "$evidence"
-          unset GH_TOKEN GITHUB_TOKEN OPENAI_API_KEY
-          for scenario in baseline positive zero blocked unknown overrun; do
-            work="$(mktemp -d)"
-            git worktree add --detach "$work" HEAD
-            mkdir -p "$work/automation/recovery/52078421131"
-            cp -a "$evidence/." "$work/automation/recovery/52078421131/"
-            (cd "$work" && python automation/tests/dec27_final_recovery_replay.py "$scenario") > "$RUNNER_TEMP/dec27-final-$scenario.log" 2>&1 || {
-              tail -n 100 "$RUNNER_TEMP/dec27-final-$scenario.log"
-              echo "::error::Офлайн-проверка восстановления 27 декабря не пройдена: $scenario."
-              exit 1
-            }
-            tail -n 1 "$RUNNER_TEMP/dec27-final-$scenario.log"
-            git worktree remove --force "$work"
-          done
-          echo "Все шесть офлайн-сценариев восстановления 27 декабря пройдены; платных вызовов нет." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Validate editorial contract
         run: |
