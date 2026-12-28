@@ -189,7 +189,38 @@ openai.OpenAI = Client
 '''
 
 
+def require_detached_worktree() -> None:
+    # This historical replay intentionally writes local working inputs. Never
+    # run it against the operator's ordinary checkout or a branch checkout.
+    top = subprocess.check_output(["git", "rev-parse", "--show-toplevel"],
+                                  cwd=ROOT, text=True).strip()
+    detached = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"],
+                              cwd=ROOT, capture_output=True).returncode
+    assert Path(top).resolve() == ROOT.resolve()
+    assert (ROOT / ".git").is_file() and detached == 1, (
+        "Dec27 replay requires a disposable detached linked git worktree")
+
+
+def install_frozen_archive() -> Path:
+    # Only the test worktree receives this immutable input. The original
+    # artifact's 94-file manifest has already been checked by verify_latest.
+    # Do not regenerate the historical archive from today's RSS/content.
+    from editorial_repair_guard import canonical_sha256
+
+    source = final.latest(ROOT) / "production-daily"
+    snapshot = source / f"editorial-repair-{DATE}.archive.json"
+    journal = recovery.read(source / f"editorial-repair-{DATE}.json")
+    assert canonical_sha256(recovery.read(snapshot)) == journal["archive_sha256"]
+    target = ROOT / "automation/archive/index.json"
+    assert not target.is_symlink() and target.resolve() == target
+    target.write_bytes(snapshot.read_bytes())
+    # Exercise the unchanged production seal check against the restored input.
+    final.verify_archive(ROOT)
+    return target
+
+
 def main():
+    require_detached_worktree()
     scenario = sys.argv[1]
     assert scenario in {"baseline", "positive", "zero", "blocked", "unknown", "overrun"}
     final.unpack(ROOT)
@@ -206,9 +237,9 @@ def main():
                    AI_DIGEST_PUBLICATION_DATE=DATE,AI_DIGEST_USAGE_DIR=str(STATE / "usage-events"))
         env.pop("GH_TOKEN",None)
         env.pop("GITHUB_TOKEN",None)
-        def run(script,*args,check=True):
+        def run(script,*args,check=True,**kwargs):
             return subprocess.run([sys.executable,str(SCRIPTS / script),*map(str,args)],
-                                  cwd=ROOT,env=env,check=check)
+                                  cwd=ROOT,env=env,check=check,**kwargs)
         run("recover_digest_artifact.py","--recovery-root",BUNDLE,"--target-dir",ARTIFACT,
             "--publication-date",DATE,"--timezone","Europe/Moscow",
             "--image-target-dir",STATE / "image" / DATE,"--report",STATE / "recovery.json")
@@ -216,10 +247,28 @@ def main():
         site=recovery.read(site_path)
         site["publication_hour"]=6
         recovery.write(site_path,site)
-        run("bootstrap_archive.py")
+        archive_path = install_frozen_archive()
         run("validate_archive.py")
         script = "recover_dec27_coverage.py" if scenario == "baseline" else "recover_dec27_final.py"
         if scenario != "baseline":
+            # Independent negative control: a valid-shaped but changed archive
+            # must still be rejected by the real production prepare entrypoint.
+            # Restore exact original bytes afterwards, never weaken the guard.
+            frozen_bytes = archive_path.read_bytes()
+            drifted = recovery.read(archive_path)
+            drifted["items"][0]["summary"] += " [offline archive drift]"
+            try:
+                recovery.write(archive_path, drifted)
+                rejected = run(script,"prepare",check=False,capture_output=True,text=True)
+                assert rejected.returncode != 0, rejected.stdout
+                assert "содержимое архива изменилось после предыдущей редакторской попытки" in rejected.stderr, rejected.stderr
+                assert not (STATE / final.RESERVATION).exists()
+                assert not (STATE / "dec27-final-previous-evidence.zip").exists()
+                assert not calls.exists()
+                print("DEC27 ARCHIVE DRIFT BLOCKED before reservation; real API calls=0")
+            finally:
+                archive_path.write_bytes(frozen_bytes)
+            final.verify_archive(ROOT)
             # Tampering with the prior paid response must block before reservation.
             proof = final.latest(ROOT) / "production-daily/dec27-send-1-raw.json"
             content = proof.read_bytes()
@@ -289,6 +338,8 @@ def main():
             assert len(calls.read_text().splitlines())==len(records)
         assert recovery.verify_bundle(BUNDLE)==original
         assert final.verify_latest(ROOT)[0]==report_before
+        assert archive_path.read_bytes() == (
+            final.latest(ROOT) / "production-daily" / f"editorial-repair-{DATE}.archive.json").read_bytes()
         print("DEC27 FINAL RECOVERY VERIFIED",scenario,"search sends",len(search),"editor",len(editor),
               "status",report["status"],"original preserved; real API calls=0")
 
