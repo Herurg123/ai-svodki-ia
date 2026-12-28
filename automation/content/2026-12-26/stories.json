@@ -1,0 +1,94 @@
+[
+  {
+    "candidate_id": "cand-002",
+    "section": "world",
+    "headline": "Новый анализ насчитал 130 газовых электростанций, предложенных для энергоснабжения дата-центров ИИ в США",
+    "organization": "Environmental Integrity Project; разработчики дата-центров в США",
+    "topic": "Энергоснабжение AI-дата-центров; природный газ; электросетевые ограничения; экологические последствия расширения вычислительной инфраструктуры",
+    "event_type": "research report / infrastructure assessment",
+    "status": "new",
+    "summary": "TechRadar сообщила о новом анализе Environmental Integrity Project: для дата-центров предложены 130 газовых энергопроектов с совокупной потенциальной мощностью 191 ГВт. Оценка предполагает, что при полном вводе и непрерывной работе выбросы могли бы сопоставиться с годовыми выбросами Канады за 2024 год; это сценарная, а не гарантированная величина.",
+    "published_at": "2026-12-25T00:40:00+00:00",
+    "published_date": "2026-12-25",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "US AI data centers are lining up 130 new gas power plants — enough to match Canada's entire 2024 greenhouse gas emissions",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada"
+      }
+    ],
+    "keywords": [
+      "AI data centers",
+      "natural gas",
+      "power generation",
+      "energy infrastructure",
+      "United States",
+      "Environmental Integrity Project",
+      "191 GW"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  },
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Devin Desktop 3.18.13 добавила запуск Devin Local на Windows-хостах через Remote SSH",
+    "organization": "Cognition; Devin",
+    "topic": "Agent-native IDE; локальные coding agents; Remote SSH; review agent edits",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "Cognition выпустила Devin Desktop 3.18.13: Devin Local теперь запускается при подключении к Windows-хосту по Remote SSH. Релиз также исправляет доставку файлов и изображений в ответы локальному агенту и меняет Reject File/Reject all так, чтобы откатывать только правки агента, сохраняя изменения разработчика на других строках.",
+    "published_at": "2026-12-25T00:00:00+00:00",
+    "published_date": "2026-12-25",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Devin Desktop Changelog",
+        "publisher": "Devin Docs",
+        "url": "https://docs.devin.ai/desktop/changelog"
+      }
+    ],
+    "keywords": [
+      "Devin Desktop",
+      "Devin Local",
+      "Remote SSH",
+      "Windows",
+      "coding agent",
+      "agent edit review"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-004",
+    "section": "world",
+    "headline": "Factory Droid 1.42.0 улучшила GitLab review и compaction контекста coding-агента",
+    "organization": "Factory; Droid",
+    "topic": "Coding agents; GitLab merge-request review; context compaction; enterprise session privacy",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "Factory выпустила Droid 1.42.0 для CLI и Desktop. Обновление позволяет открывать merge requests из несинхронизированных self-hosted GitLab-проектов через собственное подключение, сохраняет наиболее свежие tool calls и результаты при compaction, а также исправляет несколько проблем GitLab code review, прокси-авторизации и видимости worktree-сессий.",
+    "published_at": "2026-12-25T00:00:00+00:00",
+    "published_date": "2026-12-25",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Full Changelog",
+        "publisher": "Factory Docs",
+        "url": "https://docs.factory.com/changelog/release-notes"
+      }
+    ],
+    "keywords": [
+      "Factory Droid",
+      "GitLab",
+      "merge requests",
+      "code review",
+      "context compaction",
+      "coding agent",
+      "session privacy"
+    ],
+    "geography": "world",
+    "category": "coding"
+  }
+]

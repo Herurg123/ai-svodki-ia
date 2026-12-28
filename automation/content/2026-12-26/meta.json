@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-26",
+  "slug": "2026-12-26",
+  "title": "ИИ-Сводка на 26 декабря 2026",
+  "description": "США оценивают масштаб газовой генерации для ИИ-дата-центров, а инструменты Devin Desktop и Factory Droid обновляют работу локальных агентов, удалённой разработки и GitLab-review.",
+  "published_at": "2026-12-26T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-26.png",
+  "topics": [
+    "ИИ-дата-центры",
+    "энергоснабжение",
+    "газовая генерация",
+    "ИИ-инфраструктура",
+    "Devin Desktop",
+    "Devin Local",
+    "coding-агенты",
+    "Remote SSH",
+    "Factory Droid",
+    "GitLab",
+    "code review",
+    "управление контекстом"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: major_agencies, models_products_agents, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+    }
+  ]
+}

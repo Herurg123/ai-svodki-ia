@@ -1,0 +1,210 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-24",
+  "research_input": "automation/fixtures/research/.runtime/hybrid-completeness-merged-2026-12-24.json",
+  "warnings": [
+    "cand-002: источник показывает дату без точного времени.",
+    "cand-003: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-009: источник показывает дату без точного времени.",
+    "cand-011: источник показывает дату без точного времени.",
+    "cand-015: источник показывает дату без точного времени.",
+    "cand-016: источник показывает дату без точного времени.",
+    "cand-017: источник показывает дату без точного времени.",
+    "Одинаковые источники используются несколькими кандидатами: 3; это допустимо и будет проверено на редакторском этапе.",
+    "URL используется в нескольких кандидатах: https://agentvera.dev/en/agent-changelog (cand-005, cand-010); https://hotrank.ai/ai-model-releases (cand-002, cand-009, cand-012); https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943 (cand-001, cand-006)",
+    "Исследовательский пул перегружен одной организацией: openai (3)",
+    "Неоднозначная рубрика для cand-004: asia_mentioned_without_clear_leading_actor; применён мировой раздел.",
+    "Неоднозначная рубрика для cand-008: asia_mentioned_without_clear_leading_actor; применён мировой раздел."
+  ],
+  "publication_date": "2026-12-24",
+  "started_at": "2026-12-24T02:17:34+00:00",
+  "finished_at": "2026-12-24T02:18:21+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 157,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "4870e06664479163289282c006d743eb24534bf1306abec7401cb2df8ab625bd",
+    "candidates_sha256": "06755d5bf9fe2edad9ffa0990e6df2600c70e573e07a0a293e61df44e9802dc3",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-22T05:06:45+03:00",
+      "end_at": "2026-12-24T05:06:45+03:00",
+      "latest_archive_at": "2026-12-23T05:06:45+03:00",
+      "start_date": "2026-12-22",
+      "end_date": "2026-12-24",
+      "latest_archive_date": "2026-12-23"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "8a3c2d00fa58162acdbdd3c34f11815b64040308a16579bc2ab9f0a4dbe22600",
+    "editorial_sha256": "0425173754a2a199cf554e8b9f9f6fa0766551b0c3a43e3b0db982f9fb0797b9",
+    "digest_sha256": "93d5f972a0882e23d1d3c6d1b7d31e86e7a26371f8f877dcaf9d8c22d031f2f1",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-24.png",
+          "normalized_value": "ai-svodka-2026-12-24.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.section_fallback",
+          "candidate_id": "cand-004",
+          "model_value": "Мировые лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ",
+          "reason": "asia_mentioned_without_clear_leading_actor"
+        },
+        {
+          "field": "article_html.section_fallback",
+          "candidate_id": "cand-008",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ",
+          "reason": "asia_mentioned_without_clear_leading_actor"
+        },
+        {
+          "field": "article_html.story_section",
+          "candidate_id": "cand-008",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ"
+        },
+        {
+          "field": "selected_candidate_ids.section_order",
+          "model_value": [
+            "cand-001",
+            "cand-004",
+            "cand-005",
+            "cand-007",
+            "cand-018",
+            "cand-002",
+            "cand-008"
+          ],
+          "normalized_value": [
+            "cand-001",
+            "cand-004",
+            "cand-005",
+            "cand-007",
+            "cand-018",
+            "cand-008",
+            "cand-002"
+          ]
+        }
+      ],
+      "changed_count": 4,
+      "short_digest": false,
+      "editorial_notes": [
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-002."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: major_agencies, business_investment_partnerships, russia, legal_regulation."
+        },
+        {
+          "type": "section_placement",
+          "area": "editorial",
+          "message": "Раздел для cand-008 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+        },
+        {
+          "type": "section_fallback",
+          "area": "editorial",
+          "message": "Неоднозначная рубрика для cand-004: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+        },
+        {
+          "type": "section_fallback",
+          "area": "editorial",
+          "message": "Неоднозначная рубрика для cand-008: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_045e52a1011b266e016b2c80bf918887d0a880074583f71e7e",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 305117,
+        "input_tokens_details": {
+          "cache_write_tokens": 23347,
+          "cached_tokens": 281767,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 23347
+          }
+        },
+        "output_tokens": 3957,
+        "output_tokens_details": {
+          "reasoning_tokens": 347
+        },
+        "total_tokens": 309074
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-24/resp_045e52a1011b266e016b2c80bf918887d0a880074583f71e7e.json"
+  },
+  "total_usage": {
+    "input_tokens": 305117,
+    "output_tokens": 3957,
+    "total_tokens": 309074,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "2fd024b78cf8efa8a9ea0476fa9c14bc25f788e4",
+    "run_id": "51488208196",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-24T05:06:45+03:00"
+}

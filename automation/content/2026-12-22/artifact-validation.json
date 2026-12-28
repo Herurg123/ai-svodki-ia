@@ -1,0 +1,119 @@
+{
+  "validator": "digest-artifact-contract",
+  "artifact_dir": "/home/runner/work/ai-svodki-ia/ai-svodki-ia/automation/preview/2026-12-22",
+  "status": "ok",
+  "errors": [],
+  "warnings": [],
+  "manifest": [
+    {
+      "path": "article.html",
+      "size_bytes": 15806,
+      "sha256": "dc595c993c49f69e01737b0e2022e7acfe034cb51331f5f22484d0a70bb10396"
+    },
+    {
+      "path": "artifact-normalization.json",
+      "size_bytes": 167,
+      "sha256": "bc6576fc33f4919b3ffcc4a9a5790f967995649f355537c0ed97b0d00cf51712"
+    },
+    {
+      "path": "candidates.json",
+      "size_bytes": 97382,
+      "sha256": "31e025b9ac87353fc52ff954ecf5cbf262b23127a20a0476ee5f30b1875fdf9d"
+    },
+    {
+      "path": "digest.json",
+      "size_bytes": 21807,
+      "sha256": "6a4efee08f45d9dfb916e3a17c460d8ab6e3566db72d9f075979a4d2a563d488"
+    },
+    {
+      "path": "editorial-event-identity.json",
+      "size_bytes": 65,
+      "sha256": "d7c7f7e72d6ed6792455c2719441d7cfacdea60e0048d12ac6076297f05e6782"
+    },
+    {
+      "path": "editorial-output-raw.json",
+      "size_bytes": 23193,
+      "sha256": "08932734f3a273ffecbc808c3a8b98c32d6e81533c68a15444690b708e8bc5cf"
+    },
+    {
+      "path": "editorial-output.json",
+      "size_bytes": 23257,
+      "sha256": "04afef3d3cdbe6998b9fc8a33b2bd9d78ecf7e303179ba10a927f688138187bc"
+    },
+    {
+      "path": "editorial-prompt-input.txt",
+      "size_bytes": 1425630,
+      "sha256": "23f702c2f500eb2d2977f8ba1ac593dce9baec3ab7301ad1f6c31af810b6f95e"
+    },
+    {
+      "path": "editorial-reconciliation.json",
+      "size_bytes": 78,
+      "sha256": "09c2dcd3b69826b470f5669a0e3f436651b6a72fcbd93f97f5eec53328ac95cf"
+    },
+    {
+      "path": "hybrid-completeness.json",
+      "size_bytes": 358399,
+      "sha256": "707fbe7e3b3f8661e19173102635486215b8e60c20030b99a03ef46788e27e8c"
+    },
+    {
+      "path": "image-prompt.txt",
+      "size_bytes": 2367,
+      "sha256": "308f479fb8ddc980cc06fe1b5193f6fa99a64cbb3bb43cb6d0144bad28977311"
+    },
+    {
+      "path": "meta.json",
+      "size_bytes": 1608,
+      "sha256": "bf8a7f74965cc57cba095a65a2d249f9866110c667578d77c3f4f1f343d30143"
+    },
+    {
+      "path": "metadata-normalization.json",
+      "size_bytes": 348,
+      "sha256": "f950b30bca0de125418fdb5e662bcbbdcd82aad4133cd4a6deb72f048bc31b3c"
+    },
+    {
+      "path": "policy-normalization.json",
+      "size_bytes": 1059,
+      "sha256": "93937b5710ac0fd49e60a148ef11112ccfc42e5e05deb042b5d686c642791d0e"
+    },
+    {
+      "path": "research-filtered-out.json",
+      "size_bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "research-input-info.json",
+      "size_bytes": 219,
+      "sha256": "032edbf30402c900c04ed8109d16e3d721518cce38c27784f030daed21785ea2"
+    },
+    {
+      "path": "research-output-raw.json",
+      "size_bytes": 97382,
+      "sha256": "31e025b9ac87353fc52ff954ecf5cbf262b23127a20a0476ee5f30b1875fdf9d"
+    },
+    {
+      "path": "research-prompt-input.txt",
+      "size_bytes": 1701363,
+      "sha256": "0fcd7c26a6a57a00e3d01661b6bc935a13b57d67ebc5e7290d39aef7c98420b1"
+    },
+    {
+      "path": "run-info.json",
+      "size_bytes": 6258,
+      "sha256": "1c30de06e796e4d46acb724903ae13001f08630210a09cb1d7a2cf96ade2cb5e"
+    },
+    {
+      "path": "selection.json",
+      "size_bytes": 1269,
+      "sha256": "4253345912cb178735e836f412f9c0d34ec5598f0f8bcdf079b3982ea65baaab"
+    },
+    {
+      "path": "sources.json",
+      "size_bytes": 1862,
+      "sha256": "5550b6a1417bd655e52fe1baf0031a71be4bc53f6a328e2bfe3a5f1aae88002a"
+    },
+    {
+      "path": "stories.json",
+      "size_bytes": 13049,
+      "sha256": "7e22d9089dec12b0460f096b8a007cddfa82781f929b8ce9ab3f5ab3f0d09877"
+    }
+  ]
+}

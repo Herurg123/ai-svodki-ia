@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from usage_observer import call_with_usage
+from dec27_recovery_scope import SCOPE as DEC27_RECOVERY_SCOPE, GENERAL as DEC27_GENERAL
+from coverage_rate_limit import call_coverage_with_rate_limit_retry, CoverageRateLimitDeferred, CoverageTransportUnknown
 from prompt_context import compact_json
 
 import argparse
@@ -655,7 +657,8 @@ def run_audit_request(
 
     if output_token_limit not in {COVERAGE_OUTPUT_TOKENS, COVERAGE_RETRY_OUTPUT_TOKENS}:
         raise ValueError("Недопустимый лимит выходных токенов Coverage")
-    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=2)
+    # No hidden SDK retries: only explicit pre-response TPM refusals are repeatable.
+    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=0)
     web_search_tool: dict[str, Any] = {
         "type": "web_search",
         "search_context_size": "medium",
@@ -665,7 +668,9 @@ def run_audit_request(
         web_search_tool["filters"] = {
             "allowed_domains": list(allowed_domains),
         }
-    response = call_with_usage("coverage", client.responses.create,
+    recovery = DEC27_RECOVERY_SCOPE.get()
+    transport = recovery.send if recovery is not None else call_coverage_with_rate_limit_retry
+    response, rate_limit_refusals = transport(call_with_usage, client.responses.create,
         model=model,
         input=prompt,
         tools=[web_search_tool],
@@ -689,6 +694,9 @@ def run_audit_request(
         maximum_web_search_calls=maximum_web_search_calls,
     )
     metadata["configured_output_token_limit"] = output_token_limit
+    metadata["wire_attempts"] = 1 + len(rate_limit_refusals)
+    if rate_limit_refusals:
+        metadata["rate_limit_refusals"] = rate_limit_refusals
     if metadata["output_item_limit_exceeded"]:
         print(
             "::notice title=Coverage audit tool trajectory::"
@@ -885,6 +893,14 @@ def execute_audit_plan(
         raise RuntimeError("Coverage audit допускает максимум семь поисковых операций")
 
     prior_plan = prior_plan if isinstance(prior_plan, dict) else {}
+    recovery = DEC27_RECOVERY_SCOPE.get()
+    response_attempt_limit = maximum_web_search_calls
+    if recovery is not None:
+        recovery.authorize_plan(publication_date=publication_date, model=model,
+            search_window=search_window, maximum_calls=maximum_web_search_calls, prior=prior_plan)
+        # Keep all seven historic attempts. The owner explicitly authorized up
+        # to two additional sends despite the two unknown SDK-era outcomes.
+        response_attempt_limit += 2
     prior_attempts = prior_plan.get("attempts")
     attempts: list[dict[str, Any]] = copy.deepcopy(
         prior_attempts if isinstance(prior_attempts, list) else []
@@ -987,6 +1003,17 @@ def execute_audit_plan(
                 if int(metadata.get("web_search_calls_completed", 0) or 0) > 0
                 else "search_not_completed"
             )
+        except CoverageRateLimitDeferred as exc:
+            metadata = {}
+            record["error"] = str(exc)
+            record["outcome"] = "rate_limit_deferred"
+            record["rate_limit_refusals"] = exc.refusals
+            record["rate_limit_stop_reason"] = exc.reason
+        except CoverageTransportUnknown as exc:
+            metadata = {}
+            record["error"] = str(exc)
+            record["outcome"] = "transport_error"
+            record["rate_limit_refusals"] = exc.refusals
         except Exception as exc:
             metadata = {}
             record["error"] = f"{type(exc).__name__}: {exc}"
@@ -1139,7 +1166,7 @@ def execute_audit_plan(
     for direction in AUDIT_DIRECTIONS:
         if direction["id"] in latest_by_direction:
             continue
-        if response_attempts >= maximum_web_search_calls:
+        if response_attempts >= response_attempt_limit:
             break
         if completed_searches >= maximum_web_search_calls:
             break
@@ -1153,14 +1180,20 @@ def execute_audit_plan(
     ]
     if (
         incomplete
-        and response_attempts < maximum_web_search_calls
+        and response_attempts < response_attempt_limit
         and completed_searches < maximum_web_search_calls
     ):
         retry_direction = next(
             (
                 direction
                 for direction in incomplete
-                if int(
+                # A wire failure may already have executed a paid search.
+                # Old SDK-era errors and exhausted admission retries remain
+                # fail-closed, including when a saved report is recovered.
+                if (latest_by_direction.get(direction["id"], {}).get("outcome")
+                    not in {"transport_error", "rate_limit_deferred"}
+                    or (recovery is not None and direction["id"] == DEC27_GENERAL))
+                and int(
                     latest_by_direction.get(direction["id"], {}).get(
                         "attempt", 0
                     )
@@ -1201,7 +1234,7 @@ def execute_audit_plan(
         completed_searches >= maximum_web_search_calls
     )
     attempt_limit_exhausted = bool(partial or unchecked) and (
-        response_attempts >= maximum_web_search_calls
+        response_attempts >= response_attempt_limit
     )
     if len(checked) == len(AUDIT_DIRECTION_IDS):
         audit_status = (
@@ -2018,6 +2051,11 @@ def main() -> int:
         report["audit_added_candidates"] = len(accepted)
         report["editorial_rerun_required"] = bool(accepted or source_corroborations)
         report["editorial_completion_required"] = artifact_mode != "complete"
+        # Exact Dec27 final continuation must check actual source freshness
+        # before creating a new editorial intent, not after spending tokens.
+        recovery = DEC27_RECOVERY_SCOPE.get()
+        if recovery is not None and hasattr(recovery, "final_pool"):
+            merged = recovery.final_pool(merged)
         report["candidate_pool_after"] = eligible_candidate_summary(merged["candidates"])
         pool_after = report["candidate_pool_after"]
         if pool_after["total"] < args.minimum_publishable:

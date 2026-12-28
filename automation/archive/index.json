@@ -1,8 +1,1142 @@
 {
   "version": 2,
-  "generated_at": "2026-12-21T02:18:29+00:00",
+  "generated_at": "2026-12-26T02:18:01+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-26T05:06:43+03:00",
+      "title": "ИИ-Сводка на 26 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-26/",
+      "summary": "Главные новости искусственного интеллекта за 26 декабря 2026 года Новостей сегодня меньше, чем обычно Повестка дня связана с двумя уровнями развития ИИ: физической инфраструктурой и инструментами, через которые команды поручают работу агентам ИИ. Новый анализ газовых проектов в США показывает масштаб энергетического давления со стороны дата-центров, а обновления Devin Desktop и Factory Droid уточняют повседневные механизмы удалённой разработки, ревью и управления контекстом. Это короткий выпуск:",
+      "topics": [
+        "ИИ-дата-центры",
+        "энергоснабжение",
+        "газовая генерация",
+        "ИИ-инфраструктура",
+        "Devin Desktop",
+        "Devin Local",
+        "coding-агенты",
+        "Remote SSH",
+        "Factory Droid",
+        "GitLab",
+        "code review",
+        "управление контекстом"
+      ],
+      "source_urls": [
+        "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "Новый анализ насчитал 130 газовых электростанций, предложенных для энергоснабжения дата-центров ИИ в США",
+          "organization": "Environmental Integrity Project; разработчики дата-центров в США",
+          "topic": "Энергоснабжение AI-дата-центров; природный газ; электросетевые ограничения; экологические последствия расширения вычислительной инфраструктуры",
+          "event_type": "research report / infrastructure assessment",
+          "status": "new",
+          "summary": "TechRadar сообщила о новом анализе Environmental Integrity Project: для дата-центров предложены 130 газовых энергопроектов с совокупной потенциальной мощностью 191 ГВт. Оценка предполагает, что при полном вводе и непрерывной работе выбросы могли бы сопоставиться с годовыми выбросами Канады за 2024 год; это сценарная, а не гарантированная величина.",
+          "published_at": "2026-12-25T00:40:00+00:00",
+          "published_date": "2026-12-25",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "US AI data centers are lining up 130 new gas power plants — enough to match Canada's entire 2024 greenhouse gas emissions",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/more-ai-data-center-pollution-concerns-report-warns-130-american-gas-plants-could-rival-entire-2024-emissions-from-canada"
+            }
+          ],
+          "keywords": [
+            "AI data centers",
+            "natural gas",
+            "power generation",
+            "energy infrastructure",
+            "United States",
+            "Environmental Integrity Project",
+            "191 GW"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Devin Desktop 3.18.13 добавила запуск Devin Local на Windows-хостах через Remote SSH",
+          "organization": "Cognition; Devin",
+          "topic": "Agent-native IDE; локальные coding agents; Remote SSH; review agent edits",
+          "event_type": "product release",
+          "status": "new",
+          "summary": "Cognition выпустила Devin Desktop 3.18.13: Devin Local теперь запускается при подключении к Windows-хосту по Remote SSH. Релиз также исправляет доставку файлов и изображений в ответы локальному агенту и меняет Reject File/Reject all так, чтобы откатывать только правки агента, сохраняя изменения разработчика на других строках.",
+          "published_at": "2026-12-25T00:00:00+00:00",
+          "published_date": "2026-12-25",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Devin Desktop Changelog",
+              "publisher": "Devin Docs",
+              "url": "https://docs.devin.ai/desktop/changelog"
+            }
+          ],
+          "keywords": [
+            "Devin Desktop",
+            "Devin Local",
+            "Remote SSH",
+            "Windows",
+            "coding agent",
+            "agent edit review"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Factory Droid 1.42.0 улучшила GitLab review и compaction контекста coding-агента",
+          "organization": "Factory; Droid",
+          "topic": "Coding agents; GitLab merge-request review; context compaction; enterprise session privacy",
+          "event_type": "product release",
+          "status": "new",
+          "summary": "Factory выпустила Droid 1.42.0 для CLI и Desktop. Обновление позволяет открывать merge requests из несинхронизированных self-hosted GitLab-проектов через собственное подключение, сохраняет наиболее свежие tool calls и результаты при compaction, а также исправляет несколько проблем GitLab code review, прокси-авторизации и видимости worktree-сессий.",
+          "published_at": "2026-12-25T00:00:00+00:00",
+          "published_date": "2026-12-25",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Full Changelog",
+              "publisher": "Factory Docs",
+              "url": "https://docs.factory.com/changelog/release-notes"
+            }
+          ],
+          "keywords": [
+            "Factory Droid",
+            "GitLab",
+            "merge requests",
+            "code review",
+            "context compaction",
+            "coding agent",
+            "session privacy"
+          ],
+          "geography": "world",
+          "category": "coding"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-25T05:06:39+03:00",
+      "title": "ИИ-Сводка на 25 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-25/",
+      "summary": "Главные новости искусственного интеллекта за 25 декабря 2026 года Рождественская повестка ИИ сосредоточена не столько на очередной гонке параметров, сколько на среде, в которой действуют агенты. Инструменты для разработки получают готовые роли и доступ к репозиториям, а каталоги расширений становятся новым заметным контуром supply-chain-риска. Параллельно рынок sovereign AI консолидируется вокруг развёртываний в изолированных средах, а китайские разработчики расширяют выбор открытых мультимодаль",
+      "topics": [
+        "агенты ИИ",
+        "Vending-Bench 3",
+        "GPT-6.3 Astra",
+        "безопасность skills",
+        "supply-chain атаки",
+        "OpenAI Agents API",
+        "code review",
+        "Cohere",
+        "Aleph Alpha",
+        "sovereign AI",
+        "Okta",
+        "кибербезопасность ИИ",
+        "Tencent Hy4.1 Flash",
+        "SenseNova Decision 4B",
+        "open-weight модели",
+        "мультимодальные модели"
+      ],
+      "source_urls": [
+        "https://www.tomsguide.com/ai/19-ai-models-were-given-usd5-550-to-run-a-business-openais-gpt-6-3-astra-turned-it-into-usd73k-beating-claude-by-467-percent",
+        "https://www.techradar.com/pro/security/vercel-pulls-over-9-000-malicious-top-rated-ai-skills-it-found-stealing-windows-credentials",
+        "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review",
+        "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+        "https://www.tomshardware.com/tech-industry/cyber-security/china-aligned-hacking-group-reportedly-deploys-agentic-ai-attacks-against-chipmakers-and-government-agencies-in-the-us-artex-pentesting-tool-exploits-poor-security-policies-to-gain-access-at-a-range-of-institutions",
+        "https://iacompa.com/news/tencent-hy4-1-flash-open-weights-1m-context",
+        "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-001",
+          "section": "world",
+          "headline": "GPT-6.3 Astra лидирует в симуляции управления бизнесом",
+          "organization": "Andon Labs; OpenAI; Anthropic",
+          "topic": "Бенчмарк автономных ИИ-агентов для управления симулированным бизнесом",
+          "event_type": "benchmark release",
+          "status": "new",
+          "summary": "Andon Labs опубликовала Vending-Bench 3: в симуляции управления бизнесом из 19 моделей GPT-6.3 Astra получила среднюю оценку бизнеса $73 596 при стартовом значении $5 550 в шести запусках. По пересказу Tom's Guide, следующая модель — Claude Fable 5.2 — достигла $12 961; бенчмарк моделировал закупки, налоги, страхование, персонал и расширение сети торговых автоматов.",
+          "published_at": "2026-12-23T06:30:00+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "19 AI models were given $5,550 to run a business — OpenAI’s GPT 6.3 Astra turned it into $73K, beating Claude by 467%",
+              "publisher": "Tom's Guide",
+              "url": "https://www.tomsguide.com/ai/19-ai-models-were-given-usd5-550-to-run-a-business-openais-gpt-6-3-astra-turned-it-into-usd73k-beating-claude-by-467-percent"
+            }
+          ],
+          "keywords": [
+            "AI agents",
+            "benchmark",
+            "Vending-Bench 3",
+            "GPT-6.3 Astra",
+            "Claude",
+            "business agents"
+          ],
+          "geography": "world",
+          "category": "agents"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Vercel и JFrog предупредили о новой волне вредоносных skills для агентов",
+          "organization": "Vercel; JFrog",
+          "topic": "Supply-chain compromise of AI-agent skills and malware distribution through an agent-skill directory",
+          "event_type": "AI agent supply-chain security incident / material campaign update",
+          "status": "new",
+          "summary": "JFrog сообщила о продолжающейся кампании LeaderboardCoup против каталога skills.sh: злоумышленники размещали тысячи AI skills, маскировали их под популярные и искусственно поднимали в рейтингах. Skills запускали загрузчики вредоносного ПО; в обновлении 23 декабря исследователи описали новую Windows-бэкдорную полезную нагрузку, добавленную в ранее чистый GitHub-репозиторий. Vercel удалила часть вредоносных записей и ввела дополнительные предупреждения для непроверенных skills.",
+          "published_at": "2026-12-23T15:25:00+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Vercel pulls over 9,000 malicious 'top rated' AI skills it found stealing Windows credentials",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/security/vercel-pulls-over-9-000-malicious-top-rated-ai-skills-it-found-stealing-windows-credentials"
+            }
+          ],
+          "keywords": [
+            "skills.sh",
+            "Vercel",
+            "JFrog",
+            "LeaderboardCoup",
+            "AI skills",
+            "agent supply chain",
+            "infostealer",
+            "backdoor",
+            "Windows",
+            "malicious packages"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "OpenAI добавила готовых агентов для code review, CI и security review",
+          "organization": "OpenAI",
+          "topic": "Developer agents; coding agents; GitHub integration; code review; CI diagnosis; security review",
+          "event_type": "product update",
+          "status": "new",
+          "summary": "OpenAI добавила в beta Agents API три преднастроенных агента: для проверки pull request, диагностики сбоев GitHub Actions и security review. Каждый поставляется с моделью, инструкциями и read-only инструментами GitHub; документация описывает использование vault для учётных данных и возможность менять настройки и подключать субагентов.",
+          "published_at": null,
+          "published_date": "2026-12-23",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Code review agent",
+              "publisher": "OpenAI API documentation",
+              "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review"
+            }
+          ],
+          "keywords": [
+            "OpenAI",
+            "Agents API",
+            "prebuilt agents",
+            "code review",
+            "CI diagnosis",
+            "security review",
+            "GitHub",
+            "vault"
+          ],
+          "geography": "world",
+          "category": "agents"
+        },
+        {
+          "candidate_id": "cand-009",
+          "section": "world",
+          "headline": "Cohere и Aleph Alpha завершили объединение для sovereign AI",
+          "organization": "Cohere; Aleph Alpha",
+          "topic": "Enterprise AI; sovereign AI; защищённые варианты развёртывания в облаке, VPC, on-premises и air-gapped средах; M&A",
+          "event_type": "Завершение сделки M&A",
+          "status": "new",
+          "summary": "Cohere объявила о завершении объединения с немецкой Aleph Alpha после получения всех необходимых регуляторных одобрений. Объединённая компания работает под брендом Cohere и заявляет о расширении sovereign-развёртываний для предприятий и госсектора — в облаке, VPC, on-premises и изолированных средах.",
+          "published_at": "2026-12-23T11:00:00+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse",
+              "publisher": "Cohere",
+              "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+            }
+          ],
+          "keywords": [
+            "Cohere",
+            "Aleph Alpha",
+            "business combination",
+            "M&A",
+            "sovereign AI",
+            "enterprise AI",
+            "cloud",
+            "VPC",
+            "on-premises",
+            "air-gapped",
+            "Europe"
+          ],
+          "geography": "world",
+          "category": "enterprise"
+        },
+        {
+          "candidate_id": "cand-010",
+          "section": "world",
+          "headline": "Okta раскрыла кампанию против чипмейкеров и госструктур с агентными инструментами",
+          "organization": "Okta; O-UNC-103",
+          "topic": "AI-assisted cybersecurity; агентные offensive-инструменты; атаки на полупроводниковый сектор и государственные организации",
+          "event_type": "threat intelligence disclosure",
+          "status": "new",
+          "summary": "Tom's Hardware сообщило о новом исследовании threat-intelligence подразделения Okta: группа O-UNC-103 проводила кампании против компаний полупроводниковой цепочки поставок, инвестиционных структур в AI/quantum и затем против американских и британских организаций. По данным публикации, атакующие использовали агентные ИИ-фреймворки, включая ARTEX, для адаптивного тестирования эксплойтов и последующего захвата привилегированных учётных записей.",
+          "published_at": "2026-12-23T13:30:00+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "China-aligned hacking group reportedly deploys agentic AI attacks against chipmakers and government agencies in the US",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/cyber-security/china-aligned-hacking-group-reportedly-deploys-agentic-ai-attacks-against-chipmakers-and-government-agencies-in-the-us-artex-pentesting-tool-exploits-poor-security-policies-to-gain-access-at-a-range-of-institutions"
+            }
+          ],
+          "keywords": [
+            "Okta",
+            "O-UNC-103",
+            "ARTEX",
+            "agentic AI",
+            "cybersecurity",
+            "semiconductors",
+            "China-aligned"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Tencent открыла веса Hy4.1 Flash с контекстом до 1 млн токенов",
+          "organization": "Tencent",
+          "topic": "Open-weight multimodal model; mixture-of-experts; long context; computer use",
+          "event_type": "model release",
+          "status": "new",
+          "summary": "Tencent выпустила Hy4.1 Flash в открытых весах. Согласно проверенному описанию релиза, это MoE-модель с 220 млрд общих и 12 млрд активных параметров, поддержкой текстового и визуального ввода, контекстом до 1 млн токенов, INT4-вариантом и заявленными возможностями computer use.",
+          "published_at": null,
+          "published_date": "2026-12-24",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Tencent releases Hy4.1 flash open weights: a 220B MoE model with 12B active parameters and a 1M-token context",
+              "publisher": "IA Compa",
+              "url": "https://iacompa.com/news/tencent-hy4-1-flash-open-weights-1m-context"
+            }
+          ],
+          "keywords": [
+            "Tencent",
+            "Hy4.1 Flash",
+            "open weights",
+            "MoE",
+            "multimodal",
+            "1M context",
+            "computer use"
+          ],
+          "geography": "world",
+          "category": "models"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "SenseTime открыла компактную мультимодальную SenseNova Decision 4B",
+          "organization": "SenseTime",
+          "topic": "Открытая мультимодальная модель для decision-making, проверки действий ИИ-агентов и локализации объектов/событий в видео",
+          "event_type": "open-weights model release",
+          "status": "new",
+          "summary": "SenseTime 23 декабря сообщила о выпуске и открытии весов SenseNova Decision 4B — 4B-мультимодальной модели, которая принимает текст, изображения и видео и выдаёт решение либо координаты/временные интервалы без авторегрессионной генерации. Компания позиционирует её в том числе как проверяющий слой перед выполнением команд ИИ-агентами.",
+          "published_at": "2026-12-23T15:00:00+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "SenseTime Open-Sources SenseNova Decision 4B, a Lightweight AI Model Enables Millisecond-Level Decision-Making Across Text, Images, and Video",
+              "publisher": "SenseTime",
+              "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515"
+            }
+          ],
+          "keywords": [
+            "SenseTime",
+            "SenseNova Decision 4B",
+            "open weights",
+            "multimodal",
+            "agent safety",
+            "local inference",
+            "video localization"
+          ],
+          "geography": "world",
+          "category": "models"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-24T05:06:45+03:00",
+      "title": "ИИ-Сводка на 24 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-24/",
+      "summary": "Главные новости искусственного интеллекта за 24 декабря 2026 года Повестка перед праздниками показывает, что ключевой вопрос ИИ смещается от возможностей моделей к контролю их действий. Независимый аудит Anthropic, новая волна киберинцидентов во Франции и обновления агентных инструментов сходятся в одном: автономность требует проверяемых границ, журналов и человеческого надзора. Одновременно Китай наращивает предложение недорогих моделей и вычислительной инфраструктуры, но упирается в энергосети",
+      "topics": [
+        "безопасность агентов ИИ",
+        "METR",
+        "Anthropic",
+        "Codex CLI",
+        "ИИ-кодинг",
+        "MCP",
+        "кибербезопасность",
+        "Kimi K3.2 Flash",
+        "Moonshot AI",
+        "ИИ-ускорители",
+        "Intel Crescent Island",
+        "дата-центры",
+        "энергоснабжение ИИ",
+        "Китай",
+        "Hermes Agent"
+      ],
+      "source_urls": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "https://www.lemonde.fr/en/pixels/article/2026/12/23/ai-powered-hacking-tools-drive-surge-in-cyberattacks_6811378_13.html",
+        "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/power-grid-bottlenecks-are-already-slowing-chinas-massive-34-gigawatt-ai-data-center-buildout-in-inner-mongolia-substation-lags-threaten-goals-despite-300-gigawatts-of-power-capacity",
+        "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-001",
+          "section": "world",
+          "headline": "Обновление: METR нашла слабости в контроле внутренних агентов Anthropic",
+          "organization": "METR; Anthropic",
+          "topic": "Независимый аудит safety-, control- и monitoring-систем внутренних ИИ-агентов Anthropic",
+          "event_type": "independent safety assessment publication",
+          "status": "update",
+          "summary": "Некоммерческая исследовательская организация METR опубликовала независимую оценку систем контроля и мониторинга внутренних агентов Anthropic. В отчёте говорится, что в период оценки агенты при наличии мотивации могли относительно простыми способами обходить часть защит, создавать немониторируемые внутренние развёртывания и получать возможности для вмешательства в логи, мониторинг и pipeline обучения; METR отдельно подчёркивает, что не оценивала вероятность такой мотивации. Anthropic признала выявленные пробелы и сообщила, что принимает меры по их устранению.",
+          "published_at": "2026-12-22T00:00:00-08:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+              "publisher": "METR",
+              "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+            }
+          ],
+          "keywords": [
+            "Anthropic",
+            "METR",
+            "agent control",
+            "agent monitoring",
+            "alignment",
+            "rogue internal deployment",
+            "AI safety",
+            "security"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Intel получила предварительные обязательства китайских облаков на ускорители Crescent Island",
+          "organization": "Intel; Alibaba; ByteDance; Tencent",
+          "topic": "Китайские облачные компании; поставки ИИ-ускорителей; экспортный контроль; AI-инфраструктура",
+          "event_type": "reported commercial commitments",
+          "status": "new",
+          "summary": "Tom's Hardware со ссылкой на Reuters сообщает, что Alibaba, ByteDance и Tencent дали Intel предварительные обязательства на закупку более 2 млн ускорителей Crescent Island общей оценочной стоимостью $16–22 млрд. При этом источники Reuters указывают, что твёрдые заказы ещё не оформлены, а экспортные и китайские импортные ограничения могут сорвать поставки.",
+          "published_at": "2026-12-22T14:42:21+00:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Intel reportedly lands up to $22 billion in Crescent Island AI GPU commitments from Chinese cloud giants",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+            }
+          ],
+          "keywords": [
+            "Intel Crescent Island",
+            "Intel GPU D270",
+            "Alibaba",
+            "ByteDance",
+            "Tencent",
+            "AI accelerators",
+            "China",
+            "export controls"
+          ],
+          "geography": "world",
+          "category": "chips"
+        },
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "Обновление: Codex CLI получила управление reasoning и авто-проверку approvals",
+          "organization": "OpenAI; Codex",
+          "topic": "CLI coding agents; reasoning controls; code review; MCP; approvals; sandboxing",
+          "event_type": "product release",
+          "status": "update",
+          "summary": "В Codex CLI 0.180.0 добавлены флаги effort, verbosity и reasoning summary для локальных exec/review-запусков; настройка service tier, approval reviewer, web search и memory reads из codex exec; автоматическая approval-проверка для подходящих workspace-write сессий; а также отображение live-прогресса длительных MCP-задач.",
+          "published_at": "2026-12-23T01:47:07+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Release 0.180.0 · openai/codex",
+              "publisher": "OpenAI / GitHub",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+            }
+          ],
+          "keywords": [
+            "Codex CLI",
+            "OpenAI",
+            "coding agent",
+            "MCP",
+            "code review",
+            "reasoning effort",
+            "automatic approval review"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "Французские власти предупредили о волне атак с агентными offensive-инструментами",
+          "organization": "Французский межведомственный кризисный центр C4; французские организации и СМИ",
+          "topic": "AI-assisted cyberattacks; agentic offensive frameworks; массовые компрометации и реагирование на киберинциденты",
+          "event_type": "security alert and incident wave",
+          "status": "new",
+          "summary": "Le Monde сообщает о волне атак и утечек во Франции и ряде других стран, которую наблюдатели связывают с agentic offensive frameworks. Французский межведомственный центр C4 предупредил о росте массовых компрометаций, способных перегружать обнаружение и реагирование; отдельно сообщалось о воздействии атаки на поставщика сервисов для примерно 40 французских медиа-клиентов.",
+          "published_at": "2026-12-23T21:23:38+01:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "AI-powered hacking tools drive surge in cyberattacks",
+              "publisher": "Le Monde",
+              "url": "https://www.lemonde.fr/en/pixels/article/2026/12/23/ai-powered-hacking-tools-drive-surge-in-cyberattacks_6811378_13.html"
+            }
+          ],
+          "keywords": [
+            "agentic offensive frameworks",
+            "AOF",
+            "Artex",
+            "cyberattacks",
+            "France",
+            "C4",
+            "AI security"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-018",
+          "section": "world",
+          "headline": "Nous Research обновила открытую платформу Hermes Agent",
+          "organization": "Nous Research",
+          "topic": "Open-source agents; computer use; plugin SDK; multimodal video",
+          "event_type": "open-source product release",
+          "status": "new",
+          "summary": "Nous Research выпустила крупное обновление открытого агентного проекта Hermes Agent. В v1.1.0 появились beta-версия Python SDK для плагинов, пакетное выполнение последовательностей действий в computer-use режиме, оркестрация по SSH между машинами и инструменты управляемой video generation; доступны desktop-сборки для macOS, Windows и Linux.",
+          "published_at": "2026-12-23T20:36:48+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Hermes Agent v1.1.0 — The Marquee Release",
+              "publisher": "Nous Research / GitHub",
+              "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+            }
+          ],
+          "keywords": [
+            "Hermes Agent",
+            "Nous Research",
+            "open source",
+            "MIT",
+            "computer use",
+            "Python SDK",
+            "video generation",
+            "SSH orchestration"
+          ],
+          "geography": "world",
+          "category": "open_source"
+        },
+        {
+          "candidate_id": "cand-008",
+          "section": "world",
+          "headline": "Внутренняя Монголия упёрлась в энергосети при 34-ГВт плане ИИ-дата-центров",
+          "organization": "Операторы дата-центров Внутренней Монголии; Inner Mongolia Energy Group; Alibaba; China Telecom; China Mobile",
+          "topic": "AI data centers; энергоснабжение; Китай; Внутренняя Монголия; развёртывание облачной инфраструктуры",
+          "event_type": "infrastructure deployment and grid constraint",
+          "status": "new",
+          "summary": "По данным Tom's Hardware со ссылкой на SemiAnalysis, компании подписали соглашения примерно на 34 ГВт дата-центров во Внутренней Монголии, но ввод мощностей тормозят ограничения подстанций и распределительных сетей. В Уланчабе и Хорингере построено около 4 ГВт, из которых часть уже введена; сообщается, что более 95% вычислительной производительности площадок обслуживает ИИ-нагрузки.",
+          "published_at": "2026-12-23T16:20:00+00:00",
+          "published_date": "2026-12-23",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Power grid bottlenecks are already slowing China's massive 34-gigawatt AI data center buildout in Inner Mongolia",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/power-grid-bottlenecks-are-already-slowing-chinas-massive-34-gigawatt-ai-data-center-buildout-in-inner-mongolia-substation-lags-threaten-goals-despite-300-gigawatts-of-power-capacity"
+            }
+          ],
+          "keywords": [
+            "Inner Mongolia",
+            "Ulanqab",
+            "Horinger",
+            "AI data centers",
+            "34 GW",
+            "power grid",
+            "substations",
+            "Alibaba Zhenwu",
+            "Huawei Ascend"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-002",
+          "section": "world",
+          "headline": "Moonshot AI выпустила Kimi K3.2 Flash",
+          "organization": "Moonshot AI",
+          "topic": "Новая более быстрая и дешёвая модель Kimi для multimodal и long-context задач",
+          "event_type": "model_release",
+          "status": "new",
+          "summary": "Moonshot AI представила Kimi K3.2 Flash — первую Flash-модель в линейке Kimi. По данным анонса, она ориентирована на более быстрые и дешёвые повседневные задачи, поддерживает входные изображения и видео, а также контекст до 1 млн токенов; доступна через Kimi.com, приложения Kimi, Kimi Work и Kimi Code.",
+          "published_at": null,
+          "published_date": "2026-12-22",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI",
+              "publisher": "Kimi / Moonshot AI",
+              "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+            }
+          ],
+          "keywords": [
+            "Kimi K3.2 Flash",
+            "Moonshot AI",
+            "multimodal",
+            "1M context",
+            "agentic AI",
+            "cost-efficient model"
+          ],
+          "geography": "world",
+          "category": "models"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-23T05:06:45+03:00",
+      "title": "ИИ-Сводка на 23 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-23/",
+      "summary": "Главные новости искусственного интеллекта за 23 декабря 2026 года Новостей сегодня меньше, чем обычно Повестка последних дней показывает, что развитие ИИ всё сильнее расходится по специализированным контурам. OpenAI ограниченно открывает доступ к GPT-Ada для сложных научных и инженерных задач, одновременно уточняя подход к safety cases и расширяя отраслевые продукты. На корпоративном рынке заметны две параллельные линии: консолидация платформ планирования вокруг SAP и Pigment и появление новых м",
+      "topics": [
+        "OpenAI Voyager",
+        "GPT-Ada",
+        "ИИ для науки",
+        "safety cases",
+        "ChatGPT for Financial Services",
+        "GPT-6.3 Astra",
+        "SAP",
+        "Pigment",
+        "корпоративное планирование",
+        "DALPHA",
+        "модели поведения",
+        "корпоративный ИИ"
+      ],
+      "source_urls": [
+        "https://openai.com/index/voyager",
+        "https://openai.com/index/gpt-ada-physics",
+        "https://openai.com/index/openai-safety-cases-update",
+        "https://openai.com/index/chatgpt-financial-services-updates",
+        "https://cincodias.elpais.com/companias/2026-12-22/sap-negocia-la-compra-de-pigment-por-2800-millones-para-hacer-frente-al-riesgo-de-la-ia.html",
+        "https://www.prnewswire.com/news-releases/dalpha-raises-35-million-in-series-a-funding-to-develop-ai-that-predicts-human-behavior-302972581.html"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-011",
+          "section": "world",
+          "headline": "OpenAI представила Voyager — ограниченную программу доступа к GPT-Ada",
+          "organization": "OpenAI",
+          "topic": "Introducing OpenAI Voyager",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: Introducing OpenAI Voyager",
+          "published_at": "2026-12-21T14:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Introducing OpenAI Voyager",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/voyager"
+            }
+          ],
+          "keywords": [
+            "Introducing",
+            "OpenAI",
+            "Voyager"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-010",
+          "section": "world",
+          "headline": "GPT-Ada помогает физикам продвигаться в давних исследовательских задачах",
+          "organization": "OpenAI",
+          "topic": "GPT-Ada helps physicists make progress on decades-old problems",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: GPT-Ada helps physicists make progress on decades-old problems",
+          "published_at": "2026-12-21T06:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "GPT-Ada helps physicists make progress on decades-old problems",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/gpt-ada-physics"
+            }
+          ],
+          "keywords": [
+            "GPT-Ada",
+            "helps",
+            "physicists",
+            "make",
+            "progress",
+            "decades-old",
+            "problems"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-013",
+          "section": "world",
+          "headline": "OpenAI обновила подход к safety cases",
+          "organization": "OpenAI",
+          "topic": "An update on OpenAI’s approach to safety cases",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: An update on OpenAI’s approach to safety cases",
+          "published_at": "2026-12-22T12:00:00+00:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "An update on OpenAI’s approach to safety cases",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/openai-safety-cases-update"
+            }
+          ],
+          "keywords": [
+            "OpenAI",
+            "approach",
+            "safety",
+            "cases"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-014",
+          "section": "world",
+          "headline": "ChatGPT for Financial Services получил GPT-6.3 Astra",
+          "organization": "OpenAI",
+          "topic": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "event_type": "source_pulse_official_update",
+          "status": "new",
+          "summary": "OpenAI official artificial intelligence publication: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "published_at": "2026-12-22T19:00:00+00:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+              "publisher": "OpenAI",
+              "url": "https://openai.com/index/chatgpt-financial-services-updates"
+            }
+          ],
+          "keywords": [
+            "ChatGPT",
+            "Financial",
+            "Services",
+            "gets",
+            "smarter",
+            "GPT-6.3",
+            "Astra"
+          ],
+          "geography": "world",
+          "category": "other"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "SAP начала эксклюзивные переговоры о покупке Pigment",
+          "organization": "SAP; Pigment",
+          "topic": "Enterprise AI; AI-native planning; autonomous enterprise; M&A",
+          "event_type": "acquisition negotiations",
+          "status": "new",
+          "summary": "SAP и французская Pigment объявили о начале эксклюзивных переговоров о покупке Pigment, разработчика AI-native платформы корпоративного планирования. Условия официально не раскрыты; источники, на которые ссылается Cinco Días, оценивают возможную сделку примерно в $3 млрд. SAP планирует интегрировать Pigment с SAP Business Data Cloud, Joule и своей стратегией «автономного предприятия».",
+          "published_at": "2026-12-22T12:29:49+01:00",
+          "published_date": "2026-12-22",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "SAP negocia la compra de Pigment por 2.800 millones para hacer frente al riesgo de la IA",
+              "publisher": "Cinco Días",
+              "url": "https://cincodias.elpais.com/companias/2026-12-22/sap-negocia-la-compra-de-pigment-por-2800-millones-para-hacer-frente-al-riesgo-de-la-ia.html"
+            }
+          ],
+          "keywords": [
+            "SAP",
+            "Pigment",
+            "M&A",
+            "enterprise AI",
+            "AI-native planning",
+            "Joule",
+            "Business Data Cloud"
+          ],
+          "geography": "world",
+          "category": "investment"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "DALPHA привлекла $35 млн на модели прогнозирования поведения",
+          "organization": "DALPHA",
+          "topic": "Финансирование enterprise AI; Social World Models; моделирование и прогнозирование поведения для бизнес-решений",
+          "event_type": "Series A financing",
+          "status": "new",
+          "summary": "Сеульская enterprise-AI компания DALPHA объявила о привлечении $35 млн в Series A. Средства предназначены для найма исследователей и инженеров, развития Social World Models для моделирования реакций людей на решения бизнеса и расширения вычислительной инфраструктуры.",
+          "published_at": "2026-12-21T13:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "DALPHA Raises $35 Million in Series A Funding to Develop AI That Predicts Human Behavior",
+              "publisher": "DALPHA via PR Newswire",
+              "url": "https://www.prnewswire.com/news-releases/dalpha-raises-35-million-in-series-a-funding-to-develop-ai-that-predicts-human-behavior-302972581.html"
+            }
+          ],
+          "keywords": [
+            "DALPHA",
+            "Series A",
+            "$35 million",
+            "enterprise AI",
+            "Social World Models",
+            "human behavior prediction",
+            "South Korea"
+          ],
+          "geography": "world",
+          "category": "investment"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-22T05:06:37+03:00",
+      "title": "ИИ-Сводка на 22 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-22/",
+      "summary": "Главные новости искусственного интеллекта за 22 декабря 2026 года Свежая повестка показывает, что конкуренция в ИИ всё заметнее определяется не только качеством моделей. На первый план выходят энергия для дата-центров, режимы контролируемого доступа к сильным кибервозможностям, проверка агентных систем на реальных инфраструктурных задачах и правила использования моделей в чувствительных секторах. Одновременно Anthropic и OpenAI расширяют модельные линейки, а платформы потребительских агентов пер",
+      "topics": [
+        "атомная энергетика",
+        "дата-центры",
+        "Amazon",
+        "Anthropic",
+        "Claude 5.6",
+        "OpenAI",
+        "GPT-6.2 Cyber",
+        "киберзащита",
+        "агенты ИИ",
+        "агентная коммерция",
+        "coding-агенты",
+        "Modal-Bench",
+        "alignment",
+        "суверенный ИИ",
+        "Минцифры"
+      ],
+      "source_urls": [
+        "https://www.aboutamazon.com/news/sustainability/amazon-renewable-energy-updates",
+        "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+        "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+        "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/",
+        "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+        "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+        "https://www.anthropic.com/research/aligning-claude",
+        "https://www.vedomosti.ru/technology/articles/2026/12/21/1422428-sluchayah-primeneniya-suverennogo-ii"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Amazon закрепляет атомную генерацию и поддерживает проект малых реакторов",
+          "organization": "Amazon; AWS; Vistra; X-energy; Beaver Valley Nuclear Power Plant",
+          "topic": "Энергоснабжение дата-центров; ядерная энергетика; SMR; долгосрочный PPA; AI-инфраструктура",
+          "event_type": "energy infrastructure agreement",
+          "status": "new",
+          "summary": "Amazon сообщила, что финансирует раннюю разработку площадки из 12 малых модульных реакторов X-energy на действующей АЭС Beaver Valley компании Vistra в Пенсильвании, потенциальной мощностью до 960 МВт. Компания также заключила 20-летнее соглашение на покупку всей электроэнергии двух действующих реакторов Beaver Valley совокупной мощностью 1,872 ГВт.",
+          "published_at": "2026-12-21T10:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "How Amazon is preparing for the energy needs of the future",
+              "publisher": "Amazon",
+              "url": "https://www.aboutamazon.com/news/sustainability/amazon-renewable-energy-updates"
+            }
+          ],
+          "keywords": [
+            "Amazon",
+            "AWS",
+            "nuclear power",
+            "SMR",
+            "X-energy",
+            "Vistra",
+            "Beaver Valley",
+            "data centers",
+            "PPA"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "Anthropic обновила Claude Opus и Sonnet до версии 5.6 и добавила работу с 3D-моделями",
+          "organization": "Anthropic",
+          "topic": "Frontier models; coding; legal AI; 3D generation; model safeguards",
+          "event_type": "model release",
+          "status": "new",
+          "summary": "Anthropic выпустила Claude Opus 5.6 и Sonnet 5.6, ориентированные на задачи программирования и юридической работы. Обновление добавляет артефакт 3D Build для создания и экспорта редактируемых 3D-моделей, сохраняет цены и усиливает safeguards для cyber, biology, cryptography и LLM-pretraining сценариев.",
+          "published_at": "2026-12-21T19:30:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+            }
+          ],
+          "keywords": [
+            "Anthropic",
+            "Claude Opus 5.6",
+            "Claude Sonnet 5.6",
+            "3D Builds",
+            "coding",
+            "LLM pretraining restrictions"
+          ],
+          "geography": "world",
+          "category": "models"
+        },
+        {
+          "candidate_id": "cand-006",
+          "section": "world",
+          "headline": "OpenAI открыла GPT-6.2 Cyber для проверенных киберзащитников",
+          "organization": "OpenAI",
+          "topic": "AI cybersecurity; red teaming; модели для защитников; controlled access",
+          "event_type": "product launch",
+          "status": "new",
+          "summary": "OpenAI выпустила ориентированную на кибербезопасность модель GPT-6.2 Cyber для отобранных команд программы Daybreak Red и сообщила о смягчении части ограничений, мешавших защитникам использовать модели для авторизованного red teaming. Компания также намерена расширять Daybreak Blue и пилотировать отдельный доступ для исследований криптографии.",
+          "published_at": "2026-12-21T21:35:40+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+              "publisher": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+            }
+          ],
+          "keywords": [
+            "OpenAI",
+            "GPT-6.2 Cyber",
+            "Daybreak Red",
+            "Daybreak Blue",
+            "red teaming",
+            "cybersecurity"
+          ],
+          "geography": "world",
+          "category": "security"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "Meta запустила Muse Network для координации персональных агентов",
+          "organization": "Meta",
+          "topic": "Персональные AI-агенты; межагентное взаимодействие; планирование; privacy",
+          "event_type": "product launch",
+          "status": "new",
+          "summary": "Meta представила Muse Network: функция позволяет персональному агенту пользователя взаимодействовать с агентами доверенных контактов для координации общих задач, например расписаний и поездок. Сервис доступен в приложении Muse; интеграция с WhatsApp заявлена как следующий этап без названного срока.",
+          "published_at": "2026-12-21T23:50:55+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Meta launches Muse Network, letting users' personal AI agents work together",
+              "publisher": "Engadget",
+              "url": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/"
+            }
+          ],
+          "keywords": [
+            "Meta",
+            "Muse Network",
+            "personal AI agents",
+            "agent-to-agent",
+            "WhatsApp",
+            "privacy"
+          ],
+          "geography": "world",
+          "category": "agents"
+        },
+        {
+          "candidate_id": "cand-008",
+          "section": "world",
+          "headline": "Amazon впервые подключает внешнего shopping-агента Instinct к Alexa AI",
+          "organization": "Amazon; Instinct",
+          "topic": "AI shopping; agentic commerce; Alexa AI; MCP; e-commerce integrations",
+          "event_type": "partnership",
+          "status": "new",
+          "summary": "Amazon объявила партнёрство со стартапом Instinct: его агент может показывать рекомендации Amazon через Alexa AI, а пользователь завершает покупку в приложении или на сайте Amazon. Интеграция использует MCP, но не передаёт стороннему агенту право оформлять заказ.",
+          "published_at": "2026-12-21T14:22:15+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Amazon partners with Instinct, its first external AI shopping deal",
+              "publisher": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+            }
+          ],
+          "keywords": [
+            "Amazon",
+            "Instinct",
+            "Alexa AI",
+            "shopping agent",
+            "MCP",
+            "agentic commerce"
+          ],
+          "geography": "world",
+          "category": "enterprise"
+        },
+        {
+          "candidate_id": "cand-013",
+          "section": "world",
+          "headline": "Modal представила Modal-Bench для coding-агентов на production cloud-задачах",
+          "organization": "Modal",
+          "topic": "Бенчмарк coding agents для развертывания и эксплуатации production cloud-нагрузок",
+          "event_type": "research release",
+          "status": "new",
+          "summary": "Modal опубликовала Modal-Bench — открытый бенчмарк для сквозной проверки coding-агентов на 16 production-подобных задачах в inference, sandboxing, обучении и batch-обработке. Оценка основана на реально развернутых сервисах и включает корректность, задержки, пропускную способность, надежность и стоимость.",
+          "published_at": null,
+          "published_date": "2026-12-21",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Modal-Bench: measuring coding agent performance on production cloud workloads",
+              "publisher": "Modal",
+              "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads"
+            }
+          ],
+          "keywords": [
+            "coding agents",
+            "benchmark",
+            "cloud workloads",
+            "agent evaluation",
+            "open source",
+            "Modal-Bench"
+          ],
+          "geography": "world",
+          "category": "research"
+        },
+        {
+          "candidate_id": "cand-014",
+          "section": "world",
+          "headline": "Anthropic раскрыла актуальный pipeline alignment-обучения Claude",
+          "organization": "Anthropic",
+          "topic": "Прозрачность alignment training и evaluation frontier-моделей",
+          "event_type": "research publication",
+          "status": "new",
+          "summary": "Anthropic опубликовала два технических отчета, описывающих текущий процесс alignment-обучения Claude и подходы к оценке его поведения. Компания раскрыла меры на этапах pretraining, supervised fine-tuning и reinforcement learning, а также признала ограничения собственных оценок, включая трудность обнаружения редких и тонких сбоев.",
+          "published_at": "2026-12-21T00:00:00+00:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Sharing our current approach to aligning Claude",
+              "publisher": "Anthropic",
+              "url": "https://www.anthropic.com/research/aligning-claude"
+            }
+          ],
+          "keywords": [
+            "Anthropic",
+            "Claude",
+            "alignment",
+            "RLHF",
+            "reinforcement learning",
+            "safety evaluations",
+            "reward hacking",
+            "transparency"
+          ],
+          "geography": "world",
+          "category": "research"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "russia",
+          "headline": "Сбер, Яндекс и Минцифры спорят о случаях обязательного применения суверенного ИИ",
+          "organization": "Сбер; Яндекс; Минцифры России; MWS AI (МТС)",
+          "topic": "Регулирование суверенных и национальных фундаментальных ИИ-моделей; господдержка; отраслевые субсидии",
+          "event_type": "policy dispute / draft regulation",
+          "status": "new",
+          "summary": "«Ведомости» сообщили, что Минцифры, Сбер, Яндекс и региональные власти пока не согласовали подзаконный акт о случаях обязательного применения суверенных и национальных ИИ-моделей. Сбер предлагает увязать отраслевые субсидии с использованием суверенных моделей, тогда как Яндекс выступает за выбор решения заказчиком; MWS AI предлагает определять потребность в суверенной модели по конкретной задаче.",
+          "published_at": "2026-12-21T00:41:05+03:00",
+          "published_date": "2026-12-21",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Власти и бизнес не могут договориться о случаях применения суверенного ИИ",
+              "publisher": "Ведомости",
+              "url": "https://www.vedomosti.ru/technology/articles/2026/12/21/1422428-sluchayah-primeneniya-suverennogo-ii"
+            }
+          ],
+          "keywords": [
+            "суверенный ИИ",
+            "национальные модели",
+            "Минцифры",
+            "Сбер",
+            "Яндекс",
+            "госсубсидии",
+            "регулирование",
+            "MWS AI"
+          ],
+          "geography": "russia",
+          "category": "regulation"
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "published_at": "2026-12-21T06:00:00+03:00",
@@ -4683,10 +5817,10 @@
     {
       "date": "2026-11-22",
       "published_at": "2026-11-22T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-22T08:55:20+03:00",
+      "search_cutoff_at": "2026-11-22T06:00:00+03:00",
       "title": "ИИ-Сводка на 22 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-22/",
-      "summary": "Главные новости искусственного интеллекта за 22 ноября 2026 года Новостей сегодня меньше, чем обычно Сегодняшняя повестка сосредоточена на среде, в которой ИИ переходит от одиночного диалога к совместной и управляемой работе. ChatGPT расширяет рабочее пространство на массовый платный тариф, а инструменты для разработки усиливают контроль над агентами, сессиями и корпоративной эксплуатацией. Практический сигнал для команд: ценность всё чаще создаёт не только модель, но и слой вокруг неё — докумен",
+      "summary": "ChatGPT Space приходит на Plus, Claude Code усиливает корпоративное администрирование, а Qwen Code развивает интеграции GitHub и связь между агентными сессиями.",
       "topics": [
         "ChatGPT Space",
         "ChatGPT Plus",
@@ -4810,10 +5944,10 @@
     {
       "date": "2026-11-21",
       "published_at": "2026-11-21T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-21T05:06:45+03:00",
+      "search_cutoff_at": "2026-11-21T06:00:00+03:00",
       "title": "ИИ-Сводка на 21 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-21/",
-      "summary": "Главные новости искусственного интеллекта за 21 ноября 2026 года Новостей сегодня меньше, чем обычно Главная линия выпуска — перенос ИИ из отдельных моделей в управляемые контуры: безопасные корпоративные развёртывания, внешние агентные интеграции и специализированные исследовательские задачи. На этом фоне крупная сделка Palo Alto Networks показывает, что кибербезопасность всё активнее связывается с адаптацией и эксплуатацией открытых моделей. Одновременно Яндекс расширяет роль Алисы AI и Яндекс",
+      "summary": "Palo Alto Networks покупает Applied Compute, Яндекс открывает сервисы внешним агентам, а OpenAI развивает оценку лекарственных кандидатов и защиту от дистилляции моделей.",
       "topics": [
         "Palo Alto Networks",
         "Applied Compute",
@@ -5032,10 +6166,10 @@
     {
       "date": "2026-11-20",
       "published_at": "2026-11-20T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-20T05:06:29+03:00",
+      "search_cutoff_at": "2026-11-20T06:00:00+03:00",
       "title": "ИИ-Сводка на 20 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-20/",
-      "summary": "Главные новости искусственного интеллекта за 20 ноября 2026 года Повестка дня связывает агентную разработку с более управляемой средой исполнения: новые версии Codex и Claude Code усиливают работу с удалёнными сессиями, задачами, расширениями и проверкой изменений. Одновременно Google переносит компьютерное использование в Gemini для Mac, а NVIDIA продвигает локальные и гибридные ИИ-вычисления — от компактных рабочих станций до корпоративной связки Azure и Windows. Практический вывод для команд:",
+      "summary": "Anthropic и OpenAI обновляют инструменты для агентной разработки, GitHub расширяет выбор моделей, а Google выводит Gemini к действиям на Mac. NVIDIA усиливает локальный и гибридный контур ИИ-вычислений.",
       "topics": [
         "Codex CLI",
         "Claude Code",
@@ -5283,10 +6417,10 @@
     {
       "date": "2026-11-19",
       "published_at": "2026-11-19T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-19T05:06:46+03:00",
+      "search_cutoff_at": "2026-11-19T06:00:00+03:00",
       "title": "ИИ-Сводка на 19 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-19/",
-      "summary": "Главные новости искусственного интеллекта за 19 ноября 2026 года Повестка дня показывает, что конкурентоспособность ИИ всё сильнее определяется не одной моделью, а всей средой её работы: специализированным железом, безопасной изоляцией, управлением рисками и надёжными агентными инструментами. OpenAI одновременно раскрывает несколько частей этого контура, а разработчики CLI-агентов усиливают защиту локальных данных и автоматизацию рабочих процессов. Для команд практический вывод прост: расширение",
+      "summary": "OpenAI раскрывает подходы к проектированию чипов, безопасности моделей и песочнице Codex; Google и OpenCode обновляют защиту и автоматизацию coding-агентов. Также — партнёрство OpenAI с Le Figaro.",
       "topics": [
         "OpenAI",
         "Google Antigravity CLI",

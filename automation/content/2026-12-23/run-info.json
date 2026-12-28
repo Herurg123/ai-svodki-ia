@@ -1,0 +1,170 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-23",
+  "research_input": "automation/fixtures/research/.runtime/.coverage-audit-2026-12-23.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-003: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-015: источник показывает дату без точного времени.",
+    "cand-016: источник показывает дату без точного времени.",
+    "cand-017: источник показывает дату без точного времени.",
+    "cand-018: источник показывает дату без точного времени.",
+    "Одинаковые источники используются несколькими кандидатами: 1; это допустимо и будет проверено на редакторском этапе.",
+    "URL используется в нескольких кандидатах: https://openai.com/index/voyager (cand-001, cand-011)",
+    "Исследовательский пул перегружен одним издателем: associated press (4), openai (6)",
+    "Исследовательский пул перегружен одной организацией: openai (8)",
+    "Выбрано 6 сюжетов при обычной цели 7; формируется короткий выпуск.",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-23",
+  "started_at": "2026-12-23T02:20:21+00:00",
+  "finished_at": "2026-12-23T02:21:08+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 156,
+  "limits": {
+    "minimum_candidates": 7,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "45bdd55b843aee965484f6f0711282a46402ea286d9e141245543a2e0ffdc077",
+    "candidates_sha256": "3efc28981a38dc0c02c7053581a077421375e60494981848f80b6c0add724538",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-21T05:06:37+03:00",
+      "end_at": "2026-12-23T05:06:45+03:00",
+      "latest_archive_at": "2026-12-22T05:06:37+03:00",
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-23",
+      "latest_archive_date": "2026-12-22"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "565a0f586a0147f700f8eda7ddc31c346fbfad6f28ace252d0c4275d9113a652",
+    "editorial_sha256": "0bd67b97b4698fffca3405f0f7f1144e67c430cb4c6cacec5b56727f7c81df43",
+    "digest_sha256": "36378a7e6610d5c13e7bbc47ff3c9e9fecabc8e56c0d4a80834c912ae65e36da",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-23.png",
+          "normalized_value": "ai-svodka-2026-12-23.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        }
+      ],
+      "changed_count": 1,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 6 сюжетов."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation."
+        },
+        {
+          "type": "diversity_override",
+          "area": "publisher",
+          "message": "OpenAI: Четыре выбранных публикации OpenAI относятся к самостоятельным событиям разных типов — доступ к frontier-модели, научный кейс, safety-подход и отраслевой финансовый продукт. При коротком подтверждённом пуле их исключение только ради лимита издателя снизило бы содержательную полноту выпуска."
+        },
+        {
+          "type": "diversity_override",
+          "area": "organization",
+          "message": "OpenAI: Четыре независимых сюжета OpenAI отражают плотный цикл значимых официальных анонсов за 21–22 декабря. Превышение мягкого лимита допустимо для короткого выпуска, поскольку альтернативный подтверждённый пул ограничен."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_074827959bb75bf4016b2b2fe65dd487d194576123891f21ee",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 303122,
+        "input_tokens_details": {
+          "cache_write_tokens": 23006,
+          "cached_tokens": 280113,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 23006
+          }
+        },
+        "output_tokens": 3682,
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        },
+        "total_tokens": 306804
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-23/resp_074827959bb75bf4016b2b2fe65dd487d194576123891f21ee.json"
+  },
+  "total_usage": {
+    "input_tokens": 303122,
+    "output_tokens": 3682,
+    "total_tokens": 306804,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "6a365b426ff96299439688f3e85a600832a88793",
+    "run_id": "51224563285",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-23T05:06:45+03:00"
+}

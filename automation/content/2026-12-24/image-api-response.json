@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "131add8b28744847a36908771c49c5d1",
+  "request_id": "production-image-2026-12-24",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_b60652e8a6ff4b89a8ec66650ea7fd57",
+  "source_editorial_request_id": "production-digest-2026-12-24",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "d01ef45f05696bde25ba6cc8d7d7da63dfdd3a32b291015979deef96033006d7"
+  },
+  "response": {
+    "created": 1798078785,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 440,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 440
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4752
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "ef373d648e30b64df606ea174589a060d245a7c7f5fa8dec1d10295b99c4dad9",
+  "cover_bytes": 2463003,
+  "base64_stored": false,
+  "copied_source_files": [
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-24T02:18:26+00:00",
+  "finished_at": "2026-12-24T02:19:46+00:00"
+}

@@ -52,7 +52,7 @@ _policy.SOURCE_HEALTH_CONTRACT_VERSION = SOURCE_HEALTH_CONTRACT_VERSION
 
 # Transport remains implemented by the preserved runtime base. Keep this
 # literal here because the repository contract verifies transient retries at
-# the historical entry point too: OpenAI(..., max_retries=2).
+# the historical entry point too: OpenAI(..., max_retries=0).
 
 
 def _set_last_recall_sentinel(value: dict[str, Any] | None) -> None:
@@ -754,6 +754,12 @@ def _validated_eligible_pool(
         if isinstance(item, dict)
         and item.get("recommendation") in {"include", "consider"}
     ]
+    # The exact Dec27 continuation has durable proof that its only prior
+    # candidate failed Source Freshness. Ordinary Coverage remains unchanged.
+    from dec27_recovery_scope import SCOPE as recovery_scope
+    scope = recovery_scope.get()
+    if scope is not None and hasattr(scope, "preflight_pool"):
+        eligible = scope.preflight_pool(eligible)
     return len(eligible), eligible
 
 

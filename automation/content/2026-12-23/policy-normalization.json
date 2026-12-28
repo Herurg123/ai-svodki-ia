@@ -1,0 +1,34 @@
+{
+  "status": "applied",
+  "changed_fields": [
+    {
+      "field": "article_html.short_digest_notice",
+      "model_value": null,
+      "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+    }
+  ],
+  "changed_count": 1,
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После проверки свежести и значимости выбрано 6 сюжетов."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "OpenAI: Четыре выбранных публикации OpenAI относятся к самостоятельным событиям разных типов — доступ к frontier-модели, научный кейс, safety-подход и отраслевой финансовый продукт. При коротком подтверждённом пуле их исключение только ради лимита издателя снизило бы содержательную полноту выпуска."
+    },
+    {
+      "type": "diversity_override",
+      "area": "organization",
+      "message": "OpenAI: Четыре независимых сюжета OpenAI отражают плотный цикл значимых официальных анонсов за 21–22 декабря. Превышение мягкого лимита допустимо для короткого выпуска, поскольку альтернативный подтверждённый пул ограничен."
+    }
+  ]
+}

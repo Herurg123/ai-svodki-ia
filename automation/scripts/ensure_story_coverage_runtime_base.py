@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from usage_observer import call_with_usage
+from dec27_recovery_scope import SCOPE as DEC27_RECOVERY_SCOPE, GENERAL as DEC27_GENERAL
+from coverage_rate_limit import call_coverage_with_rate_limit_retry, CoverageRateLimitDeferred, CoverageTransportUnknown
 
 import copy
 import importlib.util
@@ -84,7 +86,8 @@ def run_audit_request(
 
     if output_token_limit not in {COVERAGE_OUTPUT_TOKENS, COVERAGE_RETRY_OUTPUT_TOKENS}:
         raise ValueError("Недопустимый лимит выходных токенов Coverage")
-    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=2)
+    # No hidden SDK retries: only explicit pre-response TPM refusals are repeatable.
+    client = OpenAI(api_key=api_key, timeout=1200.0, max_retries=0)
     web_search_tool: dict[str, Any] = {
         "type": "web_search",
         "search_context_size": "medium",
@@ -102,12 +105,14 @@ def run_audit_request(
         if maximum_web_search_calls == 1
         else maximum_web_search_calls
     )
-    response = call_with_usage("coverage", client.responses.create,
+    recovery = DEC27_RECOVERY_SCOPE.get()
+    transport = recovery.send if recovery is not None else call_coverage_with_rate_limit_retry
+    response, rate_limit_refusals = transport(call_with_usage, client.responses.create,
         model=model,
         input=prompt,
         tools=[web_search_tool],
         tool_choice="required",
-        max_tool_calls=total_tool_calls,
+        max_tool_calls=1 if recovery is not None else total_tool_calls,
         include=["web_search_call.action.sources"],
         reasoning={"effort": "medium"},
         max_output_tokens=output_token_limit,
@@ -126,11 +131,14 @@ def run_audit_request(
         maximum_web_search_calls=maximum_web_search_calls,
     )
     metadata["configured_output_token_limit"] = output_token_limit
+    metadata["wire_attempts"] = 1 + len(rate_limit_refusals)
+    if rate_limit_refusals:
+        metadata["rate_limit_refusals"] = rate_limit_refusals
     metadata["configured_search_operations"] = maximum_web_search_calls
-    metadata["configured_total_tool_calls"] = total_tool_calls
+    metadata["configured_total_tool_calls"] = 1 if recovery is not None else total_tool_calls
     metadata["navigation_tool_allowance"] = (
         COVERAGE_NAVIGATION_TOOL_ALLOWANCE
-        if maximum_web_search_calls == 1
+        if maximum_web_search_calls == 1 and recovery is None
         else 0
     )
     output_text = (getattr(response, "output_text", None) or "").strip()

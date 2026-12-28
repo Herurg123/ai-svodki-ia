@@ -1,0 +1,173 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-22",
+  "research_input": "automation/fixtures/research/.runtime/hybrid-completeness-merged-2026-12-22.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-009: источник показывает дату без точного времени.",
+    "cand-013: источник показывает дату без точного времени.",
+    "cand-015: источник показывает дату без точного времени.",
+    "Одинаковые источники используются несколькими кандидатами: 1; это допустимо и будет проверено на редакторском этапе.",
+    "URL используется в нескольких кандидатах: https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models (cand-001, cand-005)",
+    "Исследовательский пул перегружен одним издателем: openai (4)",
+    "Исследовательский пул перегружен одной организацией: openai (6)",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-22",
+  "started_at": "2026-12-22T02:16:44+00:00",
+  "finished_at": "2026-12-22T02:17:36+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 155,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "fa0d5f06009ac7358a839c65c7bd65ad59209784a649fcdf5d481ffd0b20a857",
+    "candidates_sha256": "31e025b9ac87353fc52ff954ecf5cbf262b23127a20a0476ee5f30b1875fdf9d",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-20T05:02:29+03:00",
+      "end_at": "2026-12-22T05:06:37+03:00",
+      "latest_archive_at": "2026-12-21T05:02:29+03:00",
+      "start_date": "2026-12-20",
+      "end_date": "2026-12-22",
+      "latest_archive_date": "2026-12-21"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "23f702c2f500eb2d2977f8ba1ac593dce9baec3ab7301ad1f6c31af810b6f95e",
+    "editorial_sha256": "04afef3d3cdbe6998b9fc8a33b2bd9d78ecf7e303179ba10a927f688138187bc",
+    "digest_sha256": "6a4efee08f45d9dfb916e3a17c460d8ab6e3566db72d9f075979a4d2a563d488",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-22.jpg",
+          "normalized_value": "ai-svodka-2026-12-22.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "selected_candidate_ids",
+          "model_value": [
+            "cand-003",
+            "cand-004",
+            "cand-005",
+            "cand-006",
+            "cand-007",
+            "cand-008",
+            "cand-013",
+            "cand-014"
+          ],
+          "normalized_value": [
+            "cand-003",
+            "cand-005",
+            "cand-006",
+            "cand-007",
+            "cand-008",
+            "cand-013",
+            "cand-014",
+            "cand-004"
+          ]
+        }
+      ],
+      "changed_count": 1,
+      "short_digest": false,
+      "editorial_notes": [
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-013."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: models_products_agents, business_investment_partnerships, china_asia_models, china_asia_integrations, developer_tools, security_safety, legal_regulation."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_0635cfe22411a2bc016b29dd8d25e087d1bb3385c22a0de9c1",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 297787,
+        "input_tokens_details": {
+          "cache_write_tokens": 20338,
+          "cached_tokens": 277446,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 20338
+          }
+        },
+        "output_tokens": 4071,
+        "output_tokens_details": {
+          "reasoning_tokens": 333
+        },
+        "total_tokens": 301858
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-22/resp_0635cfe22411a2bc016b29dd8d25e087d1bb3385c22a0de9c1.json"
+  },
+  "total_usage": {
+    "input_tokens": 297787,
+    "output_tokens": 4071,
+    "total_tokens": 301858,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "cfc8c3a41ce58d80e7931dd381458a5982fa57b8",
+    "run_id": "50950577042",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-22T05:06:37+03:00"
+}

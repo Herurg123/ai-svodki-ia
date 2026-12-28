@@ -1,0 +1,42 @@
+[
+  {
+    "title": "How Amazon is preparing for the energy needs of the future",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/sustainability/amazon-renewable-energy-updates"
+  },
+  {
+    "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+  },
+  {
+    "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+    "publisher": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+  },
+  {
+    "title": "Meta launches Muse Network, letting users' personal AI agents work together",
+    "publisher": "Engadget",
+    "url": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/"
+  },
+  {
+    "title": "Amazon partners with Instinct, its first external AI shopping deal",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+  },
+  {
+    "title": "Modal-Bench: measuring coding agent performance on production cloud workloads",
+    "publisher": "Modal",
+    "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads"
+  },
+  {
+    "title": "Sharing our current approach to aligning Claude",
+    "publisher": "Anthropic",
+    "url": "https://www.anthropic.com/research/aligning-claude"
+  },
+  {
+    "title": "Власти и бизнес не могут договориться о случаях применения суверенного ИИ",
+    "publisher": "Ведомости",
+    "url": "https://www.vedomosti.ru/technology/articles/2026/12/21/1422428-sluchayah-primeneniya-suverennogo-ii"
+  }
+]

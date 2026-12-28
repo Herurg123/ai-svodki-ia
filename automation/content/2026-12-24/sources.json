@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+    "publisher": "METR",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  },
+  {
+    "title": "Intel reportedly lands up to $22 billion in Crescent Island AI GPU commitments from Chinese cloud giants",
+    "publisher": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+  },
+  {
+    "title": "Release 0.180.0 · openai/codex",
+    "publisher": "OpenAI / GitHub",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+  },
+  {
+    "title": "AI-powered hacking tools drive surge in cyberattacks",
+    "publisher": "Le Monde",
+    "url": "https://www.lemonde.fr/en/pixels/article/2026/12/23/ai-powered-hacking-tools-drive-surge-in-cyberattacks_6811378_13.html"
+  },
+  {
+    "title": "Hermes Agent v1.1.0 — The Marquee Release",
+    "publisher": "Nous Research / GitHub",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+  },
+  {
+    "title": "Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI",
+    "publisher": "Kimi / Moonshot AI",
+    "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+  },
+  {
+    "title": "Power grid bottlenecks are already slowing China's massive 34-gigawatt AI data center buildout in Inner Mongolia",
+    "publisher": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/power-grid-bottlenecks-are-already-slowing-chinas-massive-34-gigawatt-ai-data-center-buildout-in-inner-mongolia-substation-lags-threaten-goals-despite-300-gigawatts-of-power-capacity"
+  }
+]

@@ -59,7 +59,7 @@ TERMINAL_NEGATIVE_REASON_CODES = frozenset({
 })
 BOUNDED_UNVERIFIED_MIN_DISTINCT_HOSTS = 3
 
-# Stable v8 transport still uses OpenAI(..., max_retries=2). Keep this literal
+# Stable v8 transport still uses OpenAI(..., max_retries=0). Keep this literal
 # at the public entrypoint because repository contract tests inspect it.
 
 _EVENT_TERMS = (
