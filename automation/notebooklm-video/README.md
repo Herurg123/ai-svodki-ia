@@ -114,7 +114,11 @@ followed by exact `Сайты` / `Ссылки` / `Website` **inside a recognize
 chooser dialog** (never the identically named December 2026 Studio generator) and the screenshot-verified
 multiline URL textarea inside `Ссылки на видео YouTube и сайты` (then the
 exact `Добавить` button), direct URL input, and
-legacy `Добавить источники` / `Сайты`. It never submits the daily URL to
+legacy `Добавить источники` / `Сайты`. It also accepts `Добавить источник`.
+After the UUID is available, source controls may hydrate late: poll read-only
+for a recognized surface or named opener for up to 15 seconds (bounded by UI
+timeout), click the opener at most once, then wait for the confirmed dialog
+for up to 15 seconds. It never submits the daily URL to
 Internet/Drive research. When no exact URL-input surface is proven, the flow
 fails with safe button diagnostics rather than clicking unrelated controls.
 Source import waits for a stable
