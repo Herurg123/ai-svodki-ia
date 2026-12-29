@@ -7,14 +7,14 @@ const ui=require("../notebooklm-source-ui");
 // Scope-aware fake: Studio Sites is present on every notebook page,
 // including while a real source chooser is open.
 function surface(mode){
-  const state={chooser:mode==="legacy",input:false,clicks:[]};
-  const opener=mode==="legacy"?"Добавить источники":mode==="long"?"add_2 Добавить источники":mode==="direct"?"+ Источники":"add_2 Источники";
+  const state={chooser:mode==="legacy",input:false,clicks:[],readyAt:Date.now()+(mode==="delayed"?1500:0)};
+  const opener=mode==="legacy"?"Добавить источники":mode==="long"?"add_2 Добавить источники":mode==="direct"?"+ Источники":mode==="singular"?"Добавить источник":"add_2 Источники";
   const names=(scope)=>{
     if(scope==="url")return [];
     if(scope==="chooser")return state.chooser&&!state.input?[
       "Загрузить файлы",mode==="unknown"?"Другое":"Сайты"
     ]:[];
-    return [opener,"add_2 Заметка","Сайты"];
+    return Date.now()<state.readyAt?["Сайты"]:[opener,"add_2 Заметка","Сайты"];
   };
   const targets=(loc)=>{
     if(loc.type==="scope")return [];
@@ -65,15 +65,18 @@ function surface(mode){
     ["legacy",["source-sites"]],
     ["gemini",["add_2 Источники","source-sites"]],
     ["long",["add_2 Добавить источники","source-sites"]],
-    ["direct",["+ Источники"]]
+    ["direct",["+ Источники"]],
+    ["singular",["Добавить источник","source-sites"]],
+    ["delayed",["add_2 Источники","source-sites"]]
   ]){
     const x=surface(mode);
-    await ui.openWebsiteSourceInput(x.page,50);
+    await ui.openWebsiteSourceInput(x.page,mode==="delayed"?3000:50);
     assert.deepEqual(x.state.clicks,expected,mode);
     assert.equal(x.state.input,true,mode);
   }
   const invalid=surface("unknown");
   await assert.rejects(ui.openWebsiteSourceInput(invalid.page,50),/нет выбора веб-сайта или URL/);
+  assert.deepEqual(invalid.state.clicks,["add_2 Источники"],"A missing chooser never triggers a second opener click");
   assert(!invalid.state.clicks.includes("Другое"),"Unrelated source controls never clicked");
   assert(!invalid.state.clicks.includes("studio-sites"),"Studio Sites never clicked, even if the source chooser lacks Sites");
   assert(ui.WEBSITE_URL_DIALOG_TITLE.test("Ссылки на видео YouTube и сайты"));
