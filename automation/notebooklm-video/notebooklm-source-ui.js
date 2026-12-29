@@ -3,7 +3,7 @@
 // Read-only recognition of source surfaces plus one click on a named source
 // control. Never use the research/search field for direct URL import.
 const WEBSITE_SOURCE_LABEL = /^(?:Сайты|Веб[\s-]?сайты|Веб[\s-]?сайт|Ссылки|Ссылка(?: на (?:сайт|веб[\s-]?страницу))?|Веб[\s-]?страниц(?:а|ы)|Website(?:s)?|Web\s*links?|Links?|URL(?:s)?)$/i;
-const SOURCE_OPEN_LABEL = /^(?:(?:add_2|add|\+)\s*)?(?:Источники|Добавить источники|Add sources|Sources)$/i;
+const SOURCE_OPEN_LABEL = /^(?:(?:add_2|add|\+)\s*)?(?:Источники|Добавить источник(?:и)?|Add sources?|Add a source|Sources)$/i;
 const WEBSITE_URL_DIALOG_TITLE = /(?:Ссылки на видео YouTube и сайты|Links to YouTube videos and websites)/i;
 
 function urlInputLocators(page) {
@@ -48,7 +48,7 @@ function sourceOpenLocators(page) {
     page.locator("button:visible").filter({ hasText: SOURCE_OPEN_LABEL }),
     page.locator('[role="button"]:visible').filter({ hasText: SOURCE_OPEN_LABEL }),
     page.getByRole("button", { name: /^Add a source$/i }),
-    page.getByText(/^(?:(?:add_2|add|\+)\s*)?(?:Добавить источники|Add sources|Add a source)$/i),
+    page.getByText(/^(?:(?:add_2|add|\+)\s*)?(?:Добавить источник(?:и)?|Add sources?|Add a source)$/i),
   ];
 }
 
@@ -83,27 +83,28 @@ async function openWebsiteSourceInput(page, timeout, { log = () => {}, describeV
   // Some older NotebookLM versions open the source chooser automatically.
   let surface = await findSourceSurface(page, 750);
   if (!surface) {
-    const triggers = sourceOpenLocators(page);
+    // UUID can arrive before the source controls have rendered/hydrated.
+    // Poll read-only for a recognized surface OR a named opener before clicking.
+    const openerDeadline = Date.now() + Math.min(timeout, 15000);
     let triggered = false;
-    for (const locator of triggers) {
-      const count = await locator.count().catch(() => 0);
-      for (let i = 0; i < count; i += 1) {
-        const candidate = locator.nth(i);
-        if (!(await candidate.isVisible().catch(() => false)) ||
-            !(await candidate.isEnabled().catch(() => false))) continue;
+    do {
+      surface = await findSourceSurface(page, 0);
+      if (surface) break;
+      const candidate = await firstActionable(sourceOpenLocators(page));
+      if (candidate) {
+        // One opener click only: a second click could close a slow dialog.
         try {
           await candidate.click({ timeout: Math.min(timeout, 5000) });
         } catch (error) {
           log(`Открытие панели источников не удалось: ${error.message}`);
-          continue;
         }
         triggered = true;
-        log('Нажата кнопка открытия источников (Gemini "+ Источники" или NotebookLM "Добавить источники").');
-        surface = await findSourceSurface(page, Math.min(timeout, 4500));
-        if (surface) break;
+        log('Выполнена попытка открытия источников; ожидаю подтверждённый диалог импорта.');
+        surface = await findSourceSurface(page, Math.min(timeout, 15000));
+        break;
       }
-      if (surface) break;
-    }
+      if (Date.now() < openerDeadline) await new Promise((r) => setTimeout(r, 200));
+    } while (Date.now() < openerDeadline);
     if (!surface) {
       const buttons = await describeVisibleButtons(page);
       throw new Error(
