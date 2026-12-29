@@ -1,0 +1,130 @@
+[
+  {
+    "candidate_id": "cand-005",
+    "section": "world",
+    "headline": "Обновление: NVIDIA намерена развивать frontier-модели и контролируемую аренду ИИ-инфраструктуры",
+    "organization": "NVIDIA",
+    "topic": "Стратегия NVIDIA; frontier models; AI infrastructure; аренда GPU-систем; контроль конечного использования",
+    "event_type": "strategy update",
+    "status": "update",
+    "summary": "По сообщению Tom's Hardware со ссылкой на высказывания Дженсена Хуанга, NVIDIA намерена позиционировать себя как разработчик frontier-моделей, включая направления physical AI, робототехники, биологии и транспорта. Компания также рассматривает сохранение собственности на часть ИИ-оборудования и его аренду клиентам в сценариях, где требуется усиленный контроль конечного использования.",
+    "published_at": "2026-12-27T14:00:00+00:00",
+    "published_date": "2026-12-27",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+      }
+    ],
+    "keywords": [
+      "NVIDIA",
+      "frontier models",
+      "Nemotron",
+      "GPU leasing",
+      "AI infrastructure",
+      "compliance",
+      "recurring revenue"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  },
+  {
+    "candidate_id": "cand-006",
+    "section": "world",
+    "headline": "Samsung увеличила потолок инвестиций в техасские фабрики до $133 млрд",
+    "organization": "Samsung Electronics; U.S. Department of Commerce",
+    "topic": "Производство передовых чипов в США; AI-инфраструктура; 2-нм логика; base dies для HBM; advanced packaging",
+    "event_type": "Расширение инвестиционного плана и производственных мощностей",
+    "status": "new",
+    "summary": "Samsung расширила план инвестиций в производство полупроводников в Техасе: общий заявленный потолок для проектов Austin и Taylor достиг $133 млрд, что включает около $96 млрд дополнительных обязательств. План предусматривает ещё три фабрики в Taylor — всего пять; новые мощности заявлены для логики 2 нм и более продвинутых техпроцессов, включая base dies для HBM и advanced packaging.",
+    "published_at": "2026-12-27T13:00:00+00:00",
+    "published_date": "2026-12-27",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Samsung reveals extra $133 billion spending on Texas fab site — Taylor facility will now have five fabs, but three have no start date",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/samsung-reveals-extra-usd133-billion-spending-on-texas-fab-site-taylor-facility-will-now-have-five-fabs-but-three-have-no-start-date"
+      }
+    ],
+    "keywords": [
+      "Samsung",
+      "Texas",
+      "Taylor",
+      "semiconductor fabs",
+      "2nm",
+      "HBM",
+      "advanced packaging",
+      "AI infrastructure",
+      "CHIPS Act"
+    ],
+    "geography": "world",
+    "category": "chips"
+  },
+  {
+    "candidate_id": "cand-004",
+    "section": "world",
+    "headline": "Amp добавила Files pane для контроля агентных изменений в коде",
+    "organization": "Sourcegraph; Amp",
+    "topic": "Agentic software development; code review; навигация по изменениям; LSP-интеграция",
+    "event_type": "product update",
+    "status": "new",
+    "summary": "Amp выпустила Files pane: панель группирует изменённые агентом файлы по папкам, позволяет перейти к файлу через Cmd/Ctrl+O и редактировать изменения прямо в diff. Также добавлены дерево символов, запрос объяснения выделенного фрагмента и LSP-функции hover, перехода к определению и поиска ссылок.",
+    "published_at": "2026-12-28T20:22:23+00:00",
+    "published_date": "2026-12-28",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Ah, Files.",
+        "publisher": "Amp",
+        "url": "https://ampcode.com/news/one-file-at-a-time"
+      }
+    ],
+    "keywords": [
+      "Amp",
+      "Sourcegraph",
+      "coding agent",
+      "code review",
+      "Files pane",
+      "LSP",
+      "diffs"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-007",
+    "section": "world",
+    "headline": "Ant Group открыла веса Agent-Venus для tool use и computer use",
+    "organization": "Ant Group; Venus Team; inclusionAI",
+    "topic": "Открытые агентные модели с tool use, браузером, terminal coding, file operations и computer use; совместное обучение capability и safety",
+    "event_type": "open-weight model release",
+    "status": "new",
+    "summary": "Команда Venus в Ant Group выпустила под Apache-2.0 две открытые мультимодальные MoE-агентные модели: Agent‑Venus‑35BA3B и Agent‑Venus‑125BA6B. Они предназначены для работы с инструментами, файлами, терминалом, браузером, агентным поиском и desktop/computer use; веса опубликованы, предусмотрен запуск через vLLM с контекстом до 256K токенов.",
+    "published_at": null,
+    "published_date": "2026-12-28",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Agent-Venus repository and model cards",
+        "publisher": "inclusionAI / Ant Group",
+        "url": "https://github.com/inclusionAI/Agent-Venus"
+      }
+    ],
+    "keywords": [
+      "Agent-Venus",
+      "Ant Group",
+      "open weights",
+      "Apache-2.0",
+      "MoE",
+      "computer use",
+      "tool use",
+      "agent safety",
+      "terminal coding"
+    ],
+    "geography": "world",
+    "category": "agents"
+  }
+]

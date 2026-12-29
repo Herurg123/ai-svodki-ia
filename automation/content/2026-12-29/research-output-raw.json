@@ -1,0 +1,602 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2026-12-29",
+  "search_window": {
+    "start_at": "2026-12-25T05:06:43+03:00",
+    "end_at": "2026-12-29T05:06:58+03:00",
+    "latest_archive_at": "2026-12-26T05:06:43+03:00",
+    "start_date": "2026-12-25",
+    "end_date": "2026-12-29",
+    "latest_archive_date": "2026-12-26"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=2, accepted=2, rejected=0."
+    },
+    {
+      "area": "major_agencies",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Сингапур предъявил Megaspeed обвинения по делу о передаче серверов с ИИ-чипами NVIDIA",
+      "organization": "Megaspeed International; Singapore Police; NVIDIA",
+      "published_date": "2026-12-29",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Экспортный контроль ИИ-чипов; трансграничная передача GPU-серверов; расследование обхода ограничений",
+      "event_type": "criminal charges",
+      "keywords": [
+        "Megaspeed",
+        "Singapore",
+        "NVIDIA",
+        "AI chips",
+        "servers",
+        "export controls",
+        "Superphi"
+      ],
+      "geography": "world",
+      "category": "legal",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/singapore-megaspeed-charges-nvidia-chips-transfers-98d10c6a918aaebd940a7efabb7768c2"
+      },
+      "supporting_sources": [],
+      "event_summary": "Сингапур предъявил облачной компании Megaspeed International два обвинения, связанных с предполагаемой незаконной передачей 576 серверов с передовыми чипами NVIDIA другой сингапурской компании. По данным AP, стоимость серверов оценивается в $161,8 млн, а дело стало частью более широкого расследования поставок инфраструктуры, потенциально связанной с обходом экспортных ограничений.",
+      "verified_facts": [
+        "AP сообщает, что Megaspeed предъявлены два обвинения в Сингапуре.",
+        "Обвинения касаются предполагаемой передачи 576 серверов с передовыми чипами NVIDIA компании Superphi Pte. Ltd.",
+        "Указанная стоимость серверов составляет $161,8 млн.",
+        "AP пишет, что Megaspeed стала седьмой компанией, обвинённой в рамках продолжающихся расследований сингапурских властей."
+      ],
+      "significance": "Это крупное правоприменительное развитие вокруг физической цепочки поставок ИИ-ускорителей: оно затрагивает дорогую серверную инфраструктуру NVIDIA и усиливает международный контроль над маршрутами, которыми могут обходиться технологические ограничения.",
+      "significance_score": 4,
+      "limitations": "Обвинения являются утверждениями правоохранительных органов; виновность компаний или лиц судом не установлена. Сингапурское дело, по данным AP, формально не является обвинением в нарушении американского экспортного контроля.",
+      "archive_status": "none",
+      "archive_reason": "",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Проверено по свежему материалу Associated Press с описанием слушания и позицией полиции Сингапура.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "major",
+      "legal_scale_reason": "Дело охватывает серверы с передовыми ИИ-чипами стоимостью более $160 млн и связано с расширяющимся транснациональным расследованием маршрутов поставок ИИ-инфраструктуры.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "event_date": "2026-12-28",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://apnews.com/article/singapore-megaspeed-charges-nvidia-chips-transfers-98d10c6a918aaebd940a7efabb7768c2",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "AP датирует судебное слушание и предъявление обвинений понедельником, 28 декабря 2026 года.",
+      "id": "cand-001",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "Трамп отказался подписывать закон об ужесточении экспортного контроля ИИ-чипов, но допустил его вступление в силу",
+      "organization": "Администрация президента США; Конгресс США; NVIDIA",
+      "published_date": "2026-12-27",
+      "published_at": "2026-12-27T21:54:10+00:00",
+      "time_precision": "datetime",
+      "topic": "Экспортный контроль передовых ИИ-чипов; отслеживание поставок; ограничения на Китай; регулирование полупроводников",
+      "event_type": "policy decision",
+      "keywords": [
+        "AI chips",
+        "export controls",
+        "China",
+        "NVIDIA",
+        "chip tracking",
+        "MATCH Act",
+        "AI Overwatch Act",
+        "Chip Security Act"
+      ],
+      "geography": "world",
+      "category": "regulation",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "Trump says he won’t sign chips export control bill but it will become law without him",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+      },
+      "supporting_sources": [
+        {
+          "title": "What to know about how new US chip export curbs would impact China and the world",
+          "publisher": "Associated Press",
+          "url": "https://apnews.com/article/trump-china-chips-ai-controls-46ae492ad0c609810f270a41f8b913cd"
+        }
+      ],
+      "event_summary": "Президент США Дональд Трамп 27 декабря заявил, что не подпишет Export Controls Modernization Act of 2026, но не наложит вето, поэтому пакет должен вступить в силу 1 января. Закон усиливает контроль за экспортом передовых чипов и оборудования в Китай, включая механизмы проверки местонахождения чипов, более строгий надзор за поставками и запрет продаж NVIDIA Blackwell в Китай.",
+      "verified_facts": [
+        "AP сообщило, что Трамп отказался подписывать закон, но позволяет ему стать законом без подписи.",
+        "Закон должен вступить в силу 1 января 2027 года.",
+        "Пакет предусматривает механизмы отслеживания передовых чипов, ужесточает экспортный надзор и запрещает продажу NVIDIA Blackwell в Китай.",
+        "Это является существенным развитием сюжета, ранее отражённого в архиве как одобрение пакета Сенатом 21 декабря 2026 года."
+      ],
+      "significance": "Это крупное material update в политике экспортного контроля ИИ-инфраструктуры: после прохождения Конгресса пакет получил фактический путь к вступлению в силу и способен затронуть NVIDIA, производителей оборудования, облачные сервисы и цепочки поставок в Китае, Японии, Южной Корее и Европе.",
+      "significance_score": 4,
+      "limitations": "Основной материал AP доступен как авторитетный вторичный источник; точный момент заявления Трампа отдельно не установлен, поэтому event_at не заполняется.",
+      "archive_status": "update",
+      "archive_reason": "Архив от 21 декабря уже содержит одобрение Сенатом пакета экспортных ограничений. Решение президента не подписывать, но и не ветировать закон — самостоятельный материальный шаг, определяющий вступление пакета в силу.",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Проверено по AP: публикация датирована 27 декабря 2026 года и описывает решение Трампа, а отдельный AP explainer подтверждает ожидаемое вступление мер в силу 1 января и ключевые элементы пакета.",
+      "freshness_status": "material_update",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это значимое регуляторно-политическое решение, а не самостоятельное судебное разбирательство.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применимо: кандидат отобран по тематической значимости policy и AI-инфраструктуры.",
+      "event_date": "2026-12-27",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "AP сообщает, что в воскресенье, 27 декабря 2026 года, Трамп заявил об отказе подписывать закон при отсутствии вето; отдельный точный момент публичного заявления не подтверждён.",
+      "id": "cand-002",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "Fermion Research выпустила Neutrino-2 — сжатую 26,4B reasoning-модель размером 4,8 ГБ",
+      "organization": "Fermion Research",
+      "published_date": "2026-12-26",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Компактные reasoning-модели; локальный inference; квантование и сжатие моделей; запуск на потребительских Mac и GPU",
+      "event_type": "model release",
+      "keywords": [
+        "Fermion Research",
+        "Neutrino-2",
+        "reasoning model",
+        "compressed model",
+        "local AI",
+        "26.4B",
+        "4.8GB",
+        "consumer GPU"
+      ],
+      "geography": "world",
+      "category": "models",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "AI startup crams 26.4B reasoning model into 4.8GB file for fanless MacBook Air and 8GB Nvidia GPUs",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+      },
+      "supporting_sources": [],
+      "event_summary": "Fermion Research выпустила Neutrino-2 — сжатую версию 26,4B reasoning-модели Inkling 2 Mini. Компания заявляет размер файла 4,8 ГБ и возможность работы на MacBook Air с 16 ГБ памяти либо на NVIDIA GPU с 8 ГБ VRAM; независимые пользовательские сообщения, приведённые источником, указывают на возможные циклы при agentic tool use.",
+      "verified_facts": [
+        "Tom's Hardware датирует материал 26 декабря 2026 года.",
+        "Источник сообщает, что Neutrino-2 основана на Inkling 2 Mini и имеет 26,4 млрд параметров при размере файла 4,8 ГБ.",
+        "Источник указывает на заявление Fermion Research о запуске на 16GB MacBook Air и NVIDIA GPU с 8GB VRAM.",
+        "Источник приводит дату 23 декабря 2026 года для публичного сообщения Fermion Research об открытии Neutrino-2, но также отмечает ограничительную лицензию и отсутствие полной совместимости с обычными open-source-инструментами."
+      ],
+      "significance": "Потенциально заметный релиз в сегменте локальных моделей: агрессивное сжатие крупной reasoning-модели может расширить запуск агентных и coding-задач на массовом оборудовании. Однако это релиз небольшой компании, а заявления о качестве и производительности преимущественно исходят от разработчика; лицензия также не является полностью открытой.",
+      "significance_score": 2,
+      "limitations": "Не найден и не открыт прямой первичный релиз Fermion Research. Производительность и сохранение качества в основном основаны на заявлениях компании; источник также фиксирует сообщения пользователей о зацикливании модели в tool calls. Лицензия ограничивает коммерческое использование и модель официально работает в собственном ПО Fermion.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном недавнем архиве и пуле текущего прохода нет отдельного сюжета о Neutrino-2.",
+      "recommendation": "exclude",
+      "verification_status": "verified",
+      "verification_notes": "Свежая публикация Tom's Hardware прямо описывает релиз, параметры, ограничения лицензии и дату публичного сообщения разработчика. Основные технические и бенчмарк-утверждения следует дополнительно сверить с первичным релизом перед финальной публикацией.",
+      "freshness_status": "old_reprint",
+      "freshness_reason": "Event Freshness Proof v1: reliable event date is outside the effective window; origin=https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops; event=2026-12-23.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Не является юридическим или регуляторным событием.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применяется: кандидат относится к релизу модели и оценивается по самостоятельной продуктовой значимости.",
+      "event_date": "2026-12-23",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Tom's Hardware приводит датированное 23 декабря 2026 года сообщение Fermion Research о том, что Neutrino-2 была открыта; прямой URL первичного объявления в ходе прохода не был подтверждён.",
+      "id": "cand-003",
+      "event_freshness_status": "stale",
+      "event_freshness_reason": "reliable event date is outside the effective window",
+      "event_freshness_rejection_code": "event_freshness_stale"
+    },
+    {
+      "title": "Sourcegraph Amp добавила Files pane для просмотра и правки изменений по файлам",
+      "organization": "Sourcegraph; Amp",
+      "published_date": "2026-12-28",
+      "published_at": "2026-12-28T20:22:23.394000+00:00",
+      "time_precision": "datetime",
+      "topic": "Agentic software development; code review; навигация по изменениям; LSP-интеграция",
+      "event_type": "product update",
+      "keywords": [
+        "Amp",
+        "Sourcegraph",
+        "coding agent",
+        "code review",
+        "Files pane",
+        "LSP",
+        "diffs"
+      ],
+      "geography": "world",
+      "category": "coding",
+      "source_type": "official",
+      "primary_source": {
+        "title": "Ah, Files.",
+        "publisher": "Amp",
+        "url": "https://ampcode.com/news/one-file-at-a-time"
+      },
+      "supporting_sources": [
+        {
+          "title": "Amp 2026.12.28 release notes: what changed",
+          "publisher": "Havoptic",
+          "url": "https://www.havoptic.com/r/amp-one-file-at-a-time"
+        }
+      ],
+      "event_summary": "Amp выпустила Files pane: панель группирует изменённые агентом файлы по папкам, позволяет перейти к файлу через Cmd/Ctrl+O и редактировать изменения прямо в diff. Также добавлены дерево символов, запрос объяснения выделенного фрагмента и LSP-функции hover, перехода к определению и поиска ссылок.",
+      "verified_facts": [
+        "Официальная заметка Amp датирована 28 декабря 2026 года.",
+        "Files pane группирует изменённые файлы по папкам и сортирует их по важности.",
+        "Пользователь может редактировать working-tree changes прямо в diff.",
+        "Панель поддерживает symbol tree и LSP-функции hover, go-to-definition и references."
+      ],
+      "significance": "Это самостоятельное улучшение интерфейса контроля и ревью агентных изменений в Amp, но оно выглядит как продуктовая итерация, а не крупный запуск или изменение рынка coding agents.",
+      "significance_score": 2,
+      "limitations": "Событие подтверждено только первичным продуктовым сообщением; независимой оценки влияния или данных об охвате нет.",
+      "archive_status": "none",
+      "archive_reason": "В предоставленном архиве нет отдельного сюжета об этом релизе Amp или Files pane.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Официальная страница Amp прямо описывает функции и датирована 28 декабря 2026 года.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-28T20:22:23.394Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-12-28T20:22:23.394Z; timestamp проверен Python против effective window. Первичное продуктовое сообщение опубликовано 28 декабря 2026 года, внутри effective window; совпадений с текущим пулом и архивом не найдено.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Не является юридическим или регуляторным событием.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применимо: обычное продуктовое обновление developer tool.",
+      "event_date": "2026-12-28",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://ampcode.com/news/one-file-at-a-time",
+      "event_evidence_kind": "official_announcement",
+      "event_date_evidence": "На официальной странице Amp над заголовком «Ah, Files.» указана дата December 28, 2026.",
+      "id": "cand-004",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://ampcode.com/news/one-file-at-a-time",
+      "source_published_date": "2026-12-28",
+      "source_published_at": "2026-12-28T20:22:23.394000+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-28T20:22:23.394Z"
+    },
+    {
+      "title": "NVIDIA заявила о намерении развивать frontier-модели и сдавать часть ИИ-инфраструктуры в аренду вместо продажи",
+      "organization": "NVIDIA",
+      "published_date": "2026-12-27",
+      "published_at": "2026-12-27T14:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Стратегия NVIDIA; frontier models; AI infrastructure; аренда GPU-систем; контроль конечного использования",
+      "event_type": "strategy update",
+      "keywords": [
+        "NVIDIA",
+        "frontier models",
+        "Nemotron",
+        "GPU leasing",
+        "AI infrastructure",
+        "compliance",
+        "recurring revenue"
+      ],
+      "geography": "world",
+      "category": "infrastructure",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades",
+        "publisher": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+      },
+      "supporting_sources": [],
+      "event_summary": "По сообщению Tom's Hardware со ссылкой на высказывания Дженсена Хуанга, NVIDIA намерена позиционировать себя как разработчик frontier-моделей, включая направления physical AI, робототехники, биологии и транспорта. Компания также рассматривает сохранение собственности на часть ИИ-оборудования и его аренду клиентам в сценариях, где требуется усиленный контроль конечного использования.",
+      "verified_facts": [
+        "Tom's Hardware опубликовал материал 27 декабря 2026 года.",
+        "В публикации приведены слова Дженсена Хуанга о намерении NVIDIA стать frontier AI model company.",
+        "Материал сообщает, что NVIDIA планирует сохранять собственность на технологии по всей цепочке поставок там, где возникают вопросы о конечном использовании.",
+        "Сообщается о планах усилить compliance-функцию, включая назначение chief compliance officer, подотчётного совету директоров."
+      ],
+      "significance": "Если стратегия будет реализована, NVIDIA может одновременно расширить роль от поставщика вычислительной инфраструктуры к поставщику моделей и изменить часть рынка GPU-облаков переходом от продаж к контролируемой аренде. Это является содержательным развитием ранее освещавшейся линии экспортного compliance.",
+      "significance_score": 3,
+      "limitations": "Материал описывает стратегические заявления и планы, а не подтверждённый запуск нового сервиса или заключённые коммерческие контракты. Первичный выпуск или полный источник интервью в ходе этого прохода не был отдельно верифицирован.",
+      "archive_status": "update",
+      "archive_reason": "В архиве от 13 декабря уже был сюжет о сохранении NVIDIA права собственности на системы Vera Rubin для региональных облаков. Новый материал добавляет более широкое стратегическое позиционирование NVIDIA как разработчика frontier-моделей и оператора арендной модели инфраструктуры.",
+      "recommendation": "consider",
+      "verification_status": "verified",
+      "verification_notes": "Факты в candidate ограничены содержанием открытого свежего материала Tom's Hardware и прямыми цитатами, приведёнными в нём.",
+      "freshness_status": "material_update",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-27T14:00:00Z; timestamp проверен Python против effective window. Source Freshness Proof v1: meta:article:published_time=2026-12-27T14:00:00Z; timestamp проверен Python против effective window. Страница опубликована 27 декабря 2026 года и содержит дополнительные стратегические заявления NVIDIA сверх ранее архивированного сюжета о compliance-модели владения оборудованием.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "event_date": null,
+      "event_at": null,
+      "event_time_precision": "unknown",
+      "event_origin_url": null,
+      "event_evidence_kind": "unknown",
+      "event_date_evidence": "",
+      "id": "cand-005",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "event origin is missing, ambiguous, or lacks reliable evidence; recall is preserved and source freshness remains authoritative",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+      "source_published_date": "2026-12-27",
+      "source_published_at": "2026-12-27T14:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-27T14:00:00Z"
+    },
+    {
+      "title": "Samsung увеличила потолок инвестиций в техасские фабрики до $133 млрд и добавила три фабрики в Taylor",
+      "organization": "Samsung Electronics; U.S. Department of Commerce",
+      "published_date": "2026-12-27",
+      "published_at": "2026-12-27T13:00:00+00:00",
+      "time_precision": "datetime",
+      "topic": "Производство передовых чипов в США; AI-инфраструктура; 2-нм логика; base dies для HBM; advanced packaging",
+      "event_type": "Расширение инвестиционного плана и производственных мощностей",
+      "keywords": [
+        "Samsung",
+        "Texas",
+        "Taylor",
+        "semiconductor fabs",
+        "2nm",
+        "HBM",
+        "advanced packaging",
+        "AI infrastructure",
+        "CHIPS Act"
+      ],
+      "geography": "world",
+      "category": "chips",
+      "source_type": "official",
+      "primary_source": {
+        "title": "Samsung reveals extra $133 billion spending on Texas fab site — Taylor facility will now have five fabs, but three have no start date",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/samsung-reveals-extra-usd133-billion-spending-on-texas-fab-site-taylor-facility-will-now-have-five-fabs-but-three-have-no-start-date"
+      },
+      "supporting_sources": [
+        {
+          "title": "Trump Administration Secures Additional $96 Billion in U.S. Semiconductor Investment",
+          "publisher": "U.S. Department of Commerce",
+          "url": "https://www.commerce.gov/news/press-releases/2026/12/trump-administration-secures-additional-96-billion-us-semiconductor"
+        }
+      ],
+      "event_summary": "Samsung расширила план инвестиций в производство полупроводников в Техасе: общий заявленный потолок для проектов Austin и Taylor достиг $133 млрд, что включает около $96 млрд дополнительных обязательств. План предусматривает ещё три фабрики в Taylor — всего пять; новые мощности заявлены для логики 2 нм и более продвинутых техпроцессов, включая base dies для HBM и advanced packaging.",
+      "verified_facts": [
+        "Официальное сообщение Министерства торговли США фиксирует дополнительные $96 млрд инвестиций в американское полупроводниковое производство.",
+        "Совокупный верхний предел обязательств Samsung по техасским проектам составляет около $133 млрд.",
+        "Около $75 млрд из расширенного плана относится к трём дополнительным фабрикам в Taylor; площадка должна насчитывать пять фабрик.",
+        "Для трёх новых фабрик не объявлены сроки строительства или запуска производства."
+      ],
+      "significance": "Это один из крупнейших новых планов расширения производственной базы передовых чипов в США. Он затрагивает критические для ИИ-ускорителей звенья — передовую логику, base dies для HBM и упаковку — но его следует подавать как расширенный инвестиционный потолок, а не как полностью профинансированный график строительства.",
+      "significance_score": 3,
+      "limitations": "Сумма $133 млрд — максимальный объём заявленных обязательств по техасским проектам, а не подтверждённый единоразовый capex. Сроки для трёх добавленных фабрик и их заказчики не раскрыты.",
+      "archive_status": "none",
+      "archive_reason": "В недавнем архиве нет самостоятельного события о расширении Samsung техасского fab-плана; это не повтор уже учтённых новостей об инвестициях Micron или других производителей памяти.",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Событие подтверждается официальным сообщением U.S. Department of Commerce и публикацией профильного технологического СМИ, вышедшей 27 декабря 2026 года. Детали о структуре суммы и числе фабрик согласуются между источниками.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-27T13:00:00Z; timestamp проверен Python против effective window. Публично раскрыто новое расширение инвестиционного плана Samsung с дополнительными $96 млрд и тремя фабриками; это самостоятельная корпоративная стадия, а не пересказ старого выбора площадки Taylor.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к категории curiosity: это масштабное инфраструктурно-промышленное событие.",
+      "event_date": "2026-12-27",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.commerce.gov/news/press-releases/2026/12/trump-administration-secures-additional-96-billion-us-semiconductor",
+      "event_evidence_kind": "official_announcement",
+      "event_date_evidence": "Поддерживающая публикация TechRadar датирована 27 декабря 2026 года и описывает официальное объявление Samsung и Министерства торговли США как источник новых обязательств.",
+      "audit_direction": "hybrid_infrastructure_business",
+      "id": "cand-006",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.techradar.com/pro/samsung-reveals-extra-usd133-billion-spending-on-texas-fab-site-taylor-facility-will-now-have-five-fabs-but-three-have-no-start-date",
+      "source_published_date": "2026-12-27",
+      "source_published_at": "2026-12-27T13:00:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-27T13:00:00Z"
+    },
+    {
+      "title": "Ant Group открыла веса Agent‑Venus — двух мультимодальных MoE-моделей для tool use и computer use",
+      "organization": "Ant Group; Venus Team; inclusionAI",
+      "published_date": "2026-12-28",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Открытые агентные модели с tool use, браузером, terminal coding, file operations и computer use; совместное обучение capability и safety",
+      "event_type": "open-weight model release",
+      "keywords": [
+        "Agent-Venus",
+        "Ant Group",
+        "open weights",
+        "Apache-2.0",
+        "MoE",
+        "computer use",
+        "tool use",
+        "agent safety",
+        "terminal coding"
+      ],
+      "geography": "world",
+      "category": "agents",
+      "source_type": "industry_media",
+      "primary_source": {
+        "title": "Ant Group's Agent-Venus tries to win capability and safety at once",
+        "publisher": "The Agent Log",
+        "url": "https://theagentlog.com/"
+      },
+      "supporting_sources": [
+        {
+          "title": "Agent-Venus repository and model cards",
+          "publisher": "inclusionAI / Ant Group",
+          "url": "https://github.com/inclusionAI/Agent-Venus"
+        }
+      ],
+      "event_summary": "Команда Venus в Ant Group выпустила под Apache-2.0 две открытые мультимодальные MoE-агентные модели: Agent‑Venus‑35BA3B и Agent‑Venus‑125BA6B. Они предназначены для работы с инструментами, файлами, терминалом, браузером, агентным поиском и desktop/computer use; веса опубликованы, предусмотрен запуск через vLLM с контекстом до 256K токенов.",
+      "verified_facts": [
+        "В репозитории заявлены две модели: 35B total / 3B active и 125B total / 6B active параметров.",
+        "Опубликованы ссылки на веса обеих моделей, код и лицензия Apache-2.0.",
+        "Репозиторий описывает поддержку tool use, terminal coding, file operations, browser use, agentic search и computer use.",
+        "Разработчики публикуют собственные оценки capability и behavioral safety; эти бенчмарки не являются независимой валидацией."
+      ],
+      "significance": "Это самостоятельный заметный open-weight релиз агентных моделей от крупной китайской технологической группы. Отличительная черта — попытка совместно оптимизировать агентные навыки и соблюдение границ авторизации, а не выпускать safety-оценки как отдельный постфактум-слой.",
+      "significance_score": 2,
+      "limitations": "Дата релиза подтверждается авторитетным отраслевым вторичным источником, но точный timestamp первичного анонса не найден. Все сравнительные результаты capability и safety опубликованы самой командой и требуют независимого воспроизведения.",
+      "archive_status": "none",
+      "archive_reason": "В недавнем архиве нет релиза Agent‑Venus или иной материальной стадии этого продукта.",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Наличие публичного репозитория, Apache-2.0-лицензии, ссылок на веса, технического отчёта и параметров моделей подтверждено первичным репозиторием. Дата 2026-12-27 опирается на публикацию The Agent Log; точное время не установлено.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: jsonld:datePublished:depth=4=2026-12-28; timestamp проверен Python против effective window. Это новый выпуск весов двух именованных агентных моделей, а не пересказ прежнего релиза или обновление уже архивированной модели.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не классифицируется как curiosity: релиз имеет прямую практическую значимость для разработчиков открытых агентных систем.",
+      "event_date": "2026-12-27",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://theagentlog.com/",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "The Agent Log датирует публикацию о выпуске Agent‑Venus 27 декабря 2026 года; первичный GitHub-репозиторий подтверждает существование релиза, доступность весов и технические характеристики.",
+      "audit_direction": "hybrid_models_products_research",
+      "id": "cand-007",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://theagentlog.com/",
+      "source_published_date": "2026-12-28",
+      "source_published_at": null,
+      "source_time_precision": "date",
+      "source_publication_evidence": "jsonld:datePublished:depth=4=2026-12-28"
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=5, validated unique=5, final candidates=5. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.\nTargeted coverage audit добавил кандидатов: 2.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}

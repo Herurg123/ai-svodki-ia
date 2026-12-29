@@ -1,8 +1,169 @@
 {
   "version": 2,
-  "generated_at": "2026-12-26T02:18:01+00:00",
+  "generated_at": "2026-12-29T02:18:42+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T06:00:00+03:00",
+      "search_cutoff_at": "2026-12-29T05:06:58+03:00",
+      "title": "ИИ-Сводка на 29 декабря 2026",
+      "link": "https://rybalka.one/posts/2026-12-29/",
+      "summary": "Главные новости искусственного интеллекта за 29 декабря 2026 года Новостей сегодня меньше, чем обычно В конце года повестка ИИ снова упирается в два слоя: кто контролирует вычислительную инфраструктуру и кто сможет запускать агентов на собственных моделях и оборудовании. NVIDIA говорит о переходе к более широкому контролю над жизненным циклом систем, Samsung наращивает производственные планы в США, а Ant Group открывает веса моделей для инструментального и компьютерного использования. Для разраб",
+      "topics": [
+        "NVIDIA",
+        "ИИ-инфраструктура",
+        "аренда GPU",
+        "Samsung",
+        "производство чипов",
+        "HBM",
+        "advanced packaging",
+        "Agent-Venus",
+        "Ant Group",
+        "open-weight модели",
+        "агенты ИИ",
+        "computer use",
+        "Amp",
+        "ИИ-кодинг",
+        "code review"
+      ],
+      "source_urls": [
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+        "https://www.techradar.com/pro/samsung-reveals-extra-usd133-billion-spending-on-texas-fab-site-taylor-facility-will-now-have-five-fabs-but-three-have-no-start-date",
+        "https://ampcode.com/news/one-file-at-a-time",
+        "https://github.com/inclusionAI/Agent-Venus"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-005",
+          "section": "world",
+          "headline": "Обновление: NVIDIA намерена развивать frontier-модели и контролируемую аренду ИИ-инфраструктуры",
+          "organization": "NVIDIA",
+          "topic": "Стратегия NVIDIA; frontier models; AI infrastructure; аренда GPU-систем; контроль конечного использования",
+          "event_type": "strategy update",
+          "status": "update",
+          "summary": "По сообщению Tom's Hardware со ссылкой на высказывания Дженсена Хуанга, NVIDIA намерена позиционировать себя как разработчик frontier-моделей, включая направления physical AI, робототехники, биологии и транспорта. Компания также рассматривает сохранение собственности на часть ИИ-оборудования и его аренду клиентам в сценариях, где требуется усиленный контроль конечного использования.",
+          "published_at": "2026-12-27T14:00:00+00:00",
+          "published_date": "2026-12-27",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades",
+              "publisher": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+            }
+          ],
+          "keywords": [
+            "NVIDIA",
+            "frontier models",
+            "Nemotron",
+            "GPU leasing",
+            "AI infrastructure",
+            "compliance",
+            "recurring revenue"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        },
+        {
+          "candidate_id": "cand-006",
+          "section": "world",
+          "headline": "Samsung увеличила потолок инвестиций в техасские фабрики до $133 млрд",
+          "organization": "Samsung Electronics; U.S. Department of Commerce",
+          "topic": "Производство передовых чипов в США; AI-инфраструктура; 2-нм логика; base dies для HBM; advanced packaging",
+          "event_type": "Расширение инвестиционного плана и производственных мощностей",
+          "status": "new",
+          "summary": "Samsung расширила план инвестиций в производство полупроводников в Техасе: общий заявленный потолок для проектов Austin и Taylor достиг $133 млрд, что включает около $96 млрд дополнительных обязательств. План предусматривает ещё три фабрики в Taylor — всего пять; новые мощности заявлены для логики 2 нм и более продвинутых техпроцессов, включая base dies для HBM и advanced packaging.",
+          "published_at": "2026-12-27T13:00:00+00:00",
+          "published_date": "2026-12-27",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Samsung reveals extra $133 billion spending on Texas fab site — Taylor facility will now have five fabs, but three have no start date",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/samsung-reveals-extra-usd133-billion-spending-on-texas-fab-site-taylor-facility-will-now-have-five-fabs-but-three-have-no-start-date"
+            }
+          ],
+          "keywords": [
+            "Samsung",
+            "Texas",
+            "Taylor",
+            "semiconductor fabs",
+            "2nm",
+            "HBM",
+            "advanced packaging",
+            "AI infrastructure",
+            "CHIPS Act"
+          ],
+          "geography": "world",
+          "category": "chips"
+        },
+        {
+          "candidate_id": "cand-004",
+          "section": "world",
+          "headline": "Amp добавила Files pane для контроля агентных изменений в коде",
+          "organization": "Sourcegraph; Amp",
+          "topic": "Agentic software development; code review; навигация по изменениям; LSP-интеграция",
+          "event_type": "product update",
+          "status": "new",
+          "summary": "Amp выпустила Files pane: панель группирует изменённые агентом файлы по папкам, позволяет перейти к файлу через Cmd/Ctrl+O и редактировать изменения прямо в diff. Также добавлены дерево символов, запрос объяснения выделенного фрагмента и LSP-функции hover, перехода к определению и поиска ссылок.",
+          "published_at": "2026-12-28T20:22:23+00:00",
+          "published_date": "2026-12-28",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Ah, Files.",
+              "publisher": "Amp",
+              "url": "https://ampcode.com/news/one-file-at-a-time"
+            }
+          ],
+          "keywords": [
+            "Amp",
+            "Sourcegraph",
+            "coding agent",
+            "code review",
+            "Files pane",
+            "LSP",
+            "diffs"
+          ],
+          "geography": "world",
+          "category": "coding"
+        },
+        {
+          "candidate_id": "cand-007",
+          "section": "world",
+          "headline": "Ant Group открыла веса Agent-Venus для tool use и computer use",
+          "organization": "Ant Group; Venus Team; inclusionAI",
+          "topic": "Открытые агентные модели с tool use, браузером, terminal coding, file operations и computer use; совместное обучение capability и safety",
+          "event_type": "open-weight model release",
+          "status": "new",
+          "summary": "Команда Venus в Ant Group выпустила под Apache-2.0 две открытые мультимодальные MoE-агентные модели: Agent‑Venus‑35BA3B и Agent‑Venus‑125BA6B. Они предназначены для работы с инструментами, файлами, терминалом, браузером, агентным поиском и desktop/computer use; веса опубликованы, предусмотрен запуск через vLLM с контекстом до 256K токенов.",
+          "published_at": null,
+          "published_date": "2026-12-28",
+          "time_precision": "date",
+          "sources": [
+            {
+              "title": "Agent-Venus repository and model cards",
+              "publisher": "inclusionAI / Ant Group",
+              "url": "https://github.com/inclusionAI/Agent-Venus"
+            }
+          ],
+          "keywords": [
+            "Agent-Venus",
+            "Ant Group",
+            "open weights",
+            "Apache-2.0",
+            "MoE",
+            "computer use",
+            "tool use",
+            "agent safety",
+            "terminal coding"
+          ],
+          "geography": "world",
+          "category": "agents"
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "published_at": "2026-12-26T06:00:00+03:00",
@@ -5430,10 +5591,10 @@
     {
       "date": "2026-11-25",
       "published_at": "2026-11-25T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-25T05:06:30+03:00",
+      "search_cutoff_at": "2026-11-25T06:00:00+03:00",
       "title": "ИИ-Сводка на 25 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-25/",
-      "summary": "Главные новости искусственного интеллекта за 25 ноября 2026 года Свежая повестка показывает, что конкуренция в ИИ всё заметнее идёт не только между моделями, но и между средами их исполнения. Amazon укрепляет связку собственного кремния и оптимизации инференса, а инструменты для разработки получают браузерные, событийные и мультиоблачные возможности. Одновременно агенты выходят в специализированные профессиональные сценарии — от 3D-производства до корпоративной обработки данных. В России Яндекс ",
+      "summary": "Amazon усиливает собственный ИИ-кремний сделкой с Decart, разработчики получают новые браузерные и облачные функции агентов, а Яндекс выводит Алису AI в формат носимого личного секретаря.",
       "topics": [
         "Amazon",
         "Decart",
@@ -5693,10 +5854,10 @@
     {
       "date": "2026-11-24",
       "published_at": "2026-11-24T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-24T05:06:39+03:00",
+      "search_cutoff_at": "2026-11-24T06:00:00+03:00",
       "title": "ИИ-Сводка на 24 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-24/",
-      "summary": "Главные новости искусственного интеллекта за 24 ноября 2026 года Новостей сегодня меньше, чем обычно Сегодняшняя повестка — о доверии к агентным системам на двух уровнях: маршрутизации запросов к моделям и автоматизации разработки. OpenRouter пересматривает гарантии обработки данных у сторонних inference-провайдеров, а Cline и Anthropic расширяют возможности агентов, работающих с кодом и pull request’ами. Практический вывод для команд: при росте автономности важно контролировать не только действ",
+      "summary": "OpenRouter отключила inference-провайдеров после расследования обработки данных, Cline расширила работу с контекстом, а Anthropic вывела агентов Claude Ship для ревью и одобрения pull request’ов.",
       "topics": [
         "OpenRouter",
         "конфиденциальность промптов",
