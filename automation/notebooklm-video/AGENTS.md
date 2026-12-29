@@ -151,7 +151,10 @@ preserving unknown files.
 Since 2026-12-20 Studio exposes its own `Сайты` / `Website` generator.
 Never search for a website source option at page scope: accept the exact
 label only inside a recognized visible source chooser dialog (source-specific
-upload/copied-text/chooser markers). Otherwise open the named sources control;
+upload/copied-text/chooser markers). Otherwise poll for a recognized surface
+or named sources control, including singular `Добавить источник`; UUID alone
+is not proof of control readiness. Keep the wait bounded and click the opener
+at most once per attempt, then await the confirmed import surface;
 if no confirmed import dialog or direct URL field appears, fail closed. Never
 click the Studio generator or use chat/research as a source import fallback.
 
