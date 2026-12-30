@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: main-ci-${{ github.ref }}
@@ -71,6 +72,56 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s automation/tests -v
+
+      - name: Replay saved Dec30 release through public build and validation
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          evidence="$(mktemp -d)"
+          gh run download 52671418528 --repo "${GITHUB_REPOSITORY}" --name daily-production-2026-12-30 --dir "$evidence"
+          EVIDENCE="$evidence" python - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          root = Path(os.environ["EVIDENCE"])
+          files = sorted(p for p in root.rglob("*") if p.is_file())
+          manifest = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root).as_posix()}\n" for p in files)
+          assert len(files) == 71
+          assert hashlib.sha256(manifest.encode()).hexdigest() == "31384e355a012e74d5da1c6b27d5a20cd799d6fcd66403c7742c49a360586567"
+          PY
+          source_dir=automation/preview/ci/dec30-source
+          out=automation/preview/ci/dec30-candidate
+          mkdir -p "$source_dir" "$out"
+          cp -a "$evidence/production-daily/image/2026-12-30/." "$source_dir/"
+          before="$(mktemp)"
+          after="$(mktemp)"
+          find "$source_dir" -type f -print0 | sort -z | xargs -0 sha256sum > "$before"
+          script=automation/scripts/build_site.py
+          cp "$script" "$RUNNER_TEMP/dec30-fixed-build-site.py"
+          trap 'cp "$RUNNER_TEMP/dec30-fixed-build-site.py" "$script"' EXIT
+          gh api "/repos/${GITHUB_REPOSITORY}/contents/$script?ref=59b4cd446f5f0246f7eaab79785ef97662b249a8" --jq .content | base64 --decode > "$script"
+          unset GH_TOKEN GITHUB_TOKEN OPENAI_API_KEY
+          if python automation/scripts/run_build_site.py --source-dir "$source_dir" --output-dir "$out/posts" --build-info "$out/build-info.json" > "$RUNNER_TEMP/dec30-baseline.log" 2>&1; then
+            echo "Baseline unexpectedly succeeded"; exit 1
+          fi
+          cat "$RUNNER_TEMP/dec30-baseline.log"
+          grep -F 'Фактическое размещение сюжета h3[7] неверно' "$RUNNER_TEMP/dec30-baseline.log"
+          cp "$RUNNER_TEMP/dec30-fixed-build-site.py" "$script"
+          rm -rf "$out"
+          mkdir -p "$out"
+          python automation/scripts/run_build_site.py --source-dir "$source_dir" --output-dir "$out/posts" --build-info "$out/build-info.json"
+          python automation/scripts/normalize_production_rss.py --rss "$out/posts/rss.xml" --feed-url https://rybalka.one/posts/rss.xml --site-link https://rybalka.one/posts --report "$out/rss-normalization.json"
+          python automation/scripts/inject_blogposting_schema.py --config automation/config/structured-data.json --source-dir "$source_dir" --posts-root "$out/posts" --report "$out/structured-data-injection.json"
+          python automation/scripts/validate_structured_data.py --source-dir "$source_dir" --posts-root "$out/posts" --report "$out/structured-data-validation.json"
+          python automation/scripts/build_posts_sitemap.py --rss "$out/posts/rss.xml" --posts-root "$out/posts" --output "$out/posts/sitemap.xml" --report "$out/posts-sitemap-build.json"
+          python automation/scripts/validate_posts_sitemap.py --sitemap "$out/posts/sitemap.xml" --rss "$out/posts/rss.xml" --report "$out/posts-sitemap-validation.json"
+          python automation/scripts/run_validate_site.py --source-dir "$source_dir" --site-dir "$out/posts" --report "$out/site-validation.json"
+          python automation/scripts/validate_dzen_feed.py --rss "$out/posts/rss.xml" --report "$out/dzen-feed-validation.json"
+          find "$source_dir" -type f -print0 | sort -z | xargs -0 sha256sum > "$after"
+          cmp "$before" "$after"
+          echo "Dec30 exact saved bundle: baseline reproduced; all candidate site checks passed; all source files unchanged."
+          rm -rf "$source_dir" "$out" "$evidence"
 
       - name: Validate editorial contract
         run: |
