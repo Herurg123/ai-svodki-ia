@@ -23,6 +23,12 @@ function assertParentLock(){
   if(lock.pid!==process.ppid)throw Error("REELS: scheduled запуск только из владельца full-worker.lock");
   process.kill(lock.pid,0);
 }
+function canRecheckLegacyExisting(job,expected){
+  // Old preflight could stop on the bare manual title. Reopen only an untouched
+  // job: no unknown fields, remote action intents, UUID, file or draft checkpoint.
+  const allowed=new Set([...Object.keys(expected),"date","publicationUrl","status","createdAt","updatedAt"]);
+  return job.status==="EXISTING"&&Object.keys(job).every(key=>allowed.has(key));
+}
 async function run(config,log=logger(config),deps={notebook:require("./worker"),shortNotebook,dzen}){
   // Legacy local configs may omit dzenUpload; use the same validated defaults as the ordinary publisher.
   config=applyDzenConfigDefaults(config);
@@ -38,11 +44,15 @@ async function run(config,log=logger(config),deps={notebook:require("./worker"),
   if(!mainUrl){log("Ожидаю закрепления UUID основного блокнота (не готовность видео)");return;}
   const state=st.load(config);
   const job=st.stateJob(state,publication,config);
+  if(canRecheckLegacyExisting(job,expected)){
+    log("Повторная read-only проверка прежней остановки по точному описанию "+job.description);
+    st.checkpoint(config,state,job,{status:"NEW",legacyExistingRecheckAt:new Date().toISOString()});
+  }
   if(["COMPLETE","EXISTING"].includes(job.status)){log(job.status+": повторные действия запрещены");return;}
   st.checkpoint(config,state,job,{});
   if(job.status==="NEW"&&!job.dzenPreflightAt){
     await deps.dzen.runDzen(config,state,job,log);
-    if(job.status==="EXISTING"){log("Уже есть ролик/черновик этого выпуска; не создаю дубль");return;}
+    if(job.status==="EXISTING"){log("Уже есть ролик/черновик с точным описанием "+job.description+"; не создаю дубль");return;}
   }
   if(["NEW","GENERATING","DOWNLOAD_VALIDATED"].includes(job.status)){
     await deps.shortNotebook.runNotebook(config,state,job,publication,mainUrl);
@@ -74,5 +84,5 @@ async function main(argv=process.argv.slice(2)){
     await run(config,log);
   }finally{if(lock!==null)full.releaseFullWorkerLock(lock);}
 }
-module.exports={run,main,assertNoInnerLocks};
+module.exports={run,main,assertNoInnerLocks,canRecheckLegacyExisting};
 if(require.main===module)main().catch(e=>{console.error("REELS: "+e.stack);process.exitCode=1;});
