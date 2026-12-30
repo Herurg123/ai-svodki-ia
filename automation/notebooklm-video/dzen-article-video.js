@@ -325,7 +325,7 @@ async function collectPublicationRowUrlCandidates(row) {
       if (node.tagName === "A" && node.href) add(node.href, "row-anchor-href");
       for (const attr of [...(node.attributes || [])]) {
         if (!attr || !attr.value) continue;
-        if (/dzen\.ru\/(?:a\/|video\/watch\/|shorts\/)/i.test(attr.value)) {
+        if (/dzen\.ru\/(?:a\/|video\/watch\/)/i.test(attr.value)) {
           try {
             add(new URL(attr.value, location.href).href, `row-attr:${attr.name}`);
           } catch {
