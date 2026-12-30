@@ -288,6 +288,7 @@ async function writeClipboardText(value) {
 }
 
 function expectedPublicationUrlPattern(kind) {
+  if (kind === "reel") return /^https:\/\/dzen\.ru\/(?:shorts|video\/watch)\/[a-f0-9]{24}(?:[?#].*)?$/i;
   return kind === "video"
     ? /^https:\/\/dzen\.ru\/video\/watch\/[A-Za-z0-9_-]+(?:[?#].*)?$/
     : /^https:\/\/dzen\.ru\/a\/[A-Za-z0-9_-]+(?:[?#].*)?$/;
@@ -324,7 +325,7 @@ async function collectPublicationRowUrlCandidates(row) {
       if (node.tagName === "A" && node.href) add(node.href, "row-anchor-href");
       for (const attr of [...(node.attributes || [])]) {
         if (!attr || !attr.value) continue;
-        if (/dzen\.ru\/(?:a\/|video\/watch\/)/i.test(attr.value)) {
+        if (/dzen\.ru\/(?:a\/|video\/watch\/|shorts\/)/i.test(attr.value)) {
           try {
             add(new URL(attr.value, location.href).href, `row-attr:${attr.name}`);
           } catch {
