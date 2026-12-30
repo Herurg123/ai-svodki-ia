@@ -148,36 +148,83 @@ async function ensureAllFilter(page) {
     await page.waitForTimeout(700);
   }
 }
-async function findPublicationRow(page, target, dateKey, logger) {
+function selectLegacyRows(rows, target) {
+  return rows.filter((r) => !r.shortLike && r.videoLike === target.isVideo);
+}
+async function findPublicationRow(page, target, dateKey, logger, options = {}) {
+  if (target.exactTitle && !/^[a-f0-9]{24}$/i.test(String(target.publishedId || ""))) throw new Error("REELS: exact public ID required");
   const prefix = `ИИ-Сводка на ${formatRussianLongDate(dateKey)}`;
   const dayLabel = shortDateLabel(dateKey);
   const deadline = Date.now() + 15_000;
   while (Date.now() < deadline) {
-    const rows = await page.evaluate(({ prefix, dayLabel }) => {
+    const rows = await page.evaluate(({ prefix, dayLabel, exactTitle, publishedId }) => {
       const norm = (v) => String(v || "").replace(/\s+/g, " ").trim();
       const visible = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.display !== "none" && s.visibility !== "hidden"; };
       const out = [], seen = new Set();
       for (const el of [...document.querySelectorAll("a,div,span,p,h1,h2,h3")]) {
         if (!visible(el)) continue;
-        const txt = norm(el.innerText || el.textContent); if (!txt.includes(prefix) || txt.length > 260) continue;
+        const txt = norm(el.innerText || el.textContent); if (exactTitle ? txt !== exactTitle : (!txt.includes(prefix) || txt.length > 260)) continue;
         let node = el;
         for (let d = 0; node && d < 15; d += 1, node = node.parentElement) {
           if (!visible(node)) continue;
           const r = node.getBoundingClientRect(), rowText = norm(node.innerText || node.textContent);
           if (r.width < 650 || r.height < 45 || r.height > 220 || !rowText.includes(prefix) || !rowText.includes(dayLabel)) continue;
           const controls = [...node.querySelectorAll('button,[role="button"]')].filter(visible).filter((c) => c.getBoundingClientRect().left >= r.left + r.width * 0.65);
-          if (!controls.length || seen.has(node)) continue;
+          if (!controls.length) continue;
+          if (seen.has(node)) { if (exactTitle) break; continue; }
           seen.add(node);
           const titles = [...node.querySelectorAll("a,div,span,p,h1,h2,h3")].filter(visible).map((x) => norm(x.innerText || x.textContent)).filter((x) => x.startsWith(prefix) && x.length <= 180).sort((a,b)=>a.length-b.length);
           const title = titles[0] || txt;
+          // Reel mode: first locate a unique exact same-day row. A missing
+          // href is not a match; the caller must prove identity by its menu.
+          let publicIds = [];
+          if (exactTitle) {
+            if (!titles.includes(exactTitle)) continue;
+            const ids = new Set();
+            for (const x of [node,...node.querySelectorAll("a[href], [href], [data-href]")]) {
+              for (const raw of [x.href,x.getAttribute("href"),x.getAttribute("data-href")]) {
+                try {
+                  const u = new URL(String(raw || ""), location.href);
+                  const m = /^\/(?:shorts|video\/watch)\/([a-f0-9]{24})(?:\/|$)/i.exec(u.pathname);
+                  if (u.origin === "https://dzen.ru" && m) ids.add(m[1].toLowerCase());
+                } catch {}
+              }
+            }
+            publicIds = [...ids];
+          }
           const marker = `ai-svodki-row-${out.length}-${Date.now()}`; node.setAttribute("data-ai-svodki-row", marker);
-          out.push({ marker, title, videoLike: rowText.includes(`${prefix} |`) || title.includes("|") }); break;
+          out.push({ marker, title: exactTitle || title, publicIds, shortLike: rowText.includes(`${prefix} (кратко)`), videoLike: rowText.includes(`${prefix} |`) || title.includes("|") }); break;
         }
       }
       return out;
-    }, { prefix, dayLabel });
-    const matches = rows.filter((r) => r.videoLike === target.isVideo);
-    if (matches.length === 1) { logger.log(`Найдена ${target.label}: «${matches[0].title}».`); return page.locator(`[data-ai-svodki-row="${matches[0].marker}"]`).first(); }
+    }, { prefix, dayLabel, exactTitle: target.exactTitle || null, publishedId: target.publishedId || null });
+    const matches = target.exactTitle ? rows.filter(r => r.title === target.exactTitle) : selectLegacyRows(rows, target);
+    if (matches.length === 1) {
+      const match = matches[0];
+      const row = page.locator(`[data-ai-svodki-row="${match.marker}"]`).first();
+      if (target.exactTitle) {
+        const ids = match.publicIds || [];
+        if (ids.length > 0) {
+          if (ids.length !== 1 || ids[0] !== target.publishedId.toLowerCase())
+            throw new Error("REELS: public ID строки не совпадает с закреплённым черновиком или неоднозначен.");
+        } else {
+          if (!options.resolvePublishedUrl) throw new Error("REELS: public ID строки отсутствует; подтверждение обязательно.");
+          logger.log("REELS: нет прямой ссылки в строке; проверяю через штатное «Скопировать ссылку».");
+          const copied = await options.resolvePublishedUrl(page, row, logger);
+          const actual = require("./dzen-duplicate-guard").extractPublishedVideoId(copied, { kind: "reel" });
+          if (actual !== target.publishedId.toLowerCase())
+            throw new Error("REELS: public ID из меню не совпадает с закреплённым черновиком.");
+          // No row mutation between the identity check and the collection menu.
+          await closeOverlay(page);
+          if (!(await row.isVisible().catch(() => false)) ||
+              !(await row.getByText(target.exactTitle, { exact: true }).count().catch(() => 0)))
+            throw new Error("REELS: подтверждённая строка изменилась после копирования ссылки.");
+          logger.log("REELS: public ID подтверждён через меню: " + actual);
+        }
+      }
+      logger.log(`Найдена ${target.label}: «${match.title}».`);
+      return row;
+    }
     if (matches.length > 1) throw new Error(`Для ${target.label} найдено несколько строк текущей даты.`);
     await page.waitForTimeout(500);
   }
@@ -353,11 +400,14 @@ async function waitAccepted(page, card, name, before, timeoutMs = 2_500) {
   return { confirmed: false, signal: null, sawSuccessText };
 }
 async function closeOverlay(page) { await page.keyboard.press("Escape").catch(() => {}); await page.waitForTimeout(250); }
-async function verifyCollectionMembershipAfterClick(page, dateKey, target, title, logger) {
+async function verifyCollectionMembershipAfterClick(page, dateKey, target, title, logger, options = {}) {
   await closeOverlay(page);
-  await openPublications(page);
-  await ensureAllFilter(page);
-  const row = await findPublicationRow(page, target, dateKey, logger);
+  if (options.openList) await options.openList(page);
+  else {
+    await openPublications(page);
+    await ensureAllFilter(page);
+  }
+  const row = await findPublicationRow(page, target, dateKey, logger, options);
   if (!row) throw new Error(`После клика не удалось повторно найти публикацию «${title}» для проверки подборки. Повторный клик запрещён.`);
   const modal = await openCollectionModal(page, row, title);
   const card = await findCollectionCard(page, modal, target.collectionName, logger);
@@ -378,9 +428,10 @@ async function verifyCollectionMembershipAfterClick(page, dateKey, target, title
   await closeOverlay(page);
   return { confirmed: false, signal: null, after };
 }
-async function processTarget(page, config, dateKey, target, apply, logger) {
-  await openPublications(page); await ensureAllFilter(page);
-  const title = titleFor(target, dateKey); const row = await findPublicationRow(page, target, dateKey, logger);
+async function processTarget(page, config, dateKey, target, apply, logger, options = {}) {
+  if (options.openList) await options.openList(page);
+  else { await openPublications(page); await ensureAllFilter(page); }
+  const title = target.exactTitle || titleFor(target, dateKey); const row = await findPublicationRow(page, target, dateKey, logger, options);
   if (!row) return { status: "missing", title };
   const modal = await openCollectionModal(page, row, title);
   const card = await findCollectionCard(page, modal, target.collectionName, logger);
@@ -390,16 +441,17 @@ async function processTarget(page, config, dateKey, target, apply, logger) {
   if (before.selected) { logger.log(`Уже в «${target.collectionName}». Повторный клик НЕ выполняю.`); await closeOverlay(page); return { status: "already-added", title }; }
   const clickPoint = await prepareCollectionCardClick(page, modal, card, target.collectionName, logger);
   logger.log(`APPLY: один клик по плашке «${target.collectionName}»: x=${Math.round(clickPoint.x)}, y=${Math.round(clickPoint.y)}.`);
+  if (options.beforeClick) await options.beforeClick();
   await page.mouse.click(clickPoint.x, clickPoint.y);
   const immediate = await waitAccepted(page, card, target.collectionName, before);
-  if (immediate.confirmed) {
+  if (immediate.confirmed && !options.requireReopen) {
     logger.log(`Добавление подтверждено состоянием целевой плашки: «${title}» -> «${target.collectionName}», signal=${immediate.signal}.`);
     await closeOverlay(page);
     return { status: "added", title, signal: immediate.signal };
   }
   if (immediate.sawSuccessText) logger.log(`После клика виден общий success-text, но он НЕ считается подтверждением для «${target.collectionName}». Перепроверяю exact target через повторное открытие модалки.`);
   else logger.log(`После клика целевая плашка не перешла в confirmed-selected состояние. Перепроверяю exact target через повторное открытие модалки.`);
-  const recheck = await verifyCollectionMembershipAfterClick(page, dateKey, target, title, logger);
+  const recheck = await verifyCollectionMembershipAfterClick(page, dateKey, target, title, logger, options);
   if (!recheck.confirmed) throw new Error(`После единственного клика по «${target.collectionName}» membership не подтверждён целевой плашкой даже после повторного открытия. Повторный клик запрещён.`);
   logger.log(`Добавление подтверждено повторной проверкой: «${title}» -> «${target.collectionName}», signal=${recheck.signal}.`);
   return { status: "added", title, signal: recheck.signal };
@@ -471,5 +523,5 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 
-module.exports = { COLLECTION_CARD_TIMEOUT_MS, TARGETS, classifyCollectionCardLookup, classifyCollectionConfirmation, collectionClickGeometry, collectionsComplete, collectionsStatus, findJobForDate, main, parseDateKey, targetIsAdded, titleFor, updateCollectionTarget };
+module.exports = { processTarget, findPublicationRow, selectLegacyRows, openCollectionModal, findCollectionCard, prepareCollectionCardClick, alreadyAdded, waitAccepted, closeOverlay, COLLECTION_CARD_TIMEOUT_MS, TARGETS, classifyCollectionCardLookup, classifyCollectionConfirmation, collectionClickGeometry, collectionsComplete, collectionsStatus, findJobForDate, main, parseDateKey, targetIsAdded, titleFor, updateCollectionTarget };
 if (require.main === module) main().catch((e) => { console.error(e.stack || e.message); process.exitCode = 1; });

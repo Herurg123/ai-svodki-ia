@@ -444,6 +444,18 @@ async function main() {
       }
     }
 
+    // Optional independent short-video branch. Never gate or change the result of the long chain.
+    if (config.shortVideo?.automaticEnabled === true &&
+        stillCurrentDate(currentDateKey, config.timeZone || "Europe/Moscow")) {
+      try {
+        log(config, "REELS: отдельный этап под общей блокировкой.");
+        await runNodeScript("reels-stage.js", ["--scheduled"]);
+      } catch (error) {
+        try { fatalLog(config, "REELS: отдельный этап завершился ошибкой: " + error.message, error); }
+        catch { console.error("REELS: " + error.message); }
+      }
+    }
+
     if (phasesError || collectionsError || articleVideoError || vkError) {
       const parts = [];
       if (phasesError) parts.push(`фазы 1-2: ${phasesError.message}`);

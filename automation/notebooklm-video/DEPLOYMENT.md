@@ -84,7 +84,8 @@ ZIP **в отдельный временный каталог**, НЕ в раб�
 `dzen-safe-notices.js`, `scheduled-worker.js`, `full-worker.js`,
 `history-utils.js`,
 `worker.js`, `notebooklm-source-ui.js`, `video-footer.js`, `vk-stage.mjs`,
-`vk-text.mjs`, `setup-local.ps1` и `package.json`.
+`vk-text.mjs`, `setup-local.ps1`, `package.json`, `dzen-collections.js`,
+`reels-state.js`, `reels-notebook.js`, `reels-dzen.js`, `reels-stage.js`.
 
 Не менять Планировщик. Дождаться отсутствия работающего комбайна и
 `full-worker.lock`/`scheduled-worker.lock`; не стирать lock вручную ради
@@ -516,3 +517,7 @@ run-dzen-collections-apply.cmd --date=YYYY-MM-DD
 исходник подпроекта, включая manifest и lockfile, но локальный runtime может иметь
 ещё не перенесённые настройки. При откате менять только код/шаблоны и не удалять
 защищённый профиль браузера, `state.json`, реестр или скачанные медиа.
+
+## REELS
+
+При установке короткой ветки отдельное состояние `short-video-state.json` и его `.pending` сохраняются, как и все существующие локальные данные. Автоматика выключена по умолчанию. REELS пишет в штатные worker/error logs; старые checkpoint переносятся в `archive/short-video-state-YYYY-MM.json` по существующему окну historyRetention (14 дней по умолчанию). MP4, скриншоты и архивы не удаляются. Контролируемый запуск и критерии активации: [REELS.md](REELS.md).

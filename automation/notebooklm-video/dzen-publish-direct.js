@@ -138,18 +138,19 @@ function tagSetComplete(selected, expected) {
   return expected.length === 5 && expected.every((tag) => selectedSet.has(normalizeTag(tag)));
 }
 
-function processingStageFromText(bodyText) {
+function processingStageFromText(bodyText, kind = "video") {
   const text = String(bodyText || "");
+  const noun = kind === "reel" ? "ролик" : "видео";
   if (
-    text.includes("Загрузили и обработали видео") &&
+    text.includes("Загрузили и обработали " + noun) &&
     text.includes("Готово: можно публиковать и смотреть")
   ) {
     return "ready";
   }
-  if (text.includes("Загрузили видео") && /Обрабатыва(?:ем|ется|ют)|Обработка/.test(text)) {
+  if (text.includes("Загрузили " + noun) && /Обрабатыва(?:ем|ется|ют)|Обработка/.test(text)) {
     return "processing";
   }
-  if (/Загружаем видео|не закрывайте Дзен/i.test(text)) return "uploading";
+  if (new RegExp("Загружаем " + noun + "|не закрывайте Дзен", "i").test(text)) return "uploading";
   if (text.includes("Уже можно публиковать")) return "publish-early";
   return "waiting";
 }
@@ -493,15 +494,15 @@ async function clickNearestTagSuggestion(page, tagInput, tag) {
   return true;
 }
 
-async function ensureFiveTagsOnce(page, config, tags) {
-  let selected = await collectVisibleConfiguredTags(page, tags);
+async function ensureFiveTagsOnce(page, config, tags, { scope = page } = {}) {
+  let selected = await collectVisibleConfiguredTags(scope, tags);
 
   for (const tag of tags) {
     if (selected.includes(tag)) continue;
 
-    let tagInput = await findTagInput(page);
+    let tagInput = await findTagInput(scope);
     if (!tagInput) {
-      selected = await collectVisibleConfiguredTags(page, tags);
+      selected = await collectVisibleConfiguredTags(scope, tags);
       if (tagSetComplete(selected, tags)) break;
       throw new Error(`Поле тегов исчезло после ${selected.length}/5 подтверждённых тегов.`);
     }
@@ -513,14 +514,14 @@ async function ensureFiveTagsOnce(page, config, tags) {
     await tagInput.press("Enter").catch(() => {});
     await page.waitForTimeout(400);
 
-    selected = await collectVisibleConfiguredTags(page, tags);
+    selected = await collectVisibleConfiguredTags(scope, tags);
     if (!selected.includes(tag)) {
-      tagInput = await findTagInput(page);
+      tagInput = await findTagInput(scope);
       if (tagInput) {
         const clicked = await clickNearestTagSuggestion(page, tagInput, tag).catch(() => false);
         if (clicked) await page.waitForTimeout(400);
       }
-      selected = await collectVisibleConfiguredTags(page, tags);
+      selected = await collectVisibleConfiguredTags(scope, tags);
     }
 
     if (!selected.includes(tag)) {
@@ -529,7 +530,7 @@ async function ensureFiveTagsOnce(page, config, tags) {
     log(config, `подтверждён тег: ${tag}`);
   }
 
-  selected = await collectVisibleConfiguredTags(page, tags);
+  selected = await collectVisibleConfiguredTags(scope, tags);
   if (!tagSetComplete(selected, tags)) {
     const missing = tags.filter((tag) => !selected.includes(tag));
     throw new Error(`Подтверждено ${selected.length}/5 тегов; отсутствуют: ${missing.join(", ")}`);
@@ -577,17 +578,32 @@ function draftEditorUrl(draftId) {
   return `https://dzen.ru/profile/editor/rybv/publications?state=draft&videoEditorPublicationId=${draftId}`;
 }
 
-async function openPinnedDraft(page, config, draftId, title, description) {
+function draftIdentity(url) {
+  const u = new URL(url);
+  const channel = new URL(draftEditorUrl("000000000000000000000000")).pathname.replace(/\/publications$/, "");
+  const editorPath = u.pathname.replace(/\/$/, "");
+  if (u.origin !== "https://dzen.ru" || ![channel, channel + "/publications"].includes(editorPath))
+    throw new Error("REELS: неверный URL редактора: " + editorPath);
+  const ids = u.searchParams.getAll("videoEditorPublicationId");
+  if (ids.length !== 1 || !/^[a-f0-9]{24}$/i.test(ids[0])) throw new Error("REELS: неизвестный идентификатор черновика");
+  return ids[0].toLowerCase();
+}
+
+async function openPinnedDraftPage(page, config, draftId, { kind = "video" } = {}) {
   const url = draftEditorUrl(draftId);
   log(config, `RESUME DRAFT: открываю сохранённый черновик id=${draftId}, без загрузки MP4.`);
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
   if (isLoginUrl(page.url())) throw new Error("Дзен требует вход; resume остановлен.");
-  await page.getByText("Публикация видео", { exact: true }).first()
+  await page.getByText(kind === "reel" ? "Публикация ролика" : "Публикация видео", { exact: true }).first()
     .waitFor({ state: "visible", timeout: 20_000 });
-  const observedId = new URL(page.url()).searchParams.get("videoEditorPublicationId");
+  const observedId = kind === "reel" ? draftIdentity(page.url()) : new URL(page.url()).searchParams.get("videoEditorPublicationId");
   if (observedId !== draftId) {
     throw new Error(`Открыт чужой/неподтверждённый черновик: ожидается ${draftId}, фактически ${observedId}`);
   }
+}
+
+async function openPinnedDraft(page, config, draftId, title, description) {
+  await openPinnedDraftPage(page, config, draftId);
   const inputs = await waitForMetadataInputs(page);
   const actualTitle = await readEditableText(inputs.titleInput);
   const actualDescription = await readEditableText(inputs.descriptionInput);
@@ -612,7 +628,7 @@ function summarizePostClickSnapshot(url, bodyText, draftId) {
     successHint:/видео опубликовано|публикация прошла успешно/i.test(text)
   };
 }
-async function observeAfterPublishClick(page,config,dateKey,draftId,{durationMs=45_000,intervalMs=1500,noticeBrowser=null}={}) {
+async function observeAfterPublishClick(page,config,dateKey,draftId,{durationMs=45_000,intervalMs=1500,noticeBrowser=null,screenshotPrefix="dzen-post-click"}={}) {
   const started=Date.now();
   let sample={editor:true,readyDraft:false,confirmation:false,successHint:false};
   let lastUrl="";
@@ -640,7 +656,7 @@ async function observeAfterPublishClick(page,config,dateKey,draftId,{durationMs=
     const dir=path.join(ROOT,"screenshots");
     try {
       fs.mkdirSync(dir,{recursive:true});
-      const file=path.join(dir,"dzen-post-click-"+dateKey+".png");
+      const file=path.join(dir,screenshotPrefix+"-"+dateKey+".png");
       if(!page.isClosed()){await page.screenshot({path:file,timeout:8000});screenshot=file;}
     }catch(error){screenshot="unavailable"; }
   }
@@ -662,13 +678,13 @@ async function findEnabledPublishButton(page) {
   return null;
 }
 
-async function waitUntilVideoReady(page, config, timeoutMs) {
+async function waitUntilVideoReady(page, config, timeoutMs, { kind = "video", scope = null } = {}) {
   const deadline = Date.now() + timeoutMs;
   let lastStage = null;
 
   while (Date.now() < deadline) {
-    const body = await page.locator("body").innerText().catch(() => "");
-    const stage = processingStageFromText(body);
+    const body = await (scope || page.locator("body")).innerText().catch(() => "");
+    const stage = processingStageFromText(body, kind);
 
     if (stage !== lastStage) {
       const messages = {
@@ -678,12 +694,13 @@ async function waitUntilVideoReady(page, config, timeoutMs) {
         "publish-early": "Дзен уже показывает раннюю публикацию, но жду финальное «Готово»",
         ready: "правый нижний статус: «Загрузили и обработали видео» / «Готово: можно публиковать и смотреть»",
       };
-      log(config, messages[stage] || stage);
+      const message = messages[stage] || stage;
+      log(config, kind === "reel" ? message.replace(/видео/g, "ролик") : message);
       lastStage = stage;
     }
 
     if (stage === "ready") {
-      const publish = await findEnabledPublishButton(page);
+      const publish = await findEnabledPublishButton(scope || page);
       if (publish) {
         log(config, `финальная кнопка «${publish.label}» активна.`);
         return publish;
@@ -696,14 +713,14 @@ async function waitUntilVideoReady(page, config, timeoutMs) {
   return null; // Still processing; checkpoint remains DRAFT_PROCESSING for next scheduled run.
 }
 
-async function setCommentsToEveryone(page, config) {
+async function setCommentsToEveryone(page, config, { scope = page } = {}) {
   const target = config.dzenUpload.commentsAudience || "Все пользователи";
 
-  const targetVisible = await getVisible(page.getByText(target, { exact: true }));
+  const targetVisible = await getVisible(scope.getByText(target, { exact: true }));
   if (targetVisible) {
     const otherVisible = [];
     for (const label of ["Подписчики", "Никто"]) {
-      if (await getVisible(page.getByText(label, { exact: true }))) otherVisible.push(label);
+      if (await getVisible(scope.getByText(label, { exact: true }))) otherVisible.push(label);
     }
     if (otherVisible.length === 0) {
       log(config, `«Кто может комментировать» уже = «${target}».`);
@@ -712,14 +729,14 @@ async function setCommentsToEveryone(page, config) {
   }
 
   let opener = null;
-  const label = await getVisible(page.getByText("Кто может комментировать", { exact: true }));
+  const label = await getVisible(scope.getByText("Кто может комментировать", { exact: true }));
   if (label) {
     const candidate = label.locator("xpath=..").locator("button").first();
     if (await candidate.isVisible().catch(() => false)) opener = candidate;
   }
   if (!opener) {
     for (const current of ["Все пользователи", "Подписчики", "Никто"]) {
-      const visible = await getVisible(page.getByText(current, { exact: true }));
+      const visible = await getVisible(scope.getByText(current, { exact: true }));
       if (visible) {
         opener = visible;
         break;
@@ -895,7 +912,10 @@ async function main(argv = process.argv.slice(2)) {
 }
 
 module.exports = {
-  STUDIO_CHANNEL_TIMEOUT_MS,
+  openStudio, openVideoUpload, uploadVideoFile, ensureFiveTagsOnce, collectVisibleConfiguredTags,
+  readEditableText, setEditableOnce, waitUntilVideoReady, findEnabledPublishButton, findTagInput,
+  draftIdentity, openPinnedDraftPage,
+  setCommentsToEveryone, STUDIO_CHANNEL_TIMEOUT_MS,
   buildLiveDescription,
   compactComparableText,
   descriptionMatchesIgnoringWhitespace,

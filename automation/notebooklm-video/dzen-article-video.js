@@ -288,6 +288,7 @@ async function writeClipboardText(value) {
 }
 
 function expectedPublicationUrlPattern(kind) {
+  if (kind === "reel") return /^https:\/\/dzen\.ru\/(?:shorts|video\/watch)\/[a-f0-9]{24}(?:[?#].*)?$/i;
   return kind === "video"
     ? /^https:\/\/dzen\.ru\/video\/watch\/[A-Za-z0-9_-]+(?:[?#].*)?$/
     : /^https:\/\/dzen\.ru\/a\/[A-Za-z0-9_-]+(?:[?#].*)?$/;
@@ -656,8 +657,8 @@ async function openRowMenuAction(page, row, actionText, options = {}) {
   return after[0] || page;
 }
 
-async function copyPublicationUrl(page, row, kind, logger) {
-  const directCandidates = await collectPublicationRowUrlCandidates(row).catch(() => []);
+async function copyPublicationUrl(page, row, kind, logger, { menuOnly = false } = {}) {
+  const directCandidates = menuOnly ? [] : await collectPublicationRowUrlCandidates(row).catch(() => []);
   const direct = expectedPublicationUrlFromCandidates(directCandidates, kind);
   if (direct) {
     if (logger) {
@@ -3402,6 +3403,7 @@ module.exports = {
   headingMatchesOracle,
   buildClipboardWriteCommand,
   expectedPublicationUrlFromCandidates,
+  copyPublicationUrl,
   isSafePreEditLinkResolutionError,
   isSafePreEditorMenuClickError,
   clickResilientArticleEditMenu,
