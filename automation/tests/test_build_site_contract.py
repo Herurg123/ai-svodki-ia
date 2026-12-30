@@ -64,7 +64,7 @@ class BuildSiteContractTests(unittest.TestCase):
                          policy["article"]["china_heading"])
         # Conflicting leading actors must still use World, even if a display
         # headline only names the Chinese product.
-        conflicting = {**candidate, "organization": "Google; QwenLM"}
+        conflicting = {**candidate, "organization": "Google DeepMind; QwenLM"}
         conflicting_story = {**story, "organization": conflicting["organization"],
                              "headline": "Qwen Code"}
         selected = candidates_from_stories([conflicting_story],
