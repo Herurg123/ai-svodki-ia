@@ -48,11 +48,20 @@ assert(reelSource.indexOf('status:"DRAFT_CREATED",draftId:draft.draftId')<reelSo
 assert(reelSource.indexOf('await waitForReelTransfer(page,config,job,log);',reelSource.indexOf('status:"DRAFT_CREATED",draftId:draft.draftId'))<reelSource.indexOf("scope=await shortForm(page); // Dzen"));
 assert(reelSource.includes('uploadTransferredAt:new Date().toISOString()'));
 assert(reelSource.includes('await direct.waitUntilVideoReady(page,config,6*60000,{kind:"reel",scope})'));
-assert(reelSource.includes("await direct.ensureFiveTagsOnce(page,config,tags,{scope})"));
-assert(reelSource.includes("await direct.setCommentsToEveryone(page,config,{scope})"));
+assert(reelSource.includes("await direct.ensureFiveTagsOnce(page,config,tags,{scope:tagScope})"));
+assert(reelSource.includes("await direct.setCommentsToEveryone(page,config,{scope:commentScope})"));
 assert(reelSource.indexOf('status:"CLICKED_UNVERIFIED",publishArmedAt')<reelSource.indexOf("await publish.button.click()"));
 assert(reelSource.includes("await direct.observeAfterPublishClick"));
 assert(!reelSource.includes("setInputFiles("));
+// Captured live DOM: Quill is the description, while textareas are comments.
+assert(reelSource.includes('.ql-editor[contenteditable="true"]:visible'));
+assert(!reelSource.includes('scope.locator("textarea:visible")'));
+assert(reelSource.includes('[aria-modal="true"]'));
+assert(reelSource.includes('video-editor--video-cover-list__videoCoverList-'));
+assert(reelSource.includes('getByTestId("select-trigger-button-comment")'));
+assert(reelSource.includes('getByTestId("publish-btn")'));
+assert(reelSource.includes('await dismissEarlyPublishHint(scope)'));
+
 
 assert.throws(()=>dzen.draftIdentity("https://example.com/profile/editor/rybv/publications?videoEditorPublicationId="+id));
 assert.throws(()=>dzen.draftIdentity("https://dzen.ru/profile/editor/rybv/publications"));
