@@ -104,17 +104,6 @@ async function start(page, config, state, job) {
   await button.click({timeout:15000});
   // A crash/timeout here still cannot authorize a second generation.
 }
-async function artifactMenu(page) {
-  const marker=await uniqueVisible(page.getByText(/\d+:\d+\s*·\s*.*(?:видео|обзор)/i),"готовый видеоартефакт",false);
-  if(!marker) return null;
-  let scope=marker;
-  for(let i=0;i<8;i++){
-    const menu=await uniqueVisible(scope.getByRole("button",{name:/ещё|еще|дополнитель|меню|действ/i}),"меню артефакта",false);
-    if(menu) return menu;
-    scope=scope.locator("xpath=..");
-  }
-  throw Error("REELS: не подтверждено меню готового артефакта");
-}
 async function finalize(config,state,job) {
   const final=st.exactMediaPath(config,job), part=final+".part";
   if(!job.downloadSha256) throw Error("REELS: отсутствует SHA скачанного файла");
@@ -129,21 +118,35 @@ async function finalize(config,state,job) {
   }
   st.checkpoint(config,state,job,{status:"DOWNLOADED",downloadedFile:final});
 }
-async function pollAndDownload(page,config,state,job) {
-  const generating=await uniqueVisible(page.getByText(/Генерация .*видеообзора/i),"индикатор генерации",false);
-  if(generating) return;
-  const menu=await artifactMenu(page);
-  if(!menu) return; // still pending or unrecognized; never regenerate
+async function pollAndDownload(page,config,state,job,notebook=getNotebook()) {
+  // Same bounded status polling as the ordinary worker. A loaded shell
+  // is not evidence that the video is still generating.
+  const pinned=notebook.permanentNotebookUrl(job.notebookUrl);
+  const assertPinned=()=>{
+    if(!pinned||notebook.permanentNotebookUrl(page.url())!==pinned)
+      throw Error("REELS: UUID изменился при проверке видео");
+    st.assertCurrent(config,job.date);
+  };
+  assertPinned();
+  console.log("REELS: ожидаю статус видео до "+config.uiTimeoutMs+" мс");
+  const status=await notebook.waitVideoStatus(page,config,"reel");
+  assertPinned();
+  if(status==="GENERATING"){
+    st.checkpoint(config,state,job,{lastCheckedAt:new Date().toISOString()});
+    console.log("REELS: видео ещё генерируется: "+pinned);
+    return;
+  }
+  if(status!=="READY")throw Error("REELS: неизвестный статус видео");
   const final=st.exactMediaPath(config,job), part=final+".part";
   if(fs.existsSync(final)||fs.existsSync(part)) throw Error("REELS: файл уже существует; перезапись запрещена");
-  await menu.click();
-  const item=await waitUnique(page,page.getByText(/^Скачать$/i),"Скачать");
-  const pending=page.waitForEvent("download",{timeout:config.downloadTimeoutMs});
-  await item.click();
-  const download=await pending;
+  const artifact=await notebook.findVideoArtifactContainer(page,config,"reel");
+  assertPinned();
+  console.log("REELS: готовый видеообзор найден, скачиваю");
+  const {download,downloadMinimizeGuard}=await notebook.requestVideoDownload(page,config,artifact);
   if(path.extname(download.suggestedFilename()).toLowerCase()!==".mp4") throw Error("REELS: ожидается MP4");
   fs.mkdirSync(config.downloadDir,{recursive:true});
   await download.saveAs(part);
+  await downloadMinimizeGuard;
   const info=await media.probe(part,media.findTool("ffprobe",__dirname));
   if(info.width>=info.height) throw Error("REELS: скачан не вертикальный MP4; публикация запрещена");
   st.checkpoint(config,state,job,{status:"DOWNLOAD_VALIDATED",downloadSha256:await st.sha256(part),media:info});
@@ -186,4 +189,4 @@ async function runNotebook(config,state,job,publication,mainUrl) {
     throw error;
   } finally { await getNotebook().closeRobotBrowser(config); }
 }
-module.exports={uniqueVisible,waitUnique,selectedShort,findSettingsScope,finalize,runNotebook,createPinned};
+module.exports={uniqueVisible,waitUnique,selectedShort,findSettingsScope,finalize,runNotebook,createPinned,pollAndDownload};
