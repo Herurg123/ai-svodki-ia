@@ -56,7 +56,8 @@ async function shortForm(page){
   throw Error("REELS: контейнер формы ролика не подтверждён");
 }
 async function descriptionInput(scope){
-  return uniqueVisible(scope.locator("textarea:visible"),"единственное поле описания");
+  const limited=await uniqueVisible(scope.locator('textarea[maxlength="200"]:visible,input[maxlength="200"]:visible'),"описание до 200 символов",false);
+  return limited||uniqueVisible(scope.locator("textarea:visible"),"единственное поле описания");
 }
 async function validateDescription(scope,job){
   const input=await descriptionInput(scope);
@@ -124,12 +125,10 @@ async function metadata(page,scope,config,job,apply){
     await page.waitForTimeout(1200);
     await validateDescription(scope,job);
     await direct.ensureFiveTagsOnce(page,config,tags);
-    await direct.setCommentsToEveryone(page,config);
   }
   await validateDescription(scope,job);
   const selected=await direct.collectVisibleConfiguredTags(scope,tags);
   if(selected.length!==tags.length)throw Error("REELS: теги не подтверждены");
-  await commentsVerified(scope,config);
 }
 async function openDraft(page,config,job){
   if(!ID.test(job.draftId||"")||draftIdentity(job.draftUrl)!==job.draftId)throw Error("REELS: черновик не закреплён");
@@ -208,6 +207,8 @@ async function runDzen(config,state,job,log){
     await autoCover(page,scope,!job.coverConfirmedAt);
     st.checkpoint(config,state,job,{coverConfirmedAt:job.coverConfirmedAt||new Date().toISOString()});
     await metadata(page,scope,config,job,false);
+    await direct.setCommentsToEveryone(page,config);
+    await commentsVerified(scope,config);
     await notices.processKnownDzenNotices(session.browser,log).catch(e=>log("REELS: уведомление: "+e.message));
     const publish=await direct.findEnabledPublishButton(page);
     if(!publish||!ready(await page.locator("body").innerText())||draftIdentity(page.url())!==job.draftId)
