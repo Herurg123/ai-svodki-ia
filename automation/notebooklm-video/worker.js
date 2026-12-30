@@ -3118,7 +3118,7 @@ async function renameCurrentNotebook(
 
   job.notebookTitleHint = desiredTitle;
   job.updatedAt = new Date().toISOString();
-  saveState(config, state);
+  persist();
 
   log(config, `Блокнот переименован и новое имя подтверждено: ${desiredTitle}`);
   return desiredTitle;
