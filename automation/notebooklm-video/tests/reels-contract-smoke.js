@@ -91,8 +91,42 @@ async function testListGuard(){
   assert.deepEqual(calls,[]);
  }finally{direct.openStudio=original;}
 }
+async function testExactDuplicateGuard(){
+ const direct=require("../dzen-publish-direct"),original=direct.openStudio;
+ const base="https://dzen.ru/profile/editor/rybv/publications";
+ let published=[],drafts=[],tab="Опубликованные",url="",checked=false;
+ const radio={count:async()=>1,isChecked:async()=>checked,evaluate:async fn=>fn({click:()=>{checked=true}})};
+ const items=()=>tab==="Опубликованные"?published:drafts;
+ const page={
+  url:()=>url,goto:async u=>{url=u;checked=false},
+  locator:s=>s==="body"?{innerText:async()=>"Публикации Опубликованные Черновики"}:radio,
+  getByText:(label,options)=>{
+   if(["Опубликованные","Черновики"].includes(label))return {count:async()=>1,nth:()=>({isVisible:async()=>true,click:async()=>{tab=label}})};
+   assert.equal(label,n.description,"must never search for bare manual title");assert.equal(options.exact,true);
+   const matches=items().filter(i=>i.title===label);
+   return {count:async()=>matches.length,nth:i=>({isVisible:async()=>!matches[i].hidden})};
+  },
+  evaluate:async(fn,args)=>{assert.deepEqual(args.wanted,[n.description]);return []},
+  waitForTimeout:async()=>{}
+ };
+ try{
+  direct.openStudio=async()=>{};
+  for(const [p,d,want] of [
+   [[{title:n.title}],[],false],
+   [[{title:n.description}],[],true],
+   [[{title:n.title}],[{title:n.description}],true],
+   [[{title:n.description+" тест"}],[],false],
+   [[{title:n.description,hidden:true}],[],false],
+  ]){
+   published=p;drafts=d;
+   assert.equal(await dzen.existingBeforeUpload(page,{},n),want);
+   assert.equal(url,base);
+  }
+ }finally{direct.openStudio=original;}
+}
 (async()=>{
  await testListGuard();
+ await testExactDuplicateGuard();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
    {isVisible:async()=>true,innerText:async()=>n.title,evaluate:async()=> "__REELS_ROW__"},
