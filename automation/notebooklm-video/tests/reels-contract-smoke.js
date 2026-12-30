@@ -58,7 +58,41 @@ for(const file of ["reels-state.js","reels-notebook.js","reels-dzen.js","reels-s
  assert(source("scripts/build-safe-update.mjs").includes('"'+file+'"'));
  assert(source("scripts/install-safe-update.ps1").includes("'"+file+"'"));
 }
+async function testListGuard(){
+ const direct=require("../dzen-publish-direct");
+ const original=direct.openStudio;
+ const base="https://dzen.ru/profile/editor/rybv/publications";
+ const config={dzenUpload:{channelName:"Заметки из подпространства"}};
+ let calls=[],url="",checked=false,radioCount=1,redirect=null;
+ const radio={count:async()=>radioCount,isChecked:async()=>checked,evaluate:async fn=>fn({click:()=>{checked=true;calls.push("radio")}})};
+ const page={
+  url:()=>url,
+  goto:async u=>{calls.push(u);url=redirect||u},
+  locator:s=>s==="body"?{innerText:async()=>"Публикации Опубликованные Черновики"}:radio,
+  getByText:(label)=>{assert(["Опубликованные","Черновики"].includes(label),"channel lookup must not run on publications page");return {count:async()=>1,nth:()=>({isVisible:async()=>true,click:async()=>calls.push(label)})}},
+  waitForTimeout:async()=>{}
+ };
+ try{
+  direct.openStudio=async(p,c)=>{assert.equal(c,config);calls.push("verified-studio")};
+  await dzen.openList(page,config,"Опубликованные");
+  assert.deepEqual(calls,["verified-studio",base,"Опубликованные","radio"]);
+  assert(checked);
+  calls=[];redirect="https://passport.yandex.ru/auth";
+  await assert.rejects(dzen.openList(page,config,"Черновики"),/не подтверждён адрес/);
+  assert.deepEqual(calls,["verified-studio",base]);
+  calls=[];redirect="https://dzen.ru/profile/editor/other/publications";
+  await assert.rejects(dzen.openList(page,config,"Черновики"),/не подтверждён адрес/);
+  assert.deepEqual(calls,["verified-studio",base]);
+  calls=[];redirect=null;radioCount=2;
+  await assert.rejects(dzen.openList(page,config,"Черновики"),/несколько radio/);
+  assert(!calls.includes("radio"));
+  calls=[];direct.openStudio=async()=>{throw Error("wrong channel")};
+  await assert.rejects(dzen.openList(page,config,"Черновики"),/wrong channel/);
+  assert.deepEqual(calls,[]);
+ }finally{direct.openStudio=original;}
+}
 (async()=>{
+ await testListGuard();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
    {isVisible:async()=>true,innerText:async()=>n.title,evaluate:async()=> "__REELS_ROW__"},
