@@ -31,6 +31,26 @@ assert.deepEqual(legacy.selectLegacyRows([rows[1]],legacy.TARGETS[1]),[]);
 const id="6b3400000000000000000001",other="6b3400000000000000000002";
 const job={description:n.description,draftId:id};
 assert.equal(dzen.draftIdentity("https://dzen.ru/profile/editor/rybv/publications?videoEditorPublicationId="+id),id);
+assert.equal(dzen.draftIdentity("https://dzen.ru/profile/editor/rybv?videoEditorPublicationId="+id),id);
+assert.throws(()=>dzen.draftIdentity("https://dzen.ru/profile/editor/other?videoEditorPublicationId="+id));
+assert.throws(()=>dzen.draftIdentity("https://dzen.ru/profile/editor/rybv?videoEditorPublicationId="+id+"&videoEditorPublicationId="+other));
+const armedReel={status:"UPLOAD_ARMED",uploadArmedAt:"armed"};
+dzen.assertRecoveryAllowed(armedReel,id);
+for(const key of ["draftId","draftUrl","metadataReadyAt","metadataAttemptedAt","publishArmedAt","collectionArmedAt"]){
+ assert.throws(()=>dzen.assertRecoveryAllowed({...armedReel,[key]:"set"},id));
+}
+assert.throws(()=>dzen.assertRecoveryAllowed({...armedReel,status:"DOWNLOADED"},id));
+assert.throws(()=>dzen.assertRecoveryAllowed(armedReel,"bad"));
+const reelSource=source("reels-dzen.js");
+assert(reelSource.indexOf('status:"DRAFT_CREATED",draftId:draft.draftId')<reelSource.indexOf("scope=await shortForm(page); // Dzen"));
+assert(reelSource.includes('await direct.openPinnedDraftPage(page,config,job.draftId,{kind:"reel"})'));
+assert(reelSource.includes('await direct.waitUntilVideoReady(page,config,6*60000,{kind:"reel",scope})'));
+assert(reelSource.includes("await direct.ensureFiveTagsOnce(page,config,tags,{scope})"));
+assert(reelSource.includes("await direct.setCommentsToEveryone(page,config,{scope})"));
+assert(reelSource.indexOf('status:"CLICKED_UNVERIFIED",publishArmedAt')<reelSource.indexOf("await publish.button.click()"));
+assert(reelSource.includes("await direct.observeAfterPublishClick"));
+assert(!reelSource.includes("setInputFiles("));
+
 assert.throws(()=>dzen.draftIdentity("https://example.com/profile/editor/rybv/publications?videoEditorPublicationId="+id));
 assert.throws(()=>dzen.draftIdentity("https://dzen.ru/profile/editor/rybv/publications"));
 assert.equal(dzen.ready("Загрузили ролик Обрабатываем: 1%"),false);
