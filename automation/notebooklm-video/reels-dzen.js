@@ -39,20 +39,39 @@ async function confirmedPublished(page,config,job,log){
   return true;
 }
 async function shortForm(page){
-  // The ordinary editor waits for metadata inputs for 60 s. The reel
-  // has just one description field and may change its shell after upload.
+  // Evaluate the complete form in a single DOM snapshot. Never climb while
+  // hydration is changing the fields (that can accidentally reach the
+  // surrounding Studio page, including unrelated tags and action buttons).
   const deadline=Date.now()+60000;
   do{
     const heading=await uniqueVisible(page.getByText("Публикация ролика",{exact:true}),"Публикация ролика",false);
     if(heading){
-      let scope=heading;
-      for(let i=0;i<14;i++){
-        if(await scope.getByText("Описание",{exact:true}).count() &&
-           await scope.getByText("Обложка",{exact:true}).count() &&
-           await scope.getByText("Теги через запятую",{exact:true}).count() &&
-           await scope.getByRole("button",{name:/^(?:Отправить|Опубликовать(?: после обработки)?)$/}).count() &&
-           await descriptionInput(scope,false))return scope;
-        scope=scope.locator("xpath=..");
+      const depth=await heading.evaluate(el=>{
+        const norm=s=>String(s||"").replace(/\s+/g," ").trim();
+        const visible=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=="none"&&s.visibility!=="hidden"};
+        const hasLabel=(n,label)=>[...n.querySelectorAll("*")].some(x=>visible(x)&&norm(x.innerText||x.textContent)===label);
+        const explicit=el.closest('[role="dialog"],[aria-modal="true"],dialog');
+        for(let n=el,i=0;n&&i<14;n=n.parentElement,i++){
+          if(n.matches("body,html,main"))break;
+          if(explicit&&n!==explicit&&!explicit.contains(n))break;
+          const fields=[...n.querySelectorAll('textarea,input[maxlength="200"]')].filter(visible);
+          const limited=fields.filter(x=>x.getAttribute("maxlength")==="200");
+          if((limited.length===1||(!limited.length&&fields.length===1))&&
+             ["Описание","Обложка","Теги через запятую"].every(label=>hasLabel(n,label))&&
+             [...n.querySelectorAll('button,[role="button"]')].some(x=>visible(x)&&/^(?:Отправить|Опубликовать(?: после обработки)?)$/.test(norm(x.innerText||x.textContent)))){
+            // If Dzen exposes the actual modal boundary, use all its
+            // fields, including the comments below the scroll fold.
+            if(explicit&&n!==explicit)continue;
+            return i;
+          }
+          if(n===explicit)break;
+        }
+        return -1;
+      }).catch(()=>-1);
+      if(depth>=0){
+        let scope=heading;
+        for(let i=0;i<depth;i++)scope=scope.locator("xpath=..");
+        return scope;
       }
     }
     await page.waitForTimeout(750);
