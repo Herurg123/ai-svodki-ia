@@ -31,23 +31,32 @@ async function openPinned(page, config, job, mainUrl) {
   await getNotebook().confirmNotebookPage(page, config, url);
   if (getNotebook().permanentNotebookUrl(page.url()) !== url) throw Error("REELS: UUID изменился");
 }
-async function createPinned(page, config, state, job, mainUrl) {
+async function createPinned(page, config, state, job, mainUrl, notebook = getNotebook()) {
   if (job.notebookCreateArmedAt) throw Error("REELS: создание уже отправлялось без UUID; автоматический повтор запрещён");
   await page.goto(config.notebookUrl, {waitUntil:"domcontentloaded",timeout:config.uiTimeoutMs});
-  await getNotebook().waitNotebookHome(page, config);
-  let opener = null;
-  for (const locator of getNotebook().notebookCreateLocators(page)) {
-    opener = await uniqueVisible(locator, "Новый блокнот", false);
-    if (opener) break;
-  }
-  if (!opener) throw Error("REELS: нет точной кнопки создания блокнота");
+  await notebook.waitNotebookHome(page, config);
+  // Same bounded locator wait as the ordinary worker. Home headings may
+  // hydrate before the create button. No intent is written until found.
+  const opener = await notebook.waitForAnyVisible(
+    notebook.notebookCreateLocators(page),
+    config.uiTimeoutMs,
+    'кнопка "Новый блокнот" (или legacy "Создать")'
+  );
   st.checkpoint(config,state,job,{notebookCreateArmedAt:new Date().toISOString()});
-  await opener.click({timeout:15000});
-  await getNotebook().waitForNewNotebookIdentity(page,config.uiTimeoutMs,async url=>{
+  await opener.click();
+  const pinned=await notebook.waitForNewNotebookIdentity(page,config.uiTimeoutMs,async url=>{
     if (url === mainUrl) throw Error("REELS: получен UUID основного блокнота");
     st.checkpoint(config,state,job,{notebookUrl:url});
   });
-  await openPinned(page,config,job,mainUrl);
+  if(st.assertOwnNotebook(job,mainUrl,notebook.permanentNotebookUrl)!==pinned)
+    throw Error("REELS: UUID нового блокнота не совпадает с checkpoint");
+  // Preserve the auto-opened source chooser just like createNotebookAndAddSource.
+  if(notebook.permanentNotebookUrl(page.url())!==pinned)
+    await page.goto(pinned,{waitUntil:"domcontentloaded",timeout:config.uiTimeoutMs});
+  await notebook.confirmNotebookPage(page,config,pinned);
+  if(notebook.permanentNotebookUrl(page.url())!==pinned)
+    throw Error("REELS: UUID изменился перед импортом");
+  console.log("REELS: создан и подтверждён собственный блокнот "+pinned);
 }
 async function findSettingsScope(page) {
   const heading = await waitUnique(page,page.getByText(/^Настройка видео(?:обзора|пересказа)$/i),"Настройка видеообзора");
@@ -142,11 +151,11 @@ async function pollAndDownload(page,config,state,job) {
 }
 async function runNotebook(config,state,job,publication,mainUrl) {
   if(job.status==="DOWNLOAD_VALIDATED") return finalize(config,state,job);
-  let context=null;
+  let context=null, page=null;
   try {
     context=await getNotebook().launchRobotBrowser(config);
     await getNotebook().checkAllowedIp(config,context,publication);
-    const page=await getNotebook().getRobotPage(config,context);
+    page=await getNotebook().getRobotPage(config,context);
     if(job.notebookUrl) await openPinned(page,config,job,mainUrl);
     else await createPinned(page,config,state,job,mainUrl);
     if(job.status==="GENERATING") return await pollAndDownload(page,config,state,job);
@@ -163,6 +172,18 @@ async function runNotebook(config,state,job,publication,mainUrl) {
       {desiredTitle:job.notebookTitle,persist:()=>st.checkpoint(config,state,job,{})});
     if(getNotebook().permanentNotebookUrl(page.url())!==job.notebookUrl) throw Error("REELS: UUID изменился перед генерацией");
     await start(page,config,state,job);
+  } catch(error) {
+    if(page){
+      try{
+        const dir=config.screenshotsDir||path.join(config.workDir||__dirname,"screenshots");
+        fs.mkdirSync(dir,{recursive:true});
+        const file=path.join(dir,"reels-notebook-"+new Date().toISOString().replace(/[:.]/g,"-")+".png");
+        await page.screenshot({path:file,fullPage:true,timeout:5000});
+        console.error("REELS: скриншот сбоя: "+file);
+      }catch{}
+      try{console.error("REELS: URL="+page.url()+"; кнопки="+JSON.stringify(await getNotebook().describeVisibleButtons(page)));}catch{}
+    }
+    throw error;
   } finally { await getNotebook().closeRobotBrowser(config); }
 }
-module.exports={uniqueVisible,waitUnique,selectedShort,findSettingsScope,finalize,runNotebook};
+module.exports={uniqueVisible,waitUnique,selectedShort,findSettingsScope,finalize,runNotebook,createPinned};
