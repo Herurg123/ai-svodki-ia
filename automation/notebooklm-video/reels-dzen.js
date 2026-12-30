@@ -36,18 +36,18 @@ function collectionTarget(job){
     exactTitle:job.description,publishedId:job.draftId};
 }
 async function resolvePublishedUrl(page,row,logger){
-  return require("./dzen-article-video").copyPublicationUrl(page,row,"video",logger,{menuOnly:true});
+  return require("./dzen-article-video").copyPublicationUrl(page,row,"reel",logger,{menuOnly:true});
 }
 async function openPublishedReelList(page,config,job,log){
   const result=await checkExisting(page,config,job,log);
-  if(result.existing&&duplicate.pinnedPublishedIdentity(result,job.draftId)==="MISMATCH")
+  if(result.existing&&duplicate.pinnedPublishedIdentity(result,job.draftId,{kind:"reel"})==="MISMATCH")
     throw Error("REELS: public ID строки не совпал с закреплённым черновиком");
   return result;
 }
 async function confirmedPublished(page,config,job,log){
   const result=await openPublishedReelList(page,config,job,log);
   if(!result.existing)return false;
-  if(duplicate.pinnedPublishedIdentity(result,job.draftId)==="MATCH")return true;
+  if(duplicate.pinnedPublishedIdentity(result,job.draftId,{kind:"reel"})==="MATCH")return true;
   const row=await collections.findPublicationRow(page,collectionTarget(job),job.date,{log,warn:log},{resolvePublishedUrl});
   if(!row)throw Error("REELS: точное описание найдено, но строка для подтверждения public ID отсутствует");
   return true;
