@@ -78,7 +78,8 @@ async function findVisiblePublishedVideo(page, titlePrefix) {
         const bounds = row.getBoundingClientRect();
         const rowText = String(row.innerText || row.textContent || "").replace(/\s+/g, " ").trim();
         if (bounds.width < 300 || bounds.height < 35 || bounds.height > 280 ||
-            !rowText.includes(expectedPrefix) || rowText.includes(expectedPrefix + " (кратко)") || rowText.length > 650) continue;
+            !rowText.includes(expectedPrefix) || rowText.length > 650) continue;
+        if (rowText.includes(expectedPrefix + " (кратко)")) return "__REELS_ROW__";
         const links = new Set();
         for (const node of [row, ...row.querySelectorAll("a[href], [href], [data-href]")]) {
           for (const raw of [node.href, node.getAttribute?.("href"), node.getAttribute?.("data-href")]) {
@@ -95,6 +96,7 @@ async function findVisiblePublishedVideo(page, titlePrefix) {
       }
       return null;
     }, titlePrefix) : Promise.resolve(null)).catch(() => null);
+    if (publicVideoUrl === "__REELS_ROW__") continue;
     return { foundText: text, publishedVideoUrl: publicVideoUrl,
       publishedVideoId: extractPublishedVideoId(publicVideoUrl) };
   }
