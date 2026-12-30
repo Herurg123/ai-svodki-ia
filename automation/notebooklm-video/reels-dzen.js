@@ -8,7 +8,7 @@ const helpers=require("./dzen-publish");
 const collections=require("./dzen-collections");
 const notices=require("./dzen-safe-notices");
 const st=require("./reels-state");
-const {uniqueVisible,waitUnique}=require("./reels-notebook");
+const {uniqueVisible}=require("./reels-notebook");
 const ID=/^[a-f0-9]{24}$/i;
 function ready(text){return direct.processingStageFromText(text,"reel")==="ready";}
 const draftIdentity=direct.draftIdentity;
@@ -50,7 +50,7 @@ async function shortForm(page){
         if(await scope.getByText("Описание",{exact:true}).count() &&
            await scope.getByText("Обложка",{exact:true}).count() &&
            await scope.getByText("Теги через запятую",{exact:true}).count() &&
-           await scope.getByRole("button",{name:/^Опубликовать(?: после обработки)?$/}).count() &&
+           await scope.getByRole("button",{name:/^(?:Отправить|Опубликовать(?: после обработки)?)$/}).count() &&
            await descriptionInput(scope,false))return scope;
         scope=scope.locator("xpath=..");
       }
@@ -296,9 +296,9 @@ async function runDzen(config,state,job,log,{recoverDraftId=null}={}){
       st.checkpoint(config,state,job,{coverClickArmedAt:new Date().toISOString()}));
     st.checkpoint(config,state,job,{coverConfirmedAt:job.coverConfirmedAt||new Date().toISOString()});
     await verifyMetadata(scope,config,job);
+    await notices.processKnownDzenNotices(session.browser,log).catch(e=>log("REELS: уведомление: "+e.message));
     await direct.setCommentsToEveryone(page,config,{scope});
     await commentsVerified(scope,config);
-    await notices.processKnownDzenNotices(session.browser,log).catch(e=>log("REELS: уведомление: "+e.message));
     const publish=await direct.findEnabledPublishButton(scope);
     if(!publish||!ready(await scope.innerText())||draftIdentity(page.url())!==job.draftId)
       throw Error("REELS: финальная готовность/ID не подтверждены");
