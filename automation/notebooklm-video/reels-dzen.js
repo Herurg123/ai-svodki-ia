@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs");
 const path=require("node:path");
-const browserSession=require("./browser-session");
+
 const direct=require("./dzen-publish-direct");
 const helpers=require("./dzen-publish");
 const collections=require("./dzen-collections");
@@ -216,6 +216,7 @@ async function addToCollection(page,config,state,job,logger){
 }
 async function runDzen(config,state,job,log){
   const logger={log,warn:log};
+  const browserSession=require("./browser-session");
   let session=null;
   try{
     session=await browserSession.launchRobotBrowser(config,{log});
