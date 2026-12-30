@@ -148,6 +148,9 @@ async function ensureAllFilter(page) {
     await page.waitForTimeout(700);
   }
 }
+function selectLegacyRows(rows, target) {
+  return rows.filter((r) => !r.shortLike && r.videoLike === target.isVideo);
+}
 async function findPublicationRow(page, target, dateKey, logger) {
   const prefix = `ИИ-Сводка на ${formatRussianLongDate(dateKey)}`;
   const dayLabel = shortDateLabel(dateKey);
@@ -171,12 +174,12 @@ async function findPublicationRow(page, target, dateKey, logger) {
           const titles = [...node.querySelectorAll("a,div,span,p,h1,h2,h3")].filter(visible).map((x) => norm(x.innerText || x.textContent)).filter((x) => x.startsWith(prefix) && x.length <= 180).sort((a,b)=>a.length-b.length);
           const title = titles[0] || txt;
           const marker = `ai-svodki-row-${out.length}-${Date.now()}`; node.setAttribute("data-ai-svodki-row", marker);
-          out.push({ marker, title, videoLike: rowText.includes(`${prefix} |`) || title.includes("|") }); break;
+          out.push({ marker, title, shortLike: rowText.includes(`${prefix} (кратко)`), videoLike: rowText.includes(`${prefix} |`) || title.includes("|") }); break;
         }
       }
       return out;
     }, { prefix, dayLabel });
-    const matches = rows.filter((r) => r.videoLike === target.isVideo);
+    const matches = selectLegacyRows(rows, target);
     if (matches.length === 1) { logger.log(`Найдена ${target.label}: «${matches[0].title}».`); return page.locator(`[data-ai-svodki-row="${matches[0].marker}"]`).first(); }
     if (matches.length > 1) throw new Error(`Для ${target.label} найдено несколько строк текущей даты.`);
     await page.waitForTimeout(500);
@@ -471,5 +474,5 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 
-module.exports = { openCollectionModal, findCollectionCard, prepareCollectionCardClick, alreadyAdded, waitAccepted, closeOverlay, COLLECTION_CARD_TIMEOUT_MS, TARGETS, classifyCollectionCardLookup, classifyCollectionConfirmation, collectionClickGeometry, collectionsComplete, collectionsStatus, findJobForDate, main, parseDateKey, targetIsAdded, titleFor, updateCollectionTarget };
+module.exports = { selectLegacyRows, openCollectionModal, findCollectionCard, prepareCollectionCardClick, alreadyAdded, waitAccepted, closeOverlay, COLLECTION_CARD_TIMEOUT_MS, TARGETS, classifyCollectionCardLookup, classifyCollectionConfirmation, collectionClickGeometry, collectionsComplete, collectionsStatus, findJobForDate, main, parseDateKey, targetIsAdded, titleFor, updateCollectionTarget };
 if (require.main === module) main().catch((e) => { console.error(e.stack || e.message); process.exitCode = 1; });
