@@ -458,3 +458,5 @@ Never inject this engineering memory into production prompts or retrieval
 without a separate reviewed proposal and regression proof.
 
 Closed Dec27 recovery: all one-time authorizations are consumed; no incident-specific paid ingress or CI download remains. A proven zero-pool `editorial_stop` without a repair journal or release files is a no-publication terminal state; the ordinary publication seal stays fail-closed. See [incident closure](automation/audits/experiments/2026-12-27-incident-closure.md).
+
+Site build and final site validation must bind `stories.json` to the original `candidates.json` in `selection.json` order. The original candidate title, not a rewritten display headline, participates in the same canonical editorial section decision; missing, duplicate or inconsistent identities fail closed. No paid retry or article rewrite is needed for a false site-section rejection.
