@@ -81,6 +81,9 @@ for(const file of ["reels-state.js","reels-notebook.js","reels-dzen.js","reels-s
    }},
    dzen:{runDzen:async(cfg,state,job)=>{
      calls.push("dzen:"+job.status);
+     assert.equal(cfg.dzenUpload.channelName,"Заметки из подпространства");
+     assert.deepEqual(cfg.dzenUpload.tags,["ии","ai","полезныесоветы","будущее","лайфхак"]);
+     assert.equal(cfg.dzenUpload.commentsAudience,"Все пользователи");
      st.checkpoint(cfg,state,job,job.status==="NEW"?{dzenPreflightAt:"checked"}:job.status==="DOWNLOADED"?{status:"DRAFT_PROCESSING",draftId:id}:job.status==="DRAFT_PROCESSING"?{status:"CLICKED_UNVERIFIED"}:job.status==="CLICKED_UNVERIFIED"?{status:"PUBLISHED"}:{status:"COMPLETE"});
    }}
   };
@@ -95,6 +98,7 @@ for(const file of ["reels-state.js","reels-notebook.js","reels-dzen.js","reels-s
   assert.equal(st.load(c).jobs[date].status,"COMPLETE");
   assert.deepEqual(calls,["dzen:NEW","notebook:NEW","notebook:GENERATING","dzen:DOWNLOADED","dzen:DRAFT_PROCESSING","dzen:CLICKED_UNVERIFIED","dzen:PUBLISHED"]);
   assert(mainBefore.equals(fs.readFileSync(c.stateFile)),"main state byte-for-byte unchanged");
+  assert.equal(c.dzenUpload,undefined,"original configuration must remain unchanged");
   assert.throws(()=>st.assertOwnNotebook({notebookUrl:pinned},pinned,deps.notebook.permanentNotebookUrl));
   const saved=st.load(c), savedJob=saved.jobs[date];
   assert.throws(()=>st.checkpoint(c,saved,{date:"2026-01-01"},{status:"NEW"}));
