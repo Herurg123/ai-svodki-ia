@@ -43,7 +43,10 @@ assert.throws(()=>dzen.assertRecoveryAllowed({...armedReel,status:"DOWNLOADED"},
 assert.throws(()=>dzen.assertRecoveryAllowed(armedReel,"bad"));
 const reelSource=source("reels-dzen.js");
 assert(reelSource.indexOf('status:"DRAFT_CREATED",draftId:draft.draftId')<reelSource.indexOf("scope=await shortForm(page); // Dzen"));
-assert(reelSource.includes('await direct.openPinnedDraftPage(page,config,job.draftId,{kind:"reel"})'));
+assert(reelSource.includes('await direct.openPinnedDraftPage(page,config,id,{kind:"reel"})'));
+assert(reelSource.indexOf('status:"DRAFT_CREATED",draftId:draft.draftId')<reelSource.indexOf('await waitForReelTransfer(page,config,job,log);',reelSource.indexOf('status:"DRAFT_CREATED",draftId:draft.draftId')));
+assert(reelSource.indexOf('await waitForReelTransfer(page,config,job,log);',reelSource.indexOf('status:"DRAFT_CREATED",draftId:draft.draftId'))<reelSource.indexOf("scope=await shortForm(page); // Dzen"));
+assert(reelSource.includes('uploadTransferredAt:new Date().toISOString()'));
 assert(reelSource.includes('await direct.waitUntilVideoReady(page,config,6*60000,{kind:"reel",scope})'));
 assert(reelSource.includes("await direct.ensureFiveTagsOnce(page,config,tags,{scope})"));
 assert(reelSource.includes("await direct.setCommentsToEveryone(page,config,{scope})"));
@@ -163,6 +166,43 @@ async function testSharedNotebookPoll(){
   assert.equal(downloads,0);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 }
+async function testReelTransfer(){
+ const direct=require("../dzen-publish-direct"),original=direct.openPinnedDraftPage;
+ const cfg={dzenUpload:{processingTimeoutMs:6000}};
+ const pinned=direct.draftEditorUrl(id);
+ const job={draftId:id};
+ let frames=[],sample=0,clock=0,url=pinned,logs=[];
+ const oldNow=Date.now;
+ const loc=visible=>({count:async()=>visible?1:0,nth:()=>({isVisible:async()=>visible})});
+ const page={
+   url:()=>url,
+   getByText:label=>loc(frames[Math.min(sample,frames.length-1)].labels.includes(label)),
+   getByRole:(role,opts)=>loc(frames[Math.min(sample,frames.length-1)].labels.includes(opts.name)),
+   locator:s=>({innerText:async()=>frames[Math.min(sample,frames.length-1)].body}),
+   waitForTimeout:async ms=>{sample++;clock+=ms}
+ };
+ const form=body=>({labels:["Публикация ролика"],body});
+ try{
+  Date.now=()=>clock;
+  frames=[form("Загружаем ролик: не закрывайте Дзен"),form("Уже можно публиковать"),form("Загрузили ролик Обрабатываем: 1%")];
+  assert.equal(await dzen.waitForReelTransfer(page,cfg,job,msg=>logs.push(msg)),"processing");
+  assert.equal(sample,2);assert(logs.some(l=>l.includes("передача MP4 подтверждена")));
+  sample=0;frames=[form("Загрузили и обработали ролик Готово: можно публиковать и смотреть")];
+  assert.equal(await dzen.waitForReelTransfer(page,cfg,job),"ready");
+  sample=0;frames=[form("Загрузили и обработали видео Готово: можно публиковать и смотреть")];
+  await assert.rejects(dzen.waitForReelTransfer(page,cfg,job),/не подтверждена передача MP4/);
+  sample=0;frames=[form("Загружаем ролик: не закрывайте Дзен")];
+  await assert.rejects(dzen.waitForReelTransfer(page,cfg,job),/новый upload запрещён/);
+  url=direct.draftEditorUrl(other);
+  await assert.rejects(dzen.waitForReelTransfer(page,cfg,job),/ID изменился/);
+  url=pinned;sample=0;
+  frames=[{labels:["Публикация видео","Перетащите новый файл сюда","Выбрать видео"],body:""}];
+  direct.openPinnedDraftPage=async()=>{throw Error("wait for reel heading timeout")};
+  await assert.rejects(dzen.openReelDraftPage(page,cfg,id),/Дзен требует выбрать MP4/);
+  url=direct.draftEditorUrl(other);
+  await assert.rejects(dzen.openReelDraftPage(page,cfg,id),/wait for reel heading timeout/);
+ }finally{Date.now=oldNow;direct.openPinnedDraftPage=original;}
+}
 async function testSharedDzen(){
  const direct=require("../dzen-publish-direct");
  const base=guard.PUBLICATIONS_URL;
@@ -245,6 +285,7 @@ async function testSharedDzen(){
 (async()=>{
  await testSharedNotebookCreate();
  await testSharedNotebookPoll();
+ await testReelTransfer();
  await testSharedDzen();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
