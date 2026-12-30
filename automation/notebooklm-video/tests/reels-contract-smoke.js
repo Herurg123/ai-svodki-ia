@@ -33,12 +33,6 @@ const job={description:n.description,draftId:id};
 assert.equal(dzen.draftIdentity("https://dzen.ru/profile/editor/rybv/publications?videoEditorPublicationId="+id),id);
 assert.throws(()=>dzen.draftIdentity("https://example.com/profile/editor/rybv/publications?videoEditorPublicationId="+id));
 assert.throws(()=>dzen.draftIdentity("https://dzen.ru/profile/editor/rybv/publications"));
-const matching={title:n.description,ids:[id]};
-assert.equal(dzen.matchingPinned([matching],job),matching);
-assert.equal(dzen.matchingPinned([{title:n.title,ids:[id]}],job),null);
-assert.throws(()=>dzen.matchingPinned([{title:n.description,ids:[other]}],job));
-assert.throws(()=>dzen.matchingPinned([{title:n.description,ids:[]}],job));
-assert.throws(()=>dzen.matchingPinned([matching,matching],job));
 assert.equal(dzen.ready("Загрузили ролик Обрабатываем: 1%"),false);
 assert.equal(dzen.ready("Загрузили и обработали видео Готово: можно публиковать и смотреть"),false);
 assert.equal(dzen.ready("Загрузили и обработали ролик Готово: можно публиковать и смотреть"),true);
@@ -58,91 +52,87 @@ for(const file of ["reels-state.js","reels-notebook.js","reels-dzen.js","reels-s
  assert(source("scripts/build-safe-update.mjs").includes('"'+file+'"'));
  assert(source("scripts/install-safe-update.ps1").includes("'"+file+"'"));
 }
-function mockTabPage(base,callbacks={}){
- let url="",checked=false,tab="Опубликованные";
+async function testSharedDzen(){
+ const direct=require("../dzen-publish-direct");
+ const base=guard.PUBLICATIONS_URL;
+ const cfg={timeZone:"Europe/Moscow"};
+ const job={date:"2026-12-30",description:n.description,draftId:id};
+ assert.equal(direct.processingStageFromText("Загрузили и обработали видео Готово: можно публиковать и смотреть"),"ready");
+ assert.equal(direct.processingStageFromText("Загрузили и обработали ролик Готово: можно публиковать и смотреть"),"waiting");
+ assert.equal(direct.processingStageFromText("Загрузили и обработали видео Готово: можно публиковать и смотреть","reel"),"waiting");
+ assert.equal(direct.processingStageFromText("Загрузили и обработали ролик Готово: можно публиковать и смотреть","reel"),"ready");
+ assert.equal(direct.processingStageFromText("Загрузили ролик Обрабатываем: 1%","reel"),"processing");
+ const oldNow=Date.now;
+ let clock=oldNow(),url="",checked=false,published=[],drafts=[],draftCount=0,redirect=null,radioCount=1,visits=[],calls=[];
+ const currentItems=()=>new URL(url).searchParams.get("state")==="draft"?drafts:published;
+ const radio={count:async()=>radioCount,isChecked:async()=>checked,evaluate:async fn=>fn({click:()=>{checked=true;calls.push("radio")}})};
  const page={
   url:()=>url,
-  goto:async u=>{url=callbacks.redirect?.()||u;checked=false;tab="Опубликованные";callbacks.goto?.(u)},
-  locator:s=>s==="body"?{innerText:async()=>"Публикации Опубликованные 747 Ожидают публикации 0 Черновики 0"}:{
-   count:async()=>callbacks.radioCount?.()??1,isChecked:async()=>checked,evaluate:async fn=>fn({click:()=>{checked=true;callbacks.radio?.()}})
+  goto:async u=>{visits.push(u);url=redirect||u;checked=false},
+  locator:s=>{
+   if(s==="body")return {innerText:async()=>("Публикации Опубликованные 747 Ожидают публикации 0 Черновики "+draftCount)};
+   assert.equal(s,'input[type="radio"][aria-label="Ролики"]');
+   return {count:async()=>radioCount,first:()=>radio};
   },
-  getByText:(label,options)=>callbacks.getByText(label,options,tab),
-  evaluate:async(fn,args)=>{
-   if(args.wanted)return callbacks.scan(args,tab);
-   const count=callbacks.tabCount?.()??1;
-   const info=["Опубликованные","Ожидают публикации","Черновики"].map(label=>({label,count,active:label===tab}));
-   const selected=[tab];
-   if(args.click&&count===1&&tab!==args.tab){tab=args.tab;callbacks.tab?.(tab);return {info,selected,clicked:true};}
-   return {info,selected,clicked:false};
+  getByText:(label,options)=>{
+   assert.equal(label,n.description);assert.equal(options.exact,true);
+   const matches=currentItems().filter(i=>i.title===label);
+   return {count:async()=>matches.length,nth:i=>({
+    isVisible:async()=>!matches[i].hidden,
+    innerText:async()=>matches[i].title,
+    evaluate:async(fn,expected)=>{
+     assert.deepEqual(expected,{prefix:n.description,exact:true});
+     return matches[i].id?"https://dzen.ru/video/watch/"+matches[i].id:null;
+    }
+   })};
   },
-  waitForTimeout:async()=>{}
+  waitForTimeout:async ms=>{clock+=ms}
  };
- return page;
-}
-async function testListGuard(){
- const direct=require("../dzen-publish-direct"),original=direct.openStudio;
- const base="https://dzen.ru/profile/editor/rybv/publications";
- const config={dzenUpload:{channelName:"Заметки из подпространства"}};
- let calls=[],radioCount=1,tabCount=1,redirect=null;
- const page=mockTabPage(base,{
-  redirect:()=>redirect,radioCount:()=>radioCount,tabCount:()=>tabCount,
-  goto:u=>calls.push(u),radio:()=>calls.push("radio"),tab:t=>calls.push(t),
-  getByText:()=>{throw Error("must not use exact-text click for a counted tab")}
- });
  try{
-  direct.openStudio=async(p,c)=>{assert.equal(c,config);calls.push("verified-studio")};
-  await dzen.openList(page,config,"Опубликованные");
-  assert.deepEqual(calls,["verified-studio",base,"radio"]);
-  calls=[];
-  await dzen.openList(page,config,"Черновики");
-  assert.deepEqual(calls,["verified-studio",base,"Черновики","radio"]);
-  calls=[];redirect="https://passport.yandex.ru/auth";
-  await assert.rejects(dzen.openList(page,config,"Черновики"),/не подтверждён адрес/);
-  assert.deepEqual(calls,["verified-studio",base]);
-  calls=[];redirect="https://dzen.ru/profile/editor/other/publications";
-  await assert.rejects(dzen.openList(page,config,"Черновики"),/не подтверждён адрес/);
-  assert.deepEqual(calls,["verified-studio",base]);
-  calls=[];redirect=null;radioCount=2;
-  await assert.rejects(dzen.openList(page,config,"Черновики"),/несколько radio/);
-  assert(!calls.includes("radio"));
-  calls=[];radioCount=1;tabCount=2;
-  await assert.rejects(dzen.openList(page,config,"Черновики"),/неоднозначные вкладки/);
-  assert(!calls.includes("radio"));
-  calls=[];direct.openStudio=async()=>{throw Error("wrong channel")};
-  await assert.rejects(dzen.openList(page,config,"Черновики"),/wrong channel/);
-  assert.deepEqual(calls,[]);
- }finally{direct.openStudio=original;}
-}
-async function testExactDuplicateGuard(){
- const direct=require("../dzen-publish-direct"),original=direct.openStudio;
- const base="https://dzen.ru/profile/editor/rybv/publications";
- let published=[],drafts=[];
- const page=mockTabPage(base,{
-  getByText:(label,options,tab)=>{
-   assert.equal(label,n.description,"must never search for bare manual title");assert.equal(options.exact,true);
-   const matches=(tab==="Опубликованные"?published:drafts).filter(i=>i.title===label);
-   return {count:async()=>matches.length,nth:i=>({isVisible:async()=>!matches[i].hidden})};
-  },
-  scan:args=>{assert.deepEqual(args.wanted,[n.description]);return []}
- });
- try{
-  direct.openStudio=async()=>{};
-  for(const [p,d,want] of [
-   [[{title:n.title}],[],false],
-   [[{title:n.description}],[],true],
-   [[{title:n.title}],[{title:n.description}],true],
-   [[{title:n.description+" тест"}],[],false],
-   [[{title:n.description,hidden:true}],[],false],
+  Date.now=()=>clock;
+  for(const [p,d,count,want,urls] of [
+   [[{title:n.title}],[],0,false,[base]],
+   [[{title:n.description,id}],[],0,true,[base]],
+   [[{title:n.title}],[{title:n.description}],1,true,[base,base+"?state=draft"]],
+   [[{title:n.description+" тест"}],[],0,false,[base]],
+   [[{title:n.description,hidden:true}],[],0,false,[base]]
   ]){
-   published=p;drafts=d;
-   assert.equal(await dzen.existingBeforeUpload(page,{},n),want);
-   assert.equal(page.url(),base);
+   visits=[];calls=[];published=p;drafts=d;draftCount=count;
+   assert.equal(await dzen.existingBeforeUpload(page,cfg,job),want);
+   assert.deepEqual(visits,urls);assert.equal(calls.length,urls.length);
   }
- }finally{direct.openStudio=original;}
+  published=[{title:n.description,id}];draftCount=0;
+  assert.equal(await dzen.confirmedPublished(page,cfg,job,()=>{}),true);
+  published=[{title:n.description,id:other}];
+  await assert.rejects(dzen.confirmedPublished(page,cfg,job,()=>{}),/public ID/);
+  redirect="https://dzen.ru/profile/editor/other/publications";
+  await assert.rejects(dzen.existingBeforeUpload(page,cfg,job),/не подтверждён адрес/);
+  redirect="https://passport.yandex.ru/auth";
+  await assert.rejects(dzen.existingBeforeUpload(page,cfg,job),/авторизации/);
+  redirect=null;radioCount=2;
+  await assert.rejects(dzen.existingBeforeUpload(page,cfg,job),/неоднозначный radio/);
+  radioCount=1;
+  // A nonempty draft list which silently redirects to published must fail closed.
+  published=[];draftCount=1;drafts=[];
+  const oldGoto=page.goto;page.goto=async u=>{await oldGoto(u);if(u.includes("state=draft"))url=base};
+  await assert.rejects(dzen.existingBeforeUpload(page,cfg,job),/не подтверждён адрес/);
+  page.goto=oldGoto;
+  // Shared final readiness wait: a long-video ready signal or early publish
+  // cannot authorize reels. The same final-button helper is called only at ready.
+  let sample=0;const clicks=[];
+  const frames=["Загрузили и обработали видео Готово: можно публиковать и смотреть","Уже можно публиковать","Загрузили и обработали ролик Готово: можно публиковать и смотреть"];
+  const button={isVisible:async()=>true,isDisabled:async()=>false};
+  const form={
+   locator:()=>({innerText:async()=>frames[Math.min(sample,2)]}),
+   getByRole:(role,opts)=>{clicks.push({sample,role,label:opts.name});return {count:async()=>1,nth:()=>button}},
+   waitForTimeout:async ms=>{sample++;clock+=ms}
+  };
+  assert.equal((await direct.waitUntilVideoReady(form,{},10000,{kind:"reel"})).button,button);
+  assert(clicks.every(x=>x.sample===2));
+ }finally{Date.now=oldNow;}
 }
 (async()=>{
- await testListGuard();
- await testExactDuplicateGuard();
+ await testSharedDzen();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
    {isVisible:async()=>true,innerText:async()=>n.title,evaluate:async()=> "__REELS_ROW__"},
