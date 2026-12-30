@@ -7,6 +7,7 @@ const st=require("../reels-state");
 const dzen=require("../reels-dzen");
 const stage=require("../reels-stage");
 const legacy=require("../dzen-collections");
+const guard=require("../dzen-duplicate-guard");
 const source=n=>fs.readFileSync(path.join(__dirname,"..",n),"utf8");
 
 const n=st.names("2026-12-30");
@@ -58,6 +59,13 @@ for(const file of ["reels-state.js","reels-notebook.js","reels-dzen.js","reels-s
  assert(source("scripts/install-safe-update.ps1").includes("'"+file+"'"));
 }
 (async()=>{
+ const candidates=[
+   {isVisible:async()=>true,innerText:async()=>n.description},
+   {isVisible:async()=>true,innerText:async()=>n.title,evaluate:async()=> "__REELS_ROW__"},
+   {isVisible:async()=>true,innerText:async()=>rows[2].title,evaluate:async()=> "https://dzen.ru/video/watch/"+id}
+ ];
+ const result=await guard.findVisiblePublishedVideo({getByText:()=>({count:async()=>candidates.length,nth:i=>candidates[i]})},n.title);
+ assert.equal(result.foundText,rows[2].title);
  const root=fs.mkdtempSync(path.join(os.tmpdir(),"reels-contract-"));
  try{
   const c={workDir:root,downloadDir:root,stateFile:path.join(root,"state.json"),timeZone:"UTC"};
