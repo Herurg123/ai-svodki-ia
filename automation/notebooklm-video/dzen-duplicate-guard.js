@@ -72,13 +72,13 @@ async function findVisiblePublishedVideo(page, titlePrefix) {
     const text = String(
       await candidate.innerText().catch(async () => candidate.textContent().catch(() => ""))
     ).replace(/\s+/g, " ").trim();
-    if (!text.includes(titlePrefix)) continue;
+    if (!text.includes(titlePrefix) || text.includes(titlePrefix + " (кратко)")) continue;
     const publicVideoUrl = await (typeof candidate.evaluate === "function" ? candidate.evaluate((element, expectedPrefix) => {
       for (let row = element, depth = 0; row && depth < 16; row = row.parentElement, depth += 1) {
         const bounds = row.getBoundingClientRect();
         const rowText = String(row.innerText || row.textContent || "").replace(/\s+/g, " ").trim();
         if (bounds.width < 300 || bounds.height < 35 || bounds.height > 280 ||
-            !rowText.includes(expectedPrefix) || rowText.length > 650) continue;
+            !rowText.includes(expectedPrefix) || rowText.includes(expectedPrefix + " (кратко)") || rowText.length > 650) continue;
         const links = new Set();
         for (const node of [row, ...row.querySelectorAll("a[href], [href], [data-href]")]) {
           for (const raw of [node.href, node.getAttribute?.("href"), node.getAttribute?.("data-href")]) {
