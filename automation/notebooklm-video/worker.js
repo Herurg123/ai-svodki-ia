@@ -4032,12 +4032,25 @@ async function continueCreatingVideo(config, context, publication, job, state) {
   );
 }
 
-async function findVideoArtifactContainer(page, config) {
+function videoReadyLocators(page, kind = "video") {
+  const locators = [page.getByText(/Поясняющее видео/i), page.getByText(/\d+:\d+\s*·\s*.*видео/i)];
+  if (kind === "reel") locators.push(page.getByText(/\d+:\d+\s*·\s*.*обзор/i), page.getByText(/^Короткий видеообзор$/i));
+  return locators;
+}
+
+async function waitVideoStatus(page, config, kind = "video") {
   const marker = await waitForAnyVisible(
-    [
-      page.getByText(/Поясняющее видео/i),
-      page.getByText(/\d+:\d+\s*·\s*.*видео/i),
-    ],
+    [page.getByText(/Генерация .*видеообзора/i), ...videoReadyLocators(page, kind)],
+    config.uiTimeoutMs,
+    "статус генерации или готовый видеопересказ"
+  );
+  const text = (await marker.innerText().catch(() => "")).trim();
+  return /Генерация .*видеообзора/i.test(text) ? "GENERATING" : "READY";
+}
+
+async function findVideoArtifactContainer(page, config, kind = "video") {
+  const marker = await waitForAnyVisible(
+    videoReadyLocators(page, kind),
     config.uiTimeoutMs,
     "готовый видеопересказ"
   );
@@ -4115,46 +4128,7 @@ async function finalizeDownloadedVideo(config, publication, job, state) {
   log(config, `Видео готово для дальнейшей доставки: ${finalPath}`);
 }
 
-async function checkAndDownload(config, context, publication, job, state) {
-  stage = "CHECK_VIDEO_STATUS";
-  activePage = await openNotebookWithFallback(
-    config,
-    context,
-    publication,
-    job,
-    state
-  );
-
-  const generationMarker = activePage.getByText(
-    /Генерация .*видеообзора/i
-  );
-  const readyMarker = activePage.getByText(/Поясняющее видео/i);
-
-  const statusMarker = await waitForAnyVisible(
-    [
-      generationMarker,
-      readyMarker,
-      activePage.getByText(/\d+:\d+\s*·\s*.*видео/i),
-    ],
-    config.uiTimeoutMs,
-    "статус генерации или готовый видеопересказ"
-  );
-
-  const markerText = (await statusMarker.innerText().catch(() => "")).trim();
-
-  if (/Генерация .*видеообзора/i.test(markerText)) {
-    job.lastCheckedAt = new Date().toISOString();
-    job.updatedAt = new Date().toISOString();
-    saveState(config, state);
-    log(config, `Видео ещё генерируется: ${job.notebookUrl}`);
-    return "GENERATING";
-  }
-
-  const artifactContainer = await findVideoArtifactContainer(
-    activePage,
-    config
-  );
-
+async function requestVideoDownload(page, config, artifactContainer) {
   stage = "OPEN_VIDEO_MENU";
   const namedMenuButton = artifactContainer.getByRole("button", {
     name: /ещё|дополнитель|меню|действ/i,
@@ -4176,15 +4150,15 @@ async function checkAndDownload(config, context, publication, job, state) {
 
   const downloadMenuItem = await waitForAnyVisible(
     [
-      activePage.getByRole("menuitem", { name: /^Скачать$/i }),
-      activePage.getByText(/^Скачать$/i),
+      page.getByRole("menuitem", { name: /^Скачать$/i }),
+      page.getByText(/^Скачать$/i),
     ],
     config.uiTimeoutMs,
     'пункт меню "Скачать"'
   );
 
   stage = "DOWNLOAD_VIDEO";
-  const downloadPromise = activePage.waitForEvent("download", {
+  const downloadPromise = page.waitForEvent("download", {
     timeout: config.downloadTimeoutMs,
   });
 
@@ -4199,6 +4173,36 @@ async function checkAndDownload(config, context, publication, job, state) {
 
   await downloadMenuItem.click();
   const download = await downloadPromise;
+
+  return { download, downloadMinimizeGuard };
+}
+
+async function checkAndDownload(config, context, publication, job, state) {
+  stage = "CHECK_VIDEO_STATUS";
+  activePage = await openNotebookWithFallback(
+    config,
+    context,
+    publication,
+    job,
+    state
+  );
+
+  const videoStatus = await waitVideoStatus(activePage, config);
+
+  if (videoStatus === "GENERATING") {
+    job.lastCheckedAt = new Date().toISOString();
+    job.updatedAt = new Date().toISOString();
+    saveState(config, state);
+    log(config, `Видео ещё генерируется: ${job.notebookUrl}`);
+    return "GENERATING";
+  }
+
+  const artifactContainer = await findVideoArtifactContainer(
+    activePage,
+    config
+  );
+
+  const { download, downloadMinimizeGuard } = await requestVideoDownload(activePage, config, artifactContainer);
 
   const suggested = download.suggestedFilename();
   const extension = path.extname(suggested) || ".mp4";
@@ -4427,7 +4431,7 @@ module.exports = Object.freeze({ fetchTodaysPublication, launchRobotBrowser, clo
   checkAllowedIp, getRobotPage, waitNotebookHome, notebookCreateLocators, waitForNewNotebookIdentity,
   permanentNotebookUrl, confirmNotebookPage, waitForSourceImportReady, fillWebsiteSourceUrl,
   submitWebsiteSourceUrl, renameCurrentNotebook, openVideoSettings, describeVisibleButtons,
-  makeNotebookTitle, waitForAnyVisible });
+  makeNotebookTitle, waitForAnyVisible, waitVideoStatus, findVideoArtifactContainer, requestVideoDownload });
 
 if (require.main === module) (async () => {
   let config = null;
