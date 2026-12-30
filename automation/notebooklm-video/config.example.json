@@ -36,6 +36,9 @@
     "processingTimeoutMs": 600000,
     "verificationTimeoutMs": 90000
   },
+  "shortVideo": {
+    "automaticEnabled": false
+  },
   "vkPublish": {
     "enabled": false,
     "automaticEnabled": false,
