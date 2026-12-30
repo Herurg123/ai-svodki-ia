@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2026-12-30",
+  "slug": "2026-12-30",
+  "title": "ИИ-Сводка на 30 декабря 2026",
+  "description": "Google раскрыла кражу кода Gemini, китайские разработчики открывают видеомодель MAGI-2 и продвигают базовый закон об ИИ, а среды агентной разработки получают новые механизмы контроля, ревью и автоматизации.",
+  "published_at": "2026-12-30T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2026-12-30.png",
+  "topics": [
+    "Google",
+    "Gemini 4",
+    "кибербезопасность ИИ",
+    "OpenCode",
+    "Antigravity CLI",
+    "Hermes Agent",
+    "Qwen Code",
+    "агенты ИИ",
+    "ИИ-кодинг",
+    "MCP",
+    "MAGI-2",
+    "генерация видео",
+    "open-weight модели",
+    "Китай",
+    "регулирование ИИ"
+  ],
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-001, cand-008, cand-012."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: models_products_agents, china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "section_placement",
+      "area": "editorial",
+      "message": "Раздел для cand-011 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+    },
+    {
+      "type": "section_placement",
+      "area": "editorial",
+      "message": "Раздел для cand-012 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "QwenLM/qwen-code on GitHub: Три релиза на GitHub относятся к независимым продуктам разных организаций — OpenCode, Qwen Code и Hermes Agent — и описывают разные значимые изменения: API-права и фоновые задачи, PR/CI-контроль managed agents и планирование с историей файлов."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "status": "applied",
+  "changed_fields": [
+    {
+      "field": "article_html.h3[3]",
+      "model_value": "Nous Research выпустила Hermes Agent 1.1.2 с расписанием задач и историей файлов",
+      "normalized_value": "Обновление: Nous Research выпустила Hermes Agent 1.1.2 с расписанием задач и историей файлов"
+    },
+    {
+      "field": "article_html.story_section",
+      "candidate_id": "cand-011",
+      "model_value": "Китайские лидеры ИИ",
+      "normalized_value": "Мировые лидеры ИИ"
+    },
+    {
+      "field": "article_html.story_section",
+      "candidate_id": "cand-012",
+      "model_value": "Китайские лидеры ИИ",
+      "normalized_value": "Мировые лидеры ИИ"
+    },
+    {
+      "field": "selected_candidate_ids.section_order",
+      "model_value": [
+        "cand-001",
+        "cand-005",
+        "cand-008",
+        "cand-013",
+        "cand-009",
+        "cand-011",
+        "cand-012"
+      ],
+      "normalized_value": [
+        "cand-001",
+        "cand-005",
+        "cand-008",
+        "cand-013",
+        "cand-011",
+        "cand-012",
+        "cand-009"
+      ]
+    }
+  ],
+  "changed_count": 4,
+  "short_digest": false,
+  "editorial_notes": [
+    {
+      "type": "time_precision",
+      "area": "sources",
+      "message": "У части источников доступна только дата без точного времени: cand-001, cand-008, cand-012."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: models_products_agents, china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+    },
+    {
+      "type": "section_placement",
+      "area": "editorial",
+      "message": "Раздел для cand-011 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+    },
+    {
+      "type": "section_placement",
+      "area": "editorial",
+      "message": "Раздел для cand-012 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+    },
+    {
+      "type": "diversity_override",
+      "area": "publisher",
+      "message": "QwenLM/qwen-code on GitHub: Три релиза на GitHub относятся к независимым продуктам разных организаций — OpenCode, Qwen Code и Hermes Agent — и описывают разные значимые изменения: API-права и фоновые задачи, PR/CI-контроль managed agents и планирование с историей файлов."
+    }
+  ]
+}

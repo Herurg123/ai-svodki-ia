@@ -1,0 +1,224 @@
+[
+  {
+    "candidate_id": "cand-001",
+    "section": "world",
+    "headline": "Google раскрыла взлом тестовой среды с кодом Gemini 4",
+    "organization": "Google",
+    "topic": "Кибербезопасность ИИ-моделей; защита model code; Gemini; security incident",
+    "event_type": "security disclosure",
+    "status": "new",
+    "summary": "Google сообщила о несанкционированном доступе 24–25 декабря к изолированной тестовой облачной среде, в которой размещались модели Gemini. По данным компании, злоумышленник использовал уязвимость, связанную с учётными данными сотрудника, и получил копии кода Gemini 4 Hydrogen и Gemini 4 Carbon; Google заявила, что не обнаружила доступа к пользовательским данным, тренировочным данным, другим моделям или признаков модификации моделей.",
+    "published_at": null,
+    "published_date": "2026-12-29",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Unauthorized exfiltration from a testing environment",
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      }
+    ],
+    "keywords": [
+      "Google",
+      "Gemini 4",
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon",
+      "model-code exfiltration",
+      "cyber intrusion",
+      "AI security"
+    ],
+    "geography": "world",
+    "category": "security"
+  },
+  {
+    "candidate_id": "cand-005",
+    "section": "world",
+    "headline": "OpenCode 2.7.0 расширила автоматизацию из Code Mode и изменила сетевые разрешения",
+    "organization": "Anomaly; OpenCode",
+    "topic": "CLI coding agents; Code Mode; API automation; web fetching; subagents; background jobs; permissions",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "OpenCode выпустила v2.7.0: скрипты получили доступ к allowlisted API-маршрутам через fetch(\"opencode:///api/...\"), отдельный webfetch заменён на fetch() в Code Mode, а subagents теперь дожидаются фоновой работы перед отчётом. Релиз также добавляет persistent-процессы и сохраняет состояние subagents и активных jobs в checkpoints compaction.",
+    "published_at": "2026-12-29T08:51:22+00:00",
+    "published_date": "2026-12-29",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Release v2.7.0",
+        "publisher": "anomalyco/opencode on GitHub",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+      }
+    ],
+    "keywords": [
+      "OpenCode",
+      "coding agent",
+      "CLI",
+      "Code Mode",
+      "subagents",
+      "background jobs",
+      "permissions",
+      "MCP"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-008",
+    "section": "world",
+    "headline": "Google Antigravity CLI 1.6.5 добавила контроль квот и исправила работу Gemini и MCP",
+    "organization": "Google; Antigravity",
+    "topic": "CLI coding agents; Gemini; MCP; quota controls; streaming; agent orchestration",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "Google выпустила Antigravity CLI 1.6.5: custom status-line и terminal-title scripts получили поле model.quota_bucket, потоковый вывод в non-interactive режимах стал быстрее, а также исправлены ошибки передачи prior-turn thinking для прямых Gemini Developer API sessions и гонка при одновременной записи кэша MCP-инструкций и схем.",
+    "published_at": null,
+    "published_date": "2026-12-29",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "AI Coding Tool Releases — Timeline",
+        "publisher": "Havoptic",
+        "url": "https://www.havoptic.com/?trk=public_post_comment-text"
+      }
+    ],
+    "keywords": [
+      "Antigravity CLI",
+      "Google",
+      "Gemini",
+      "MCP",
+      "quota",
+      "streaming",
+      "coding agent",
+      "CLI"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-013",
+    "section": "world",
+    "headline": "Обновление: Nous Research выпустила Hermes Agent 1.1.2 с расписанием задач и историей файлов",
+    "organization": "Nous Research",
+    "topic": "Open-source agents; desktop agents; task scheduling; file version history; multi-machine collaboration",
+    "event_type": "open-source agent release",
+    "status": "update",
+    "summary": "Nous Research выпустила стабильную Hermes Agent 1.1.2 для desktop-приложений, CLI, Docker и Hermes Cloud. В релиз вошли ограниченный opt-in trial для планирования повторных завершённых задач, история версий файлов с просмотром и восстановлением, диффы в карточках одобрения записей, групповые чаты между машинами без настройки и сохранённые SSH-машины на Windows.",
+    "published_at": "2026-12-28T02:40:07+00:00",
+    "published_date": "2026-12-28",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Release Hermes Agent v1.1.2",
+        "publisher": "Nous Research / GitHub",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+      }
+    ],
+    "keywords": [
+      "Nous Research",
+      "Hermes Agent",
+      "open source",
+      "task scheduling",
+      "file version history",
+      "SSH",
+      "multi-machine"
+    ],
+    "geography": "world",
+    "category": "agents"
+  },
+  {
+    "candidate_id": "cand-011",
+    "section": "world",
+    "headline": "Sand.ai открыла веса и inference-код видеомодели MAGI-2",
+    "organization": "Sand.ai",
+    "topic": "Открытая мультимодальная видеогенерация; text-to-video; image/video/audio reference generation; open weights",
+    "event_type": "open-weight release",
+    "status": "new",
+    "summary": "Китайский стартап Sand.ai опубликовал базовые веса и код инференса MAGI-2 — своей флагманской модели генерации видео. Сообщается о 482 млрд параметров, поддержке text-to-video, генерации от первого кадра и референсов из изображений, видео и аудио, а также выводе роликов 540p или 720p со звуком.",
+    "published_at": "2026-12-29T06:47:36+00:00",
+    "published_date": "2026-12-29",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Sand.ai open-sources MAGI-2 flagship video model with weights and inference code",
+        "publisher": "AI Gazz",
+        "url": "https://aigazz.com/items/nrbedxfw696dmvwpdceutps7z"
+      }
+    ],
+    "keywords": [
+      "Sand.ai",
+      "MAGI-2",
+      "video generation",
+      "open weights",
+      "inference code",
+      "multimodal",
+      "China"
+    ],
+    "geography": "world",
+    "category": "multimodal"
+  },
+  {
+    "candidate_id": "cand-012",
+    "section": "world",
+    "headline": "Китай представил на первое рассмотрение комплексный законопроект об искусственном интеллекте",
+    "organization": "Госсовет КНР; Постоянный комитет Всекитайского собрания народных представителей",
+    "topic": "Комплексное регулирование ИИ в Китае: безопасность, риск-менеджмент, ключевые ИИ-системы и международное сотрудничество",
+    "event_type": "Законодательная инициатива: первое рассмотрение проекта базового закона об ИИ",
+    "status": "new",
+    "summary": "28 декабря проект Закона КНР об искусственном интеллекте был внесён на первое рассмотрение Постоянного комитета ВСНП. По сообщению Xinhua, документ состоит из шести глав и 81 статьи; он предусматривает национальный механизм координации, систему предотвращения рисков на всём жизненном цикле ИИ, дифференцированное регулирование, специальные нормы для «ключевого ИИ», международное сотрудничество и юридическую ответственность за нарушения обязанностей по безопасности.",
+    "published_at": null,
+    "published_date": "2026-12-28",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "人大常委会丨人工智能法草案提请全国人大常委会会议初次审议",
+        "publisher": "Xinhua",
+        "url": "https://www1.xinhuanet.com/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html"
+      }
+    ],
+    "keywords": [
+      "Китай",
+      "закон об ИИ",
+      "ВСНП",
+      "Госсовет",
+      "AI safety",
+      "risk management",
+      "key AI",
+      "регулирование"
+    ],
+    "geography": "world",
+    "category": "regulation"
+  },
+  {
+    "candidate_id": "cand-009",
+    "section": "world",
+    "headline": "Qwen Code 0.34.0 расширила review и CI-функции для управляемых агентов",
+    "organization": "QwenLM; Alibaba Cloud; Qwen Code",
+    "topic": "Coding agents; managed agents; ACP; pull-request review; CI checks; MCP; developer environments",
+    "event_type": "product release",
+    "status": "new",
+    "summary": "Qwen Code выпустила v0.34.0 с новыми возможностями для managed-agent и ACP-сред: просмотром PR и CI checks, read-only inspection и экспортом патчей из verified worktrees, функциями управления сессиями и background fork subagents, а также автоматическим переподключением потерянных MCP-серверов.",
+    "published_at": "2026-12-29T01:00:39+00:00",
+    "published_date": "2026-12-29",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Release v0.34.0",
+        "publisher": "QwenLM/qwen-code on GitHub",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0"
+      }
+    ],
+    "keywords": [
+      "Qwen Code",
+      "Qwen",
+      "coding agent",
+      "ACP",
+      "managed agent",
+      "pull request",
+      "CI",
+      "MCP",
+      "code review"
+    ],
+    "geography": "world",
+    "category": "coding"
+  }
+]

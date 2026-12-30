@@ -1,0 +1,70 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "ce5f05b85df74aa7b9ca11b6ffd0b430",
+  "request_id": "production-image-2026-12-30",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_b85aee3ddca345078366b7eb3244cb6e",
+  "source_editorial_request_id": "production-digest-2026-12-30",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "b06fe075646253bbbdb1f697808c508707451714a441c551fe7dccc4b2a7a3e4"
+  },
+  "response": {
+    "created": 1798597084,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 429,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 429
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4741
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "e33ca0a5dcc7c2ab486be719241ddd987bd64bbb05562a24a551feb17f357c65",
+  "cover_bytes": 2270590,
+  "base64_stored": false,
+  "copied_source_files": [
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "hybrid-completeness.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-30T02:16:52+00:00",
+  "finished_at": "2026-12-30T02:18:04+00:00"
+}

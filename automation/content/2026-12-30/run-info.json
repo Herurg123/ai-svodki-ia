@@ -1,0 +1,204 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-30",
+  "research_input": "automation/fixtures/research/.runtime/hybrid-completeness-merged-2026-12-30.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-003: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-008: источник показывает дату без точного времени.",
+    "cand-010: источник показывает дату без точного времени.",
+    "cand-012: источник показывает дату без точного времени.",
+    "Одинаковые источники используются несколькими кандидатами: 3; это допустимо и будет проверено на редакторском этапе.",
+    "Нормализованы противоречивые research-рекомендации include→consider без изменения significance_score: cand-012:1.",
+    "URL используется в нескольких кандидатах: https://agentvera.dev/en/agent-changelog (cand-005, cand-009); https://www.havoptic.com/?trk=public_post_comment-text (cand-005, cand-008); https://www.infratoapp.com/resources/releases (cand-008, cand-009)",
+    "Обнаружено отдельное написание AI; проверь, не следует ли заменить его на ИИ."
+  ],
+  "publication_date": "2026-12-30",
+  "started_at": "2026-12-30T02:15:59+00:00",
+  "finished_at": "2026-12-30T02:16:49+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 161,
+  "limits": {
+    "minimum_candidates": 12,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "2006653837a9bccf6c357d478e18e66dc69a98a3c641870591697fe74876c1bc",
+    "candidates_sha256": "238087092e47b010c0c54fddc5c50e752efa4b3a694fb8c21e46e5c87d34d9c1",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-28T05:06:58+03:00",
+      "end_at": "2026-12-30T05:06:41+03:00",
+      "latest_archive_at": "2026-12-29T05:06:58+03:00",
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-30",
+      "latest_archive_date": "2026-12-29"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "87a286abaec44a874cee9636559f22ff4242922a7ca3a44b7a99ad254b637096",
+    "editorial_sha256": "6814d78476bf226bc363b439b7ddd7ecdf4266804681b366a645477930e8ca76",
+    "digest_sha256": "ca2ccd89cc481f435b8aef08c403f8f393c5ea6368e792e0c7cf1a9982a7909e",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-30.jpg",
+          "normalized_value": "ai-svodka-2026-12-30.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.h3[3]",
+          "model_value": "Nous Research выпустила Hermes Agent 1.1.2 с расписанием задач и историей файлов",
+          "normalized_value": "Обновление: Nous Research выпустила Hermes Agent 1.1.2 с расписанием задач и историей файлов"
+        },
+        {
+          "field": "article_html.story_section",
+          "candidate_id": "cand-011",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ"
+        },
+        {
+          "field": "article_html.story_section",
+          "candidate_id": "cand-012",
+          "model_value": "Китайские лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ"
+        },
+        {
+          "field": "selected_candidate_ids.section_order",
+          "model_value": [
+            "cand-001",
+            "cand-005",
+            "cand-008",
+            "cand-013",
+            "cand-009",
+            "cand-011",
+            "cand-012"
+          ],
+          "normalized_value": [
+            "cand-001",
+            "cand-005",
+            "cand-008",
+            "cand-013",
+            "cand-011",
+            "cand-012",
+            "cand-009"
+          ]
+        }
+      ],
+      "changed_count": 4,
+      "short_digest": false,
+      "editorial_notes": [
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-001, cand-008, cand-012."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: models_products_agents, china_asia_models, china_asia_integrations, russia, security_safety, legal_regulation, independent_missing_events."
+        },
+        {
+          "type": "section_placement",
+          "area": "editorial",
+          "message": "Раздел для cand-011 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+        },
+        {
+          "type": "section_placement",
+          "area": "editorial",
+          "message": "Раздел для cand-012 автоматически исправлен: Китайские лидеры ИИ → Мировые лидеры ИИ."
+        },
+        {
+          "type": "diversity_override",
+          "area": "publisher",
+          "message": "QwenLM/qwen-code on GitHub: Три релиза на GitHub относятся к независимым продуктам разных организаций — OpenCode, Qwen Code и Hermes Agent — и описывают разные значимые изменения: API-права и фоновые задачи, PR/CI-контроль managed agents и планирование с историей файлов."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_031c0d806619ae0b016b3469607a9487d2bc30ee41c11f6e75",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 307927,
+        "input_tokens_details": {
+          "cache_write_tokens": 18206,
+          "cached_tokens": 289718,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 18206
+          }
+        },
+        "output_tokens": 4085,
+        "output_tokens_details": {
+          "reasoning_tokens": 567
+        },
+        "total_tokens": 312012
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-30/resp_031c0d806619ae0b016b3469607a9487d2bc30ee41c11f6e75.json"
+  },
+  "total_usage": {
+    "input_tokens": 307927,
+    "output_tokens": 4085,
+    "total_tokens": 312012,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "b2cfdd612e9623547a94f884767ea1b7b8bfc182",
+    "run_id": "52659843647",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-30T05:06:41+03:00"
+}
