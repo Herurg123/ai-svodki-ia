@@ -1,0 +1,76 @@
+"use strict";
+const fs=require("node:fs");
+const path=require("node:path");
+const st=require("./reels-state");
+const notebook=require("./worker");
+const shortNotebook=require("./reels-notebook");
+const dzen=require("./reels-dzen");
+const logUtils=require("./log-utils");
+const full=require("./full-worker");
+function logger(config){
+  return message=>{
+    const line="["+logUtils.formatTime(config.timeZone||"Europe/Moscow")+"] REELS: "+message;
+    console.log(line);logUtils.appendRegularLine(config,line);
+  };
+}
+function assertNoInnerLocks(config){
+  for(const file of [path.join(__dirname,"scheduled-worker.lock"),path.join(config.workDir||__dirname,"worker.lock")]){
+    if(fs.existsSync(file))throw Error("REELS: занята блокировка основного механизма "+path.basename(file));
+  }
+}
+function assertParentLock(){
+  const lock=st.readJson(full.FULL_WORKER_LOCK_PATH);
+  if(lock.pid!==process.ppid)throw Error("REELS: scheduled запуск только из владельца full-worker.lock");
+  process.kill(lock.pid,0);
+}
+async function run(config,log=logger(config),deps={notebook,shortNotebook,dzen}){
+  assertNoInnerLocks(config);
+  const publication=await deps.notebook.fetchTodaysPublication(config);
+  if(!publication){log("Сегодняшний RSS ещё отсутствует");return;}
+  st.assertCurrent(config,publication.date);
+  // Today's canonical RSS title is the same title as the site's HTML.
+  // Never synthesize a replacement when the source has unexpected metadata.
+  const expected=st.names(publication.date,config.notebookTitlePrefix);
+  if(publication.title!==expected.title)throw Error("REELS: RSS не подтвердил точное название выпуска");
+  const mainUrl=st.assertMainPinned(config,publication,deps.notebook.permanentNotebookUrl);
+  if(!mainUrl){log("Ожидаю закрепления UUID основного блокнота (не готовность видео)");return;}
+  const state=st.load(config);
+  const job=st.stateJob(state,publication,config);
+  if(["COMPLETE","EXISTING"].includes(job.status)){log(job.status+": повторные действия запрещены");return;}
+  st.checkpoint(config,state,job,{});
+  if(job.status==="NEW"&&!job.dzenPreflightAt){
+    await deps.dzen.runDzen(config,state,job,log);
+    if(job.status==="EXISTING"){log("Уже есть ролик/черновик этого выпуска; не создаю дубль");return;}
+  }
+  if(["NEW","GENERATING","DOWNLOAD_VALIDATED"].includes(job.status)){
+    await deps.shortNotebook.runNotebook(config,state,job,publication,mainUrl);
+    log("NotebookLM status="+job.status);
+    // Each scheduled pass owns one bounded stage, then releases the browser.
+    return;
+  }
+  await deps.dzen.runDzen(config,state,job,log);
+  log("Dzen status="+job.status);
+}
+async function main(argv=process.argv.slice(2)){
+  const config=st.readJson(path.join(__dirname,"config.json"));
+  const log=logger(config);
+  if(argv.length!==1||!["--scheduled","--apply","--check"].includes(argv[0]))
+    throw Error("REELS: допустимы --check, --apply, --scheduled");
+  if(argv[0]==="--check"){
+    log("Автозапуск="+st.automaticEnabled(config)+"; состояние="+st.fileFor(config));
+    console.log(JSON.stringify(st.names(st.today(config),config.notebookTitlePrefix),null,2));
+    return;
+  }
+  if(argv[0]==="--scheduled"&&!st.automaticEnabled(config))return;
+  let lock=null;
+  try{
+    if(argv[0]==="--scheduled")assertParentLock();
+    else{
+      lock=full.acquireFullWorkerLock();
+      if(lock===null)throw Error("REELS: уже работает комбайн");
+    }
+    await run(config,log);
+  }finally{if(lock!==null)full.releaseFullWorkerLock(lock);}
+}
+module.exports={run,main,assertNoInnerLocks};
+if(require.main===module)main().catch(e=>{console.error("REELS: "+e.stack);process.exitCode=1;});
