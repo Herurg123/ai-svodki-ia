@@ -22,21 +22,46 @@ function draftIdentity(url){
   if(!ID.test(id||"")) throw Error("REELS: неизвестный идентификатор черновика");
   return id.toLowerCase();
 }
+function assertListUrl(page){
+  const u=new URL(page.url());
+  if(u.origin!=="https://dzen.ru" || u.pathname.replace(/\/$/,"")!==new URL(PUBLICATIONS).pathname)
+    throw Error("REELS: не подтверждён адрес публикаций канала: "+page.url());
+}
 async function openList(page,config,tab){
+  // The channel name is available on Studio's entry page, not necessarily
+  // on the publications list. Use the existing verified Studio guard first.
+  await direct.openStudio(page,config);
   await page.goto(PUBLICATIONS,{waitUntil:"domcontentloaded",timeout:60000});
-  const channel=await waitUnique(page,page.getByText(config.dzenUpload.channelName,{exact:true}),"канал Дзена",30000);
-  if(!channel) throw Error("REELS: канал не подтверждён");
+  const deadline=Date.now()+30000;
+  let loaded=false;
+  do{
+    assertListUrl(page);
+    const body=await page.locator("body").innerText({timeout:2000}).catch(()=>"");
+    if(body.includes("Публикации")&&body.includes("Опубликованные")){loaded=true;break;}
+    await page.waitForTimeout(250);
+  }while(Date.now()<deadline);
+  if(!loaded)throw Error("REELS: интерфейс списка публикаций не подтверждён");
   const target=await waitUnique(page,page.getByText(tab,{exact:true}),tab);
+  assertListUrl(page);
   await target.click();
-  const filter=await waitUnique(page,page.locator('input[type="radio"][aria-label="Ролики"]'),"фильтр Ролики").catch(async e=>{
-    // Native radio may be visually hidden behind its label (as in the main UI).
-    const raw=page.locator('input[type="radio"][aria-label="Ролики"]');
-    if(await raw.count()!==1) throw e;
-    return raw;
-  });
+  const filter=page.locator('input[type="radio"][aria-label="Ролики"]');
+  const filterDeadline=Date.now()+20000;
+  do{
+    assertListUrl(page);
+    const count=await filter.count();
+    if(count>1)throw Error("REELS: несколько radio-фильтров Ролики");
+    if(count===1)break;
+    await page.waitForTimeout(250);
+  }while(Date.now()<filterDeadline);
+  if(await filter.count()!==1)throw Error("REELS: radio-фильтр Ролики не найден");
+  // Native radio may be hidden: use the same direct-input click as legacy.
   if(!(await filter.isChecked())) await filter.evaluate(el=>el.click());
-  if(!(await filter.isChecked())) throw Error("REELS: фильтр Ролики не подтвердился");
+  const checkedDeadline=Date.now()+5000;
+  while(!(await filter.isChecked())&&Date.now()<checkedDeadline)await page.waitForTimeout(250);
+  assertListUrl(page);
+  if(!(await filter.isChecked()))throw Error("REELS: фильтр Ролики не подтвердился");
   await page.waitForTimeout(1200);
+  assertListUrl(page);
 }
 async function scanExactRows(page,job,{includeBare=false}={}){
   const wanted=[job.description,...(includeBare?[job.title]:[])];
@@ -278,6 +303,22 @@ async function runDzen(config,state,job,log){
     await publish.click();
     await observe(session,config,job,log);
     // Verify from the published list on the following pass, never from click ACK.
+  }catch(error){
+    if(session?.primaryPage){
+      const page=session.primaryPage;
+      try{
+        const dir=config.screenshotsDir||path.join(config.workDir||__dirname,"screenshots");
+        fs.mkdirSync(dir,{recursive:true});
+        const file=path.join(dir,"reels-dzen-"+new Date().toISOString().replace(/[:.]/g,"-")+".png");
+        await page.screenshot({path:file,fullPage:true,timeout:5000});
+        log("REELS: скриншот сбоя: "+file);
+      }catch{}
+      try{
+        const radios=await page.locator('input[type="radio"]').evaluateAll(es=>es.map(e=>({label:e.getAttribute("aria-label"),checked:e.checked})));
+        log("REELS: URL="+page.url()+"; radio="+JSON.stringify(radios));
+      }catch{}
+    }
+    throw error;
   }finally{if(session)await browserSession.closeRobotBrowser(session,config);}
 }
-module.exports={ready,draftIdentity,matchingPinned,scanExactRows,runDzen};
+module.exports={ready,draftIdentity,matchingPinned,scanExactRows,runDzen,openList};
