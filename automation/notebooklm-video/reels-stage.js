@@ -29,7 +29,7 @@ function canRecheckLegacyExisting(job,expected){
   const allowed=new Set([...Object.keys(expected),"date","publicationUrl","status","createdAt","updatedAt"]);
   return job.status==="EXISTING"&&Object.keys(job).every(key=>allowed.has(key));
 }
-async function run(config,log=logger(config),deps={notebook:require("./worker"),shortNotebook,dzen}){
+async function run(config,log=logger(config),deps={notebook:require("./worker"),shortNotebook,dzen},options={}){
   // Legacy local configs may omit dzenUpload; use the same validated defaults as the ordinary publisher.
   config=applyDzenConfigDefaults(config);
   assertNoInnerLocks(config);
@@ -44,6 +44,12 @@ async function run(config,log=logger(config),deps={notebook:require("./worker"),
   if(!mainUrl){log("Ожидаю закрепления UUID основного блокнота (не готовность видео)");return;}
   const state=st.load(config);
   const job=st.stateJob(state,publication,config);
+  if(options.recoverDraftId){
+    deps.dzen.assertRecoveryAllowed(job,options.recoverDraftId);
+    await deps.dzen.runDzen(config,state,job,log,options);
+    log("Dzen status="+job.status);
+    return;
+  }
   if(canRecheckLegacyExisting(job,expected)){
     log("Повторная read-only проверка прежней остановки по точному описанию "+job.description);
     st.checkpoint(config,state,job,{status:"NEW",legacyExistingRecheckAt:new Date().toISOString()});
@@ -66,8 +72,9 @@ async function run(config,log=logger(config),deps={notebook:require("./worker"),
 async function main(argv=process.argv.slice(2)){
   const config=st.readJson(path.join(__dirname,"config.json"));
   const log=logger(config);
-  if(argv.length!==1||!["--scheduled","--apply","--check"].includes(argv[0]))
-    throw Error("REELS: допустимы --check, --apply, --scheduled");
+  const recoverDraftId=/^--resume-draft=([a-f0-9]{24})$/i.exec(argv[0]||"")?.[1]?.toLowerCase()||null;
+  if(argv.length!==1||(!["--scheduled","--apply","--check"].includes(argv[0])&&!recoverDraftId))
+    throw Error("REELS: допустимы --check, --apply, --scheduled, --resume-draft=ID");
   if(argv[0]==="--check"){
     log("Автозапуск="+st.automaticEnabled(config)+"; состояние="+st.fileFor(config));
     console.log(JSON.stringify(st.names(st.today(config),config.notebookTitlePrefix),null,2));
@@ -81,7 +88,7 @@ async function main(argv=process.argv.slice(2)){
       lock=full.acquireFullWorkerLock();
       if(lock===null)throw Error("REELS: уже работает комбайн");
     }
-    await run(config,log);
+    await run(config,log,undefined,{recoverDraftId});
   }finally{if(lock!==null)full.releaseFullWorkerLock(lock);}
 }
 module.exports={run,main,assertNoInnerLocks,canRecheckLegacyExisting};
