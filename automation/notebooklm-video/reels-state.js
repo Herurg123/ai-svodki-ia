@@ -36,14 +36,58 @@ function load(config) {
     throw Error("REELS: повреждённое состояние");
   return state;
 }
-function save(config, state) {
-  const file = fileFor(config), tmp = file + ".pending";
+function saveFile(file, state) {
+  const tmp = file + ".pending";
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const fd = fs.openSync(tmp, "wx");
   try { fs.writeFileSync(fd, JSON.stringify(state, null, 2)); fs.fsyncSync(fd); }
   finally { fs.closeSync(fd); }
   // Do not unlink the previous checkpoint: a failed replacement must block.
   fs.renameSync(tmp, file);
+}
+function save(config,state){saveFile(fileFor(config),state);}
+// Store all expired dated jobs, including ambiguous/failed work, without
+// touching the legacy state, registry, MP4s or screenshots. Archive first;
+// active state remains intact if any archive write fails.
+function compact(config,state,now=new Date()){
+  const settings=history.getHistoryConfig(config);
+  if(!settings.enabled)return 0;
+  const cutoff=history.cutoffDateKey(config,now);
+  const groups=new Map();
+  for(const [key,job] of Object.entries(state.jobs)){
+    if(!history.parseDateKey(key)||job?.date!==key)throw Error("REELS: повреждённая дата задания; архивация запрещена");
+    if(key>=cutoff)continue;
+    const month=key.slice(0,7);
+    if(!groups.has(month))groups.set(month,[]);
+    groups.get(month).push([key,job]);
+  }
+  let count=0;
+  for(const [month,entries] of groups){
+    const file=path.join(settings.archiveDir,"short-video-state-"+month+".json");
+    if(fs.existsSync(file+".pending"))throw Error("REELS: неопределённая запись архива "+file);
+    const archive=fs.existsSync(file)?readJson(file):{version:1,jobs:{}};
+    if(archive.version!==1||!archive.jobs||typeof archive.jobs!=="object"||Array.isArray(archive.jobs))
+      throw Error("REELS: повреждён архив "+file);
+    for(const [key,job] of entries){
+      if(Object.hasOwn(archive.jobs,key)&&JSON.stringify(archive.jobs[key])!==JSON.stringify(job))
+        throw Error("REELS: конфликт записи архива "+key);
+      archive.jobs[key]=job;
+    }
+    saveFile(file,archive);
+    // Verify the exact serialized records before removing them from active state.
+    const verified=readJson(file);
+    for(const [key,job] of entries){
+      if(JSON.stringify(verified.jobs[key])!==JSON.stringify(job))throw Error("REELS: архив не подтверждён "+key);
+      count++;
+    }
+  }
+  if(count){
+    const active={...state,jobs:{...state.jobs}};
+    for(const entries of groups.values())for(const [key] of entries)delete active.jobs[key];
+    save(config,active);
+    state.jobs=active.jobs;
+  }
+  return count;
 }
 function checkpoint(config, state, job, fields) {
   assertCurrent(config, job.date);
@@ -82,5 +126,5 @@ function stateJob(state, publication, config) {
   return job;
 }
 function automaticEnabled(config) { return config.shortVideo?.automaticEnabled === true; }
-module.exports = { names, today, assertCurrent, fileFor, readJson, load, save, checkpoint,
+module.exports = { names, today, assertCurrent, fileFor, readJson, load, save, checkpoint, compact,
   sha256, exactMediaPath, assertMainPinned, assertOwnNotebook, stateJob, automaticEnabled };
