@@ -212,6 +212,25 @@ async function testReelTransfer(){
   await assert.rejects(dzen.openReelDraftPage(page,cfg,id),/wait for reel heading timeout/);
  }finally{Date.now=oldNow;direct.openPinnedDraftPage=original;}
 }
+function testReelPublicUrl(){
+ const av=require("../dzen-article-video");
+ const short="https://dzen.ru/shorts/"+id,video="https://dzen.ru/video/watch/"+id;
+ const opts={kind:"reel"};
+ assert.equal(guard.extractPublishedVideoId(short),null);
+ assert.equal(guard.extractPublishedVideoId(video),id);
+ assert.equal(guard.extractPublishedVideoId(short,opts),id);
+ assert.equal(guard.extractPublishedVideoId(video,opts),id);
+ assert.equal(guard.pinnedPublishedIdentity({existing:true,publishedVideoUrl:short},id,opts),"MATCH");
+ assert.equal(guard.pinnedPublishedIdentity({existing:true,publishedVideoUrl:short},other,opts),"MISMATCH");
+ assert.equal(guard.pinnedPublishedIdentity({existing:true,publishedVideoUrl:short},id),"UNKNOWN");
+ assert.equal(av.expectedPublicationUrlFromCandidates([short],"reel").value,short);
+ assert.equal(av.expectedPublicationUrlFromCandidates([short],"video"),null);
+ assert.equal(av.expectedPublicationUrlFromCandidates([short],"article"),null);
+ for(const invalid of ["https://evil.example/shorts/"+id,"https://dzen.ru/shorts/"+id+"a","https://dzen.ru.evil.example/shorts/"+id]){
+   assert.equal(guard.extractPublishedVideoId(invalid,opts),null);
+   assert.equal(av.expectedPublicationUrlFromCandidates([invalid],"reel"),null);
+ }
+}
 async function testReelCollectionIdentity(){
  const target={...legacy.TARGETS[0],exactTitle:n.description,publishedId:id};
  const log={log:()=>{}};
@@ -220,7 +239,7 @@ async function testReelCollectionIdentity(){
  const row={isVisible:async()=>visible,getByText:()=>({count:async()=>1})};
  const page={evaluate:async()=>rows,locator:()=>({first:()=>row}),
    keyboard:{press:async()=>{}},waitForTimeout:async()=>{}};
- const options={resolvePublishedUrl:async(p,r)=>{assert.equal(r,row);copies++;return "https://dzen.ru/video/watch/"+copiedId;}};
+ const options={resolvePublishedUrl:async(p,r)=>{assert.equal(r,row);copies++;return "https://dzen.ru/shorts/"+copiedId;}};
  assert.equal(await legacy.findPublicationRow(page,target,"2026-12-30",log,options),row);
  assert.equal(copies,0);
  rows=[{...matching,publicIds:[]}];
@@ -274,7 +293,7 @@ async function testSharedDzen(){
     innerText:async()=>matches[i].title,
     evaluate:async(fn,expected)=>{
      assert.deepEqual(expected,{prefix:n.description,exact:true});
-     return matches[i].id?"https://dzen.ru/video/watch/"+matches[i].id:null;
+     return matches[i].id?"https://dzen.ru/shorts/"+matches[i].id:null;
     }
    })};
   },
@@ -341,6 +360,7 @@ async function testSharedDzen(){
  await testSharedNotebookPoll();
  await testReelTransfer();
  await testSharedDzen();
+ testReelPublicUrl();
  await testReelCollectionIdentity();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
