@@ -5,6 +5,13 @@ function getNotebook() { return require("./worker"); }
 const sourceUI = require("./notebooklm-source-ui");
 const media = require("./video-footer");
 const st = require("./reels-state");
+const logUtils = require("./log-utils");
+function logNotebook(config,message) {
+  const line="["+logUtils.formatTime(config.timeZone||"Europe/Moscow")+"] REELS: "+message;
+  console.log(line);
+  logUtils.appendRegularLine(config,line);
+}
+
 
 async function uniqueVisible(locator, description, required = true) {
   const matches = [];
@@ -56,7 +63,7 @@ async function createPinned(page, config, state, job, mainUrl, notebook = getNot
   await notebook.confirmNotebookPage(page,config,pinned);
   if(notebook.permanentNotebookUrl(page.url())!==pinned)
     throw Error("REELS: UUID изменился перед импортом");
-  console.log("REELS: создан и подтверждён собственный блокнот "+pinned);
+  logNotebook(config,"создан и подтверждён собственный блокнот "+pinned);
 }
 async function findSettingsScope(page) {
   const heading = await waitUnique(page,page.getByText(/^Настройка видео(?:обзора|пересказа)$/i),"Настройка видеообзора");
@@ -102,6 +109,7 @@ async function start(page, config, state, job) {
   if(!(await button.isEnabled())) throw Error("REELS: генерация недоступна");
   st.checkpoint(config,state,job,{status:"GENERATING",generationArmedAt:new Date().toISOString()});
   await button.click({timeout:15000});
+  logNotebook(config,"запрос генерации отправлен; повторная генерация запрещена");
   // A crash/timeout here still cannot authorize a second generation.
 }
 async function finalize(config,state,job) {
@@ -117,6 +125,7 @@ async function finalize(config,state,job) {
     fs.unlinkSync(part);
   }
   st.checkpoint(config,state,job,{status:"DOWNLOADED",downloadedFile:final});
+  logNotebook(config,"MP4 подтверждён: "+final+"; bytes="+fs.statSync(final).size+"; SHA256="+job.downloadSha256);
 }
 async function pollAndDownload(page,config,state,job,notebook=getNotebook()) {
   // Same bounded status polling as the ordinary worker. A loaded shell
@@ -128,12 +137,12 @@ async function pollAndDownload(page,config,state,job,notebook=getNotebook()) {
     st.assertCurrent(config,job.date);
   };
   assertPinned();
-  console.log("REELS: ожидаю статус видео до "+config.uiTimeoutMs+" мс");
+  logNotebook(config,"ожидаю статус видео до "+config.uiTimeoutMs+" мс");
   const status=await notebook.waitVideoStatus(page,config,"reel");
   assertPinned();
   if(status==="GENERATING"){
     st.checkpoint(config,state,job,{lastCheckedAt:new Date().toISOString()});
-    console.log("REELS: видео ещё генерируется: "+pinned);
+    logNotebook(config,"видео ещё генерируется: "+pinned);
     return;
   }
   if(status!=="READY")throw Error("REELS: неизвестный статус видео");
@@ -141,7 +150,7 @@ async function pollAndDownload(page,config,state,job,notebook=getNotebook()) {
   if(fs.existsSync(final)||fs.existsSync(part)) throw Error("REELS: файл уже существует; перезапись запрещена");
   const artifact=await notebook.findVideoArtifactContainer(page,config,"reel");
   assertPinned();
-  console.log("REELS: готовый видеообзор найден, скачиваю");
+  logNotebook(config,"готовый видеообзор найден, скачиваю");
   const {download,downloadMinimizeGuard}=await notebook.requestVideoDownload(page,config,artifact);
   if(path.extname(download.suggestedFilename()).toLowerCase()!==".mp4") throw Error("REELS: ожидается MP4");
   fs.mkdirSync(config.downloadDir,{recursive:true});
@@ -182,9 +191,9 @@ async function runNotebook(config,state,job,publication,mainUrl) {
         fs.mkdirSync(dir,{recursive:true});
         const file=path.join(dir,"reels-notebook-"+new Date().toISOString().replace(/[:.]/g,"-")+".png");
         await page.screenshot({path:file,fullPage:true,timeout:5000});
-        console.error("REELS: скриншот сбоя: "+file);
+        logNotebook(config,"скриншот сбоя: "+file);
       }catch{}
-      try{console.error("REELS: URL="+page.url()+"; кнопки="+JSON.stringify(await getNotebook().describeVisibleButtons(page)));}catch{}
+      try{logNotebook(config,"URL="+page.url()+"; кнопки="+JSON.stringify(await getNotebook().describeVisibleButtons(page)));}catch{}
     }
     throw error;
   } finally { await getNotebook().closeRobotBrowser(config); }
