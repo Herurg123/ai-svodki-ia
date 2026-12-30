@@ -185,7 +185,7 @@ async function findPublicationRow(page, target, dateKey, logger, options = {}) {
               for (const raw of [x.href,x.getAttribute("href"),x.getAttribute("data-href")]) {
                 try {
                   const u = new URL(String(raw || ""), location.href);
-                  const m = /^\/video\/watch\/([a-f0-9]{24})(?:\/|$)/i.exec(u.pathname);
+                  const m = /^\/(?:shorts|video\/watch)\/([a-f0-9]{24})(?:\/|$)/i.exec(u.pathname);
                   if (u.origin === "https://dzen.ru" && m) ids.add(m[1].toLowerCase());
                 } catch {}
               }
@@ -211,7 +211,7 @@ async function findPublicationRow(page, target, dateKey, logger, options = {}) {
           if (!options.resolvePublishedUrl) throw new Error("REELS: public ID строки отсутствует; подтверждение обязательно.");
           logger.log("REELS: нет прямой ссылки в строке; проверяю через штатное «Скопировать ссылку».");
           const copied = await options.resolvePublishedUrl(page, row, logger);
-          const actual = require("./dzen-duplicate-guard").extractPublishedVideoId(copied);
+          const actual = require("./dzen-duplicate-guard").extractPublishedVideoId(copied, { kind: "reel" });
           if (actual !== target.publishedId.toLowerCase())
             throw new Error("REELS: public ID из меню не совпадает с закреплённым черновиком.");
           // No row mutation between the identity check and the collection menu.
