@@ -263,6 +263,44 @@ async function testReelCollectionIdentity(){
  assert.equal(copies,3);
  assert.equal(typeof require("../dzen-article-video").copyPublicationUrl,"function");
 }
+function testReelMaintenance(){
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"reels-maintenance-"));
+ const c={workDir:root,stateFile:path.join(root,"state.json"),regularLog:path.join(root,"worker.log"),
+   errorLog:path.join(root,"error.log"),timeZone:"UTC",historyRetention:{activeDays:14,archiveDir:path.join(root,"archive")}};
+ try{
+  fs.writeFileSync(c.stateFile,"legacy-state");const mp4=path.join(root,"ИИ-Сводка 2026-01-01-reels.mp4");
+  fs.writeFileSync(mp4,"media");
+  const old={date:"2026-01-01",status:"CLICKED_UNVERIFIED",draftId:id,publishArmedAt:"armed"};
+  const recent={date:"2026-01-18",status:"GENERATING"};
+  const state={version:1,jobs:{"2026-01-01":old,"2026-01-18":recent}};
+  st.save(c,state);
+  const now=new Date("2026-01-20T12:00:00Z");
+  assert.equal(st.compact(c,state,now),1);
+  assert.deepEqual(st.load(c).jobs,{"2026-01-18":recent});
+  const archive=path.join(c.historyRetention.archiveDir,"short-video-state-2026-01.json");
+  assert.deepEqual(st.readJson(archive).jobs,{"2026-01-01":old});
+  assert.equal(st.compact(c,state,now),0);
+  // Archive-first crash can leave identical duplicate in active; retry safe.
+  state.jobs[old.date]=old;st.save(c,state);assert.equal(st.compact(c,state,now),1);
+  state.jobs[old.date]={...old,status:"COMPLETE"};st.save(c,state);
+  const before=fs.readFileSync(st.fileFor(c));
+  assert.throws(()=>st.compact(c,state,now),/конфликт записи архива/);
+  assert(before.equals(fs.readFileSync(st.fileFor(c))));
+  assert.deepEqual(st.readJson(archive).jobs,{"2026-01-01":old});
+  fs.writeFileSync(archive+".pending","uncertain");
+  assert.throws(()=>st.compact(c,state,now),/неопределённая запись архива/);
+  assert.equal(fs.readFileSync(c.stateFile,"utf8"),"legacy-state");
+  assert.equal(fs.readFileSync(mp4,"utf8"),"media");
+  assert.equal(st.compact({...c,historyRetention:{enabled:false}},state,now),0);
+  stage.logger(c)("REELS: тест обычного сообщения");
+  const err=new Error("original stack test");
+  stage.fatalLog(c,err);
+  const regular=fs.readFileSync(c.regularLog,"utf8"),fatal=fs.readFileSync(c.errorLog,"utf8");
+  assert(regular.includes("REELS: тест обычного сообщения"));
+  assert(!regular.includes("REELS: REELS:"));
+  assert(regular.includes(err.stack));assert(fatal.includes(err.stack));
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+}
 async function testSharedDzen(){
  const direct=require("../dzen-publish-direct");
  const base=guard.PUBLICATIONS_URL;
@@ -356,6 +394,7 @@ async function testSharedDzen(){
  }finally{Date.now=oldNow;}
 }
 (async()=>{
+ testReelMaintenance();
  await testSharedNotebookCreate();
  await testSharedNotebookPoll();
  await testReelTransfer();
@@ -398,6 +437,7 @@ async function testSharedDzen(){
   assert.equal(st.load(c).jobs[date].status,"GENERATING");
   assert.deepEqual(calls,["dzen:NEW","notebook:NEW"]);
   for(let i=0;i<6;i++)await stage.run(c,()=>{},deps);
+  assert.equal(await stage.run(c,()=>{},deps),"COMPLETE","terminal pass must not call any browser stage");
   assert.equal(st.load(c).jobs[date].status,"COMPLETE");
   assert.deepEqual(calls,["dzen:NEW","notebook:NEW","notebook:GENERATING","dzen:DOWNLOADED","dzen:DRAFT_PROCESSING","dzen:CLICKED_UNVERIFIED","dzen:PUBLISHED"]);
   assert(mainBefore.equals(fs.readFileSync(c.stateFile)),"main state byte-for-byte unchanged");
