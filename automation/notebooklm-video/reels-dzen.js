@@ -168,6 +168,7 @@ async function commentsVerified(scope,config){
 async function metadata(page,scope,config,job,apply){
   const tags=helpers.normalizeTags(config.dzenUpload.tags);
   if(apply){
+    st.assertCurrent(config,job.date);
     const input=await descriptionInput(scope);
     await input.fill(job.description);
     await validateDescription(scope,job);
@@ -241,6 +242,7 @@ async function runDzen(config,state,job,log){
       if(await existingBeforeUpload(page,config,job)){
         st.checkpoint(config,state,job,{status:"EXISTING"});return;
       }
+      st.assertCurrent(config,job.date);
       await direct.openStudio(page,config);
       await direct.openVideoUpload(page,config);
       st.checkpoint(config,state,job,{status:"UPLOAD_ARMED",uploadArmedAt:new Date().toISOString()});
@@ -265,6 +267,7 @@ async function runDzen(config,state,job,log){
     }while(Date.now()<deadline);
     if(!isReady){log("REELS: черновик обрабатывается; продолжим тот же ID");return;}
     if(draftIdentity(page.url())!==job.draftId)throw Error("REELS: UUID черновика изменился");
+    st.assertCurrent(config,job.date);
     await autoCover(page,scope,!job.coverConfirmedAt);
     st.checkpoint(config,state,job,{coverConfirmedAt:job.coverConfirmedAt||new Date().toISOString()});
     await metadata(page,scope,config,job,false);
