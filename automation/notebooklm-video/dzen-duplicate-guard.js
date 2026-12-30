@@ -45,16 +45,19 @@ function titlePrefixForDuplicateCheck(title) {
   return String(title || "").split(" | ")[0].trim();
 }
 
-function extractPublishedVideoId(url) {
-  const match = /^https:\/\/dzen\.ru\/video\/watch\/([a-f0-9]{24})(?:[/?#]|$)/i.exec(String(url || ""));
+function extractPublishedVideoId(url, { kind = "video" } = {}) {
+  const pattern = kind === "reel"
+    ? /^https:\/\/dzen\.ru\/(?:shorts|video\/watch)\/([a-f0-9]{24})(?:[/?#]|$)/i
+    : /^https:\/\/dzen\.ru\/video\/watch\/([a-f0-9]{24})(?:[/?#]|$)/i;
+  const match = pattern.exec(String(url || ""));
   return match ? match[1].toLowerCase() : null;
 }
 
-function pinnedPublishedIdentity(result, expectedId) {
+function pinnedPublishedIdentity(result, expectedId, options = {}) {
   if (!result || !result.existing || !/^[a-f0-9]{24}$/i.test(String(expectedId || ""))) {
     return "UNKNOWN";
   }
-  const actualId = extractPublishedVideoId(result.publishedVideoUrl);
+  const actualId = extractPublishedVideoId(result.publishedVideoUrl, options);
   if (!actualId) return "UNKNOWN";
   return actualId === String(expectedId).toLowerCase() ? "MATCH" : "MISMATCH";
 }
@@ -88,19 +91,22 @@ async function findVisiblePublishedVideo(page, titlePrefix, { exact = false } = 
             if (!raw) continue;
             try {
               const href = new URL(String(raw), location.href).href;
-              if (/^https:\/\/dzen\.ru\/video\/watch\/[a-f0-9]{24}(?:[/?#]|$)/i.test(href)) links.add(href);
+              const pattern = exactDescription
+                ? /^https:\/\/dzen\.ru\/(?:shorts|video\/watch)\/[a-f0-9]{24}(?:[/?#]|$)/i
+                : /^https:\/\/dzen\.ru\/video\/watch\/[a-f0-9]{24}(?:[/?#]|$)/i;
+              if (pattern.test(href)) links.add(href);
             } catch {}
           }
         }
         // A row with several different video identities is ambiguous.
-        const ids = new Set([...links].map((href) => href.match(/\/video\/watch\/([a-f0-9]{24})/i)?.[1]?.toLowerCase()));
+        const ids = new Set([...links].map((href) => href.match(/\/(?:shorts|video\/watch)\/([a-f0-9]{24})/i)?.[1]?.toLowerCase()));
         if (ids.size === 1 && links.size > 0) return [...links][0];
       }
       return null;
     }, exact ? { prefix: titlePrefix, exact: true } : titlePrefix) : Promise.resolve(null)).catch(() => null);
     if (publicVideoUrl === "__REELS_ROW__") continue;
     return { foundText: text, publishedVideoUrl: publicVideoUrl,
-      publishedVideoId: extractPublishedVideoId(publicVideoUrl) };
+      publishedVideoId: extractPublishedVideoId(publicVideoUrl, { kind: exact ? "reel" : "video" }) };
   }
   return null;
 }
