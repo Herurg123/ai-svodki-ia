@@ -471,5 +471,5 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 
-module.exports = { COLLECTION_CARD_TIMEOUT_MS, TARGETS, classifyCollectionCardLookup, classifyCollectionConfirmation, collectionClickGeometry, collectionsComplete, collectionsStatus, findJobForDate, main, parseDateKey, targetIsAdded, titleFor, updateCollectionTarget };
+module.exports = { openCollectionModal, findCollectionCard, prepareCollectionCardClick, alreadyAdded, waitAccepted, closeOverlay, COLLECTION_CARD_TIMEOUT_MS, TARGETS, classifyCollectionCardLookup, classifyCollectionConfirmation, collectionClickGeometry, collectionsComplete, collectionsStatus, findJobForDate, main, parseDateKey, targetIsAdded, titleFor, updateCollectionTarget };
 if (require.main === module) main().catch((e) => { console.error(e.stack || e.message); process.exitCode = 1; });
