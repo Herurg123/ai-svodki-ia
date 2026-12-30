@@ -518,7 +518,7 @@ async function ensureFiveTagsOnce(page, config, tags, { scope = page } = {}) {
     if (!selected.includes(tag)) {
       tagInput = await findTagInput(scope);
       if (tagInput) {
-        const clicked = await clickNearestTagSuggestion(scope, tagInput, tag).catch(() => false);
+        const clicked = await clickNearestTagSuggestion(page, tagInput, tag).catch(() => false);
         if (clicked) await page.waitForTimeout(400);
       }
       selected = await collectVisibleConfiguredTags(scope, tags);
@@ -747,7 +747,7 @@ async function setCommentsToEveryone(page, config, { scope = page } = {}) {
 
   await opener.click();
   await page.waitForTimeout(250);
-  const wanted = await getVisible(scope.getByText(target, { exact: true }));
+  const wanted = await getVisible(page.getByText(target, { exact: true }));
   if (!wanted) throw new Error(`После открытия dropdown не найдено «${target}».`);
   await wanted.click();
   await page.waitForTimeout(350);
