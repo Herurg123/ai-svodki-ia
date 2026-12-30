@@ -1,0 +1,167 @@
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const notebook = require("./worker");
+const sourceUI = require("./notebooklm-source-ui");
+const media = require("./video-footer");
+const st = require("./reels-state");
+
+async function uniqueVisible(locator, description, required = true) {
+  const matches = [];
+  for (let i = 0; i < await locator.count(); i++) {
+    const item = locator.nth(i);
+    if (await item.isVisible()) matches.push(item);
+  }
+  if (matches.length > 1 || (required && matches.length !== 1))
+    throw Error("REELS: не подтверждён единственный элемент " + description + " (" + matches.length + ")");
+  return matches[0] || null;
+}
+async function waitUnique(page, locator, description, timeout = 15000) {
+  const deadline = Date.now() + timeout;
+  do {
+    const item = await uniqueVisible(locator, description, false);
+    if (item) return item;
+    await page.waitForTimeout(250);
+  } while (Date.now() < deadline);
+  throw Error("REELS: не найден " + description);
+}
+async function openPinned(page, config, job, mainUrl) {
+  const url = st.assertOwnNotebook(job, mainUrl, notebook.permanentNotebookUrl);
+  await page.goto(url, {waitUntil:"domcontentloaded",timeout:config.uiTimeoutMs});
+  await notebook.confirmNotebookPage(page, config, url);
+  if (notebook.permanentNotebookUrl(page.url()) !== url) throw Error("REELS: UUID изменился");
+}
+async function createPinned(page, config, state, job, mainUrl) {
+  if (job.notebookCreateArmedAt) throw Error("REELS: создание уже отправлялось без UUID; автоматический повтор запрещён");
+  await page.goto(config.notebookUrl, {waitUntil:"domcontentloaded",timeout:config.uiTimeoutMs});
+  await notebook.waitNotebookHome(page, config);
+  let opener = null;
+  for (const locator of notebook.notebookCreateLocators(page)) {
+    opener = await uniqueVisible(locator, "Новый блокнот", false);
+    if (opener) break;
+  }
+  if (!opener) throw Error("REELS: нет точной кнопки создания блокнота");
+  st.checkpoint(config,state,job,{notebookCreateArmedAt:new Date().toISOString()});
+  await opener.click({timeout:15000});
+  await notebook.waitForNewNotebookIdentity(page,config.uiTimeoutMs,async url=>{
+    if (url === mainUrl) throw Error("REELS: получен UUID основного блокнота");
+    st.checkpoint(config,state,job,{notebookUrl:url});
+  });
+  await openPinned(page,config,job,mainUrl);
+}
+async function findSettingsScope(page) {
+  const heading = await waitUnique(page,page.getByText(/^Настройка видео(?:обзора|пересказа)$/i),"Настройка видеообзора");
+  let scope=heading;
+  for(let i=0;i<12;i++){
+    if(await scope.getByText("Краткий обзор",{exact:true}).count() &&
+       await scope.getByText("Обучающее видео",{exact:true}).count() &&
+       await scope.getByRole("button",{name:"Сгенерировать сейчас",exact:true}).count()) return scope;
+    scope=scope.locator("xpath=..");
+  }
+  throw Error("REELS: область настройки краткого обзора не подтверждена");
+}
+async function selectedShort(label) {
+  return label.evaluate(el=>{
+    for(let n=el,i=0;n&&i<6;n=n.parentElement,i++){
+      const text=(n.innerText||"").replace(/\s+/g," ").trim();
+      if(text.includes("Обучающее видео")) return false;
+      if(["aria-checked","aria-selected","aria-pressed"].some(k=>n.getAttribute(k)==="true") ||
+          n.querySelector('input:checked,[aria-checked="true"],[aria-selected="true"],[data-state="checked"]')) return true;
+      if([...n.querySelectorAll("mat-icon,[class*='material-symbol'],[class*='material-icon']")]
+        .some(x=>/^(check|check_circle|check_circle_filled|done)$/i.test((x.textContent||"").trim()))) return true;
+    }
+    return false;
+  });
+}
+async function start(page, config, state, job) {
+  if (job.generationArmedAt) throw Error("REELS: повтор генерации запрещён");
+  await notebook.openVideoSettings(config,page);
+  const scope=await findSettingsScope(page);
+  const label=await uniqueVisible(scope.getByText("Краткий обзор",{exact:true}),"Краткий обзор");
+  if (!(await selectedShort(label))) await label.click();
+  const deadline=Date.now()+5000;
+  while (!(await selectedShort(label)) && Date.now()<deadline) await page.waitForTimeout(200);
+  if (!(await selectedShort(label))) throw Error("REELS: выбранный краткий формат не подтверждён DOM");
+  await uniqueVisible(scope.getByText(config.videoLanguage || "русский",{exact:true}),"русский язык");
+  // Select own topic explicitly when the UI exposes it.
+  const own=await uniqueVisible(scope.getByText("Своя тема",{exact:true}),"Своя тема",false);
+  if(own) await own.click();
+  const prompt=await waitUnique(page,scope.locator("textarea:visible"),"поле своей темы");
+  await prompt.fill(job.prompt);
+  if(await prompt.inputValue()!==job.prompt) throw Error("REELS: запрос не подтверждён");
+  const button=await uniqueVisible(scope.getByRole("button",{name:"Сгенерировать сейчас",exact:true}),"Сгенерировать сейчас");
+  if(!(await button.isEnabled())) throw Error("REELS: генерация недоступна");
+  st.checkpoint(config,state,job,{status:"GENERATING",generationArmedAt:new Date().toISOString()});
+  await button.click({timeout:15000});
+  // A crash/timeout here still cannot authorize a second generation.
+}
+async function artifactMenu(page) {
+  const marker=await uniqueVisible(page.getByText(/\d+:\d+\s*·\s*.*(?:видео|обзор)/i),"готовый видеоартефакт",false);
+  if(!marker) return null;
+  let scope=marker;
+  for(let i=0;i<8;i++){
+    const menu=await uniqueVisible(scope.getByRole("button",{name:/ещё|еще|дополнитель|меню|действ/i}),"меню артефакта",false);
+    if(menu) return menu;
+    scope=scope.locator("xpath=..");
+  }
+  throw Error("REELS: не подтверждено меню готового артефакта");
+}
+async function finalize(config,state,job) {
+  const final=st.exactMediaPath(config,job), part=final+".part";
+  if(!job.downloadSha256) throw Error("REELS: отсутствует SHA скачанного файла");
+  if(!fs.existsSync(final)){
+    if(!fs.existsSync(part)||await st.sha256(part)!==job.downloadSha256) throw Error("REELS: исходник не подтверждён");
+    fs.linkSync(part,final); // no overwrite; same directory
+  }
+  if(await st.sha256(final)!==job.downloadSha256) throw Error("REELS: итоговый файл изменён");
+  if(fs.existsSync(part)){
+    if(await st.sha256(part)!==job.downloadSha256) throw Error("REELS: временный файл не совпадает");
+    fs.unlinkSync(part);
+  }
+  st.checkpoint(config,state,job,{status:"DOWNLOADED",downloadedFile:final});
+}
+async function pollAndDownload(page,config,state,job) {
+  const generating=await uniqueVisible(page.getByText(/Генерация .*видеообзора/i),"индикатор генерации",false);
+  if(generating) return;
+  const menu=await artifactMenu(page);
+  if(!menu) return; // still pending or unrecognized; never regenerate
+  const final=st.exactMediaPath(config,job), part=final+".part";
+  if(fs.existsSync(final)||fs.existsSync(part)) throw Error("REELS: файл уже существует; перезапись запрещена");
+  await menu.click();
+  const item=await waitUnique(page,page.getByText(/^Скачать$/i),"Скачать");
+  const pending=page.waitForEvent("download",{timeout:config.downloadTimeoutMs});
+  await item.click();
+  const download=await pending;
+  if(path.extname(download.suggestedFilename()).toLowerCase()!==".mp4") throw Error("REELS: ожидается MP4");
+  fs.mkdirSync(config.downloadDir,{recursive:true});
+  await download.saveAs(part);
+  const info=await media.probe(part,media.findTool("ffprobe",__dirname));
+  if(info.width>=info.height) throw Error("REELS: скачан не вертикальный MP4; публикация запрещена");
+  st.checkpoint(config,state,job,{status:"DOWNLOAD_VALIDATED",downloadSha256:await st.sha256(part),media:info});
+  await finalize(config,state,job);
+}
+async function runNotebook(config,state,job,publication,mainUrl) {
+  if(job.status==="DOWNLOAD_VALIDATED") return finalize(config,state,job);
+  let context=null;
+  try {
+    context=await notebook.launchRobotBrowser(config);
+    await notebook.checkAllowedIp(config,context,publication);
+    const page=await notebook.getRobotPage(config,context);
+    if(job.notebookUrl) await openPinned(page,config,job,mainUrl);
+    else await createPinned(page,config,state,job,mainUrl);
+    if(job.status==="GENERATING") return await pollAndDownload(page,config,state,job);
+    if(job.status!=="NEW") throw Error("REELS: неподдерживаемый статус NotebookLM");
+    if(!job.sourceSubmitArmedAt){
+      const input=await sourceUI.openWebsiteSourceInput(page,config.uiTimeoutMs,{describeVisibleButtons:notebook.describeVisibleButtons});
+      const box=await notebook.fillWebsiteSourceUrl(page,publication.url,config.uiTimeoutMs,input);
+      st.checkpoint(config,state,job,{sourceSubmitArmedAt:new Date().toISOString()});
+      await notebook.submitWebsiteSourceUrl(page,box,config.uiTimeoutMs);
+    }
+    await notebook.waitForSourceImportReady(config,page,publication);
+    await notebook.renameCurrentNotebook(config,page,publication,job,state,
+      {desiredTitle:job.notebookTitle,persist:()=>st.checkpoint(config,state,job,{})});
+    if(notebook.permanentNotebookUrl(page.url())!==job.notebookUrl) throw Error("REELS: UUID изменился перед генерацией");
+    await start(page,config,state,job);
+  } finally { await notebook.closeRobotBrowser(config); }
+}
+module.exports={uniqueVisible,waitUnique,selectedShort,findSettingsScope,finalize,runNotebook};
