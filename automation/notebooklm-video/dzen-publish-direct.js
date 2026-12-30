@@ -138,18 +138,19 @@ function tagSetComplete(selected, expected) {
   return expected.length === 5 && expected.every((tag) => selectedSet.has(normalizeTag(tag)));
 }
 
-function processingStageFromText(bodyText) {
+function processingStageFromText(bodyText, kind = "video") {
   const text = String(bodyText || "");
+  const noun = kind === "reel" ? "ролик" : "видео";
   if (
-    text.includes("Загрузили и обработали видео") &&
+    text.includes("Загрузили и обработали " + noun) &&
     text.includes("Готово: можно публиковать и смотреть")
   ) {
     return "ready";
   }
-  if (text.includes("Загрузили видео") && /Обрабатыва(?:ем|ется|ют)|Обработка/.test(text)) {
+  if (text.includes("Загрузили " + noun) && /Обрабатыва(?:ем|ется|ют)|Обработка/.test(text)) {
     return "processing";
   }
-  if (/Загружаем видео|не закрывайте Дзен/i.test(text)) return "uploading";
+  if (new RegExp("Загружаем " + noun + "|не закрывайте Дзен", "i").test(text)) return "uploading";
   if (text.includes("Уже можно публиковать")) return "publish-early";
   return "waiting";
 }
@@ -612,7 +613,7 @@ function summarizePostClickSnapshot(url, bodyText, draftId) {
     successHint:/видео опубликовано|публикация прошла успешно/i.test(text)
   };
 }
-async function observeAfterPublishClick(page,config,dateKey,draftId,{durationMs=45_000,intervalMs=1500,noticeBrowser=null}={}) {
+async function observeAfterPublishClick(page,config,dateKey,draftId,{durationMs=45_000,intervalMs=1500,noticeBrowser=null,screenshotPrefix="dzen-post-click"}={}) {
   const started=Date.now();
   let sample={editor:true,readyDraft:false,confirmation:false,successHint:false};
   let lastUrl="";
@@ -640,7 +641,7 @@ async function observeAfterPublishClick(page,config,dateKey,draftId,{durationMs=
     const dir=path.join(ROOT,"screenshots");
     try {
       fs.mkdirSync(dir,{recursive:true});
-      const file=path.join(dir,"dzen-post-click-"+dateKey+".png");
+      const file=path.join(dir,screenshotPrefix+"-"+dateKey+".png");
       if(!page.isClosed()){await page.screenshot({path:file,timeout:8000});screenshot=file;}
     }catch(error){screenshot="unavailable"; }
   }
@@ -662,13 +663,13 @@ async function findEnabledPublishButton(page) {
   return null;
 }
 
-async function waitUntilVideoReady(page, config, timeoutMs) {
+async function waitUntilVideoReady(page, config, timeoutMs, { kind = "video", scope = null } = {}) {
   const deadline = Date.now() + timeoutMs;
   let lastStage = null;
 
   while (Date.now() < deadline) {
-    const body = await page.locator("body").innerText().catch(() => "");
-    const stage = processingStageFromText(body);
+    const body = await (scope || page.locator("body")).innerText().catch(() => "");
+    const stage = processingStageFromText(body, kind);
 
     if (stage !== lastStage) {
       const messages = {
@@ -678,12 +679,13 @@ async function waitUntilVideoReady(page, config, timeoutMs) {
         "publish-early": "Дзен уже показывает раннюю публикацию, но жду финальное «Готово»",
         ready: "правый нижний статус: «Загрузили и обработали видео» / «Готово: можно публиковать и смотреть»",
       };
-      log(config, messages[stage] || stage);
+      const message = messages[stage] || stage;
+      log(config, kind === "reel" ? message.replace(/видео/g, "ролик") : message);
       lastStage = stage;
     }
 
     if (stage === "ready") {
-      const publish = await findEnabledPublishButton(page);
+      const publish = await findEnabledPublishButton(scope || page);
       if (publish) {
         log(config, `финальная кнопка «${publish.label}» активна.`);
         return publish;
@@ -896,6 +898,7 @@ async function main(argv = process.argv.slice(2)) {
 
 module.exports = {
   openStudio, openVideoUpload, uploadVideoFile, ensureFiveTagsOnce, collectVisibleConfiguredTags,
+  readEditableText, setEditableOnce, waitUntilVideoReady, findEnabledPublishButton,
   setCommentsToEveryone, STUDIO_CHANNEL_TIMEOUT_MS,
   buildLiveDescription,
   compactComparableText,
