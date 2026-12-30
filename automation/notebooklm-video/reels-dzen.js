@@ -27,6 +27,71 @@ function assertListUrl(page){
   if(u.origin!=="https://dzen.ru" || u.pathname.replace(/\/$/,"")!==new URL(PUBLICATIONS).pathname)
     throw Error("REELS: не подтверждён адрес публикаций канала: "+page.url());
 }
+// Dzen renders the label and changing counter as separate nested nodes.
+// Resolve the actual tab container anew and verify selection before scanning.
+async function probePublicationTabs(page,tab,click=false){
+  return page.evaluate(({tab,click})=>{
+    const labels=["Опубликованные","Ожидают публикации","Черновики"];
+    const norm=s=>String(s||"").replace(/\s+/g," ").trim();
+    const rect=n=>n.getBoundingClientRect();
+    const visible=n=>{const r=rect(n),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=="none"&&s.visibility!=="hidden"};
+    const labelOf=n=>labels.find(label=>new RegExp("^"+label+"(?:\\s*\\d[\\d\\s]*)?$").test(norm(n.innerText||n.textContent)));
+    const nodes=[...document.querySelectorAll('button,a,[role="tab"],[role="button"],div,span')].filter(n=>visible(n)&&labelOf(n));
+    const groups=labels.map(label=>{
+      const same=nodes.filter(n=>labelOf(n)===label);
+      // Nested label/counter nodes represent one tab, not duplicate tabs.
+      const roots=same.filter(n=>!same.some(other=>other!==n&&other.contains(n)));
+      return {label,roots};
+    });
+    const orange=color=>{const m=/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)/.exec(color||"");return !!m&&+m[1]>=200&&+m[2]>=55&&+m[2]<=190&&+m[3]<=110};
+    const active=n=>{
+      if(n.getAttribute("aria-selected")==="true"||["page","true"].includes(n.getAttribute("aria-current"))||n.getAttribute("data-state")==="active")return true;
+      if(n.getAttribute("aria-selected")==="false"||n.getAttribute("data-state")==="inactive")return false;
+      const classes=String(n.className||"");
+      if(/(?:^|[\s_-])(?:active|selected|current)(?=$|[\s_-])/i.test(classes))return true;
+      const r=rect(n);
+      for(const x of [n,...n.querySelectorAll('*')].filter(visible)){
+        const s=getComputedStyle(x),b=rect(x);
+        if(parseFloat(s.borderBottomWidth)>=1&&orange(s.borderBottomColor)&&b.width>=r.width*.45)return true;
+        if(b.height<=6&&b.width>=r.width*.45&&b.top>=r.bottom-8&&orange(s.backgroundColor))return true;
+        for(const pseudo of ["::after","::before"]){
+          const p=getComputedStyle(x,pseudo);
+          if(p.content!=="none"&&p.content!=="normal"&&parseFloat(p.height)<=6&&parseFloat(p.height)>0&&
+             (orange(p.backgroundColor)||orange(p.borderBottomColor))&&parseFloat(p.width)>=r.width*.45&&
+             (p.bottom!=="auto"&&Math.abs(parseFloat(p.bottom))<=6))return true;
+        }
+      }
+      return false;
+    };
+    const info=groups.map(g=>({label:g.label,count:g.roots.length,active:g.roots.length===1&&active(g.roots[0]),text:g.roots.map(n=>norm(n.innerText)),classes:g.roots.map(n=>String(n.className||"").slice(0,160))}));
+    const group=groups.find(g=>g.label===tab),target=group?.roots[0];
+    const selected=info.filter(g=>g.active).map(g=>g.label);
+    let clicked=false;
+    if(click&&group?.roots.length===1&&groups.every(g=>g.roots.length<=1)&&selected.length<=1&&selected[0]!==tab){
+      const semantic=[target,...target.querySelectorAll('button,a,[role="tab"],[role="button"]')].filter(n=>visible(n)&&labelOf(n)===tab&&n.matches('button,a,[role="tab"],[role="button"]'));
+      const control=semantic[0]||target;
+      if(!control.matches(':disabled,[aria-disabled="true"]')){control.click();clicked=true;}
+    }
+    return {info,selected,clicked};
+  },{tab,click});
+}
+async function ensurePublicationTab(page,tab){
+  const deadline=Date.now()+15000;
+  let snapshot,attempted=false;
+  do{
+    assertListUrl(page);
+    snapshot=await probePublicationTabs(page,tab);
+    const item=snapshot.info.find(x=>x.label===tab);
+    if(snapshot.info.some(x=>x.count>1)||snapshot.selected.length>1)throw Error("REELS: неоднозначные вкладки "+JSON.stringify(snapshot));
+    if(item?.count===1&&snapshot.selected.length===1&&snapshot.selected[0]===tab)return;
+    if(item?.count===1&&!attempted){
+      attempted=true;
+      snapshot=await probePublicationTabs(page,tab,true);
+    }
+    await page.waitForTimeout(300);
+  }while(Date.now()<deadline);
+  throw Error("REELS: не подтверждена активная вкладка «"+tab+"»: "+JSON.stringify(snapshot));
+}
 async function openList(page,config,tab){
   // The channel name is available on Studio's entry page, not necessarily
   // on the publications list. Use the existing verified Studio guard first.
@@ -41,9 +106,7 @@ async function openList(page,config,tab){
     await page.waitForTimeout(250);
   }while(Date.now()<deadline);
   if(!loaded)throw Error("REELS: интерфейс списка публикаций не подтверждён");
-  const target=await waitUnique(page,page.getByText(tab,{exact:true}),tab);
-  assertListUrl(page);
-  await target.click();
+  await ensurePublicationTab(page,tab);
   const filter=page.locator('input[type="radio"][aria-label="Ролики"]');
   const filterDeadline=Date.now()+20000;
   do{
@@ -62,6 +125,9 @@ async function openList(page,config,tab){
   if(!(await filter.isChecked()))throw Error("REELS: фильтр Ролики не подтвердился");
   await page.waitForTimeout(1200);
   assertListUrl(page);
+  const confirmed=await probePublicationTabs(page,tab);
+  if(confirmed.selected.length!==1||confirmed.selected[0]!==tab||!(await filter.isChecked()))
+    throw Error("REELS: после фильтра не подтверждена вкладка «"+tab+"»");
 }
 async function scanExactRows(page,job){
   const wanted=[job.description];
@@ -322,4 +388,4 @@ async function runDzen(config,state,job,log){
     throw error;
   }finally{if(session)await browserSession.closeRobotBrowser(session,config);}
 }
-module.exports={ready,draftIdentity,matchingPinned,scanExactRows,runDzen,openList,existingBeforeUpload};
+module.exports={ready,draftIdentity,matchingPinned,scanExactRows,runDzen,openList,existingBeforeUpload,ensurePublicationTab,probePublicationTabs};
