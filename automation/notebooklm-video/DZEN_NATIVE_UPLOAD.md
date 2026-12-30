@@ -205,4 +205,4 @@ ID публичной ссылки `/video/watch/<ID>` именно в найд�
 allowlist: только точный флажок `Больше не показывать такие сообщения`.
 Окна проверки человека не обходятся и не подтверждаются автоматически.
 
-Optional REELS uses the same published-ID oracle, with an additional read-only same-row link-copy fallback through `dzen-article-video.copyPublicationUrl` when the reel list exposes no href. The returned `/video/watch/<ID>` must match the pinned draft; no title-only success or second publish/upload. See `REELS.md`.
+Optional REELS uses the same published-ID oracle, with an additional read-only same-row link-copy fallback through `dzen-article-video.copyPublicationUrl` when the reel list exposes no href. The returned reel `/shorts/<ID>` (observed) or compatible `/video/watch/<ID>` must match the pinned draft; no title-only success or second publish/upload. See `REELS.md`.
