@@ -66,6 +66,44 @@ jobs:
           set -euo pipefail
           npm test
 
+      - name: Prepare consolidated PR278 runtime and offline audit snapshot
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 278
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reels-final"
+          for file in worker.js full-worker.js dzen-article-video.js dzen-collections.js dzen-duplicate-guard.js dzen-publish-direct.js reels-state.js reels-notebook.js reels-dzen.js reels-stage.js; do
+            node --check "$file"
+            cp "$file" "$RUNNER_TEMP/reels-final/$file"
+            git hash-object "$file"
+          done
+          (cd "$RUNNER_TEMP/reels-final" && sha256sum *.js)
+
+      - name: Upload consolidated PR278 runtime
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 278
+        uses: actions/upload-artifact@v4
+        with:
+          name: NotebookLMBot-PR278-final-runtime
+          path: ${{ runner.temp }}/reels-final/*.js
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload temporary offline audit snapshot
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 278
+        uses: actions/upload-artifact@v4
+        with:
+          name: NotebookLMBot-PR278-offline-audit
+          path: |
+            automation/notebooklm-video/*.js
+            automation/notebooklm-video/*.mjs
+            automation/notebooklm-video/package.json
+            automation/notebooklm-video/config.example.json
+            automation/notebooklm-video/setup-local.ps1
+            automation/notebooklm-video/tests/
+            automation/notebooklm-video/scripts/
+            automation/notebooklm-video/*.md
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Показать итог Video CI
         if: always()
         shell: bash
