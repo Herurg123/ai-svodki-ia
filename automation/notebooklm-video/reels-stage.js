@@ -4,6 +4,7 @@ const path=require("node:path");
 const st=require("./reels-state");
 const shortNotebook=require("./reels-notebook");
 const dzen=require("./reels-dzen");
+const {applyDzenConfigDefaults}=require("./dzen-publish");
 const logUtils=require("./log-utils");
 const full=require("./full-worker");
 function logger(config){
@@ -23,6 +24,8 @@ function assertParentLock(){
   process.kill(lock.pid,0);
 }
 async function run(config,log=logger(config),deps={notebook:require("./worker"),shortNotebook,dzen}){
+  // Legacy local configs may omit dzenUpload; use the same validated defaults as the ordinary publisher.
+  config=applyDzenConfigDefaults(config);
   assertNoInnerLocks(config);
   const publication=await deps.notebook.fetchTodaysPublication(config);
   if(!publication){log("Сегодняшний RSS ещё отсутствует");return;}
