@@ -215,22 +215,46 @@ def local_image_path(output_dir: Path, image_url: str, site_base_url: str) -> Pa
     return output_dir / relative
 
 
-def candidates_from_stories(stories: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def candidates_from_stories(
+    stories: list[dict[str, Any]],
+    research: dict[str, Any],
+    selection: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Bind the final site check to the same candidates as Editorial.
+
+    Story headlines may be rewritten by Editorial, and the leading actor in
+    the original candidate title is part of the canonical section decision.
+    Never infer it from a display headline or discard it at the site boundary.
+    """
+    rows = research.get("candidates") if isinstance(research, dict) else None
+    ids = selection.get("selected_candidate_ids") if isinstance(selection, dict) else None
+    if not isinstance(rows, list) or not isinstance(ids, list):
+        raise RuntimeError("Для сборки нужны candidates.json и selected_candidate_ids.")
+    by_id: dict[str, dict[str, Any]] = {}
+    for candidate in rows:
+        key = candidate.get("id") if isinstance(candidate, dict) else None
+        if not isinstance(key, str) or not key or key in by_id:
+            raise RuntimeError("Некорректный или повторный id в candidates.json.")
+        by_id[key] = candidate
+    if (any(not isinstance(key, str) or not key for key in ids)
+            or len(set(ids)) != len(ids)
+            or any(not isinstance(story, dict) for story in stories)
+            or [story.get("candidate_id") for story in stories] != ids):
+        raise RuntimeError("Порядок stories.json не совпадает с selected_candidate_ids.")
     candidates: list[dict[str, Any]] = []
-    for story in stories:
-        sources = story.get("sources")
-        primary_source = sources[0] if isinstance(sources, list) and sources else {}
-        candidates.append(
-            {
-                "id": str(story.get("candidate_id", "")),
-                "archive_status": (
-                    "update" if story.get("status") == "update" else "none"
-                ),
-                "geography": str(story.get("geography", "world")),
-                "organization": str(story.get("organization", "")),
-                "primary_source": primary_source,
-            }
-        )
+    for story, key in zip(stories, ids):
+        candidate = by_id.get(key)
+        if candidate is None:
+            raise RuntimeError(f"Выбранный кандидат {key} отсутствует в candidates.json.")
+        title = candidate.get("title")
+        if not isinstance(title, str) or not title.strip():
+            raise RuntimeError(f"У выбранного кандидата {key} отсутствует исходный title.")
+        if (str(candidate.get("organization", "")).strip() != story.get("organization")
+                or candidate.get("geography", "world") != story.get("geography")
+                or ("update" if candidate.get("archive_status") == "update" else "new")
+                != story.get("status")):
+            raise RuntimeError(f"Классификация stories.json не совпадает с кандидатом {key}.")
+        candidates.append(candidate)
     return candidates
 
 
@@ -302,7 +326,11 @@ def load_source(source_dir: Path, policy: dict[str, Any]) -> dict[str, Any]:
     stories = read_json(stories_path)
     if not isinstance(stories, list) or not stories:
         raise RuntimeError("stories.json должен содержать непустой массив.")
-    selected_candidates = candidates_from_stories(stories)
+    selected_candidates = candidates_from_stories(
+        stories,
+        read_json(source_dir / "candidates.json"),
+        read_json(source_dir / "selection.json"),
+    )
     story_errors = validate_stories(stories, selected_candidates)
     if story_errors:
         raise RuntimeError("Проверка stories.json завершилась ошибками:\n- " + "\n- ".join(story_errors))
