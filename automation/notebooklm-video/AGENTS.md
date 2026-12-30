@@ -383,3 +383,7 @@ rules. A video-local task does not override root `AGENTS.md`.
 - Unknown dialogs are user-managed: no automatic interaction or
   dedicated waiting in the automation. Missing publication confirmation
   must remain fail-closed, at most one upload and one publish click.
+
+## Optional reels boundary
+
+Keep reels independently checkpointed in `short-video-state.json`, never write the legacy job/registry/description or upload reels to FTP/VK. No common browser concurrency: run under the existing full-worker lock, after the ordinary phases. Do not start until the long notebook UUID is pinned; generation itself must not require long-video readiness. The opt-in is false unless explicitly true. Reuse shared notebook primitives and safe informational notice helper without altering ordinary behavior. Exact short-format UI, own notebook UUID, portrait MP4, short-editor heading, exact draft/public identity and collection membership are mandatory; ambiguous remote actions are never retried automatically. Do not activate before operator-controlled Windows validation. ` (кратко)` must be excluded from legacy publication lookup; test the ordinary article/video and short together.
