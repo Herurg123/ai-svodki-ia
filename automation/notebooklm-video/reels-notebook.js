@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const notebook = require("./worker");
+function getNotebook() { return require("./worker"); }
 const sourceUI = require("./notebooklm-source-ui");
 const media = require("./video-footer");
 const st = require("./reels-state");
@@ -26,24 +26,24 @@ async function waitUnique(page, locator, description, timeout = 15000) {
   throw Error("REELS: не найден " + description);
 }
 async function openPinned(page, config, job, mainUrl) {
-  const url = st.assertOwnNotebook(job, mainUrl, notebook.permanentNotebookUrl);
+  const url = st.assertOwnNotebook(job, mainUrl, getNotebook().permanentNotebookUrl);
   await page.goto(url, {waitUntil:"domcontentloaded",timeout:config.uiTimeoutMs});
-  await notebook.confirmNotebookPage(page, config, url);
-  if (notebook.permanentNotebookUrl(page.url()) !== url) throw Error("REELS: UUID изменился");
+  await getNotebook().confirmNotebookPage(page, config, url);
+  if (getNotebook().permanentNotebookUrl(page.url()) !== url) throw Error("REELS: UUID изменился");
 }
 async function createPinned(page, config, state, job, mainUrl) {
   if (job.notebookCreateArmedAt) throw Error("REELS: создание уже отправлялось без UUID; автоматический повтор запрещён");
   await page.goto(config.notebookUrl, {waitUntil:"domcontentloaded",timeout:config.uiTimeoutMs});
-  await notebook.waitNotebookHome(page, config);
+  await getNotebook().waitNotebookHome(page, config);
   let opener = null;
-  for (const locator of notebook.notebookCreateLocators(page)) {
+  for (const locator of getNotebook().notebookCreateLocators(page)) {
     opener = await uniqueVisible(locator, "Новый блокнот", false);
     if (opener) break;
   }
   if (!opener) throw Error("REELS: нет точной кнопки создания блокнота");
   st.checkpoint(config,state,job,{notebookCreateArmedAt:new Date().toISOString()});
   await opener.click({timeout:15000});
-  await notebook.waitForNewNotebookIdentity(page,config.uiTimeoutMs,async url=>{
+  await getNotebook().waitForNewNotebookIdentity(page,config.uiTimeoutMs,async url=>{
     if (url === mainUrl) throw Error("REELS: получен UUID основного блокнота");
     st.checkpoint(config,state,job,{notebookUrl:url});
   });
@@ -75,7 +75,7 @@ async function selectedShort(label) {
 }
 async function start(page, config, state, job) {
   if (job.generationArmedAt) throw Error("REELS: повтор генерации запрещён");
-  await notebook.openVideoSettings(config,page);
+  await getNotebook().openVideoSettings(config,page);
   const scope=await findSettingsScope(page);
   const label=await uniqueVisible(scope.getByText("Краткий обзор",{exact:true}),"Краткий обзор");
   if (!(await selectedShort(label))) await label.click();
@@ -144,24 +144,24 @@ async function runNotebook(config,state,job,publication,mainUrl) {
   if(job.status==="DOWNLOAD_VALIDATED") return finalize(config,state,job);
   let context=null;
   try {
-    context=await notebook.launchRobotBrowser(config);
-    await notebook.checkAllowedIp(config,context,publication);
-    const page=await notebook.getRobotPage(config,context);
+    context=await getNotebook().launchRobotBrowser(config);
+    await getNotebook().checkAllowedIp(config,context,publication);
+    const page=await getNotebook().getRobotPage(config,context);
     if(job.notebookUrl) await openPinned(page,config,job,mainUrl);
     else await createPinned(page,config,state,job,mainUrl);
     if(job.status==="GENERATING") return await pollAndDownload(page,config,state,job);
     if(job.status!=="NEW") throw Error("REELS: неподдерживаемый статус NotebookLM");
     if(!job.sourceSubmitArmedAt){
-      const input=await sourceUI.openWebsiteSourceInput(page,config.uiTimeoutMs,{describeVisibleButtons:notebook.describeVisibleButtons});
-      const box=await notebook.fillWebsiteSourceUrl(page,publication.url,config.uiTimeoutMs,input);
+      const input=await sourceUI.openWebsiteSourceInput(page,config.uiTimeoutMs,{describeVisibleButtons:getNotebook().describeVisibleButtons});
+      const box=await getNotebook().fillWebsiteSourceUrl(page,publication.url,config.uiTimeoutMs,input);
       st.checkpoint(config,state,job,{sourceSubmitArmedAt:new Date().toISOString()});
-      await notebook.submitWebsiteSourceUrl(page,box,config.uiTimeoutMs);
+      await getNotebook().submitWebsiteSourceUrl(page,box,config.uiTimeoutMs);
     }
-    await notebook.waitForSourceImportReady(config,page,publication);
-    await notebook.renameCurrentNotebook(config,page,publication,job,state,
+    await getNotebook().waitForSourceImportReady(config,page,publication);
+    await getNotebook().renameCurrentNotebook(config,page,publication,job,state,
       {desiredTitle:job.notebookTitle,persist:()=>st.checkpoint(config,state,job,{})});
-    if(notebook.permanentNotebookUrl(page.url())!==job.notebookUrl) throw Error("REELS: UUID изменился перед генерацией");
+    if(getNotebook().permanentNotebookUrl(page.url())!==job.notebookUrl) throw Error("REELS: UUID изменился перед генерацией");
     await start(page,config,state,job);
-  } finally { await notebook.closeRobotBrowser(config); }
+  } finally { await getNotebook().closeRobotBrowser(config); }
 }
 module.exports={uniqueVisible,waitUnique,selectedShort,findSettingsScope,finalize,runNotebook};
