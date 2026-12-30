@@ -38,49 +38,40 @@ async function confirmedPublished(page,config,job,log){
     throw Error("REELS: точное описание найдено, но public ID не подтвердил закреплённый черновик");
   return true;
 }
-async function shortForm(page){
-  // Evaluate the complete form in a single DOM snapshot. Never climb while
-  // hydration is changing the fields (that can accidentally reach the
-  // surrounding Studio page, including unrelated tags and action buttons).
-  const deadline=Date.now()+60000;
-  do{
-    const heading=await uniqueVisible(page.getByText("Публикация ролика",{exact:true}),"Публикация ролика",false);
-    if(heading){
-      const depth=await heading.evaluate(el=>{
-        const norm=s=>String(s||"").replace(/\s+/g," ").trim();
-        const visible=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=="none"&&s.visibility!=="hidden"};
-        const hasLabel=(n,label)=>[...n.querySelectorAll("*")].some(x=>visible(x)&&norm(x.innerText||x.textContent)===label);
-        const explicit=el.closest('[role="dialog"],[aria-modal="true"],dialog');
-        for(let n=el,i=0;n&&i<14;n=n.parentElement,i++){
-          if(n.matches("body,html,main"))break;
-          if(explicit&&n!==explicit&&!explicit.contains(n))break;
-          const fields=[...n.querySelectorAll('textarea,input[maxlength="200"]')].filter(visible);
-          const limited=fields.filter(x=>x.getAttribute("maxlength")==="200");
-          if((limited.length===1||(!limited.length&&fields.length===1))&&
-             ["Описание","Обложка","Теги через запятую"].every(label=>hasLabel(n,label))&&
-             [...n.querySelectorAll('button,[role="button"]')].some(x=>visible(x)&&/^(?:Отправить|Опубликовать(?: после обработки)?)$/.test(norm(x.innerText||x.textContent)))){
-            // If Dzen exposes the actual modal boundary, use all its
-            // fields, including the comments below the scroll fold.
-            if(explicit&&n!==explicit)continue;
-            return i;
-          }
-          if(n===explicit)break;
-        }
-        return -1;
-      }).catch(()=>-1);
-      if(depth>=0){
-        let scope=heading;
-        for(let i=0;i<depth;i++)scope=scope.locator("xpath=..");
-        return scope;
-      }
-    }
-    await page.waitForTimeout(750);
-  }while(Date.now()<deadline);
-  throw Error("REELS: за 60 секунд не появилась форма ролика с полем описания");
+// Live editor DOM (2026-12-30): aria-modal contains a Quill editor,
+// an offscreen Quill clipboard, and two unrelated comment textareas.
+async function fieldForLabel(scope,label,required=true){
+  const node=await uniqueVisible(scope.getByText(label,{exact:true}),label,required);
+  if(!node)return null;
+  const wrapper=node.locator("xpath=..");
+  const cls=await wrapper.getAttribute("class")||"";
+  if(!cls.includes("video-editor--input-wrapper__wrapper-"))throw Error("REELS: не подтверждён контейнер поля "+label);
+  return wrapper;
 }
 async function descriptionInput(scope,required=true){
-  const limited=await uniqueVisible(scope.locator('textarea[maxlength="200"]:visible,input[maxlength="200"]:visible'),"описание до 200 символов",false);
-  return limited||uniqueVisible(scope.locator("textarea:visible"),"единственное поле описания",required);
+  const wrapper=await fieldForLabel(scope,"Описание",required);
+  return wrapper?uniqueVisible(wrapper.locator('.ql-editor[contenteditable="true"]:visible'),"редактор Quill описания",required):null;
+}
+async function shortForm(page){
+  const deadline=Date.now()+60000;
+  do{
+    const scope=await uniqueVisible(page.locator('[aria-modal="true"]').filter({has:page.getByRole("heading",{name:"Публикация ролика",exact:true})}),"окно ролика",false);
+    if(scope&&await descriptionInput(scope,false)&&
+       await fieldForLabel(scope,"Обложка",false)&&await fieldForLabel(scope,"Теги через запятую",false)&&
+       await uniqueVisible(scope.getByTestId("select-trigger-button-comment"),"аудитория комментариев",false)&&
+       await uniqueVisible(scope.getByTestId("publish-btn"),"кнопка публикации ролика",false))return scope;
+    await page.waitForTimeout(750);
+  }while(Date.now()<deadline);
+  throw Error("REELS: за 60 секунд не подтверждены Quill и поля окна ролика");
+}
+// The live onboarding bubble overlaps the tag input. Close this one known
+// hint (not a speed/CAPTCHA/confirmation dialog), then verify it is gone.
+async function dismissEarlyPublishHint(scope){
+  const hint=await uniqueVisible(scope.locator('[class*="video-editor--helper-tooltip__tooltipHelper-"]').filter({hasText:"Уже можно публиковать"}),"подсказка ранней публикации",false);
+  if(!hint)return;
+  const close=await uniqueVisible(hint.locator('button[class*="video-editor--helper-tooltip__closeButton-"]'),"закрытие подсказки");
+  await close.click({timeout:5000});
+  await hint.waitFor({state:"hidden",timeout:5000});
 }
 async function validateDescription(scope,job){
   const input=await descriptionInput(scope);
@@ -90,12 +81,13 @@ async function validateDescription(scope,job){
 // four small, similarly sized tiles: custom cover followed by three auto
 // covers. Accept native radio/button cards and visual div/CSS backgrounds.
 async function probeAutoCover(scope){
-  const add=await uniqueVisible(scope.getByText("Добавить обложку",{exact:true}),"Добавить обложку",false);
-  if(!add)return null;
-  return add.evaluate(el=>{
+  const wrapper=await fieldForLabel(scope,"Обложка",false);
+  if(!wrapper)return null;
+  const list=await uniqueVisible(wrapper.locator('[class*="video-editor--video-cover-list__videoCoverList-"]'),"список автообложек",false);
+  if(!list)return null;
+  return list.evaluate(strip=>{
     const rect=n=>n.getBoundingClientRect();
     const visible=n=>{const r=rect(n),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=="none"&&s.visibility!=="hidden"};
-    const small=r=>r.width>=30&&r.width<=150&&r.height>=45&&r.height<=200;
     const imageReady=n=>[n,...n.querySelectorAll("*")].some(x=>{
       if(!visible(x))return false;
       if(x.tagName==="IMG")return x.complete&&x.naturalWidth>0;
@@ -111,33 +103,28 @@ async function probeAutoCover(scope){
         if(!visible(x))continue;
         const s=getComputedStyle(x),r=rect(x),nr=rect(n);
         if(r.width<nr.width*.7||r.height<nr.height*.7)continue;
-        if((orange(s.borderTopColor)&&parseFloat(s.borderTopWidth)>=1)||
-           (orange(s.outlineColor)&&parseFloat(s.outlineWidth)>=1&&s.outlineStyle!=="none")||
-           (s.boxShadow!=="none"&&orange(s.boxShadow)))return true;
+        const orangeFrame=p=>(orange(p.borderTopColor)&&parseFloat(p.borderTopWidth)>=1)||
+          (orange(p.outlineColor)&&parseFloat(p.outlineWidth)>=1&&p.outlineStyle!=="none")||
+          (p.boxShadow!=="none"&&orange(p.boxShadow));
+        if(orangeFrame(s))return true;
+        for(const pseudo of ["::before","::after"]){
+          const p=getComputedStyle(x,pseudo);
+          if(p.content!=="none"&&p.content!=="normal"&&orangeFrame(p))return true;
+        }
       }
       return false;
     };
-    for(let strip=el.parentElement,i=0;strip&&i<8;strip=strip.parentElement,i++){
-      const children=[...strip.children].filter(visible);
-      if(children.length!==4)continue;
-      const custom=children.find(n=>n.contains(el)||n===el);
-      if(!custom)continue;
-      const ordered=children.sort((a,b)=>rect(a).left-rect(b).left);
-      if(ordered[0]!==custom)continue;
-      const cr=rect(custom);
-      if(!small(cr)||ordered.some(n=>{
-        const r=rect(n);
-        return !small(r)||Math.abs(r.top-cr.top)>25||
-          Math.abs(r.width-cr.width)>cr.width*.35||Math.abs(r.height-cr.height)>cr.height*.35;
-      }))continue;
-      const auto=ordered.slice(1);
-      if(!auto.every(imageReady))return {pending:true};
-      const current=auto.map(selected);
-      if(current.filter(Boolean).length>1)return {ambiguous:true};
-      const token="first-auto-"+Date.now();auto[0].setAttribute("data-reels-cover",token);
-      return {token,selected:current[0],othersSelected:current.slice(1).some(Boolean)};
-    }
-    return null;
+    const tiles=[...strip.children].filter(n=>visible(n)&&String(n.className||"").includes("video-editor--video-cover-list__itemContainer-"));
+    if(tiles.length!==4)return null;
+    // In the captured DOM the first item is the custom-file picker, the
+    // remaining three are automatic. Never click the custom-file picker.
+    if(!tiles[0].querySelector('input[type="file"]')||tiles.slice(1).some(n=>n.querySelector('input[type="file"]')))return {ambiguous:true};
+    const auto=tiles.slice(1);
+    if(!auto.every(imageReady))return {pending:true};
+    const current=auto.map(selected);
+    if(current.filter(Boolean).length>1)return {ambiguous:true};
+    const token="first-auto-"+Date.now();auto[0].setAttribute("data-reels-cover",token);
+    return {token,selected:current[0],othersSelected:current.slice(1).some(Boolean)};
   });
 }
 async function autoCover(page,scope,apply,beforeClick=()=>{}){
@@ -159,13 +146,10 @@ async function autoCover(page,scope,apply,beforeClick=()=>{}){
 }
 async function commentsVerified(scope,config){
   const expected=config.dzenUpload.commentsAudience||"Все пользователи";
-  const label=await uniqueVisible(scope.getByText("Кто может комментировать",{exact:true}),"Кто может комментировать");
-  let row=label;
-  for(let i=0;i<4;i++){
-    if(await uniqueVisible(row.getByText(expected,{exact:true}),expected,false))return true;
-    row=row.locator("xpath=..");
-  }
-  throw Error("REELS: аудитория комментариев не подтверждена");
+  const trigger=await uniqueVisible(scope.getByTestId("select-trigger-button-comment"),"аудитория комментариев");
+  if(direct.normalizeComparableText(await trigger.innerText())!==expected)
+    throw Error("REELS: аудитория комментариев не подтверждена");
+  return true;
 }
 async function readDescription(scope){
   return direct.normalizeComparableText(await direct.readEditableText(await descriptionInput(scope)));
@@ -249,7 +233,8 @@ async function recoverArmedDraft(page,config,state,job,id,log){
 async function verifyMetadata(scope,config,job){
   await validateDescription(scope,job);
   const tags=helpers.normalizeTags(config.dzenUpload.tags);
-  const selected=await direct.collectVisibleConfiguredTags(scope,tags);
+  const tagScope=await fieldForLabel(scope,"Теги через запятую");
+  const selected=await direct.collectVisibleConfiguredTags(tagScope,tags);
   if(!direct.tagSetComplete(selected,tags))throw Error("REELS: теги не подтверждены");
 }
 async function prepareMetadata(page,scope,config,state,job,log){
@@ -262,24 +247,26 @@ async function prepareMetadata(page,scope,config,state,job,log){
     await verifyMetadata(scope,config,job);
   }else{
     const input=await descriptionInput(scope);
+    const tagScope=await fieldForLabel(scope,"Теги через запятую");
+    await dismissEarlyPublishHint(scope);
     const current=await readDescription(scope);
     if(current!==path.parse(job.filename).name&&current!==job.description&&current!=="")
       throw Error("REELS: неожиданное исходное описание; не перезаписываю");
     const deadline=Date.now()+60000;
     let tagInput=null;
     do{
-      tagInput=await direct.findTagInput(scope);
-      if(tagInput||direct.tagSetComplete(await direct.collectVisibleConfiguredTags(scope,tags),tags))break;
+      tagInput=await direct.findTagInput(tagScope);
+      if(tagInput||direct.tagSetComplete(await direct.collectVisibleConfiguredTags(tagScope,tags),tags))break;
       await page.waitForTimeout(750);
     }while(Date.now()<deadline);
-    if(!tagInput&&!direct.tagSetComplete(await direct.collectVisibleConfiguredTags(scope,tags),tags))
+    if(!tagInput&&!direct.tagSetComplete(await direct.collectVisibleConfiguredTags(tagScope,tags),tags))
       throw Error("REELS: поле тегов не появилось за 60 секунд");
     st.checkpoint(config,state,job,{metadataAttemptedAt:new Date().toISOString()});
     if(current!==job.description)await direct.setEditableOnce(input,job.description);
     await input.evaluate(el=>el.blur()).catch(()=>{});
     await page.waitForTimeout(1200);
     await validateDescription(scope,job);
-    await direct.ensureFiveTagsOnce(page,config,tags,{scope});
+    await direct.ensureFiveTagsOnce(page,config,tags,{scope:tagScope});
     await verifyMetadata(scope,config,job);
   }
   st.checkpoint(config,state,job,{status:"DRAFT_PROCESSING",metadataReadyAt:new Date().toISOString()});
@@ -361,10 +348,14 @@ async function runDzen(config,state,job,log,{recoverDraftId=null}={}){
     st.checkpoint(config,state,job,{coverConfirmedAt:job.coverConfirmedAt||new Date().toISOString()});
     await verifyMetadata(scope,config,job);
     await notices.processKnownDzenNotices(session.browser,log).catch(e=>log("REELS: уведомление: "+e.message));
-    await direct.setCommentsToEveryone(page,config,{scope});
+    await dismissEarlyPublishHint(scope);
+    const commentScope=await uniqueVisible(scope.getByTestId("multi-tariff-field-who-can-comment"),"настройка комментариев");
+    await direct.setCommentsToEveryone(page,config,{scope:commentScope});
     await commentsVerified(scope,config);
     const publish=await direct.findEnabledPublishButton(scope);
-    if(!publish||!ready(await scope.innerText())||draftIdentity(page.url())!==job.draftId)
+    const expectedButton=await uniqueVisible(scope.getByTestId("publish-btn"),"кнопка публикации ролика");
+    if(!publish||!(await publish.button.evaluate(el=>el.getAttribute("data-testid")==="publish-btn"))||
+       await expectedButton.isDisabled()||!ready(await scope.innerText())||draftIdentity(page.url())!==job.draftId)
       throw Error("REELS: финальная готовность/ID не подтверждены");
     await page.bringToFront();
     st.checkpoint(config,state,job,{status:"CLICKED_UNVERIFIED",publishArmedAt:new Date().toISOString()});
@@ -397,4 +388,4 @@ async function runDzen(config,state,job,log,{recoverDraftId=null}={}){
     throw error;
   }finally{if(session)await browserSession.closeRobotBrowser(session,config);}
 }
-module.exports={ready,draftIdentity,runDzen,existingBeforeUpload,confirmedPublished,assertRecoveryAllowed,shortForm,probeAutoCover,autoCover,prepareMetadata,recoverArmedDraft,waitForReelTransfer,openReelDraftPage};
+module.exports={ready,draftIdentity,runDzen,existingBeforeUpload,confirmedPublished,assertRecoveryAllowed,shortForm,probeAutoCover,autoCover,prepareMetadata,recoverArmedDraft,waitForReelTransfer,openReelDraftPage,descriptionInput,dismissEarlyPublishHint,commentsVerified};
