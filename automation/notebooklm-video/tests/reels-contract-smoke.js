@@ -140,12 +140,29 @@ async function testListGuard(){
   assert.throws(()=>st.load(c));
   fs.unlinkSync(st.fileFor(c)+".pending");
   assert.equal(st.load(c).jobs[date].status,savedJob.status);
-  // A manually existing reel must stop before any NotebookLM generation.
+  // A legacy false-positive skip (bare manual title) may be rechecked only
+  // if no generation/upload or any other remote mutation was armed.
   fs.unlinkSync(st.fileFor(c));
-  const existing={...deps,dzen:{runDzen:async(cfg,state,j)=>st.checkpoint(cfg,state,j,{status:"EXISTING"})},
+  const old=st.load(c), oldJob=st.stateJob(old,publication,c);
+  st.checkpoint(c,old,oldJob,{status:"EXISTING"});
+  assert(stage.canRecheckLegacyExisting(oldJob,st.names(date)));
+  for(const field of ["notebookUrl","notebookCreateArmedAt","sourceSubmitArmedAt","generationArmedAt","downloadedFile","uploadArmedAt","draftId","publishArmedAt","collectionArmedAt","existingMatchPolicy"]){
+    assert(!stage.canRecheckLegacyExisting({...oldJob,[field]:"present"},st.names(date)),field);
+  }
+  calls.length=0;
+  await stage.run(c,()=>{},deps);
+  const resumed=st.load(c).jobs[date];
+  assert.equal(resumed.status,"GENERATING");
+  assert(resumed.legacyExistingRecheckAt);
+  assert.deepEqual(calls,["dzen:NEW","notebook:NEW"]);
+  assert(mainBefore.equals(fs.readFileSync(c.stateFile)));
+  // An existing exact-description reel must stop before any NotebookLM generation.
+  fs.unlinkSync(st.fileFor(c));
+  const existing={...deps,dzen:{runDzen:async(cfg,state,j)=>st.checkpoint(cfg,state,j,{status:"EXISTING",existingMatchPolicy:"exact-description-v1"})},
     shortNotebook:{runNotebook:async()=>{throw Error("duplicate generation")}}};
   await stage.run(c,()=>{},existing);
   assert.equal(st.load(c).jobs[date].status,"EXISTING");
+  await stage.run(c,()=>{}, {...existing,dzen:{runDzen:async()=>{throw Error("exact match must remain terminal")}}});
   assert(mainBefore.equals(fs.readFileSync(c.stateFile)));
  }finally{fs.rmSync(root,{recursive:true,force:true});}
  console.log("Isolated reels runtime, collision regression, state and orchestration: OK");
