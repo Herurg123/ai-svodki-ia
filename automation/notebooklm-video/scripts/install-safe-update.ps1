@@ -16,11 +16,12 @@ $targetRoot = [IO.Path]::GetFullPath($TargetDir).TrimEnd('\')
 if (-not (Test-Path -LiteralPath $targetRoot -PathType Container)) {
     throw "Рабочая папка не найдена: $targetRoot"
 }
-if ($manifest.schema -ne 1 -or $manifest.files.Count -ne 16 -or
+if ($manifest.schema -ne 1 -or $manifest.files.Count -ne 21 -or
     [string]$manifest.targetSha -notmatch '^[0-9a-f]{40}$') {
     throw 'Неизвестная схема или содержимое manifest.json'
 }
 $allowedNames = @(
+    'reels-state.js', 'reels-notebook.js', 'reels-dzen.js', 'reels-stage.js', 'dzen-collections.js',
     'dzen-article-link.js', 'dzen-article-video.js', 'dzen-publish-direct.js',
     'dzen-duplicate-guard.js', 'dzen-browser-runner.js', 'dzen-safe-notices.js',
     'scheduled-worker.js', 'full-worker.js', 'history-utils.js',
@@ -28,7 +29,7 @@ $allowedNames = @(
     'vk-stage.mjs', 'vk-text.mjs', 'setup-local.ps1', 'package.json'
 )
 $names = @($manifest.files | ForEach-Object { [string]$_.file })
-if (@($names | Sort-Object -Unique).Count -ne 16) {
+if (@($names | Sort-Object -Unique).Count -ne 21) {
     throw 'Повторяющиеся файлы в манифесте'
 }
 foreach ($lock in @('full-worker.lock','scheduled-worker.lock')) {
@@ -51,7 +52,7 @@ foreach ($entry in $manifest.files) {
     if ([string]$entry.newSha256 -notmatch '^[a-f0-9]{64}$') {
         throw "Некорректная SHA-256 для $name"
     }
-    if ([bool]$entry.allowAbsent -and $name -notin @('dzen-article-link.js', 'video-footer.js', 'dzen-safe-notices.js')) {
+    if ([bool]$entry.allowAbsent -and $name -notin @('dzen-article-link.js', 'video-footer.js', 'dzen-safe-notices.js', 'reels-state.js', 'reels-notebook.js', 'reels-dzen.js', 'reels-stage.js')) {
         throw "Нельзя установить отсутствующий $name без предыдущей версии"
     }
     $sourceSha = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
