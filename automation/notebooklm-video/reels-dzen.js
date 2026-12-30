@@ -180,9 +180,50 @@ function assertRecoveryAllowed(job,id){
      job.metadataReadyAt||job.metadataAttemptedAt||job.publishArmedAt||job.collectionArmedAt)
     throw Error("REELS: восстановление разрешено только для UPLOAD_ARMED без закреплённого ID и без последующих действий");
 }
-async function openDraft(page,config,job){
+// An editor ID only confirms draft creation, not the transfer of its MP4.
+// Keep the original browser session alive until the ordinary Dzen status
+// parser sees an explicit uploaded/processing or fully ready signal.
+async function waitForReelTransfer(page,config,job,log=()=>{}){
+  const timeout=config.dzenUpload.processingTimeoutMs||600000;
+  const deadline=Date.now()+timeout;
+  let previous=null;
+  do{
+    if(draftIdentity(page.url())!==job.draftId)throw Error("REELS: ID изменился во время передачи MP4");
+    const heading=await uniqueVisible(page.getByText("Публикация ролика",{exact:true}),"Публикация ролика",false);
+    const text=heading?await page.locator("body").innerText({timeout:2000}).catch(()=>""):"";
+    const stage=/Загружаем ролик|не закрывайте Дзен/i.test(text)?"uploading":direct.processingStageFromText(text,"reel");
+    if(stage!==previous){log("REELS: передача MP4: "+stage+"; draft="+job.draftId);previous=stage;}
+    if(stage==="processing"||stage==="ready"){
+      if(draftIdentity(page.url())!==job.draftId)throw Error("REELS: ID изменился после передачи MP4");
+      log("REELS: передача MP4 подтверждена; можно продолжить подготовку формы");
+      return stage;
+    }
+    const remaining=deadline-Date.now();
+    if(remaining<=0)break;
+    await page.waitForTimeout(Math.min(1500,remaining));
+  }while(Date.now()<deadline);
+  throw Error("REELS: за "+Math.round(timeout/1000)+" секунд не подтверждена передача MP4; сохранённый черновик требует проверки, новый upload запрещён");
+}
+async function openReelDraftPage(page,config,id){
+  try{
+    await direct.openPinnedDraftPage(page,config,id,{kind:"reel"});
+  }catch(error){
+    // Incomplete drafts are operator-owned. Do not select files in recovery.
+    let picker=false;
+    try{
+      picker=draftIdentity(page.url())===id &&
+        !!(await uniqueVisible(page.getByText("Публикация видео",{exact:true}),"Публикация видео",false)) &&
+        !!(await uniqueVisible(page.getByText("Перетащите новый файл сюда",{exact:true}),"Область выбора файла",false)) &&
+        !!(await uniqueVisible(page.getByRole("button",{name:"Выбрать видео",exact:true}),"Выбрать видео",false));
+    }catch{}
+    if(picker)throw Error("REELS: закреплённый черновик "+id+" открыт, но Дзен требует выбрать MP4; передача не подтверждена. Только операторское восстановление, автоматический upload запрещён");
+    throw error;
+  }
+}
+async function openDraft(page,config,job,log){
   if(!ID.test(job.draftId||"")||draftIdentity(job.draftUrl)!==job.draftId)throw Error("REELS: черновик не закреплён");
-  await direct.openPinnedDraftPage(page,config,job.draftId,{kind:"reel"});
+  await openReelDraftPage(page,config,job.draftId);
+  await waitForReelTransfer(page,config,job,log);
   const scope=await shortForm(page);
   if(draftIdentity(page.url())!==job.draftId)throw Error("REELS: открыт другой черновик");
   return scope;
@@ -192,7 +233,8 @@ async function recoverArmedDraft(page,config,state,job,id,log){
   await verifyMedia(config,job);
   if(await confirmedPublished(page,config,{...job,draftId:id},log))
     throw Error("REELS: найден опубликованный ролик; восстановление черновика не требуется, нужна проверка состояния");
-  await direct.openPinnedDraftPage(page,config,id,{kind:"reel"});
+  await openReelDraftPage(page,config,id);
+  await waitForReelTransfer(page,config,{...job,draftId:id},log);
   const scope=await shortForm(page);
   if(draftIdentity(page.url())!==id)throw Error("REELS: открыт другой черновик");
   const actual=await readDescription(scope);
@@ -200,7 +242,7 @@ async function recoverArmedDraft(page,config,state,job,id,log){
   if(actual!==initial&&actual!==job.description)
     throw Error("REELS: описание восстанавливаемого черновика не совпадает с именем нашего MP4/выпуска");
   st.checkpoint(config,state,job,{status:"DRAFT_CREATED",draftId:id,draftUrl:page.url(),
-    draftRecoveredAt:new Date().toISOString()});
+    draftRecoveredAt:new Date().toISOString(),uploadTransferredAt:new Date().toISOString()});
   log("REELS: восстановлен точный черновик "+id+"; повторный upload запрещён");
   return scope;
 }
@@ -296,10 +338,13 @@ async function runDzen(config,state,job,log,{recoverDraftId=null}={}){
       if(draftIdentity(draft.draftUrl)!==draft.draftId.toLowerCase())throw Error("REELS: ID нового черновика не совпадает");
       st.checkpoint(config,state,job,{status:"DRAFT_CREATED",draftId:draft.draftId.toLowerCase(),draftUrl:draft.draftUrl});
       log("REELS: DRAFT_CREATED сохранён немедленно; повторный upload запрещён");
+      await waitForReelTransfer(page,config,job,log);
+      st.checkpoint(config,state,job,{uploadTransferredAt:new Date().toISOString()});
       scope=await shortForm(page); // Dzen itself must classify the portrait upload as a reel
     }else if(["DRAFT_CREATED","DRAFT_PROCESSING"].includes(job.status)){
       if(await confirmedPublished(page,config,job,log))throw Error("REELS: ролик уже опубликован; повторный publish запрещён");
-      scope=await openDraft(page,config,job);
+      scope=await openDraft(page,config,job,log);
+      if(!job.uploadTransferredAt)st.checkpoint(config,state,job,{uploadTransferredAt:new Date().toISOString()});
     }else{
       throw Error("REELS: неопределённый upload/metadata checkpoint; ручная проверка, без повторного upload");
     }
@@ -352,4 +397,4 @@ async function runDzen(config,state,job,log,{recoverDraftId=null}={}){
     throw error;
   }finally{if(session)await browserSession.closeRobotBrowser(session,config);}
 }
-module.exports={ready,draftIdentity,runDzen,existingBeforeUpload,confirmedPublished,assertRecoveryAllowed,shortForm,probeAutoCover,autoCover,prepareMetadata,recoverArmedDraft};
+module.exports={ready,draftIdentity,runDzen,existingBeforeUpload,confirmedPublished,assertRecoveryAllowed,shortForm,probeAutoCover,autoCover,prepareMetadata,recoverArmedDraft,waitForReelTransfer,openReelDraftPage};
