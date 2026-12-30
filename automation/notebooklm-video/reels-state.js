@@ -5,7 +5,7 @@ const crypto = require("node:crypto");
 const history = require("./history-utils");
 const dzen = require("./dzen-publish");
 
-const PROMPT_TAIL = ". В концы предложений не ставь точки (знаки препинания).. В финал ролика добавь призыв перейти в блог автора по адресу https://dzen.ru/rybv";
+const PROMPT_TAIL = ". В концы предложений не ставь точки (знаки препинания). В финал ролика добавь призыв перейти в блог автора по адресу https://dzen.ru/rybv";
 function names(date, prefix = "ИИ") {
   const title = "ИИ-Сводка на " + dzen.formatRussianLongDate(date);
   return { title, notebookTitle: String(prefix || "ИИ").trim() + "-" + date + "-rells",
