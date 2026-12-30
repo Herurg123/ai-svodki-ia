@@ -17,6 +17,7 @@ const current=execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}
 const expected=process.env.GITHUB_SHA;
 if(expected && current!==expected)throw Error("Checkout does not match GitHub workflow SHA");
 const baselines=[
+  "9411fe0bad4753d4c2c48a379d4eedfcecdbbded",
   "44de0939c929c9a169be419c6aaf9052a071c8db",
   "b6eebb2e86606c35316a1421b410607297eec355",
   "91259a0240591a406ae090360fdb58ef61ce3602",
@@ -28,6 +29,11 @@ const baselines=[
 // Explicit allowlist; intentionally excludes _bak, config/state, secrets,
 // browser data, MP4/PNG, logs, Task Scheduler, and operator templates.
 const files=[
+  "reels-state.js",
+  "reels-notebook.js",
+  "reels-dzen.js",
+  "reels-stage.js",
+  "dzen-collections.js",
   "dzen-article-link.js",
   "dzen-article-video.js",
   "dzen-publish-direct.js",
