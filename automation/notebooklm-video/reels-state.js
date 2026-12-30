@@ -60,6 +60,7 @@ function exactMediaPath(config, job) {
 }
 function assertMainPinned(config, publication, canonical) {
   // Avoid both jobs racing to claim an untitled, unpinned notebook in legacy recovery.
+  if (!fs.existsSync(config.stateFile)) return null;
   const main = readJson(config.stateFile);
   const job = main.jobs?.[publication.url];
   if (!job || !canonical(job.notebookUrl)) return null;
