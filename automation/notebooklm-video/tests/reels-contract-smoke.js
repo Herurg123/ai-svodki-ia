@@ -58,25 +58,44 @@ for(const file of ["reels-state.js","reels-notebook.js","reels-dzen.js","reels-s
  assert(source("scripts/build-safe-update.mjs").includes('"'+file+'"'));
  assert(source("scripts/install-safe-update.ps1").includes("'"+file+"'"));
 }
-async function testListGuard(){
- const direct=require("../dzen-publish-direct");
- const original=direct.openStudio;
- const base="https://dzen.ru/profile/editor/rybv/publications";
- const config={dzenUpload:{channelName:"Заметки из подпространства"}};
- let calls=[],url="",checked=false,radioCount=1,redirect=null;
- const radio={count:async()=>radioCount,isChecked:async()=>checked,evaluate:async fn=>fn({click:()=>{checked=true;calls.push("radio")}})};
+function mockTabPage(base,callbacks={}){
+ let url="",checked=false,tab="Опубликованные";
  const page={
   url:()=>url,
-  goto:async u=>{calls.push(u);url=redirect||u},
-  locator:s=>s==="body"?{innerText:async()=>"Публикации Опубликованные Черновики"}:radio,
-  getByText:(label)=>{assert(["Опубликованные","Черновики"].includes(label),"channel lookup must not run on publications page");return {count:async()=>1,nth:()=>({isVisible:async()=>true,click:async()=>calls.push(label)})}},
+  goto:async u=>{url=callbacks.redirect?.()||u;checked=false;tab="Опубликованные";callbacks.goto?.(u)},
+  locator:s=>s==="body"?{innerText:async()=>"Публикации Опубликованные 747 Ожидают публикации 0 Черновики 0"}:{
+   count:async()=>callbacks.radioCount?.()??1,isChecked:async()=>checked,evaluate:async fn=>fn({click:()=>{checked=true;callbacks.radio?.()}})
+  },
+  getByText:(label,options)=>callbacks.getByText(label,options,tab),
+  evaluate:async(fn,args)=>{
+   if(args.wanted)return callbacks.scan(args,tab);
+   const count=callbacks.tabCount?.()??1;
+   const info=["Опубликованные","Ожидают публикации","Черновики"].map(label=>({label,count,active:label===tab}));
+   const selected=[tab];
+   if(args.click&&count===1&&tab!==args.tab){tab=args.tab;callbacks.tab?.(tab);return {info,selected,clicked:true};}
+   return {info,selected,clicked:false};
+  },
   waitForTimeout:async()=>{}
  };
+ return page;
+}
+async function testListGuard(){
+ const direct=require("../dzen-publish-direct"),original=direct.openStudio;
+ const base="https://dzen.ru/profile/editor/rybv/publications";
+ const config={dzenUpload:{channelName:"Заметки из подпространства"}};
+ let calls=[],radioCount=1,tabCount=1,redirect=null;
+ const page=mockTabPage(base,{
+  redirect:()=>redirect,radioCount:()=>radioCount,tabCount:()=>tabCount,
+  goto:u=>calls.push(u),radio:()=>calls.push("radio"),tab:t=>calls.push(t),
+  getByText:()=>{throw Error("must not use exact-text click for a counted tab")}
+ });
  try{
   direct.openStudio=async(p,c)=>{assert.equal(c,config);calls.push("verified-studio")};
   await dzen.openList(page,config,"Опубликованные");
-  assert.deepEqual(calls,["verified-studio",base,"Опубликованные","radio"]);
-  assert(checked);
+  assert.deepEqual(calls,["verified-studio",base,"radio"]);
+  calls=[];
+  await dzen.openList(page,config,"Черновики");
+  assert.deepEqual(calls,["verified-studio",base,"Черновики","radio"]);
   calls=[];redirect="https://passport.yandex.ru/auth";
   await assert.rejects(dzen.openList(page,config,"Черновики"),/не подтверждён адрес/);
   assert.deepEqual(calls,["verified-studio",base]);
@@ -86,6 +105,9 @@ async function testListGuard(){
   calls=[];redirect=null;radioCount=2;
   await assert.rejects(dzen.openList(page,config,"Черновики"),/несколько radio/);
   assert(!calls.includes("radio"));
+  calls=[];radioCount=1;tabCount=2;
+  await assert.rejects(dzen.openList(page,config,"Черновики"),/неоднозначные вкладки/);
+  assert(!calls.includes("radio"));
   calls=[];direct.openStudio=async()=>{throw Error("wrong channel")};
   await assert.rejects(dzen.openList(page,config,"Черновики"),/wrong channel/);
   assert.deepEqual(calls,[]);
@@ -94,21 +116,15 @@ async function testListGuard(){
 async function testExactDuplicateGuard(){
  const direct=require("../dzen-publish-direct"),original=direct.openStudio;
  const base="https://dzen.ru/profile/editor/rybv/publications";
- let published=[],drafts=[],tab="Опубликованные",url="",checked=false;
- const radio={count:async()=>1,isChecked:async()=>checked,evaluate:async fn=>fn({click:()=>{checked=true}})};
- const items=()=>tab==="Опубликованные"?published:drafts;
- const page={
-  url:()=>url,goto:async u=>{url=u;checked=false},
-  locator:s=>s==="body"?{innerText:async()=>"Публикации Опубликованные Черновики"}:radio,
-  getByText:(label,options)=>{
-   if(["Опубликованные","Черновики"].includes(label))return {count:async()=>1,nth:()=>({isVisible:async()=>true,click:async()=>{tab=label}})};
+ let published=[],drafts=[];
+ const page=mockTabPage(base,{
+  getByText:(label,options,tab)=>{
    assert.equal(label,n.description,"must never search for bare manual title");assert.equal(options.exact,true);
-   const matches=items().filter(i=>i.title===label);
+   const matches=(tab==="Опубликованные"?published:drafts).filter(i=>i.title===label);
    return {count:async()=>matches.length,nth:i=>({isVisible:async()=>!matches[i].hidden})};
   },
-  evaluate:async(fn,args)=>{assert.deepEqual(args.wanted,[n.description]);return []},
-  waitForTimeout:async()=>{}
- };
+  scan:args=>{assert.deepEqual(args.wanted,[n.description]);return []}
+ });
  try{
   direct.openStudio=async()=>{};
   for(const [p,d,want] of [
@@ -120,7 +136,7 @@ async function testExactDuplicateGuard(){
   ]){
    published=p;drafts=d;
    assert.equal(await dzen.existingBeforeUpload(page,{},n),want);
-   assert.equal(url,base);
+   assert.equal(page.url(),base);
   }
  }finally{direct.openStudio=original;}
 }
