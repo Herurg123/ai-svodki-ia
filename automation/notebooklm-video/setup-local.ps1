@@ -22,6 +22,10 @@ New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
 
 $files = @(
     "worker.js",
+    "reels-state.js",
+    "reels-notebook.js",
+    "reels-dzen.js",
+    "reels-stage.js",
     "notebooklm-source-ui.js",
     "video-footer.js",
     "log-utils.js",
