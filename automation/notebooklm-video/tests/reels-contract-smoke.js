@@ -15,7 +15,7 @@ assert.equal(n.title,"ИИ-Сводка на 30 декабря 2026");
 assert.equal(n.notebookTitle,"ИИ-2026-12-30-rells");
 assert.equal(n.filename,"ИИ-Сводка 2026-12-30-reels.mp4");
 assert.equal(n.description,n.title+" (кратко)");
-assert.equal(n.prompt,n.title+". В концы предложений не ставь точки (знаки препинания).. В финал ролика добавь призыв перейти в блог автора по адресу https://dzen.ru/rybv");
+assert.equal(n.prompt,n.title+". В концы предложений не ставь точки (знаки препинания). В финал ролика добавь призыв перейти в блог автора по адресу https://dzen.ru/rybv");
 assert.equal(st.automaticEnabled({}),false);
 assert.equal(st.automaticEnabled({shortVideo:{automaticEnabled:false}}),false);
 assert.equal(st.automaticEnabled({shortVideo:{automaticEnabled:true}}),true);
