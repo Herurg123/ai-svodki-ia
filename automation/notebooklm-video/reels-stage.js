@@ -2,7 +2,6 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const st=require("./reels-state");
-const notebook=require("./worker");
 const shortNotebook=require("./reels-notebook");
 const dzen=require("./reels-dzen");
 const logUtils=require("./log-utils");
@@ -23,7 +22,7 @@ function assertParentLock(){
   if(lock.pid!==process.ppid)throw Error("REELS: scheduled запуск только из владельца full-worker.lock");
   process.kill(lock.pid,0);
 }
-async function run(config,log=logger(config),deps={notebook,shortNotebook,dzen}){
+async function run(config,log=logger(config),deps={notebook:require("./worker"),shortNotebook,dzen}){
   assertNoInnerLocks(config);
   const publication=await deps.notebook.fetchTodaysPublication(config);
   if(!publication){log("Сегодняшний RSS ещё отсутствует");return;}
