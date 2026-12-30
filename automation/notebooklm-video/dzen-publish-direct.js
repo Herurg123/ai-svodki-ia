@@ -895,7 +895,8 @@ async function main(argv = process.argv.slice(2)) {
 }
 
 module.exports = {
-  STUDIO_CHANNEL_TIMEOUT_MS,
+  openStudio, openVideoUpload, uploadVideoFile, ensureFiveTagsOnce, collectVisibleConfiguredTags,
+  setCommentsToEveryone, STUDIO_CHANNEL_TIMEOUT_MS,
   buildLiveDescription,
   compactComparableText,
   descriptionMatchesIgnoringWhitespace,
