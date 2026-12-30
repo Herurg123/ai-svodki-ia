@@ -4,6 +4,8 @@ ftp-access.json
 
 # Runtime state and locks
 state.json
+short-video-state.json
+short-video-state.json.pending
 worker.lock
 scheduled-worker.lock
 
