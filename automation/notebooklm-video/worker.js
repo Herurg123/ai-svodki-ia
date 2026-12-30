@@ -3025,11 +3025,13 @@ async function renameCurrentNotebook(
   page,
   publication,
   job,
-  state
+  state,
+  options = {}
 ) {
   stage = "RENAME_NOTEBOOK";
 
-  const desiredTitle = makeNotebookTitle(config, publication);
+  const desiredTitle = options.desiredTitle || makeNotebookTitle(config, publication);
+  const persist = options.persist || (() => saveState(config, state));
 
   // Автоматический заголовок NotebookLM может быть любым. Не используем
   // document.title и не ожидаем суффиксы "Gemini Notebook" или "NotebookLM".
@@ -3037,7 +3039,7 @@ async function renameCurrentNotebook(
   if (await waitForNotebookHeaderTitle(page, desiredTitle, 1000, 0)) {
     job.notebookTitleHint = desiredTitle;
     job.updatedAt = new Date().toISOString();
-    saveState(config, state);
+    persist();
     log(config, `Блокнот уже имеет требуемое имя: ${desiredTitle}`);
     return desiredTitle;
   }
@@ -4420,7 +4422,14 @@ async function run() {
   throw new Error(`Неизвестный статус задания: ${job.status}`);
 }
 
-(async () => {
+// Separate reels process may reuse browser/import primitives without running the long-video entrypoint.
+module.exports = Object.freeze({ fetchTodaysPublication, launchRobotBrowser, closeRobotBrowser,
+  checkAllowedIp, getRobotPage, waitNotebookHome, notebookCreateLocators, waitForNewNotebookIdentity,
+  permanentNotebookUrl, confirmNotebookPage, waitForSourceImportReady, fillWebsiteSourceUrl,
+  submitWebsiteSourceUrl, renameCurrentNotebook, openVideoSettings, describeVisibleButtons,
+  makeNotebookTitle });
+
+if (require.main === module) (async () => {
   let config = null;
   let publicationUrl = null;
   let notebookUrl = null;
