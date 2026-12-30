@@ -104,6 +104,45 @@ async function testSharedNotebookCreate(){
   assert.equal(st.load(config).jobs[date].notebookUrl,undefined);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 }
+async function testSharedNotebookPoll(){
+ const short=require("../reels-notebook");
+ const vm=require("node:vm");
+ const m={exports:{}};
+ const localRequire=require("node:module").createRequire(path.join(__dirname,"..","worker.js"));
+ vm.runInNewContext(worker,{require:name=>["playwright","fast-xml-parser"].includes(name)?{}:localRequire(name),module:m,exports:m.exports,
+   __dirname:path.join(__dirname,".."),console,URL,Date,JSON,Buffer,process,setTimeout,clearTimeout});
+ const shared=m.exports;
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"reels-poll-"));
+ const config={workDir:root,downloadDir:root,timeZone:"UTC",uiTimeoutMs:1600};
+ const date=st.today(config),own="https://notebook.google.com/notebook/22222222-2222-2222-2222-222222222222";
+ const state=st.load(config),job=st.stateJob(state,{date,url:"https://rybalka.one/posts/"+date+"/"},config);
+ Object.assign(job,{status:"GENERATING",notebookUrl:own});
+ st.save(config,state);
+ let mode="ready",checks=0,downloads=0,current=own;
+ const page={url:()=>current,getByText:pattern=>{
+  const label=mode==="generating"?"Генерация короткого видеообзора...":mode==="ready"?"1:33 · Краткий обзор":"";
+  const locator={count:async()=>{checks++;return checks>5&&pattern.test(label)?1:0},first:()=>locator,isVisible:async()=>true,innerText:async()=>label};
+  return locator;
+ }};
+ const deps={...shared,findVideoArtifactContainer:async()=>{throw Error("unexpected artifact lookup")},requestVideoDownload:async()=>{downloads++;throw Error("unexpected download")}};
+ try{
+  assert.equal(await shared.waitVideoStatus(page,config,"reel"),"READY");
+  assert(checks>5,"must poll past first empty shell");
+  mode="generating";checks=10;
+  await short.pollAndDownload(page,config,state,job,deps);
+  assert(st.load(config).jobs[date].lastCheckedAt);
+  assert.equal(job.status,"GENERATING");
+  mode="missing";
+  await assert.rejects(short.pollAndDownload(page,{...config,uiTimeoutMs:100},state,job,deps),/Не найден элемент/);
+  mode="ready";checks=10;
+  await assert.rejects(short.pollAndDownload(page,config,state,job,{...deps,waitVideoStatus:async()=>{current="https://notebook.google.com/notebook/33333333-3333-3333-3333-333333333333";return "READY"}}),/UUID изменился/);
+  current=own;
+  fs.writeFileSync(st.exactMediaPath(config,job),"existing");
+  await assert.rejects(short.pollAndDownload(page,config,state,job,deps),/перезапись запрещена/);
+  assert.equal(fs.readFileSync(st.exactMediaPath(config,job),"utf8"),"existing");
+  assert.equal(downloads,0);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+}
 async function testSharedDzen(){
  const direct=require("../dzen-publish-direct");
  const base=guard.PUBLICATIONS_URL;
@@ -185,6 +224,7 @@ async function testSharedDzen(){
 }
 (async()=>{
  await testSharedNotebookCreate();
+ await testSharedNotebookPoll();
  await testSharedDzen();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
