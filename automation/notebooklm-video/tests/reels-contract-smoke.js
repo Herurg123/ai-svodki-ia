@@ -52,6 +52,58 @@ for(const file of ["reels-state.js","reels-notebook.js","reels-dzen.js","reels-s
  assert(source("scripts/build-safe-update.mjs").includes('"'+file+'"'));
  assert(source("scripts/install-safe-update.ps1").includes("'"+file+"'"));
 }
+async function testSharedNotebookCreate(){
+ const short=require("../reels-notebook");
+ const vm=require("node:vm");
+ // Load the actual exported worker in an offline sandbox. Only dependencies
+ // for live browser launch/RSS are replaced; the locator wait is unchanged.
+ const m={exports:{}};
+ const localRequire=require("node:module").createRequire(path.join(__dirname,"..","worker.js"));
+ const r=name=>["playwright","fast-xml-parser"].includes(name)?{}:localRequire(name);
+ vm.runInNewContext(worker,{require:r,module:m,exports:m.exports,__dirname:path.join(__dirname,".."),console,
+   URL,Date,JSON,Buffer,process,setTimeout,clearTimeout});
+ const original=m.exports;
+ assert.equal(typeof original.waitForAnyVisible,"function");
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"reels-create-"));
+ const config={workDir:root,timeZone:"UTC",uiTimeoutMs:1600,notebookUrl:"https://notebook.google.com/"};
+ const date=st.today(config);
+ const main="https://notebook.google.com/notebook/11111111-1111-1111-1111-111111111111";
+ const own="https://notebook.google.com/notebook/22222222-2222-2222-2222-222222222222";
+ let checks=0,clicks=0,nav=[],url=config.notebookUrl,state,job,visibleAt=2,clickError=false,identity=own;
+ const button={
+   count:async()=>{checks++;return checks>=visibleAt?1:0},
+   first:()=>button,isVisible:async()=>true,
+   click:async()=>{clicks++;assert(st.load(config).jobs[date].notebookCreateArmedAt,"intent before click");
+     if(clickError)throw Error("uncertain click");url=identity;}
+ };
+ const page={goto:async u=>{nav.push(u);url=u},url:()=>url};
+ const deps={...original,waitNotebookHome:async()=>{},notebookCreateLocators:()=>[button],
+   waitForNewNotebookIdentity:async(p,t,save)=>{await save(identity);return identity},
+   confirmNotebookPage:async(p,c,id)=>{assert.equal(id,own);assert.equal(st.load(config).jobs[date].notebookUrl,own);}};
+ function reset(){
+  if(fs.existsSync(st.fileFor(config)))fs.unlinkSync(st.fileFor(config));
+  state=st.load(config);job=st.stateJob(state,{date,url:"https://rybalka.one/posts/"+date+"/"},config);
+  st.save(config,state);checks=0;clicks=0;nav=[];visibleAt=2;clickError=false;identity=own;
+ }
+ try{
+  reset();
+  await short.createPinned(page,config,state,job,main,deps);
+  assert(checks>=2,"home may be visible before the create button");
+  assert.equal(clicks,1);assert.deepEqual(nav,[config.notebookUrl],"do not reload the new shell");
+  assert.equal(st.load(config).jobs[date].notebookUrl,own);
+  reset();visibleAt=Infinity;
+  await assert.rejects(short.createPinned(page,{...config,uiTimeoutMs:600},state,job,main,deps),/Не найден элемент/);
+  assert.equal(clicks,0);assert.equal(st.load(config).jobs[date].notebookCreateArmedAt,undefined);
+  reset();visibleAt=1;clickError=true;
+  await assert.rejects(short.createPinned(page,config,state,job,main,deps),/uncertain click/);
+  assert.equal(clicks,1);assert(st.load(config).jobs[date].notebookCreateArmedAt);
+  await assert.rejects(short.createPinned(page,config,state,job,main,deps),/создание уже отправлялось/);
+  assert.equal(clicks,1);
+  reset();visibleAt=1;identity=main;
+  await assert.rejects(short.createPinned(page,config,state,job,main,deps),/UUID основного блокнота/);
+  assert.equal(st.load(config).jobs[date].notebookUrl,undefined);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+}
 async function testSharedDzen(){
  const direct=require("../dzen-publish-direct");
  const base=guard.PUBLICATIONS_URL;
@@ -132,6 +184,7 @@ async function testSharedDzen(){
  }finally{Date.now=oldNow;}
 }
 (async()=>{
+ await testSharedNotebookCreate();
  await testSharedDzen();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
