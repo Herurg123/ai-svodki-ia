@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from build_site import candidates_from_stories
+
 from editorial_policy import (
     read_policy,
     validate_article_policy,
@@ -174,23 +176,11 @@ def validate() -> tuple[list[str], list[str], dict[str, Any]]:
         errors.append("stories.json должен содержать непустой массив.")
         stories = []
 
-    selected_candidates: list[dict[str, Any]] = []
-    for story in stories:
-        if not isinstance(story, dict):
-            continue
-        sources = story.get("sources")
-        primary_source = sources[0] if isinstance(sources, list) and sources else {}
-        selected_candidates.append(
-            {
-                "id": str(story.get("candidate_id", "")),
-                "archive_status": (
-                    "update" if story.get("status") == "update" else "none"
-                ),
-                "geography": str(story.get("geography", "world")),
-                "organization": str(story.get("organization", "")),
-                "primary_source": primary_source,
-            }
-        )
+    selected_candidates = candidates_from_stories(
+        stories,
+        read_json(source_dir / "candidates.json"),
+        read_json(source_dir / "selection.json"),
+    )
 
     errors.extend(validate_stories(stories, selected_candidates))
     policy_errors, policy_warnings, policy_analysis = validate_article_policy(
