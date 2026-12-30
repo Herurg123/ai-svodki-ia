@@ -212,6 +212,38 @@ async function testReelTransfer(){
   await assert.rejects(dzen.openReelDraftPage(page,cfg,id),/wait for reel heading timeout/);
  }finally{Date.now=oldNow;direct.openPinnedDraftPage=original;}
 }
+async function testReelCollectionIdentity(){
+ const target={...legacy.TARGETS[0],exactTitle:n.description,publishedId:id};
+ const log={log:()=>{}};
+ const matching={marker:"match",title:n.description,publicIds:[id]};
+ let rows=[matching],copies=0,visible=true,copiedId=id;
+ const row={isVisible:async()=>visible,getByText:()=>({count:async()=>1})};
+ const page={evaluate:async()=>rows,locator:()=>({first:()=>row}),
+   keyboard:{press:async()=>{}},waitForTimeout:async()=>{}};
+ const options={resolvePublishedUrl:async(p,r)=>{assert.equal(r,row);copies++;return "https://dzen.ru/video/watch/"+copiedId;}};
+ assert.equal(await legacy.findPublicationRow(page,target,"2026-12-30",log,options),row);
+ assert.equal(copies,0);
+ rows=[{...matching,publicIds:[]}];
+ assert.equal(await legacy.findPublicationRow(page,target,"2026-12-30",log,options),row);
+ assert.equal(copies,1);
+ await assert.rejects(legacy.findPublicationRow(page,target,"2026-12-30",log),/public ID строки отсутствует/);
+ copiedId=other;
+ await assert.rejects(legacy.findPublicationRow(page,target,"2026-12-30",log,options),/public ID из меню не совпадает/);
+ assert.equal(copies,2);
+ rows=[{...matching,publicIds:[other]}];
+ await assert.rejects(legacy.findPublicationRow(page,target,"2026-12-30",log,options),/public ID строки не совпадает/);
+ assert.equal(copies,2);
+ rows=[{...matching,publicIds:[id,other]}];
+ await assert.rejects(legacy.findPublicationRow(page,target,"2026-12-30",log,options),/неоднозначен/);
+ assert.equal(copies,2);
+ rows=[matching,{...matching,marker:"second",publicIds:[]}];
+ await assert.rejects(legacy.findPublicationRow(page,target,"2026-12-30",log,options),/несколько строк/);
+ assert.equal(copies,2);
+ rows=[{...matching,publicIds:[]}];copiedId=id;visible=false;
+ await assert.rejects(legacy.findPublicationRow(page,target,"2026-12-30",log,options),/строка изменилась/);
+ assert.equal(copies,3);
+ assert.equal(typeof require("../dzen-article-video").copyPublicationUrl,"function");
+}
 async function testSharedDzen(){
  const direct=require("../dzen-publish-direct");
  const base=guard.PUBLICATIONS_URL;
@@ -263,6 +295,19 @@ async function testSharedDzen(){
   }
   published=[{title:n.description,id}];draftCount=0;
   assert.equal(await dzen.confirmedPublished(page,cfg,job,()=>{}),true);
+  published=[{title:n.description}];
+  const find=legacy.findPublicationRow;
+  let fallbacks=0;
+  try{
+   legacy.findPublicationRow=async(p,target,date,logger,options)=>{
+    fallbacks++;assert.equal(target.publishedId,id);assert.equal(target.exactTitle,n.description);
+    assert.equal(typeof options.resolvePublishedUrl,"function");return {};
+   };
+   assert.equal(await dzen.confirmedPublished(page,cfg,job,()=>{}),true);
+   assert.equal(fallbacks,1);
+   legacy.findPublicationRow=async()=>null;
+   await assert.rejects(dzen.confirmedPublished(page,cfg,job,()=>{}),/public ID/);
+  }finally{legacy.findPublicationRow=find;}
   published=[{title:n.description,id:other}];
   await assert.rejects(dzen.confirmedPublished(page,cfg,job,()=>{}),/public ID/);
   redirect="https://dzen.ru/profile/editor/other/publications";
@@ -296,6 +341,7 @@ async function testSharedDzen(){
  await testSharedNotebookPoll();
  await testReelTransfer();
  await testSharedDzen();
+ await testReelCollectionIdentity();
  const candidates=[
    {isVisible:async()=>true,innerText:async()=>n.description},
    {isVisible:async()=>true,innerText:async()=>n.title,evaluate:async()=> "__REELS_ROW__"},
