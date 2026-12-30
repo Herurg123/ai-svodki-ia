@@ -494,15 +494,15 @@ async function clickNearestTagSuggestion(page, tagInput, tag) {
   return true;
 }
 
-async function ensureFiveTagsOnce(page, config, tags) {
-  let selected = await collectVisibleConfiguredTags(page, tags);
+async function ensureFiveTagsOnce(page, config, tags, { scope = page } = {}) {
+  let selected = await collectVisibleConfiguredTags(scope, tags);
 
   for (const tag of tags) {
     if (selected.includes(tag)) continue;
 
-    let tagInput = await findTagInput(page);
+    let tagInput = await findTagInput(scope);
     if (!tagInput) {
-      selected = await collectVisibleConfiguredTags(page, tags);
+      selected = await collectVisibleConfiguredTags(scope, tags);
       if (tagSetComplete(selected, tags)) break;
       throw new Error(`Поле тегов исчезло после ${selected.length}/5 подтверждённых тегов.`);
     }
@@ -514,14 +514,14 @@ async function ensureFiveTagsOnce(page, config, tags) {
     await tagInput.press("Enter").catch(() => {});
     await page.waitForTimeout(400);
 
-    selected = await collectVisibleConfiguredTags(page, tags);
+    selected = await collectVisibleConfiguredTags(scope, tags);
     if (!selected.includes(tag)) {
-      tagInput = await findTagInput(page);
+      tagInput = await findTagInput(scope);
       if (tagInput) {
-        const clicked = await clickNearestTagSuggestion(page, tagInput, tag).catch(() => false);
+        const clicked = await clickNearestTagSuggestion(scope, tagInput, tag).catch(() => false);
         if (clicked) await page.waitForTimeout(400);
       }
-      selected = await collectVisibleConfiguredTags(page, tags);
+      selected = await collectVisibleConfiguredTags(scope, tags);
     }
 
     if (!selected.includes(tag)) {
@@ -530,7 +530,7 @@ async function ensureFiveTagsOnce(page, config, tags) {
     log(config, `подтверждён тег: ${tag}`);
   }
 
-  selected = await collectVisibleConfiguredTags(page, tags);
+  selected = await collectVisibleConfiguredTags(scope, tags);
   if (!tagSetComplete(selected, tags)) {
     const missing = tags.filter((tag) => !selected.includes(tag));
     throw new Error(`Подтверждено ${selected.length}/5 тегов; отсутствуют: ${missing.join(", ")}`);
@@ -578,17 +578,32 @@ function draftEditorUrl(draftId) {
   return `https://dzen.ru/profile/editor/rybv/publications?state=draft&videoEditorPublicationId=${draftId}`;
 }
 
-async function openPinnedDraft(page, config, draftId, title, description) {
+function draftIdentity(url) {
+  const u = new URL(url);
+  const channel = new URL(draftEditorUrl("000000000000000000000000")).pathname.replace(/\/publications$/, "");
+  const editorPath = u.pathname.replace(/\/$/, "");
+  if (u.origin !== "https://dzen.ru" || ![channel, channel + "/publications"].includes(editorPath))
+    throw new Error("REELS: неверный URL редактора: " + editorPath);
+  const ids = u.searchParams.getAll("videoEditorPublicationId");
+  if (ids.length !== 1 || !/^[a-f0-9]{24}$/i.test(ids[0])) throw new Error("REELS: неизвестный идентификатор черновика");
+  return ids[0].toLowerCase();
+}
+
+async function openPinnedDraftPage(page, config, draftId, { kind = "video" } = {}) {
   const url = draftEditorUrl(draftId);
   log(config, `RESUME DRAFT: открываю сохранённый черновик id=${draftId}, без загрузки MP4.`);
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
   if (isLoginUrl(page.url())) throw new Error("Дзен требует вход; resume остановлен.");
-  await page.getByText("Публикация видео", { exact: true }).first()
+  await page.getByText(kind === "reel" ? "Публикация ролика" : "Публикация видео", { exact: true }).first()
     .waitFor({ state: "visible", timeout: 20_000 });
-  const observedId = new URL(page.url()).searchParams.get("videoEditorPublicationId");
+  const observedId = kind === "reel" ? draftIdentity(page.url()) : new URL(page.url()).searchParams.get("videoEditorPublicationId");
   if (observedId !== draftId) {
     throw new Error(`Открыт чужой/неподтверждённый черновик: ожидается ${draftId}, фактически ${observedId}`);
   }
+}
+
+async function openPinnedDraft(page, config, draftId, title, description) {
+  await openPinnedDraftPage(page, config, draftId);
   const inputs = await waitForMetadataInputs(page);
   const actualTitle = await readEditableText(inputs.titleInput);
   const actualDescription = await readEditableText(inputs.descriptionInput);
@@ -698,14 +713,14 @@ async function waitUntilVideoReady(page, config, timeoutMs, { kind = "video", sc
   return null; // Still processing; checkpoint remains DRAFT_PROCESSING for next scheduled run.
 }
 
-async function setCommentsToEveryone(page, config) {
+async function setCommentsToEveryone(page, config, { scope = page } = {}) {
   const target = config.dzenUpload.commentsAudience || "Все пользователи";
 
-  const targetVisible = await getVisible(page.getByText(target, { exact: true }));
+  const targetVisible = await getVisible(scope.getByText(target, { exact: true }));
   if (targetVisible) {
     const otherVisible = [];
     for (const label of ["Подписчики", "Никто"]) {
-      if (await getVisible(page.getByText(label, { exact: true }))) otherVisible.push(label);
+      if (await getVisible(scope.getByText(label, { exact: true }))) otherVisible.push(label);
     }
     if (otherVisible.length === 0) {
       log(config, `«Кто может комментировать» уже = «${target}».`);
@@ -714,14 +729,14 @@ async function setCommentsToEveryone(page, config) {
   }
 
   let opener = null;
-  const label = await getVisible(page.getByText("Кто может комментировать", { exact: true }));
+  const label = await getVisible(scope.getByText("Кто может комментировать", { exact: true }));
   if (label) {
     const candidate = label.locator("xpath=..").locator("button").first();
     if (await candidate.isVisible().catch(() => false)) opener = candidate;
   }
   if (!opener) {
     for (const current of ["Все пользователи", "Подписчики", "Никто"]) {
-      const visible = await getVisible(page.getByText(current, { exact: true }));
+      const visible = await getVisible(scope.getByText(current, { exact: true }));
       if (visible) {
         opener = visible;
         break;
@@ -732,7 +747,7 @@ async function setCommentsToEveryone(page, config) {
 
   await opener.click();
   await page.waitForTimeout(250);
-  const wanted = await getVisible(page.getByText(target, { exact: true }));
+  const wanted = await getVisible(scope.getByText(target, { exact: true }));
   if (!wanted) throw new Error(`После открытия dropdown не найдено «${target}».`);
   await wanted.click();
   await page.waitForTimeout(350);
@@ -898,7 +913,8 @@ async function main(argv = process.argv.slice(2)) {
 
 module.exports = {
   openStudio, openVideoUpload, uploadVideoFile, ensureFiveTagsOnce, collectVisibleConfiguredTags,
-  readEditableText, setEditableOnce, waitUntilVideoReady, findEnabledPublishButton,
+  readEditableText, setEditableOnce, waitUntilVideoReady, findEnabledPublishButton, findTagInput,
+  draftIdentity, openPinnedDraftPage,
   setCommentsToEveryone, STUDIO_CHANNEL_TIMEOUT_MS,
   buildLiveDescription,
   compactComparableText,
