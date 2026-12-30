@@ -1,0 +1,279 @@
+"use strict";
+const fs=require("node:fs");
+const path=require("node:path");
+const browserSession=require("./browser-session");
+const direct=require("./dzen-publish-direct");
+const helpers=require("./dzen-publish");
+const collections=require("./dzen-collections");
+const notices=require("./dzen-safe-notices");
+const st=require("./reels-state");
+const {uniqueVisible,waitUnique}=require("./reels-notebook");
+const COLLECTION="Видеосводки по ИИ";
+const PUBLICATIONS="https://dzen.ru/profile/editor/rybv/publications";
+const ID=/^[a-f0-9]{24}$/i;
+const READY_TEXT="Загрузили и обработали ролик";
+const READY_CONFIRM="Готово: можно публиковать и смотреть";
+
+function ready(text){return text.includes(READY_TEXT)&&text.includes(READY_CONFIRM);}
+function draftIdentity(url){
+  const u=new URL(url);
+  if(u.origin!=="https://dzen.ru" || !u.pathname.startsWith("/profile/editor/")) throw Error("REELS: неверный URL редактора");
+  const id=u.searchParams.get("videoEditorPublicationId");
+  if(!ID.test(id||"")) throw Error("REELS: неизвестный идентификатор черновика");
+  return id.toLowerCase();
+}
+async function openList(page,config,tab){
+  await page.goto(PUBLICATIONS,{waitUntil:"domcontentloaded",timeout:60000});
+  const channel=await waitUnique(page,page.getByText(config.dzenUpload.channelName,{exact:true}),"канал Дзена",30000);
+  if(!channel) throw Error("REELS: канал не подтверждён");
+  const target=await waitUnique(page,page.getByText(tab,{exact:true}),tab);
+  await target.click();
+  const filter=await waitUnique(page,page.locator('input[type="radio"][aria-label="Ролики"]'),"фильтр Ролики").catch(async e=>{
+    // Native radio may be visually hidden behind its label (as in the main UI).
+    const raw=page.locator('input[type="radio"][aria-label="Ролики"]');
+    if(await raw.count()!==1) throw e;
+    return raw;
+  });
+  if(!(await filter.isChecked())) await filter.evaluate(el=>el.click());
+  if(!(await filter.isChecked())) throw Error("REELS: фильтр Ролики не подтвердился");
+  await page.waitForTimeout(1200);
+}
+async function scanExactRows(page,job,{includeBare=false}={}){
+  const wanted=[job.description,...(includeBare?[job.title]:[])];
+  return page.evaluate(({wanted})=>{
+    const norm=s=>String(s||"").replace(/\s+/g," ").trim();
+    const seen=new Set(),out=[];
+    for(const node of document.querySelectorAll("a,div,span,p,h1,h2,h3")){
+      if(!wanted.includes(norm(node.innerText||node.textContent))) continue;
+      const b=node.getBoundingClientRect();
+      if(b.width<=0||b.height<=0) continue;
+      for(let row=node,i=0;row&&i<14;row=row.parentElement,i++){
+        const r=row.getBoundingClientRect(),text=norm(row.innerText||row.textContent);
+        if(r.width<300||r.height<35||r.height>300||text.length>700) continue;
+        const buttons=row.querySelectorAll('button,[role="button"]');
+        if(!buttons.length||seen.has(row)) continue;
+        const ids=new Set();
+        for(const x of row.querySelectorAll("a[href],[data-href],[href]")){
+          for(const raw of [x.getAttribute("href"),x.getAttribute("data-href")]){
+            if(!raw)continue;
+            try{
+              const u=new URL(raw,location.href);
+              const m=/^\/video\/watch\/([a-f0-9]{24})(?:\/|$)/i.exec(u.pathname);
+              if(u.origin==="https://dzen.ru"&&m)ids.add(m[1].toLowerCase());
+            }catch{}
+          }
+        }
+        seen.add(row);
+        const marker="reels-row-"+out.length+"-"+Date.now();
+        row.setAttribute("data-reels-row",marker);
+        out.push({marker,ids:[...ids],title:norm(node.innerText||node.textContent)});
+        break;
+      }
+    }
+    return out;
+  },{wanted});
+}
+function matchingPinned(rows,job){
+  const exact=rows.filter(r=>r.title===job.description&&r.ids.length===1&&r.ids[0]===job.draftId);
+  if(exact.length>1)throw Error("REELS: неоднозначная публикация по ID");
+  if(rows.some(r=>r.title===job.description&&(r.ids.length!==1||r.ids[0]!==job.draftId)))
+    throw Error("REELS: описание совпало, но ID другой или не подтверждён");
+  return exact[0]||null;
+}
+async function publishedRow(page,config,job){
+  await openList(page,config,"Опубликованные");
+  const row=matchingPinned(await scanExactRows(page,job),job);
+  return row? page.locator('[data-reels-row="'+row.marker+'"]'):null;
+}
+async function existingBeforeUpload(page,config,job){
+  // Scan both actual publication classes; never adopt by text alone.
+  for(const tab of ["Опубликованные","Черновики"]){
+    await openList(page,config,tab);
+    const rows=await scanExactRows(page,job,{includeBare:true});
+    const directMatches=await page.getByText(job.description,{exact:true}).count();
+    const bare=await page.getByText(job.title,{exact:true}).count();
+    if(rows.length||directMatches||bare)return true;
+  }
+  return false;
+}
+async function shortForm(page){
+  const heading=await waitUnique(page,page.getByText("Публикация ролика",{exact:true}),"Публикация ролика",30000);
+  let scope=heading;
+  for(let i=0;i<14;i++){
+    if(await scope.getByText("Описание",{exact:true}).count() &&
+       await scope.getByText("Обложка",{exact:true}).count() &&
+       await scope.getByText("Теги через запятую",{exact:true}).count())return scope;
+    scope=scope.locator("xpath=..");
+  }
+  throw Error("REELS: контейнер формы ролика не подтверждён");
+}
+async function descriptionInput(scope){
+  return uniqueVisible(scope.locator("textarea:visible"),"единственное поле описания");
+}
+async function validateDescription(scope,job){
+  const input=await descriptionInput(scope);
+  if(await input.inputValue()!==job.description)throw Error("REELS: описание черновика не совпадает");
+}
+// Discover cover options inside the exact Cover section, not the player or
+// custom upload control. If the DOM cannot prove three autogenerated cards,
+// stop without uploading a custom PNG or guessing a coordinate.
+async function autoCover(page,scope,apply){
+  const add=await uniqueVisible(scope.getByText("Добавить обложку",{exact:true}),"Добавить обложку");
+  const found=await add.evaluate(el=>{
+    const rect=n=>n.getBoundingClientRect();
+    const visible=n=>{const r=rect(n);return r.width>0&&r.height>0&&getComputedStyle(n).visibility!=="hidden"};
+    for(let n=el,i=0;n&&i<7;n=n.parentElement,i++){
+      const ar=rect(n);
+      const imgs=[...n.querySelectorAll("img,canvas,video")].filter(visible).filter(x=>{const r=rect(x);return r.height>=45&&r.height<=200&&r.width>=30&&r.width<=150});
+      if(imgs.length!==3)continue;
+      const a=rect(el); const ordered=imgs.sort((x,y)=>rect(x).left-rect(y).left);
+      if(ordered.some(x=>rect(x).left<=a.left||Math.abs(rect(x).top-rect(ordered[0]).top)>25))continue;
+      const cards=ordered.map(x=>{
+        for(let card=x,k=0;card&&card!==n&&k<6;card=card.parentElement,k++){
+          if(card.matches('button,[role="button"],[role="radio"],label')||card.hasAttribute("aria-selected")||card.hasAttribute("aria-checked"))return card;
+        }
+        return null;
+      });
+      if(cards.some(x=>!x)||new Set(cards).size!==3)continue;
+      const selected=c=>c.getAttribute("aria-selected")==="true"||c.getAttribute("aria-checked")==="true"||
+        c.getAttribute("aria-pressed")==="true"||!!c.querySelector('input:checked,[aria-checked="true"]')||
+        c.getAttribute("data-state")==="checked"||[c,...c.querySelectorAll("*")].some(z=>{
+          const s=getComputedStyle(z);
+          const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(s.borderTopColor);
+          return m&&Number(m[1])>=200&&Number(m[2])>=60&&Number(m[2])<=180&&Number(m[3])<=90&&parseFloat(s.borderTopWidth)>=1;
+        });
+      const first=cards[0]; const token="first-auto-"+Date.now();first.setAttribute("data-reels-cover",token);
+      return {token,selected:selected(first),othersSelected:cards.slice(1).some(selected)};
+    }
+    return null;
+  });
+  if(!found)throw Error("REELS: три автообложки не распознаны");
+  if(found.selected&&!found.othersSelected)return true;
+  if(!apply)throw Error("REELS: первая автообложка не подтверждена");
+  const first=scope.locator('[data-reels-cover="'+found.token+'"]');
+  await first.click();
+  await page.waitForTimeout(500);
+  return autoCover(page,scope,false);
+}
+async function commentsVerified(scope,config){
+  const expected=config.dzenUpload.commentsAudience||"Все пользователи";
+  const label=await uniqueVisible(scope.getByText("Кто может комментировать",{exact:true}),"Кто может комментировать");
+  let row=label;
+  for(let i=0;i<4;i++){
+    if(await uniqueVisible(row.getByText(expected,{exact:true}),expected,false))return true;
+    row=row.locator("xpath=..");
+  }
+  throw Error("REELS: аудитория комментариев не подтверждена");
+}
+async function metadata(page,scope,config,job,apply){
+  const tags=helpers.normalizeTags(config.dzenUpload.tags);
+  if(apply){
+    const input=await descriptionInput(scope);
+    await input.fill(job.description);
+    await validateDescription(scope,job);
+    await direct.ensureFiveTagsOnce(page,config,tags);
+    await direct.setCommentsToEveryone(page,config);
+  }
+  await validateDescription(scope,job);
+  const selected=await direct.collectVisibleConfiguredTags(scope,tags);
+  if(selected.length!==tags.length)throw Error("REELS: теги не подтверждены");
+  await commentsVerified(scope,config);
+}
+async function openDraft(page,config,job){
+  if(!ID.test(job.draftId||"")||draftIdentity(job.draftUrl)!==job.draftId)throw Error("REELS: черновик не закреплён");
+  await page.goto(job.draftUrl,{waitUntil:"domcontentloaded",timeout:60000});
+  const scope=await shortForm(page);
+  if(draftIdentity(page.url())!==job.draftId)throw Error("REELS: открыт другой черновик");
+  return scope;
+}
+async function observe(session,config,job,log){
+  const end=Date.now()+45000;
+  while(Date.now()<end){
+    await notices.processKnownDzenNotices(session.browser,log).catch(e=>log("REELS: уведомление: "+e.message));
+    await new Promise(r=>setTimeout(r,1500));
+  }
+}
+async function addToCollection(page,config,state,job,logger){
+  const row=await publishedRow(page,config,job);
+  if(!row)throw Error("REELS: точная опубликованная строка не найдена");
+  const modal=await collections.openCollectionModal(page,row,job.description);
+  const card=await collections.findCollectionCard(page,modal,COLLECTION,logger);
+  const before=await collections.alreadyAdded(card,COLLECTION);
+  if(before.selected){st.checkpoint(config,state,job,{status:"COMPLETE",collectionConfirmedAt:new Date().toISOString()});await collections.closeOverlay(page);return;}
+  if(job.collectionArmedAt)throw Error("REELS: предыдущий клик в подборку не подтверждён, повтор запрещён");
+  const point=await collections.prepareCollectionCardClick(page,modal,card,COLLECTION,logger);
+  st.checkpoint(config,state,job,{collectionArmedAt:new Date().toISOString()});
+  await page.mouse.click(point.x,point.y);
+  await collections.closeOverlay(page);
+  // Only reopening exact pinned row and selected target confirms membership.
+  const again=await publishedRow(page,config,job);
+  if(!again)throw Error("REELS: после клика точная строка не найдена");
+  const m=await collections.openCollectionModal(page,again,job.description);
+  const c=await collections.findCollectionCard(page,m,COLLECTION,logger);
+  if(!(await collections.alreadyAdded(c,COLLECTION)).selected)throw Error("REELS: membership не подтверждён");
+  st.checkpoint(config,state,job,{status:"COMPLETE",collectionConfirmedAt:new Date().toISOString()});
+  await collections.closeOverlay(page);
+}
+async function runDzen(config,state,job,log){
+  const logger={log,warn:log};
+  let session=null;
+  try{
+    session=await browserSession.launchRobotBrowser(config,{log});
+    const page=session.primaryPage;
+    if(job.status==="NEW"){
+      const exists=await existingBeforeUpload(page,config,job);
+      st.checkpoint(config,state,job,exists?{status:"EXISTING"}:{dzenPreflightAt:new Date().toISOString()});
+      return;
+    }
+    if(job.status==="CLICKED_UNVERIFIED"||job.status==="PUBLISHED"){
+      const row=await publishedRow(page,config,job);
+      if(!row){log("REELS: ожидаю подтверждение exact ID; повторный publish запрещён");return;}
+      if(job.status!=="PUBLISHED")st.checkpoint(config,state,job,{status:"PUBLISHED",publishedAt:new Date().toISOString()});
+      await addToCollection(page,config,state,job,logger);
+      return;
+    }
+    let scope;
+    if(job.status==="DOWNLOADED"){
+      if(path.resolve(job.downloadedFile||"")!==path.resolve(st.exactMediaPath(config,job))||
+        !fs.existsSync(job.downloadedFile)||await st.sha256(job.downloadedFile)!==job.downloadSha256)
+        throw Error("REELS: исходный MP4 не совпадает с checkpoint");
+      if(await existingBeforeUpload(page,config,job)){
+        st.checkpoint(config,state,job,{status:"EXISTING"});return;
+      }
+      await direct.openStudio(page,config);
+      await direct.openVideoUpload(page,config);
+      st.checkpoint(config,state,job,{status:"UPLOAD_ARMED",uploadArmedAt:new Date().toISOString()});
+      const draft=await direct.uploadVideoFile(page,config,job.downloadedFile);
+      if(draftIdentity(draft.draftUrl)!==draft.draftId.toLowerCase())throw Error("REELS: ID нового черновика не совпадает");
+      st.checkpoint(config,state,job,{status:"DRAFT_CREATED",draftId:draft.draftId.toLowerCase(),draftUrl:draft.draftUrl});
+      scope=await shortForm(page); // Dzen itself must classify the portrait upload as a reel
+      await metadata(page,scope,config,job,true);
+      st.checkpoint(config,state,job,{status:"DRAFT_PROCESSING",metadataReadyAt:new Date().toISOString()});
+    }else if(job.status==="DRAFT_PROCESSING"){
+      scope=await openDraft(page,config,job);
+      await metadata(page,scope,config,job,false);
+    }else{
+      throw Error("REELS: неопределённый upload/metadata checkpoint; ручная проверка, без повторного upload");
+    }
+    const deadline=Date.now()+6*60000;
+    let isReady=false;
+    do{
+      const text=await scope.innerText();
+      if(ready(text)){isReady=true;break;}
+      await page.waitForTimeout(1500);
+    }while(Date.now()<deadline);
+    if(!isReady){log("REELS: черновик обрабатывается; продолжим тот же ID");return;}
+    if(draftIdentity(page.url())!==job.draftId)throw Error("REELS: UUID черновика изменился");
+    await autoCover(page,scope,!job.coverConfirmedAt);
+    st.checkpoint(config,state,job,{coverConfirmedAt:job.coverConfirmedAt||new Date().toISOString()});
+    await metadata(page,scope,config,job,false);
+    await notices.processKnownDzenNotices(session.browser,log);
+    const publish=await uniqueVisible(scope.getByRole("button",{name:/^(?:Опубликовать|Отправить|Опубликовать после обработки)$/}),"финальная публикация");
+    if(!(await publish.isEnabled())||!ready(await scope.innerText()))throw Error("REELS: финальная готовность не подтверждена");
+    st.checkpoint(config,state,job,{status:"CLICKED_UNVERIFIED",publishArmedAt:new Date().toISOString()});
+    await publish.click();
+    await observe(session,config,job,log);
+    // Verify from the published list on the following pass, never from click ACK.
+  }finally{if(session)await browserSession.closeRobotBrowser(session,config);}
+}
+module.exports={ready,draftIdentity,matchingPinned,scanExactRows,runDzen};
