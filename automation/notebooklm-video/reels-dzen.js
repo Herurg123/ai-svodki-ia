@@ -63,8 +63,8 @@ async function openList(page,config,tab){
   await page.waitForTimeout(1200);
   assertListUrl(page);
 }
-async function scanExactRows(page,job,{includeBare=false}={}){
-  const wanted=[job.description,...(includeBare?[job.title]:[])];
+async function scanExactRows(page,job){
+  const wanted=[job.description];
   return page.evaluate(({wanted})=>{
     const norm=s=>String(s||"").replace(/\s+/g," ").trim();
     const seen=new Set(),out=[];
@@ -111,13 +111,14 @@ async function publishedRow(page,config,job){
   return row? page.locator('[data-reels-row="'+row.marker+'"]'):null;
 }
 async function existingBeforeUpload(page,config,job){
-  // Scan both actual publication classes; never adopt by text alone.
+  // The agreed identity is the exact suffixed description, in the verified reel filter.
+  // Bare manual descriptions are not this automated publication.
   for(const tab of ["Опубликованные","Черновики"]){
     await openList(page,config,tab);
-    const rows=await scanExactRows(page,job,{includeBare:true});
-    const directMatches=await page.getByText(job.description,{exact:true}).count();
-    const bare=await page.getByText(job.title,{exact:true}).count();
-    if(rows.length||directMatches||bare)return true;
+    const rows=await scanExactRows(page,job);
+    if(rows.length)return true;
+    const exact=page.getByText(job.description,{exact:true});
+    for(let i=0;i<await exact.count();i++)if(await exact.nth(i).isVisible())return true;
   }
   return false;
 }
@@ -249,7 +250,7 @@ async function runDzen(config,state,job,log){
     const page=session.primaryPage;
     if(job.status==="NEW"){
       const exists=await existingBeforeUpload(page,config,job);
-      st.checkpoint(config,state,job,exists?{status:"EXISTING"}:{dzenPreflightAt:new Date().toISOString()});
+      st.checkpoint(config,state,job,exists?{status:"EXISTING",existingMatchPolicy:"exact-description-v1"}:{dzenPreflightAt:new Date().toISOString()});
       return;
     }
     if(job.status==="CLICKED_UNVERIFIED"||job.status==="PUBLISHED"){
@@ -265,7 +266,7 @@ async function runDzen(config,state,job,log){
         !fs.existsSync(job.downloadedFile)||await st.sha256(job.downloadedFile)!==job.downloadSha256)
         throw Error("REELS: исходный MP4 не совпадает с checkpoint");
       if(await existingBeforeUpload(page,config,job)){
-        st.checkpoint(config,state,job,{status:"EXISTING"});return;
+        st.checkpoint(config,state,job,{status:"EXISTING",existingMatchPolicy:"exact-description-v1"});return;
       }
       st.assertCurrent(config,job.date);
       await direct.openStudio(page,config);
@@ -321,4 +322,4 @@ async function runDzen(config,state,job,log){
     throw error;
   }finally{if(session)await browserSession.closeRobotBrowser(session,config);}
 }
-module.exports={ready,draftIdentity,matchingPinned,scanExactRows,runDzen,openList};
+module.exports={ready,draftIdentity,matchingPinned,scanExactRows,runDzen,openList,existingBeforeUpload};
