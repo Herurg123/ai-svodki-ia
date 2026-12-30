@@ -158,6 +158,7 @@ async function runNotebook(config,state,job,publication,mainUrl) {
       await getNotebook().submitWebsiteSourceUrl(page,box,config.uiTimeoutMs);
     }
     await getNotebook().waitForSourceImportReady(config,page,publication);
+    st.assertCurrent(config,job.date);
     await getNotebook().renameCurrentNotebook(config,page,publication,job,state,
       {desiredTitle:job.notebookTitle,persist:()=>st.checkpoint(config,state,job,{})});
     if(getNotebook().permanentNotebookUrl(page.url())!==job.notebookUrl) throw Error("REELS: UUID изменился перед генерацией");
