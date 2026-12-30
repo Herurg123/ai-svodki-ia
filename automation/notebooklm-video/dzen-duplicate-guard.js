@@ -63,8 +63,8 @@ function pinnedPublishedIdentity(result, expectedId) {
 // Studio UI (observed by dzen-article-video.js in the same pipeline).
 // Extract ONLY from the matching title's small, visible row. Never scrape
 // arbitrary links from the page or accept a same-title row without identity.
-async function findVisiblePublishedVideo(page, titlePrefix) {
-  const matches = page.getByText(titlePrefix, { exact: false });
+async function findVisiblePublishedVideo(page, titlePrefix, { exact = false } = {}) {
+  const matches = page.getByText(titlePrefix, { exact });
   const count = await matches.count().catch(() => 0);
   for (let i = 0; i < count; i += 1) {
     const candidate = matches.nth(i);
@@ -72,14 +72,16 @@ async function findVisiblePublishedVideo(page, titlePrefix) {
     const text = String(
       await candidate.innerText().catch(async () => candidate.textContent().catch(() => ""))
     ).replace(/\s+/g, " ").trim();
-    if (!text.includes(titlePrefix) || text.includes(titlePrefix + " (кратко)")) continue;
-    const publicVideoUrl = await (typeof candidate.evaluate === "function" ? candidate.evaluate((element, expectedPrefix) => {
+    if (exact ? text !== titlePrefix : (!text.includes(titlePrefix) || text.includes(titlePrefix + " (кратко)"))) continue;
+    const publicVideoUrl = await (typeof candidate.evaluate === "function" ? candidate.evaluate((element, expected) => {
+      const expectedPrefix = typeof expected === "string" ? expected : expected.prefix;
+      const exactDescription = typeof expected === "object" && expected.exact === true;
       for (let row = element, depth = 0; row && depth < 16; row = row.parentElement, depth += 1) {
         const bounds = row.getBoundingClientRect();
         const rowText = String(row.innerText || row.textContent || "").replace(/\s+/g, " ").trim();
         if (bounds.width < 300 || bounds.height < 35 || bounds.height > 280 ||
             !rowText.includes(expectedPrefix) || rowText.length > 650) continue;
-        if (rowText.includes(expectedPrefix + " (кратко)")) return "__REELS_ROW__";
+        if (!exactDescription && rowText.includes(expectedPrefix + " (кратко)")) return "__REELS_ROW__";
         const links = new Set();
         for (const node of [row, ...row.querySelectorAll("a[href], [href], [data-href]")]) {
           for (const raw of [node.href, node.getAttribute?.("href"), node.getAttribute?.("data-href")]) {
@@ -95,7 +97,7 @@ async function findVisiblePublishedVideo(page, titlePrefix) {
         if (ids.size === 1 && links.size > 0) return [...links][0];
       }
       return null;
-    }, titlePrefix) : Promise.resolve(null)).catch(() => null);
+    }, exact ? { prefix: titlePrefix, exact: true } : titlePrefix) : Promise.resolve(null)).catch(() => null);
     if (publicVideoUrl === "__REELS_ROW__") continue;
     return { foundText: text, publishedVideoUrl: publicVideoUrl,
       publishedVideoId: extractPublishedVideoId(publicVideoUrl) };
@@ -108,15 +110,32 @@ async function findVisibleTitlePrefix(page, titlePrefix) {
   return result ? result.foundText : null;
 }
 
-async function checkBeforeUpload(page, config, childArgs, log = () => {}) {
+async function checkBeforeUpload(page, config, childArgs, log = () => {}, options = {}) {
   const dateKey = resolveDateKey(childArgs, config && config.timeZone);
-  const fullTitle = helpers.buildDzenTitle(dateKey);
-  const titlePrefix = titlePrefixForDuplicateCheck(fullTitle);
+  const reel = options.kind === "reel";
+  const state = reel && options.draft === true ? "draft" : null;
+  const fullTitle = reel ? options.description : helpers.buildDzenTitle(dateKey);
+  if (reel && fullTitle !== `ИИ-Сводка на ${helpers.formatRussianLongDate(dateKey)} (кратко)`) throw Error("Неверное точное описание ролика.");
+  const titlePrefix = reel ? fullTitle : titlePrefixForDuplicateCheck(fullTitle);
+  const listUrl = state ? `${PUBLICATIONS_URL}?state=draft` : PUBLICATIONS_URL;
+  const filterSelector = reel ? 'input[type="radio"][aria-label="Ролики"]' : VIDEO_FILTER_SELECTOR;
+  const filterLabel = reel ? "Ролики" : "Видео";
+  // Reels use the same validated Studio list URL and radio input as Video.
+  // The existing draft editor route uses state=draft; no tab-text click.
+  const assertReelList = () => {
+    if (!reel) return;
+    const u = new URL(page.url()), expected = new URL(PUBLICATIONS_URL);
+    if (u.origin !== expected.origin || u.pathname.replace(/\/$/, "") !== expected.pathname ||
+        u.searchParams.has("videoEditorPublicationId") ||
+        (state ? u.searchParams.get("state") !== state : ![null,"published","publish"].includes(u.searchParams.get("state")))) {
+      throw Error("REELS: не подтверждён адрес списка " + listUrl + "; фактически " + page.url());
+    }
+  };
 
-  log(`до upload проверяю существующее Видео по prefix: «${titlePrefix}».`);
-  log(`открываю список публикаций: ${PUBLICATIONS_URL}`);
+  log(reel ? `до upload проверяю точное описание ролика: «${titlePrefix}» (${state || "published"}).` : `до upload проверяю существующее Видео по prefix: «${titlePrefix}».`);
+  log(`открываю список публикаций: ${listUrl}`);
 
-  await page.goto(PUBLICATIONS_URL, {
+  await page.goto(listUrl, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -137,7 +156,11 @@ async function checkBeforeUpload(page, config, childArgs, log = () => {}) {
       );
     }
 
-    const candidate = page.locator(VIDEO_FILTER_SELECTOR).first();
+    assertReelList();
+    const allRadios = page.locator(filterSelector);
+    // Legacy selection keeps its original .first(); reels fail closed on ambiguity.
+    if (reel && await allRadios.count() > 1) throw Error("REELS: неоднозначный radio-фильтр Ролики.");
+    const candidate = allRadios.first();
     if ((await candidate.count().catch(() => 0)) > 0) {
       videoRadio = candidate;
       break;
@@ -147,12 +170,12 @@ async function checkBeforeUpload(page, config, childArgs, log = () => {}) {
 
   if (!videoRadio) {
     throw new Error(
-      "Перед upload не найден radio-фильтр «Видео» " +
-      `(selector=${VIDEO_FILTER_SELECTOR}); duplicate-check не подтверждён.`
+      `Перед upload не найден radio-фильтр «${filterLabel}» ` +
+      `(selector=${filterSelector}); duplicate-check не подтверждён.`
     );
   }
 
-  log("нашёл radio-фильтр «Видео»; переключаю его напрямую, без клика по текстовому div.");
+  log(reel ? "нашёл radio-фильтр «Ролики»; переключаю его напрямую, без клика по текстовому div." : "нашёл radio-фильтр «Видео»; переключаю его напрямую, без клика по текстовому div.");
 
   // В подтверждённом Dzen UI pointer events принимает именно radio-input,
   // лежащий поверх визуального <div>Видео</div>. Клик по текстовому слою приводит
@@ -167,12 +190,13 @@ async function checkBeforeUpload(page, config, childArgs, log = () => {}) {
 
   if (!(await videoRadio.isChecked().catch(() => false))) {
     throw new Error(
-      "Radio-фильтр «Видео» найден и нажат, но состояние checked=true не подтвердилось; " +
+      `Radio-фильтр «${filterLabel}» найден и нажат, но состояние checked=true не подтвердилось; ` +
       "upload запрещён."
     );
   }
 
-  log("фильтр «Видео» подтверждён: checked=true. Проверяю видимые заголовки.");
+  assertReelList();
+  log(reel ? "фильтр «Ролики» подтверждён: checked=true. Проверяю точное описание." : "фильтр «Видео» подтверждён: checked=true. Проверяю видимые заголовки.");
   await page.waitForTimeout(800);
 
   const titleDeadline = Date.now() + TITLE_SEARCH_TIMEOUT_MS;
@@ -183,10 +207,12 @@ async function checkBeforeUpload(page, config, childArgs, log = () => {}) {
       );
     }
 
-    const found = await findVisiblePublishedVideo(page, titlePrefix);
+    assertReelList();
+    if (reel && !(await videoRadio.isChecked().catch(() => false))) throw Error("REELS: потерян фильтр Ролики.");
+    const found = await findVisiblePublishedVideo(page, titlePrefix, { exact: reel });
     if (found) {
       const { foundText, publishedVideoUrl, publishedVideoId } = found;
-      log(`ВИДЕО УЖЕ ЕСТЬ: найден заголовок «${foundText}».`);
+      log(reel ? `РОЛИК УЖЕ ЕСТЬ: найдено точное описание «${foundText}».` : `ВИДЕО УЖЕ ЕСТЬ: найден заголовок «${foundText}».`);
       if (publishedVideoId) log(`В строке опубликованного видео подтверждён public ID=${publishedVideoId}.`);
       else log("Публичный video ID в строке не получен; заголовок сам по себе не подтверждает pinned draft.");
       log("новый upload, draft и publish click не выполняю.");
@@ -204,7 +230,8 @@ async function checkBeforeUpload(page, config, childArgs, log = () => {}) {
     await page.waitForTimeout(500);
   }
 
-  log(`в видимой части списка «Видео» prefix «${titlePrefix}» не найден; разрешаю новый upload.`);
+  assertReelList();
+  log(reel ? `в списке «Ролики» точное описание «${titlePrefix}» не найдено.` : `в видимой части списка «Видео» prefix «${titlePrefix}» не найден; разрешаю новый upload.`);
   return {
     existing: false,
     dateKey,
