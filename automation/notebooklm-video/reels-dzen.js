@@ -31,11 +31,25 @@ async function existingBeforeUpload(page,config,job,log=()=>{}){
   }
   return (await checkExisting(page,config,job,log,true)).existing;
 }
-async function confirmedPublished(page,config,job,log){
+function collectionTarget(job){
+  return {...collections.TARGETS.find(t=>t.key==="video"),label:"ролик",
+    exactTitle:job.description,publishedId:job.draftId};
+}
+async function resolvePublishedUrl(page,row,logger){
+  return require("./dzen-article-video").copyPublicationUrl(page,row,"video",logger,{menuOnly:true});
+}
+async function openPublishedReelList(page,config,job,log){
   const result=await checkExisting(page,config,job,log);
+  if(result.existing&&duplicate.pinnedPublishedIdentity(result,job.draftId)==="MISMATCH")
+    throw Error("REELS: public ID строки не совпал с закреплённым черновиком");
+  return result;
+}
+async function confirmedPublished(page,config,job,log){
+  const result=await openPublishedReelList(page,config,job,log);
   if(!result.existing)return false;
-  if(duplicate.pinnedPublishedIdentity(result,job.draftId)!=="MATCH")
-    throw Error("REELS: точное описание найдено, но public ID не подтвердил закреплённый черновик");
+  if(duplicate.pinnedPublishedIdentity(result,job.draftId)==="MATCH")return true;
+  const row=await collections.findPublicationRow(page,collectionTarget(job),job.date,{log,warn:log},{resolvePublishedUrl});
+  if(!row)throw Error("REELS: точное описание найдено, но строка для подтверждения public ID отсутствует");
   return true;
 }
 // Live editor DOM (2026-12-30): aria-modal contains a Quill editor,
@@ -273,12 +287,12 @@ async function prepareMetadata(page,scope,config,state,job,log){
   log("REELS: metadata подтверждены; повторного заполнения не будет");
 }
 async function addToCollection(page,config,state,job,logger){
-  const target={...collections.TARGETS.find(t=>t.key==="video"),label:"ролик",
-    exactTitle:job.description,publishedId:job.draftId};
+  const target=collectionTarget(job);
   const result=await collections.processTarget(page,config,job.date,target,true,logger,{
     openList:async p=>{
-      if(!await confirmedPublished(p,config,job,logger.log))throw Error("REELS: опубликованный ролик не найден");
+      if(!(await openPublishedReelList(p,config,job,logger.log)).existing)throw Error("REELS: опубликованный ролик не найден");
     },
+    resolvePublishedUrl,
     beforeClick:()=>{
       if(job.collectionArmedAt)throw Error("REELS: предыдущий клик в подборку не подтверждён; повтор запрещён");
       st.checkpoint(config,state,job,{collectionArmedAt:new Date().toISOString()});
