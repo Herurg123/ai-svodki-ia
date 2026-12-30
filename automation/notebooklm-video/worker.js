@@ -4427,7 +4427,7 @@ module.exports = Object.freeze({ fetchTodaysPublication, launchRobotBrowser, clo
   checkAllowedIp, getRobotPage, waitNotebookHome, notebookCreateLocators, waitForNewNotebookIdentity,
   permanentNotebookUrl, confirmNotebookPage, waitForSourceImportReady, fillWebsiteSourceUrl,
   submitWebsiteSourceUrl, renameCurrentNotebook, openVideoSettings, describeVisibleButtons,
-  makeNotebookTitle });
+  makeNotebookTitle, waitForAnyVisible });
 
 if (require.main === module) (async () => {
   let config = null;
