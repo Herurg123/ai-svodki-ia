@@ -17,6 +17,7 @@ const current=execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}
 const expected=process.env.GITHUB_SHA;
 if(expected && current!==expected)throw Error("Checkout does not match GitHub workflow SHA");
 const baselines=[
+  "10660c34abb87f3c85090e50e1d7c97b87eadf2a",
   "9411fe0bad4753d4c2c48a379d4eedfcecdbbded",
   "44de0939c929c9a169be419c6aaf9052a071c8db",
   "b6eebb2e86606c35316a1421b410607297eec355",
@@ -33,6 +34,7 @@ const files=[
   "reels-notebook.js",
   "reels-dzen.js",
   "reels-stage.js",
+  "vk-clips-stage.js",
   "dzen-collections.js",
   "dzen-article-link.js",
   "dzen-article-video.js",
