@@ -281,6 +281,8 @@ Canonical implementation is `dzen-collections.js`.
 
 ## Article-video safety
 
+Resolve the unique same-day row from its deepest exact digest title (or native long-video title with ` | `) and a separate visible date cell, not a date substring in the title. Do not climb past an already identified row or a wrong-date row; true duplicates fail closed. Resolve article/video links with existing helpers, compare all available saved identity checkpoints, and verify the row's article URL again before opening the editor. Dry-run applies the same pinned identity checks. An exhausted one-shot recovery remains exhausted.
+
 The article-video stage may run only after native video publication is confirmed
 and aggregate collections state is `COMPLETE`. It is date-generic and must
 resolve the exact same-day article and video; never hard-code a calendar date or
@@ -310,9 +312,9 @@ mutation.
 one-shot scheduled recovery classes are permitted:
 
 1. proven pre-edit link-resolution failure with no resolved URLs/editor/publish markers;
-2. exact Studio «Отредактировать» locator instability, only from
+2. exact Studio article edit-action locator instability («Редактировать» or legacy «Отредактировать»), or the exact legacy missing-label error, only from
    `failedFromPhase=LINKS_RESOLVED` with resolved article/video URLs and no
-   editor/embed/publish markers. Re-resolve the exact visible target; one
+   editor/embed/publish markers. Require a single visible exact edit action across both labels; a new dual-label absence or ambiguity is terminal, not recovery-eligible. Re-resolve the exact visible target; one
    physical fallback requires an elementFromPoint hit-test and must not run
    after observed navigation. A prior menu-click recovery blocks this class;
 3. pre-publish clipboard-related failure with resolved URLs but no publish

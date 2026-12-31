@@ -351,7 +351,7 @@ Their filenames are intentionally stable; canonical implementation is
 ## Video in the same-day Dzen article
 
 The fourth stage runs only after native video is `PUBLISHED` and collections are
-`COMPLETE`. `dzen-article-video.js` resolves exact same-day article/video URLs
+`COMPLETE`. `dzen-article-video.js` resolves exact same-day article/video URLs (deepest title candidate, separate visible date, no ancestor-wrapper duplicates, real duplicates fail closed). Existing article/video checkpoints must agree with the resolved identity; the article URL is checked again on the row immediately before opening the editor. It obtains URLs
 through Studio and inserts the video before H2 `Мировые лидеры ИИ` under a new
 H2 `Видеосводка`.
 
@@ -371,7 +371,7 @@ a second editor mutation or publish/save click. Exact pre-existing H2
 classes and one isolated browser-paste migration are supported:
 
 1. proven pre-edit link-resolution failure without resolved links/editor/publish markers;
-2. exact unstable Studio «Отредактировать» timeout from `LINKS_RESOLVED`,
+2. exact unstable Studio «Редактировать»/«Отредактировать» timeout or the exact legacy missing «Отредактировать» error from `LINKS_RESOLVED`,
    with resolved article/video URLs, no editor/embed/publish markers and no prior
    menu-click recovery. A one-time physical click fallback requires the exact
    visible menu action and an elementFromPoint hit-test, with no navigation
