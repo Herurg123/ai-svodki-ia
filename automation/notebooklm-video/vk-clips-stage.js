@@ -67,7 +67,7 @@ async function mediaPlan(config,st){
 }
 function logger(config){const logs=require('./log-utils');return (msg,error=false)=>{const line='['+logs.formatTime(config.timeZone||'Europe/Moscow')+'] '+(error?'!!! ':'')+'VK-CLIPS: '+msg;console[error?'error':'log'](line);logs.appendRegularLine(config,line);if(error&&config.errorLog&&config.errorLog!==config.regularLog)logs.appendErrorLine(config,line);};}
 async function uniqueVisible(loc,label,required=true){const count=await loc.count();const out=[];for(let i=0;i<count;i++){const e=loc.nth(i);if(await e.isVisible())out.push(e);}if(out.length>1)throw Error('Неоднозначный элемент: '+label);if(!out.length&&required)throw Error('Не найден: '+label);return out[0]||null;}
-async function waitFor(page,fn,label,ms=30000){const end=Date.now()+ms;do{const x=await fn();if(x)return x;await page.waitForTimeout(500);}while(Date.now()<end);throw Error('Истёк срок ожидания: '+label);}
+async function waitFor(page,fn,label,ms=30000){const end=Date.now()+ms;do{const x=await fn();if(x)return x;await new Promise(resolve=>setTimeout(resolve,500));}while(Date.now()<end);throw Error('Истёк срок ожидания: '+label);}
 function groupPage(raw,group){try{return isVk(raw)&&['vk.ru','vk.com'].includes(new URL(raw).hostname)&&new URL(raw).pathname==='/club'+group;}catch{return false;}}
 async function confirmGroup(page,group){if(!groupPage(page.url(),group))throw Error('Не подтверждён URL сообщества');const head=await uniqueVisible(page.locator('#group h1'),'заголовок сообщества');if(norm(await head.innerText())!=='Заметки из подпространства')throw Error('Не подтверждено название сообщества');}
 async function listIds(page,group){const hrefs=await page.locator('#page_body a[href]').evaluateAll(es=>es.map(e=>e.href));return [...new Set(hrefs.map(h=>clipId(h,group)).filter(Boolean))].sort();}
@@ -117,7 +117,7 @@ async function publish(config,st,plan,state,baseline,session,log){
   if(existing!==plan.description){checkpoint({status:'METADATA_ARMED',metadataArmedAt:now()});await field.fill(plan.description,{timeout:15000});}
   if(await editableValue(field)!==plan.description)throw Error('Описание не подтверждено');checkpoint({status:'READY',descriptionConfirmedAt:now()});
   const facts=await checkEditor(ep,group,plan,id);const btn=await uniqueVisible(ep.locator('#page_body').getByRole('button',{name:'Опубликовать',exact:true}),'Опубликовать');if(facts.loading||!await btn.isEnabled()||await editableValue(field)!==plan.description)throw Error('Готовность или описание изменились');
-  st.assertCurrent(config,plan.date);checkpoint({status:'PUBLISH_ARMED',publishArmedAt:now()});await btn.click({timeout:15000});log('Один publish-click; повтор запрещён');await ep.waitForTimeout(15000);
+  st.assertCurrent(config,plan.date);checkpoint({status:'PUBLISH_ARMED',publishArmedAt:now()});await btn.click({timeout:15000});log('Один publish-click; повтор запрещён');await new Promise(resolve=>setTimeout(resolve,15000));
   const verifyPage=await session.context.newPage();let verified;
   for(let i=0;i<3;i++){verified=await openClips(verifyPage,group);if(verified.ids.includes(id))break;await verifyPage.waitForTimeout(5000);}
   if(!verified.ids.includes(id))throw Error('Новый ID не подтверждён в списке; повторная публикация запрещена');
