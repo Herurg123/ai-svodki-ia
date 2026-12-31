@@ -582,7 +582,16 @@ async function visibleExactText(page, text) {
   return null;
 }
 
-// Dzen Studio intermittently re-renders the visible "Отредактировать" span while
+// Dzen Studio changed the edit label to "Редактировать"; retain the old exact
+// label for accounts still on the legacy menu. Never choose between two matches.
+async function visibleExactArticleEditAction(page) {
+  const legacy = await visibleExactText(page, "Отредактировать");
+  const current = await visibleExactText(page, "Редактировать");
+  if (legacy && current) throw new Error("Найдено несколько видимых exact команд редактирования статьи.");
+  return legacy || current;
+}
+
+// Dzen Studio intermittently re-renders the visible edit span while
 // its menu animates. A normal Playwright click then waits for stability until
 // timeout even though this is merely navigation into the editor.
 async function clickResilientArticleEditMenu(page, action, beforePages) {
@@ -609,14 +618,14 @@ async function clickResilientArticleEditMenu(page, action, beforePages) {
     // One bounded physical fallback only for the exact visible edit action.
     // Re-resolve the live element and require elementFromPoint hit-test;
     // never force-click a detached/hidden/ambiguous target.
-    const fresh = await visibleExactText(page, "Отредактировать");
+    const fresh = await visibleExactArticleEditAction(page);
     if (!fresh) {
       throw new Error(
-        "Меню «Отредактировать» исчезло после нестабильного клика; " +
+        "Меню редактирования исчезло после нестабильного клика; " +
         "без подтверждённой цели второй клик запрещён."
       );
     }
-    await physicalClickVerified(page, fresh, "Студия: Отредактировать");
+    await physicalClickVerified(page, fresh, "Студия: редактирование статьи");
     return "physical-fallback";
   }
 }
@@ -624,17 +633,21 @@ async function clickResilientArticleEditMenu(page, action, beforePages) {
 async function openRowMenuAction(page, row, actionText, options = {}) {
   const menuButton = await rightmostMenuButton(row);
   await menuButton.click({ timeout: 10_000 });
+  const editAction = actionText === "Отредактировать" && options.expectNewPage;
   const deadline = Date.now() + 10_000;
   let action = null;
   while (Date.now() < deadline && !action) {
-    action = await visibleExactText(page, actionText);
+    action = editAction ? await visibleExactArticleEditAction(page) : await visibleExactText(page, actionText);
     if (!action) await page.waitForTimeout(200);
   }
-  if (!action) throw new Error(`В меню публикации не найден пункт «${actionText}».`);
+  if (!action) {
+    if (editAction) throw new Error("В меню публикации не найдена ни одна exact команда «Редактировать»/«Отредактировать».");
+    throw new Error(`В меню публикации не найден пункт «${actionText}».`);
+  }
 
   const context = page.context();
   const before = new Set(context.pages());
-  const clickResult = actionText === "Отредактировать" && options.expectNewPage
+  const clickResult = editAction
     ? await clickResilientArticleEditMenu(page, action, before)
     : (await action.click({ timeout: 10_000 }), "locator");
   if (options.logger && clickResult !== "locator") {
@@ -2768,8 +2781,11 @@ function isSafePreEditorMenuClickError(av) {
   if (!expectedPublicationUrlPattern("article").test(String(av.articleUrl || "")) ||
       !expectedPublicationUrlPattern("video").test(String(av.videoUrl || ""))) return false;
   const message = String(av.lastError || "").replace(/\x1b\[[0-9;]*m/g, "");
+  // Only the pre-fix, exact missing-label incident is eligible here. The
+  // new dual-label absence and ambiguity errors are deliberately not eligible.
+  if (message === "В меню публикации не найден пункт «Отредактировать».") return true;
   return /locator\.click: Timeout \d+ms exceeded/.test(message) &&
-    message.includes("getByText('Отредактировать'") &&
+    ["Отредактировать", "Редактировать"].some(label => message.includes(`getByText('${label}'`)) &&
     /element is not stable|element was detached from the DOM/.test(message);
 }
 
@@ -2808,7 +2824,7 @@ function authorizePreEditorMenuClickRecovery(config, state, job, logger) {
   });
   if (logger) {
     logger.warn(
-      "Однократный recovery после нестабильного меню «Отредактировать» разрешён. " +
+      "Однократный recovery после сбоя команды редактирования разрешён. " +
       "Перед редактированием статья будет заново проверена через live editor inspection."
     );
   }
@@ -3407,6 +3423,8 @@ module.exports = {
   isSafePreEditLinkResolutionError,
   isSafePreEditorMenuClickError,
   clickResilientArticleEditMenu,
+  openRowMenuAction,
+  visibleExactArticleEditAction,
   isSafePrePublishClipboardError,
   isSafeBrowserPasteMigrationError,
   main,
