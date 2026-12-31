@@ -310,9 +310,9 @@ mutation.
 one-shot scheduled recovery classes are permitted:
 
 1. proven pre-edit link-resolution failure with no resolved URLs/editor/publish markers;
-2. exact Studio «Отредактировать» locator instability, only from
+2. exact Studio article edit-action locator instability («Редактировать» or legacy «Отредактировать»), or the exact legacy missing-label error, only from
    `failedFromPhase=LINKS_RESOLVED` with resolved article/video URLs and no
-   editor/embed/publish markers. Re-resolve the exact visible target; one
+   editor/embed/publish markers. Require a single visible exact edit action across both labels; a new dual-label absence or ambiguity is terminal, not recovery-eligible. Re-resolve the exact visible target; one
    physical fallback requires an elementFromPoint hit-test and must not run
    after observed navigation. A prior menu-click recovery blocks this class;
 3. pre-publish clipboard-related failure with resolved URLs but no publish
