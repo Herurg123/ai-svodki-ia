@@ -281,6 +281,8 @@ Canonical implementation is `dzen-collections.js`.
 
 ## Article-video safety
 
+Resolve the unique same-day row from its deepest exact digest title (or native long-video title with ` | `) and a separate visible date cell, not a date substring in the title. Do not climb past an already identified row or a wrong-date row; true duplicates fail closed. Resolve article/video links with existing helpers, compare all available saved identity checkpoints, and verify the row's article URL again before opening the editor. Dry-run applies the same pinned identity checks. An exhausted one-shot recovery remains exhausted.
+
 The article-video stage may run only after native video publication is confirmed
 and aggregate collections state is `COMPLETE`. It is date-generic and must
 resolve the exact same-day article and video; never hard-code a calendar date or
