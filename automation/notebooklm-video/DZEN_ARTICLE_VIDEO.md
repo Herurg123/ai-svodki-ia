@@ -32,7 +32,7 @@ job; ручной запуск без `--date` использует текущу
 
 1. Studio -> `Публикации` -> `Статьи` и находит exact заголовок
    `ИИ-Сводка на <дата>`.
-2. Получает public article URL из same-day Studio row: сначала DOM/href/attributes, затем page-side capture операции `Скопировать ссылку`, и только затем Windows clipboard fallback.
+2. Находит единственную строку по exact заголовку сводки или заголовку обычного видео с разделителем ` | ` и отдельной видимой дате публикации; вложенные title/container не считаются отдельными строками, настоящий дубль блокирует переход. Получает public article URL из same-day Studio row: сначала DOM/href/attributes, затем page-side capture операции `Скопировать ссылку`, и только затем Windows clipboard fallback.
 3. Studio -> `Видео` и находит exact заголовок
    `ИИ-Сводка на <дата> | Подпишись, чтоб получать свежее!`.
 4. Тем же fail-closed способом получает public video URL.
