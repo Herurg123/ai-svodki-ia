@@ -485,7 +485,7 @@ async function findPublicationRow(page, dateKey, kind, logger) {
   const deadline = Date.now() + 15_000;
 
   while (Date.now() < deadline) {
-    const rows = await page.evaluate(({ prefix, dayLabel }) => {
+    const rows = await page.evaluate(({ prefix, dayLabel, wantVideo }) => {
       const norm = (v) => String(v || "").replace(/\s+/g, " ").trim();
       const visible = (el) => {
         if (!el) return false;
@@ -498,7 +498,16 @@ async function findPublicationRow(page, dateKey, kind, logger) {
       for (const el of [...document.querySelectorAll("a,div,span,p,h1,h2,h3")]) {
         if (!visible(el)) continue;
         const txt = norm(el.innerText || el.textContent);
-        if (!txt.includes(prefix) || txt.length > 280) continue;
+        // Start only at the publication title, not a row/list/description
+        // which happens to contain it. Short videos never qualify.
+        const matchesTitle = (text) => wantVideo
+          ? text.startsWith(`${prefix} | `) && text.length <= 190
+          : text === prefix;
+        if (!matchesTitle(txt)) continue;
+        // A wrapper can itself begin with the title. Start at the deepest
+        // visible title candidate so the wrapper cannot become another row.
+        if ([...el.querySelectorAll("a,div,span,p,h1,h2,h3")].some(child =>
+          visible(child) && matchesTitle(norm(child.innerText || child.textContent)))) continue;
         let node = el;
         for (let depth = 0; node && depth < 15; depth += 1, node = node.parentElement) {
           if (!visible(node)) continue;
@@ -508,13 +517,22 @@ async function findPublicationRow(page, dateKey, kind, logger) {
             r.width < 650 ||
             r.height < 45 ||
             r.height > 240 ||
-            !rowText.includes(prefix) ||
-            !rowText.includes(dayLabel)
+            !rowText.includes(prefix)
           ) continue;
           const controls = [...node.querySelectorAll('button,[role="button"]')]
             .filter(visible)
             .filter((control) => control.getBoundingClientRect().left >= r.left + r.width * 0.62);
-          if (!controls.length || seen.has(node)) continue;
+          if (!controls.length) continue;
+          const dateCells = [...node.querySelectorAll("a,div,span,p,time,td")]
+            .filter(visible)
+            .map(item => norm(item.innerText || item.textContent))
+            .filter(text => /^\d{1,2} (?:янв|фев|мар|апр|мая|май|июн|июл|авг|сен|сент|окт|ноя|дек)\.?$/i.test(text));
+          if (!dateCells.length) continue;
+          // Never climb from a real wrong-date row into a neighbor's date.
+          if (dateCells.some(text => text !== dayLabel && text !== `${dayLabel}.`)) break;
+          // This title is another descendant of an already found row, not
+          // permission to walk up and mistake a list wrapper for a second row.
+          if (seen.has(node)) break;
           seen.add(node);
           const titles = [...node.querySelectorAll("a,div,span,p,h1,h2,h3")]
             .filter(visible)
@@ -533,9 +551,10 @@ async function findPublicationRow(page, dateKey, kind, logger) {
         }
       }
       return out;
-    }, { prefix, dayLabel });
+    }, { prefix, dayLabel, wantVideo });
 
-    const matches = rows.filter((row) => row.videoLike === wantVideo);
+    const matches = rows.filter((row) => row.videoLike === wantVideo &&
+      (wantVideo ? row.title.startsWith(`${prefix} | `) : row.title === prefix));
     if (matches.length === 1) {
       logger.log(`Найдена публикация текущей даты: «${matches[0].title}».`);
       return page.locator(`[data-ai-av-row="${matches[0].marker}"]`).first();
@@ -2601,7 +2620,21 @@ async function resolvePublishedArticleUrl(page, dateKey, logger) {
   }
 }
 
-async function resolveLinks(page, dateKey, logger) {
+function assertPinnedPublicationUrl(actual, kind, expected) {
+  const pattern = expectedPublicationUrlPattern(kind);
+  const canonical = value => {
+    if (!pattern.test(String(value || ""))) throw new Error(`Некорректный ${kind} URL`);
+    const u = new URL(value);
+    return u.origin + u.pathname;
+  };
+  const resolved = canonical(actual);
+  for (const pinned of expected.filter(Boolean)) {
+    if (canonical(pinned) !== resolved) throw new Error(`Закреплённый ${kind} URL не совпадает; редактирование запрещено.`);
+  }
+  return resolved;
+}
+
+async function resolveLinks(page, dateKey, logger, job = null) {
   await openPublications(page);
   await ensurePublicationFilter(page, "Статьи");
   const articleRow = await findPublicationRow(page, dateKey, "article", logger);
@@ -2614,13 +2647,21 @@ async function resolveLinks(page, dateKey, logger) {
   const videoUrl = await copyPublicationUrl(page, videoRow, "video", logger);
   logger.log(`Video URL получен через «Скопировать ссылку»: ${videoUrl}`);
 
-  return { articleUrl, videoUrl };
+  const av = job?.dzenArticleVideo;
+  return {
+    articleUrl: assertPinnedPublicationUrl(articleUrl, "article", [av?.articleUrl, job?.dzenPublishedArticle?.url, job?.vkPublication?.articleUrl]),
+    videoUrl: assertPinnedPublicationUrl(videoUrl, "video", [av?.videoUrl, job?.dzenAutomation?.publishedVideoUrl]),
+  };
 }
 
-async function openArticleEditor(page, dateKey, logger) {
+async function openArticleEditor(page, dateKey, logger, expectedArticleUrl) {
   await openPublications(page);
   await ensurePublicationFilter(page, "Статьи");
   const articleRow = await findPublicationRow(page, dateKey, "article", logger);
+  const actualUrl = await copyPublicationUrl(page, articleRow, "article", logger);
+  assertPinnedPublicationUrl(actualUrl, "article", [expectedArticleUrl]);
+  if (!(await articleRow.isVisible().catch(() => false))) throw new Error("Строка статьи изменилась после проверки URL.");
+  logger.log("URL строки статьи перед открытием редактора подтверждён.");
   const editorPage = await openRowMenuAction(page, articleRow, "Отредактировать", { expectNewPage: true, logger });
   await waitForEditor(editorPage);
   await closeArticleOnboardingIfPresent(editorPage, logger);
@@ -2635,9 +2676,9 @@ async function openArticleEditor(page, dateKey, logger) {
   return editorPage;
 }
 
-async function runDryRun(page, dateKey, logger) {
-  const links = await resolveLinks(page, dateKey, logger);
-  const editorPage = await openArticleEditor(page, dateKey, logger);
+async function runDryRun(page, dateKey, logger, job = null) {
+  const links = await resolveLinks(page, dateKey, logger, job);
+  const editorPage = await openArticleEditor(page, dateKey, logger, links.articleUrl);
   const draft = await inspectArticleVideoDraft(editorPage, links.videoUrl, logger);
 
   if (draft.mode === "EXISTING_H2") {
@@ -3000,7 +3041,7 @@ async function runApply(page, config, state, job, dateKey, logger) {
   }
 
   const firstAttemptAt = av.firstAttemptAt || new Date().toISOString();
-  const links = await resolveLinks(page, dateKey, logger);
+  const links = await resolveLinks(page, dateKey, logger, job);
   updateArticleVideo(config, state, job, {
     status: "PENDING",
     phase: "LINKS_RESOLVED",
@@ -3023,7 +3064,7 @@ async function runApply(page, config, state, job, dateKey, logger) {
     descriptionLinkCheckedAt: new Date().toISOString(),
   });
 
-  let editorPage = await openArticleEditor(page, dateKey, logger);
+  let editorPage = await openArticleEditor(page, dateKey, logger, links.articleUrl);
   updateArticleVideo(config, state, job, {
     status: "PENDING",
     phase: "EDITING",
@@ -3380,7 +3421,7 @@ async function main() {
         throw error;
       }
     } else {
-      await runDryRun(session.primaryPage, dateKey, logger);
+      await runDryRun(session.primaryPage, dateKey, logger, job);
     }
 
     logger.log(`=== END article-video SUCCESS date=${dateKey}; apply=${args.apply} ===`);
@@ -3425,6 +3466,8 @@ module.exports = {
   clickResilientArticleEditMenu,
   openRowMenuAction,
   visibleExactArticleEditAction,
+  findPublicationRow,
+  assertPinnedPublicationUrl,
   isSafePrePublishClipboardError,
   isSafeBrowserPasteMigrationError,
   main,
