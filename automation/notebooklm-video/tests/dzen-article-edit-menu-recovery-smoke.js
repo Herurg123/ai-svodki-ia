@@ -142,5 +142,50 @@ function setup({error=null,ambiguous=false,missing=false,newPage=false,changeUrl
     await assert.rejects(article.clickResilientArticleEditMenu(m.page,m.action,m.beforePages),/несколько видимых exact/);
     assert.equal(m.counts().physicalClicks,0);
   }
+  // Reproduce nested Studio row wrappers and unrelated same-day articles.
+  // Execute the actual browser callback in a small offline DOM fixture.
+  const vm = require("node:vm");
+  const prefix = "ИИ-Сводка на 31 декабря 2026";
+  function element(tag, text, box, children = [], id = null) {
+    const attrs = {};
+    const e = { tag, id, children, innerText: text ?? children.map(c => c.innerText).join(" "),
+      getBoundingClientRect: () => box, setAttribute: (k,v) => { attrs[k]=v; }, attrs,
+      querySelectorAll: selector => {
+        const tags = selector.includes('[role="button"]') ? ["button"] : selector.split(",");
+        const descendants = children.flatMap(c => [c,...c.querySelectorAll("*")]);
+        return selector === "*" ? descendants : descendants.filter(c => tags.includes(c.tag));
+      }
+    };
+    children.forEach(c => {c.parentElement=e;});
+    return e;
+  }
+  function row(id,title,date="31 дек") {
+    const titleBox={left:0,width:350,height:24}, rowBox={left:0,width:900,height:90};
+    return element("div",null,{left:0,width:900,height:112},[
+      element("div",null,rowBox,[
+        element("a",null,titleBox,[element("span",title,titleBox)]),
+        element("span",date,{left:500,width:70,height:20}),
+        element("button","…",{left:850,width:32,height:20})],id)
+    ]);
+  }
+  function rowPage(...rows) {
+    const root=element("div",null,{left:0,width:900,height:220},rows);
+    return {
+      evaluate:async(fn,args)=>vm.runInNewContext(`(${fn.toString()})(args)`,{
+        args, document:{querySelectorAll:s=>root.querySelectorAll(s)},
+        getComputedStyle:()=>({display:"block",visibility:"visible"})
+      }),
+      locator:selector=>({first:()=>root.querySelectorAll("*").find(e=>selector===`[data-ai-av-row="${e.attrs["data-ai-av-row"]}"]`)})
+    };
+  }
+  const log={log(){}};
+  assert.equal((await article.findPublicationRow(rowPage(row("greeting","С Новым годом!"),row("digest",prefix)),"2026-12-31","article",log)).id,"digest");
+  assert.equal((await article.findPublicationRow(rowPage(row("short",prefix+" (кратко)"),row("digest",prefix)),"2026-12-31","article",log)).id,"digest");
+  assert.equal((await article.findPublicationRow(rowPage(row("old",prefix,"30 дек"),row("digest",prefix)),"2026-12-31","article",log)).id,"digest");
+  assert.equal((await article.findPublicationRow(rowPage(row("short",prefix+" (кратко)"),row("video",prefix+" | Подпишись, чтоб получать свежее!")),"2026-12-31","video",log)).id,"video");
+  await assert.rejects(article.findPublicationRow(rowPage(row("a",prefix),row("b",prefix)),"2026-12-31","article",log),/несколько строк/);
+  assert.equal(article.assertPinnedPublicationUrl("https://dzen.ru/a/a?x=1","article",["https://dzen.ru/a/a"]),"https://dzen.ru/a/a");
+  assert.throws(()=>article.assertPinnedPublicationUrl("https://dzen.ru/a/b","article",["https://dzen.ru/a/a"]),/не совпадает/);
+  assert.throws(()=>article.assertPinnedPublicationUrl("https://dzen.ru/video/watch/a","video",["https://dzen.ru/shorts/a"]),/Некорректный/);
   console.log("dzen edit menu recovery smoke: OK");
 })().catch(err=>{console.error(err);process.exitCode=1;});
