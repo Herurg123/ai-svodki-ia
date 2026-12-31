@@ -21,6 +21,17 @@ const safeError = {
 };
 
 assert.equal(article.isSafePreEditorMenuClickError(safeError), true);
+const legacyMissing={...safeError,lastError:"В меню публикации не найден пункт «Отредактировать»."};
+assert.equal(article.isSafePreEditorMenuClickError(legacyMissing),true);
+assert.equal(full.canAutoRecoverPreEditorMenuClickError({dzenArticleVideo:legacyMissing}),true);
+assert.equal(article.isSafePreEditorMenuClickError({...legacyMissing,failedFromPhase:"EDITING"}),false);
+assert.equal(article.isSafePreEditorMenuClickError({...legacyMissing,publishArmedAt:"armed"}),false);
+assert.equal(article.isSafePreEditorMenuClickError({...legacyMissing,videoEmbedConfirmedAt:"yes"}),false);
+assert.equal(article.isSafePreEditorMenuClickError({...legacyMissing,videoUrl:"https://dzen.ru/shorts/123"}),false);
+assert.equal(article.isSafePreEditorMenuClickError({...legacyMissing,lastError:"В меню публикации не найдена ни одна exact команда «Редактировать»/«Отредактировать»."}),false);
+assert.equal(article.isSafePreEditorMenuClickError({...safeError,lastError:safeError.lastError.replace("Отредактировать","Редактировать")}),true);
+assert.equal(full.canAutoRecoverPreEditorMenuClickError({dzenArticleVideo:{...legacyMissing,recoveryHistory:[{reason:"pre-editor menu-click recovery; already used"}]}}),false);
+
 assert.equal(full.canAutoRecoverPreEditorMenuClickError({dzenArticleVideo:safeError}), true);
 assert.equal(article.isSafePreEditorMenuClickError({...safeError,failedFromPhase:"EDITING"}),false);
 assert.equal(article.isSafePreEditorMenuClickError({...safeError,status:"PENDING"}),false);
@@ -33,7 +44,7 @@ assert.equal(full.canAutoRecoverPreEditorMenuClickError({
   dzenArticleVideo:{...safeError,recoveryHistory:[{reason:"pre-editor menu-click recovery; already used"}]},
 }),false);
 
-function setup({error=null,ambiguous=false,missing=false,newPage=false,changeUrl=false}={}) {
+function setup({error=null,ambiguous=false,missing=false,newPage=false,changeUrl=false,label="Отредактировать",both=false}={}) {
   let physicalClicks=0;
   let locatorClicks=0;
   let url="https://dzen.ru/profile/editor/rybv/publications";
@@ -57,10 +68,10 @@ function setup({error=null,ambiguous=false,missing=false,newPage=false,changeUrl
     context:()=>({pages:()=>pages}),
     locator:()=>({first:()=>({isVisible:async()=>false})}),
     getByText:(text,opts)=> {
-      assert.equal(text,"Отредактировать");
+      assert(["Отредактировать","Редактировать"].includes(text));
       assert.deepEqual(opts,{exact:true});
       return {
-        count:async()=>missing?0:ambiguous?2:1,
+        count:async()=>missing||(!both&&text!==label)?0:ambiguous?2:1,
         nth:()=>action,
       };
     },
@@ -72,6 +83,12 @@ function setup({error=null,ambiguous=false,missing=false,newPage=false,changeUrl
 }
 
 (async()=>{
+  for (const label of ["Отредактировать","Редактировать"]) {
+    const m=setup({label});
+    assert.equal(await article.visibleExactArticleEditAction(m.page),m.action);
+  }
+  assert.equal(await article.visibleExactArticleEditAction(setup({missing:true}).page),null);
+  await assert.rejects(article.visibleExactArticleEditAction(setup({both:true}).page),/несколько видимых exact/);
   {
     const m=setup();
     assert.equal(await article.clickResilientArticleEditMenu(m.page,m.action,m.beforePages),"locator");
@@ -113,6 +130,16 @@ function setup({error=null,ambiguous=false,missing=false,newPage=false,changeUrl
     const m=setup({error:"Strict mode violation"});
     await assert.rejects(article.clickResilientArticleEditMenu(m.page,m.action,m.beforePages),
       /Strict mode violation/);
+    assert.equal(m.counts().physicalClicks,0);
+  }
+  {
+    const m=setup({error:timeout,label:"Редактировать"});
+    assert.equal(await article.clickResilientArticleEditMenu(m.page,m.action,m.beforePages),"physical-fallback");
+    assert.deepEqual(m.counts(),{physicalClicks:1,locatorClicks:1});
+  }
+  {
+    const m=setup({error:timeout,both:true});
+    await assert.rejects(article.clickResilientArticleEditMenu(m.page,m.action,m.beforePages),/несколько видимых exact/);
     assert.equal(m.counts().physicalClicks,0);
   }
   console.log("dzen edit menu recovery smoke: OK");
