@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "usage_attempt_id": "55ca962b7b344b19917836551bc2073d",
+  "request_id": "production-image-2026-12-31",
+  "model": "gpt-image-2",
+  "endpoint": "/v1/images/generations",
+  "http_status": 200,
+  "openai_request_id": "req_f0a7e180951b42569c981f25b3f9d1f6",
+  "source_editorial_request_id": "production-digest-2026-12-31",
+  "request": {
+    "size": "1536x864",
+    "quality": "high",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1,
+    "prompt_sha256": "548eb4118f79693ee8f08c9faff6f7d7bce2ab6e6ce640bae5d551805763fcba"
+  },
+  "response": {
+    "created": 1798683675,
+    "background": "opaque",
+    "output_format": "png",
+    "quality": "high",
+    "size": "1536x864",
+    "usage": {
+      "input_tokens": 384,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 384
+      },
+      "output_tokens": 4312,
+      "output_tokens_details": {
+        "image_tokens": 4312,
+        "text_tokens": 0
+      },
+      "total_tokens": 4696
+    },
+    "data_count": 1,
+    "revised_prompt": null
+  },
+  "cover_sha256": "5665c9a388823e6ff782f09556d246b72b562163e57591f7446b30aa25954dfc",
+  "cover_bytes": 2137393,
+  "base64_stored": false,
+  "copied_source_files": [
+    "article.html",
+    "artifact-normalization.json",
+    "artifact-validation.json",
+    "candidates.json",
+    "digest.json",
+    "editorial-event-identity.json",
+    "editorial-output-raw.json",
+    "editorial-output.json",
+    "editorial-prompt-input.txt",
+    "editorial-reconciliation.json",
+    "image-prompt.txt",
+    "meta.json",
+    "metadata-normalization.json",
+    "policy-normalization.json",
+    "research-filtered-out.json",
+    "research-input-info.json",
+    "research-output-raw.json",
+    "research-prompt-input.txt",
+    "run-info.json",
+    "selection.json",
+    "sources.json",
+    "stories.json"
+  ],
+  "started_at": "2026-12-31T02:20:05+00:00",
+  "finished_at": "2026-12-31T02:21:15+00:00"
+}

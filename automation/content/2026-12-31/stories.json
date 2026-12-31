@@ -1,0 +1,96 @@
+[
+  {
+    "candidate_id": "cand-007",
+    "section": "world",
+    "headline": "Обновление: Google Antigravity CLI 1.6.6 исправила headless-запуски и границы workspace",
+    "organization": "Google; Antigravity",
+    "topic": "CLI coding agents; headless automation; permissions; sandboxing; subagents; developer environments",
+    "event_type": "release",
+    "status": "update",
+    "summary": "В версии 1.6.6 Antigravity CLI изменила поведение неавторизованных запусков `-p` и `--input-format stream-json`: они теперь сразу завершаются с инструкцией войти в аккаунт, вместо интерактивного OAuth fallback. Также релиз ускоряет интерактивный старт с пользовательскими status line/terminal title и исправляет ошибочное определение workspace при открытии через symlink или Windows junction, что влияло на автоодобрение файловых правок.",
+    "published_at": "2026-12-30T05:03:22+00:00",
+    "published_date": "2026-12-30",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Antigravity CLI v1.6.6 release notes: what changed",
+        "publisher": "Havoptic",
+        "url": "https://www.havoptic.com/r/antigravity-cli-1.6.6"
+      }
+    ],
+    "keywords": [
+      "Antigravity CLI",
+      "Google",
+      "headless",
+      "stream-json",
+      "permissions",
+      "workspace",
+      "symlinks",
+      "subagents"
+    ],
+    "geography": "world",
+    "category": "coding"
+  },
+  {
+    "candidate_id": "cand-008",
+    "section": "world",
+    "headline": "CyberWarBench: DeepSeek-V4.1-Flash-1214 возглавила таблицу атакующих сценариев — с важными оговорками",
+    "organization": "Thoughtful Lab; DeepSeek; Alibaba",
+    "topic": "AI cybersecurity research; agentic cyber benchmarks; open-weight models; DeepSeek; Qwen",
+    "event_type": "benchmark result",
+    "status": "new",
+    "summary": "TechRadar сообщила о результатах нового CyberWarBench от Thoughtful Lab: DeepSeek-V4.1-Flash-1214 получила средний атакующий результат 33,43 из 100 и возглавила таблицу среди 19 моделей, выполнивших задания. Публикация также отмечает, что 13 frontier-моделей отказались выполнять атакующие задачи; один успешный прогон DeepSeek в симулированной сети, по приведённым данным, стоил 23 цента.",
+    "published_at": "2026-12-30T00:35:00+00:00",
+    "published_date": "2026-12-30",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "DeepSeek's latest open-weight AI tops hacking benchmark with a 23-cent break-in — but 13 frontier models refused to attack",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/deepseeks-latest-open-weight-ai-tops-hacking-benchmark-with-a-23-cent-break-in-but-13-frontier-models-refused-to-attack"
+      }
+    ],
+    "keywords": [
+      "DeepSeek-V4.1-Flash-1214",
+      "CyberWarBench",
+      "Thoughtful Lab",
+      "AI agents",
+      "cybersecurity",
+      "open weights",
+      "Qwen4 Max"
+    ],
+    "geography": "world",
+    "category": "security"
+  },
+  {
+    "candidate_id": "cand-011",
+    "section": "world",
+    "headline": "AWS представила preview Bedrock Managed Agents for OpenAI",
+    "organization": "Amazon Web Services",
+    "topic": "Enterprise agents; managed agent infrastructure; OpenAI-compatible agent development; Amazon Bedrock",
+    "event_type": "product preview",
+    "status": "new",
+    "summary": "AWS объявила preview Amazon Bedrock Managed Agents for OpenAI — управляемого сервиса агентной инфраструктуры в Bedrock, ориентированного на сценарии разработки и эксплуатации агентов с OpenAI-совместимым стеком.",
+    "published_at": null,
+    "published_date": "2026-12-30",
+    "time_precision": "date",
+    "sources": [
+      {
+        "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+        "publisher": "Amazon Web Services",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+      }
+    ],
+    "keywords": [
+      "AWS",
+      "Amazon Bedrock",
+      "Managed Agents",
+      "OpenAI",
+      "preview",
+      "enterprise agents",
+      "agent infrastructure"
+    ],
+    "geography": "world",
+    "category": "agents"
+  }
+]

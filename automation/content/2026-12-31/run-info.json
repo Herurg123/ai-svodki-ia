@@ -1,0 +1,173 @@
+{
+  "status": "ok",
+  "pipeline": "editorial_from_saved_research",
+  "request_id": "production-digest-2026-12-31",
+  "research_input": "automation/fixtures/research/.runtime/.coverage-audit-2026-12-31.json",
+  "warnings": [
+    "cand-001: источник показывает дату без точного времени.",
+    "cand-003: источник показывает дату без точного времени.",
+    "cand-004: источник показывает дату без точного времени.",
+    "cand-005: источник показывает дату без точного времени.",
+    "cand-006: источник показывает дату без точного времени.",
+    "cand-009: источник показывает дату без точного времени.",
+    "cand-010: источник показывает дату без точного времени.",
+    "cand-011: источник показывает дату без точного времени.",
+    "Выбрано 3 сюжетов при обычной цели 7; формируется короткий выпуск.",
+    "Неоднозначная рубрика для cand-008: asia_mentioned_without_clear_leading_actor; применён мировой раздел."
+  ],
+  "publication_date": "2026-12-31",
+  "started_at": "2026-12-31T02:19:26+00:00",
+  "finished_at": "2026-12-31T02:20:03+00:00",
+  "model_requested": "gpt-5.6-terra",
+  "openai_sdk_version": "2.45.0",
+  "archive_items": 162,
+  "limits": {
+    "minimum_candidates": 7,
+    "maximum_candidates": 20,
+    "minimum_selected_stories": 7,
+    "maximum_selected_stories": 12,
+    "maximum_research_web_search_calls": 12
+  },
+  "research": {
+    "status": "ok",
+    "prompt_sha256": "3f5f625630f458bdbf53ae3fce80b6ea60c4b073d821dc80fdcf1362b9dcd5f7",
+    "candidates_sha256": "760b88eb32631b45d1a7bcdc4e357e1695a44810315f30c203a09002cd3583bc",
+    "settings": {
+      "source": "saved_fixture",
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "search_context_size": "high",
+      "return_token_budget": "default",
+      "max_tool_calls": 12,
+      "max_output_tokens": 16000,
+      "store": false
+    },
+    "response": {
+      "response_id": null,
+      "response_status": "reused",
+      "model_returned": null,
+      "web_search_calls": 0,
+      "usage": null
+    },
+    "error": null,
+    "temporal_anchor_version": 1,
+    "search_window": {
+      "start_at": "2026-12-29T05:06:41+03:00",
+      "end_at": "2026-12-31T05:07:09+03:00",
+      "latest_archive_at": "2026-12-30T05:06:41+03:00",
+      "start_date": "2026-12-29",
+      "end_date": "2026-12-31",
+      "latest_archive_date": "2026-12-30"
+    }
+  },
+  "editorial": {
+    "status": "ok",
+    "prompt_sha256": "81211dd670696e656701b21c20adee75824647b215792a729c2a5b5c9ef87bd6",
+    "editorial_sha256": "c958ec154deccff884ae80f705fc1e6b66a2af31dd29bd10d45cf75d7d863a6b",
+    "digest_sha256": "235421762d778de988d9822207ef707a6378bae023e77c0d4da2545d98c0ff62",
+    "metadata_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "author",
+          "model_value": "ИИ-Сводка",
+          "normalized_value": "ИИ-сводки"
+        },
+        {
+          "field": "cover_filename",
+          "model_value": "ai-digest-2026-12-31.png",
+          "normalized_value": "ai-svodka-2026-12-31.png"
+        }
+      ],
+      "changed_count": 2
+    },
+    "policy_normalization": {
+      "status": "applied",
+      "changed_fields": [
+        {
+          "field": "article_html.section_fallback",
+          "candidate_id": "cand-008",
+          "model_value": "Мировые лидеры ИИ",
+          "normalized_value": "Мировые лидеры ИИ",
+          "reason": "asia_mentioned_without_clear_leading_actor"
+        },
+        {
+          "field": "article_html.short_digest_notice",
+          "model_value": null,
+          "normalized_value": "<p><em>Новостей сегодня меньше, чем обычно</em></p>"
+        }
+      ],
+      "changed_count": 2,
+      "short_digest": true,
+      "editorial_notes": [
+        {
+          "type": "low_news_volume",
+          "area": "total",
+          "message": "После проверки свежести и значимости выбрано 3 сюжетов."
+        },
+        {
+          "type": "time_precision",
+          "area": "sources",
+          "message": "У части источников доступна только дата без точного времени: cand-011."
+        },
+        {
+          "type": "source_gap",
+          "area": "research",
+          "message": "Пробелы покрытия research: infrastructure_chips_cloud, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, legal_regulation, independent_missing_events."
+        },
+        {
+          "type": "section_fallback",
+          "area": "editorial",
+          "message": "Неоднозначная рубрика для cand-008: asia_mentioned_without_clear_leading_actor; выбран раздел Мировые лидеры ИИ без нового API-вызова."
+        }
+      ]
+    },
+    "settings": {
+      "max_retries": 2,
+      "reasoning_effort": "medium",
+      "web_search": false,
+      "max_output_tokens": 18000,
+      "store": false
+    },
+    "response": {
+      "response_id": "resp_09135a90d6767a25016b35bbaeb2e487d1b486f651ba0b6c94",
+      "response_status": "completed",
+      "model_returned": "gpt-5.6-terra",
+      "web_search_calls": 0,
+      "usage": {
+        "input_tokens": 307765,
+        "input_tokens_details": {
+          "cache_write_tokens": 15643,
+          "cached_tokens": 292119,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 15643
+          }
+        },
+        "output_tokens": 2453,
+        "output_tokens_details": {
+          "reasoning_tokens": 218
+        },
+        "total_tokens": 310218
+      }
+    },
+    "error": null,
+    "raw_attempt_file": "production-daily/editorial-attempts/2026-12-31/resp_09135a90d6767a25016b35bbaeb2e487d1b486f651ba0b6c94.json"
+  },
+  "total_usage": {
+    "input_tokens": 307765,
+    "output_tokens": 2453,
+    "total_tokens": 310218,
+    "web_search_calls": 0
+  },
+  "github": {
+    "repository": "Herurg123/ai-svodki-ia",
+    "ref": "refs/heads/main",
+    "sha": "eae5f39b5eb2a30bb007ed5c8f63239fb13cae84",
+    "run_id": "52883536986",
+    "run_attempt": "1",
+    "actor": "Herurg123"
+  },
+  "error": null,
+  "research_cutoff_at": "2026-12-31T05:07:09+03:00"
+}

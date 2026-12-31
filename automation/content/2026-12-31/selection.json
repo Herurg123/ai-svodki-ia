@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-007",
+    "cand-008",
+    "cand-011"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-002",
+    "cand-003",
+    "cand-004",
+    "cand-005",
+    "cand-006",
+    "cand-009",
+    "cand-010"
+  ],
+  "selection_summary": "В пуле подтверждены три свежих или существенно обновлённых сюжета, пригодных для публикации: обновление Google Antigravity CLI, результаты CyberWarBench с явными ограничениями методологии и preview управляемых агентов AWS для OpenAI-совместимого стека. Остальные кандидаты исключены из-за рекомендации exclude, непроверенной свежести, старого события либо недостаточной редакционной значимости.",
+  "diversity_overrides": []
+}
