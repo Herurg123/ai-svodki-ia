@@ -21,7 +21,7 @@ if ($manifest.schema -ne 1 -or $manifest.files.Count -ne 21 -or
     throw 'Неизвестная схема или содержимое manifest.json'
 }
 $allowedNames = @(
-    'reels-state.js', 'reels-notebook.js', 'reels-dzen.js', 'reels-stage.js', 'dzen-collections.js',
+    'reels-state.js', 'reels-notebook.js', 'reels-dzen.js', 'reels-stage.js', 'vk-clips-stage.js', 'dzen-collections.js',
     'dzen-article-link.js', 'dzen-article-video.js', 'dzen-publish-direct.js',
     'dzen-duplicate-guard.js', 'dzen-browser-runner.js', 'dzen-safe-notices.js',
     'scheduled-worker.js', 'full-worker.js', 'history-utils.js',
@@ -52,7 +52,7 @@ foreach ($entry in $manifest.files) {
     if ([string]$entry.newSha256 -notmatch '^[a-f0-9]{64}$') {
         throw "Некорректная SHA-256 для $name"
     }
-    if ([bool]$entry.allowAbsent -and $name -notin @('dzen-article-link.js', 'video-footer.js', 'dzen-safe-notices.js', 'reels-state.js', 'reels-notebook.js', 'reels-dzen.js', 'reels-stage.js')) {
+    if ([bool]$entry.allowAbsent -and $name -notin @('dzen-article-link.js', 'video-footer.js', 'dzen-safe-notices.js', 'reels-state.js', 'reels-notebook.js', 'reels-dzen.js', 'reels-stage.js', 'vk-clips-stage.js')) {
         throw "Нельзя установить отсутствующий $name без предыдущей версии"
     }
     $sourceSha = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
