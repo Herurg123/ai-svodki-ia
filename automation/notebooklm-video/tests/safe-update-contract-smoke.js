@@ -8,11 +8,11 @@ const packer=fs.readFileSync(path.join(root,"scripts/build-safe-update.mjs"),"ut
 const workflow=fs.readFileSync(path.join(root,"../../.github/workflows/video-ci.yml"),"utf8");
 for(const n of ["dzen-article-link.js","dzen-article-video.js","dzen-publish-direct.js",
  "dzen-duplicate-guard.js","dzen-browser-runner.js","dzen-safe-notices.js","scheduled-worker.js",
- "full-worker.js","history-utils.js","worker.js","notebooklm-source-ui.js","video-footer.js","vk-stage.mjs","vk-text.mjs","setup-local.ps1","package.json"]){
+ "full-worker.js","history-utils.js","worker.js","notebooklm-source-ui.js","video-footer.js","vk-stage.mjs","vk-text.mjs","vk-clips-stage.js","setup-local.ps1","package.json"]){
  assert(script.includes("'"+n+"'"),"Installer must explicitly allow "+n);
  assert(packer.includes('"'+n+'"'),"Packer must explicitly include "+n);
 }
-for(const forbidden of ["config.json","state.json","vk-access.json","ftp-access.json",
+for(const forbidden of ["config.json","state.json","vk-clips-state.json","vk-access.json","ftp-access.json",
  "downloads","_bak","browser-profile","worker.log"]){
  const fileList=packer.slice(packer.indexOf("const files=["),packer.indexOf("];",packer.indexOf("const files=["))+2);
  assert(!fileList.includes('"'+forbidden+'"'),"Never include protected operator data: "+forbidden);
@@ -35,6 +35,6 @@ assert.match(workflow,/actions\/upload-artifact@v4/);
 console.log("Safe Windows ZIP/update contract: OK");
 
 const setup=fs.readFileSync(path.join(root,"setup-local.ps1"),"utf8");
-for(const name of ["video-footer.js","dzen-safe-notices.js","notebooklm-source-ui.js"]){
+for(const name of ["video-footer.js","dzen-safe-notices.js","notebooklm-source-ui.js","vk-clips-stage.js"]){
  assert(setup.includes('"'+name+'"'),"Fresh setup must include new runtime dependency "+name);
 }

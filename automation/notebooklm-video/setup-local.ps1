@@ -26,6 +26,7 @@ $files = @(
     "reels-notebook.js",
     "reels-dzen.js",
     "reels-stage.js",
+    "vk-clips-stage.js",
     "notebooklm-source-ui.js",
     "video-footer.js",
     "log-utils.js",

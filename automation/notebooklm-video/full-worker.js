@@ -456,6 +456,18 @@ async function main() {
       }
     }
 
+    // Independent VK clip downstream: uses the already validated portrait MP4.
+    if (config.vkClips?.automaticEnabled === true &&
+        stillCurrentDate(currentDateKey, config.timeZone || "Europe/Moscow")) {
+      try {
+        log(config, "VK-CLIPS: отдельный этап под общей блокировкой.");
+        await runNodeScript("vk-clips-stage.js", ["--scheduled"]);
+      } catch (error) {
+        try { fatalLog(config, "VK-CLIPS: отдельный этап завершился ошибкой: " + error.message, error); }
+        catch { console.error("VK-CLIPS: " + error.message); }
+      }
+    }
+
     if (phasesError || collectionsError || articleVideoError || vkError) {
       const parts = [];
       if (phasesError) parts.push(`фазы 1-2: ${phasesError.message}`);

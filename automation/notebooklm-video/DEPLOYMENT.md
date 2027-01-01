@@ -521,3 +521,7 @@ run-dzen-collections-apply.cmd --date=YYYY-MM-DD
 ## REELS
 
 При установке короткой ветки отдельное состояние `short-video-state.json` и его `.pending` сохраняются, как и все существующие локальные данные. Автоматика выключена по умолчанию. REELS пишет в штатные worker/error logs; старые checkpoint переносятся в `archive/short-video-state-YYYY-MM.json` по существующему окну historyRetention (14 дней по умолчанию). MP4, скриншоты и архивы не удаляются. Контролируемый запуск и критерии активации: [REELS.md](REELS.md).
+
+## VK Clips
+
+Отдельный runtime `vk-clips-stage.js` и hook в full-worker. Не заменять `vk-clips-state.json`, `.pending`, настройки или медиа. После принятия PR, при остановленном расписании: `node vk-clips-stage.js --check`, затем по разрешению владельца `node vk-clips-stage.js --enable` (локальная резервная копия config, меняется только vkClips.automaticEnabled), повторный check, прежнее расписание. Пилотные vk-clips-pilot.cjs / vk-clips-inspect.cjs больше не запускать. [Контракт](VK_CLIPS.md).
