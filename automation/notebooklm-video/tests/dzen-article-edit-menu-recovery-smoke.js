@@ -184,6 +184,34 @@ function setup({error=null,ambiguous=false,missing=false,newPage=false,changeUrl
   assert.equal((await article.findPublicationRow(rowPage(row("old",prefix,"30 дек"),row("digest",prefix)),"2026-12-31","article",log)).id,"digest");
   assert.equal((await article.findPublicationRow(rowPage(row("short",prefix+" (кратко)"),row("video",prefix+" | Подпишись, чтоб получать свежее!")),"2026-12-31","video",log)).id,"video");
   await assert.rejects(article.findPublicationRow(rowPage(row("a",prefix),row("b",prefix)),"2026-12-31","article",log),/несколько строк/);
+  // January 1 incident: exact title exists, Studio date has a leading zero.
+  // Run the production browser callback across every valid day of every month.
+  const months = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  const short = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+  for (let month=1; month<=12; month++) {
+    for (let day=1; day<=new Date(Date.UTC(2027,month,0)).getUTCDate(); day++) {
+      const key = "2027-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+      const title = "ИИ-Сводка на "+day+" "+months[month-1]+" 2027";
+      for (const cell of new Set([day+" "+short[month-1],String(day).padStart(2,"0")+" "+short[month-1]+".",String(day).padStart(2,"0")+" "+short[month-1]])) {
+        const previous = day===1?2:day-1;
+        const wrong = String(previous).padStart(2,"0")+" "+short[month-1];
+        assert.equal((await article.findPublicationRow(rowPage(row("wrong",title,wrong),row("short",title+" (кратко)",cell),row("digest",title,cell)),key,"article",log)).id,"digest");
+        assert.equal((await article.findPublicationRow(rowPage(row("short",title+" (кратко)",cell),row("video",title+" | Подпишись, чтоб получать свежее!",cell)),key,"video",log)).id,"video");
+      }
+    }
+  }
+  const janTitle="ИИ-Сводка на 1 января 2027";
+  await assert.rejects(article.findPublicationRow(rowPage(row("a",janTitle,"01 янв"),row("b",janTitle,"1 янв")),"2027-01-01","article",log),/несколько строк/);
+  const lookupFailure={status:"ERROR",phase:"ERROR",failedFromPhase:"PENDING",lastError:"Не найдена same-day статья «"+janTitle+"»."};
+  assert(article.isSafePreEditLinkResolutionError(lookupFailure));
+  assert(full.canAutoRecoverPreEditLinkError({dzenArticleVideo:lookupFailure}));
+  for(const key of ["articleUrl","videoUrl","editorOpenedAt","headingCreatedAt","descriptionLinkStatus","descriptionLinkCheckedAt","videoEmbedConfirmedAt","publishArmedAt","publishClickedAt","completedAt","verifiedAt"]) {
+    assert(!article.isSafePreEditLinkResolutionError({...lookupFailure,[key]:"present"}),key);
+  }
+  assert(!article.isSafePreEditLinkResolutionError({...lookupFailure,publishClicked:true}));
+  assert(!article.isSafePreEditLinkResolutionError({...lookupFailure,failedFromPhase:"LINKS_RESOLVED"}));
+  assert(!article.isSafePreEditLinkResolutionError({...lookupFailure,lastError:"Для статьи найдено несколько строк текущей даты."}));
+  assert(!full.canAutoRecoverPreEditLinkError({dzenArticleVideo:{...lookupFailure,recoveryHistory:[{reason:"pre-edit link-resolution recovery; already used"}]}}));
   assert.equal(article.assertPinnedPublicationUrl("https://dzen.ru/a/a?x=1","article",["https://dzen.ru/a/a"]),"https://dzen.ru/a/a");
   assert.throws(()=>article.assertPinnedPublicationUrl("https://dzen.ru/a/b","article",["https://dzen.ru/a/a"]),/не совпадает/);
   assert.throws(()=>article.assertPinnedPublicationUrl("https://dzen.ru/video/watch/a","video",["https://dzen.ru/shorts/a"]),/Некорректный/);

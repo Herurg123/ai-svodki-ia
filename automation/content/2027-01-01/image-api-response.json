@@ -1,44 +1,44 @@
 {
   "status": "ok",
-  "usage_attempt_id": "593af12663d74d7a8f9e2c982d75cf5d",
-  "request_id": "production-image-2026-11-29",
+  "usage_attempt_id": "5305b8b341da4a5b8c0185dc2e7927b1",
+  "request_id": "production-image-2027-01-01",
   "model": "gpt-image-2",
   "endpoint": "/v1/images/generations",
   "http_status": 200,
-  "openai_request_id": "req_4b61cfcd82e44e9da9c9a70dd86ee63c",
-  "source_editorial_request_id": "production-digest-2026-11-29",
+  "openai_request_id": "req_cd5fcf85a6d74cae9c7de08c1c1a4252",
+  "source_editorial_request_id": "production-digest-2027-01-01",
   "request": {
     "size": "1536x864",
     "quality": "high",
     "output_format": "png",
     "background": "opaque",
     "n": 1,
-    "prompt_sha256": "5c7d3456ec4a47d02a24232b112fd4651542c70da2f3e526db8a1944ce45a726"
+    "prompt_sha256": "a3a6487c91481a7b887b5592b5e3bcdc08cd046bac34f95735929107210ab9b5"
   },
   "response": {
-    "created": 1795918524,
+    "created": 1798769877,
     "background": "opaque",
     "output_format": "png",
     "quality": "high",
     "size": "1536x864",
     "usage": {
-      "input_tokens": 394,
+      "input_tokens": 321,
       "input_tokens_details": {
         "image_tokens": 0,
-        "text_tokens": 394
+        "text_tokens": 321
       },
       "output_tokens": 4312,
       "output_tokens_details": {
         "image_tokens": 4312,
         "text_tokens": 0
       },
-      "total_tokens": 4706
+      "total_tokens": 4633
     },
     "data_count": 1,
     "revised_prompt": null
   },
-  "cover_sha256": "478c4164efa10e91f01747e695e13f6ec90d09dfe7e98eddb6b72b6b7af13cc2",
-  "cover_bytes": 2316811,
+  "cover_sha256": "ae12ef66a35fabe96b51610374f561846be0562b792d7f79c3a2d33831f59706",
+  "cover_bytes": 2104250,
   "base64_stored": false,
   "copied_source_files": [
     "article.html",
@@ -51,7 +51,6 @@
     "editorial-output.json",
     "editorial-prompt-input.txt",
     "editorial-reconciliation.json",
-    "hybrid-completeness.json",
     "image-prompt.txt",
     "meta.json",
     "metadata-normalization.json",
@@ -65,6 +64,6 @@
     "sources.json",
     "stories.json"
   ],
-  "started_at": "2026-11-29T02:14:20+00:00",
-  "finished_at": "2026-11-29T02:15:24+00:00"
+  "started_at": "2027-01-01T02:16:52+00:00",
+  "finished_at": "2027-01-01T02:17:58+00:00"
 }

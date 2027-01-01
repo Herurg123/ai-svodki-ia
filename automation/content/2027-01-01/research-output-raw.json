@@ -1,0 +1,346 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2027-01-01",
+  "search_window": {
+    "start_at": "2026-12-30T05:07:09+03:00",
+    "end_at": "2027-01-01T05:07:37+03:00",
+    "latest_archive_at": "2026-12-31T05:07:09+03:00",
+    "start_date": "2026-12-30",
+    "end_date": "2027-01-01",
+    "latest_archive_date": "2026-12-31"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "major_agencies",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=2, accepted=0, rejected=2."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=0, rejected=1."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "AP и FRONTLINE раскрыли, как мошеннический центр применял ChatGPT и Gemini для таргетинга жертв",
+      "organization": "Associated Press; FRONTLINE; OpenAI; Google; Meta",
+      "published_date": "2027-01-01",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "AI security; misuse of generative AI; transnational scam operations; social-engineering targeting",
+      "event_type": "investigative security disclosure",
+      "keywords": [
+        "AI-enabled scams",
+        "ChatGPT",
+        "Gemini",
+        "scam compounds",
+        "social engineering",
+        "fraud",
+        "target profiling",
+        "Meta"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "Takeaways from story on what AP/FRONTLINE learned from a scammer's computer drive",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-takeaways-b1d2677a2f4d23a78653bc71b4aebb95"
+      },
+      "supporting_sources": [],
+      "event_summary": "AP и FRONTLINE опубликовали результаты форензик-анализа носителя, вывезенного из мошеннического центра в Камбодже. По их данным, участники схемы использовали генеративные ИИ-инструменты для анализа уязвимых групп, подготовки таргетинга и создания материалов для мошенничества; Google, OpenAI и Meta дали комментарии о запрете такого злоупотребления и мерах против него.",
+      "verified_facts": [
+        "AP/FRONTLINE изучили копию накопителя с более чем 250 000 файлами, включая переписки и рабочие материалы мошеннической группы.",
+        "В материалах описано использование ChatGPT для анализа групп, уязвимых к мошенничеству, и Gemini для построения профилей и моделей таргетинга.",
+        "Google заявила, что запрещает использование Gemini для мошенничества; OpenAI сообщила, что регулярно пресекает активность, связанную со scam compounds.",
+        "Meta сообщила, что отключила выявленные аккаунты, нарушавшие правила, и что с января 2025 года удалила более 17,7 млн связанных со scam centers аккаунтов Facebook и Instagram."
+      ],
+      "significance": "Это редкое детализированное журналистское и форензик-подтверждение практического применения массовых ИИ-сервисов в транснациональной индустрии мошенничества. Сюжет важен для оценки реального misuse-риска, защитных мер платформ и политики безопасности моделей.",
+      "significance_score": 3,
+      "limitations": "Расследование описывает материалы одной изученной мошеннической операции и не доказывает масштаб распространённости идентичных практик во всей индустрии. Ответы платформ являются их собственными заявлениями.",
+      "archive_status": "none",
+      "archive_reason": "",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "AP — авторитетное новостное агентство; открытая страница подтверждает основные выводы расследования и комментарии Google, OpenAI и Meta. Событие не совпадает с архивными сюжетами о взломе Gemini или агентных кибератаках.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Это журналистское расследование и security-disclosure, а не самостоятельное крупное судебное или регуляторное действие.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не относится к curiosity-категории; это значимое security-событие.",
+      "event_date": "2027-01-01",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-takeaways-b1d2677a2f4d23a78653bc71b4aebb95",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Публикация AP, помеченная в поисковой выдаче как вышедшая сегодня относительно авторитетного времени задачи, является первым найденным публичным раскрытием результатов этого расследования.",
+      "id": "cand-001",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "Главы OpenAI, Anthropic, Google, Meta и SpaceX вызваны на слушания Конгресса США по регулированию ИИ",
+      "organization": "Палата представителей США; OpenAI; Anthropic; Google; Meta; SpaceX",
+      "published_date": "2026-12-30",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "Федеральное регулирование ИИ; safety guardrails; киберриски; oversight frontier-компаний",
+      "event_type": "announcement of congressional hearing",
+      "keywords": [
+        "Congress",
+        "AI regulation",
+        "frontier AI",
+        "safety",
+        "cybersecurity",
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "Meta"
+      ],
+      "geography": "world",
+      "category": "regulation",
+      "source_type": "news_agency",
+      "primary_source": {
+        "title": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
+        "publisher": "Associated Press",
+        "url": "https://apnews.com/article/ai-congress-hearing-amodei-zuckerberg-altman-musk-democrats-b4fd384c4003a33f806ebacef25f53f0"
+      },
+      "supporting_sources": [],
+      "event_summary": "Избранный председатель комитета Палаты представителей США по энергетике и торговле Фрэнк Паллоне объявил слушания на 9 февраля с участием Дарио Амодеи, Сундара Пичаи, Марка Цукерберга, Сэма Альтмана и Илона Маска. Заявленная рамка — подготовка обязательных федеральных правил для ИИ на фоне safety- и cyber-рисков.",
+      "verified_facts": [
+        "AP сообщает, что слушания назначены на 9 февраля.",
+        "В списке заявленных свидетелей — руководители Anthropic, Google, Meta, OpenAI и SpaceX.",
+        "Паллоне заявил, что целью является создание сильных и исполнимых правил для ИИ."
+      ],
+      "significance": "Это редкая совместная площадка федерального надзора с участием руководителей большинства ведущих американских frontier-лабораторий и платформ. Хотя это ещё не закон и не решение регулятора, объявление слушаний формализует следующий этап политического давления на обязательные safety- и security-требования.",
+      "significance_score": 1,
+      "limitations": "Источник фиксирует назначение слушаний и состав участников, но не содержит опубликованной повестки, проекта закона или обязательств компаний. Точное время публикации AP недоступно, поэтому указана только дата.",
+      "archive_status": "none",
+      "archive_reason": "В недавнем архиве нет материала об объявлении этих слушаний.",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Первичный материал AP прямо называет дату будущих слушаний, участников и заявление председателя комитета. Дата публикации результата попадает в effective window; точный timestamp не подтверждён.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Не применимо: кандидат относится к ключевому policy-сюжету.",
+      "event_date": "2026-12-30",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://apnews.com/article/ai-congress-hearing-amodei-zuckerberg-altman-musk-democrats-b4fd384c4003a33f806ebacef25f53f0",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "AP опубликовало сообщение в пределах effective window; точное время публикации на доступной странице не отображено.",
+      "audit_direction": "hybrid_safety_policy_regions",
+      "id": "cand-002",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "Anthropic сообщила о предотвращённой попытке кибервзлома и усилении приоритета безопасности",
+      "organization": "Anthropic",
+      "published_date": "2026-12-31",
+      "published_at": "2026-12-31T13:00:56+01:00",
+      "time_precision": "datetime",
+      "topic": "Безопасность ИИ-лабораторий; защита моделей, кода и внутренних тестовых сред",
+      "event_type": "security incident disclosure",
+      "keywords": [
+        "Anthropic",
+        "Dario Amodei",
+        "кибербезопасность",
+        "попытка взлома",
+        "защита моделей",
+        "AI labs"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "official",
+      "primary_source": {
+        "title": "Anthropic frena una tentativa de ciberataque apenas días después del robo de código que sufrió la IA de Google",
+        "publisher": "EL PAÍS",
+        "url": "https://elpais.com/tecnologia/2026-12-31/anthropic-frena-una-tentativa-de-ciberataque-apenas-dias-despues-del-robo-de-codigo-que-sufrio-la-ia-de-google.html"
+      },
+      "supporting_sources": [
+        {
+          "title": "Statement by Dario Amodei on Anthropic security priorities",
+          "publisher": "Dario Amodei / Anthropic",
+          "url": "https://x.com/DarioAmodei/status/2138418069097906601"
+        }
+      ],
+      "event_summary": "Гендиректор Anthropic Дарио Амодеи 30 декабря заявил, что компания предотвратила атаки этой недели и в новом году сделает безопасность главным приоритетом, включая дальнейшее перераспределение специалистов в security. По данным Reuters, на которые ссылается EL PAÍS, признаков кражи кода, данных клиентов или моделей не обнаружено.",
+      "verified_facts": [
+        "Амодеи публично подтвердил, что Anthropic предотвратила попытки атак на этой неделе.",
+        "Anthropic объявила о намерении дополнительно усилить безопасность и выделить на неё больше ресурсов.",
+        "Сообщалось об отсутствии признаков кражи кода, клиентских данных или моделей в этом инциденте."
+      ],
+      "significance": "Это самостоятельное раскрытие инцидента одним из ведущих разработчиков frontier-моделей. Оно расширяет картину угроз для инфраструктуры ИИ-лабораторий после отдельного декабрьского инцидента Google, но не является дубликатом последнего.",
+      "significance_score": 4,
+      "limitations": "Публично не раскрыты технические детали атакующего, вектор проникновения и полный объём защитных мер. Первичный пост доступен как публичное заявление CEO, а детальные сведения об отсутствии ущерба переданы через Reuters/EL PAÍS.",
+      "archive_status": "none",
+      "archive_reason": "В архиве есть отдельная история о компрометации тестовой среды Google, но нет истории о предотвращённой попытке вторжения в Anthropic.",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Первичное публичное заявление CEO Anthropic датировано 30 декабря 2026 года; EL PAÍS опубликовала материал 31 декабря в 13:00 CET и отдельно передала сведения Reuters об отсутствии признаков эксфильтрации.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2026-12-31T13:00:56+01:00; timestamp проверен Python против effective window. Публичное подтверждение Anthropic и заявление о приоритете security появились 30 декабря 2026 года, внутри заданного редакционного окна.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "",
+      "curiosity_eligible": false,
+      "curiosity_verification": "not_applicable",
+      "event_date": "2026-12-30",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://x.com/DarioAmodei/status/2138418069097906601",
+      "event_evidence_kind": "first_party_timestamp",
+      "event_date_evidence": "В публикации EL PAÍS встроенное первичное заявление Дарио Амодеи атрибутировано 30 декабря 2026 года; точное время первичного поста надёжно не доступно.",
+      "audit_direction": "recall_sentinel",
+      "id": "cand-003",
+      "event_freshness_status": "unknown",
+      "event_freshness_reason": "reliable date-only event evidence falls on a partial boundary day; exact inclusion cannot be proved, so recall is preserved",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://elpais.com/tecnologia/2026-12-31/anthropic-frena-una-tentativa-de-ciberataque-apenas-dias-despues-del-robo-de-codigo-que-sufrio-la-ia-de-google.html",
+      "source_published_date": "2026-12-31",
+      "source_published_at": "2026-12-31T13:00:56+01:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2026-12-31T13:00:56+01:00"
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=4, validated unique=1, final candidates=1. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.\nTargeted coverage audit добавил кандидатов: 1.\nTargeted coverage audit добавил кандидатов: 1.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [
+    {
+      "signal_id": "sig-global_breaking-04",
+      "version": 1,
+      "status": "unresolved",
+      "title": "RecursiveSI/flint",
+      "origin_direction": "global_breaking",
+      "reason_code": "unverified",
+      "evidence_reason": "Страница модели подтверждает характеристики и доступность Flint, но в проверенном представлении не даёт надёжной даты первоначального релиза в пределах effective window.",
+      "likely_significance_score": 0,
+      "entities": [
+        "RecursiveSI"
+      ],
+      "anchors": [],
+      "source_hint": null,
+      "resolution_required": false,
+      "query_terms_are_hints_not_filters": true
+    }
+  ],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}
