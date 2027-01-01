@@ -1,0 +1,32 @@
+[
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Anthropic сообщила о предотвращённой попытке кибервзлома",
+    "organization": "Anthropic",
+    "topic": "Безопасность ИИ-лабораторий; защита моделей, кода и внутренних тестовых сред",
+    "event_type": "security incident disclosure",
+    "status": "new",
+    "summary": "Гендиректор Anthropic Дарио Амодеи 30 декабря заявил, что компания предотвратила атаки этой недели и в новом году сделает безопасность главным приоритетом, включая дальнейшее перераспределение специалистов в security. По данным Reuters, на которые ссылается EL PAÍS, признаков кражи кода, данных клиентов или моделей не обнаружено.",
+    "published_at": "2026-12-31T13:00:56+01:00",
+    "published_date": "2026-12-31",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Anthropic frena una tentativa de ciberataque apenas días después del robo de código que sufrió la IA de Google",
+        "publisher": "EL PAÍS",
+        "url": "https://elpais.com/tecnologia/2026-12-31/anthropic-frena-una-tentativa-de-ciberataque-apenas-dias-despues-del-robo-de-codigo-que-sufrio-la-ia-de-google.html"
+      }
+    ],
+    "keywords": [
+      "Anthropic",
+      "Dario Amodei",
+      "кибербезопасность",
+      "попытка взлома",
+      "защита моделей",
+      "AI labs"
+    ],
+    "geography": "world",
+    "category": "security"
+  }
+]

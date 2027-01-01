@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "selected_candidate_ids": [
+    "cand-003"
+  ],
+  "excluded_candidate_ids": [
+    "cand-001",
+    "cand-002"
+  ],
+  "selection_summary": "В проверенном пуле только один кандидат одновременно имеет статус verified, рекомендацию include и подтверждённую свежесть: раскрытие Anthropic о предотвращённой попытке кибервзлома. Остальные кандидаты помечены recommendation: exclude и не могут быть включены.",
+  "diversity_overrides": []
+}
