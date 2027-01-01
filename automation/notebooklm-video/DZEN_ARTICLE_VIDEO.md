@@ -137,6 +137,10 @@ Browser-side paste подтверждён реальным scheduled run при 
 
 Incident-only reset/retest entrypoints, использованные при разработке, не входят в production source. Guarded `--recover-pre-edit-link-error` является production recovery-механизмом и используется `full-worker.js` только один раз при доказанно безопасном pre-edit link-resolution ERROR.
 
+## Live acceptance 2026-12-31: Studio menu and row identity
+
+PR #279 (merge `10660c34abb87f3c85090e50e1d7c97b87eadf2a`) устранил смену названия edit-action и ложные дубли вложенных контейнеров. Live dry-run 31.12 подтвердил точные article/video URL, повторную сверку строки перед открытием редактора, DraftJS anchor и CLEAN без мутаций. После отдельного разрешения владельца локальная одноразовая подготовка checkpoint сохранила историю двух pre-editor ошибок и позволила штатному full-worker выполнить вставку. Владелец подтвердил успешный результат; финальный журнал отдельно не получен. Не вводить постоянное исключение для этой даты и не переносить временный recovery script в runtime. Свежий автоматический проход после исправления ещё не наблюдался.
+
 ## Ручные entrypoints
 
 Dry-run без mutations:

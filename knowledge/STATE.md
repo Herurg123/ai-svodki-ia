@@ -18,4 +18,9 @@
 - Воскресный смысловой аудит 27.12 сообщил о доступе к GitHub, но остался частичным; полный semantic checkpoint не продвинут. Это не доказательство полного успешного автономного цикла.
 - Main на момент повторной сверки: `df12dacdbea8f995f29c300e84bf9d8b7ac049a0`. Изменения Coverage/429 и разовое восстановление 27.12 описаны в актуальных AGENTS/ARCHITECTURE; предметное извлечение новых уроков отложено, не считать эту сверку полным аудитом.
 
+## Уточнение 31.12.2026: Windows downstream
+
+- [PR #278](https://github.com/Herurg123/ai-svodki-ia/pull/278) и [PR #279](https://github.com/Herurg123/ai-svodki-ia/pull/279) смержены; состояние main на сверке `10660c34abb87f3c85090e50e1d7c97b87eadf2a`. Все 10 runtime blobs совпали с итоговым комплектом PR #278 и заменой article-video из PR #279.
+- Первый scheduled REELS 31.12 подтверждён журналом (COMPLETE, membership и terminal skip). Владелец подтвердил успешное восстановление article-video через штатный full-worker после отдельного dry-run и guarded подготовки checkpoint. Финальный журнал восстановления не предоставлен. Детали и ограничения: [журнал опытов](../automation/notebooklm-video/DZEN_VIDEO_EXPERIMENTS.md). Временные recovery-файлы и state не публикуются. Нового изменения production runtime не требуется.
+
 [INDEX](INDEX.md) | [ROADMAP](ROADMAP.md) | [Первый эксплуатационный аудит](maintenance/2026-12-20-first-operational-audit.md)
