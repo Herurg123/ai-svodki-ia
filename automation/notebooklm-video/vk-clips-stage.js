@@ -100,6 +100,49 @@ function viewerFacts({description}){
  const exact=els.filter(e=>n(e.innerText)===description&&![...e.children].some(c=>visible(c)&&n(c.innerText)===description));
  return exact.length===1&&[...document.querySelectorAll('video')].some(visible)&&!els.some(e=>n(e.innerText)==='Публикация клипа');
 }
+// Pilot DOM: exact visible label, not a positional switch or CSS color.
+const STORY_LABEL="Опубликовать в истории Лайки из истории добавятся к клипу";
+function storySwitchFacts(label){
+ const native=[...new Set([label.control,...label.querySelectorAll('input[type="checkbox"]')].filter(e=>e&&e.matches('input[type="checkbox"]')))];
+ const aria=[...label.querySelectorAll('[role="switch"],[role="checkbox"]')].filter(e=>!native.includes(e));
+ if(native.length>1||aria.length>1||(!native.length&&!aria.length))return {state:"UNKNOWN",kind:null};
+ const n=native[0],a=aria[0];
+ const av=a?.getAttribute('aria-checked');
+ if(a&&!['true','false'].includes(av))return {state:"UNKNOWN",kind:null};
+ if(n&&a&&n.checked!==(av==='true'))return {state:"UNKNOWN",kind:null};
+ if(n?.indeterminate)return {state:"UNKNOWN",kind:null};
+ const checked=n?n.checked:av==='true';
+ const disabled=Boolean(n?.disabled||n?.closest('[aria-disabled="true"]')||a?.closest('[aria-disabled="true"]')||label.closest('[aria-disabled="true"]'));
+ return {state:checked?"ON":"OFF",kind:n?"native":"aria",disabled};
+}
+async function inspectStorySwitch(page){
+ const labels=page.locator('#page_body label').filter({hasText:/^\s*Опубликовать в истории\s*Лайки из истории добавятся к клипу\s*$/});
+ const visible=[];
+ for(let i=0;i<await labels.count();i++){const l=labels.nth(i);if(await l.isVisible()&&norm(await l.innerText())===STORY_LABEL)visible.push(l);}
+ if(visible.length!==1)return {state:"UNKNOWN",kind:null,label:null};
+ const label=visible[0],facts=await label.evaluate(storySwitchFacts);
+ return {...facts,label};
+}
+async function prepareStorySwitch(page,arm,log){
+ let before;
+ try{before=await inspectStorySwitch(page);}catch{before={state:"UNKNOWN"};}
+ log("История: переключатель до публикации="+before.state);
+ if(before.state==="OFF"&&!before.disabled){
+  // Persist the intent before a single click; no blind or repeated toggle.
+  const current=await inspectStorySwitch(page).catch(()=>({state:"UNKNOWN"}));
+  if(current.state==="OFF"&&!current.disabled&&current.kind===before.kind){
+   arm({storyToggleArmedAt:now()});
+   try{
+    const target=current.kind==="native"?current.label:current.label.locator('[role="switch"],[role="checkbox"]');
+    await target.click({timeout:5000});
+   }catch{log("История: результат единственного включения не подтверждён; повтор запрещён");}
+  }
+ }
+ const after=await inspectStorySwitch(page).catch(()=>({state:"UNKNOWN"}));
+ log("История: переключатель перед publish="+after.state+"; фактическая публикация истории не проверена");
+ if(after.state!=="ON")log("История: не удалось подтвердить ON; клип публикуется независимо, без повторного переключения");
+ return {storySwitchBefore:before.state,storySwitchAtPublish:after.state,storyVerificationStatus:"UNVERIFIED"};
+}
 async function publish(config,st,plan,state,baseline,session,log){
   const group=groupId(config),p=session.primaryPage;let job;
   function checkpoint(fields){Object.assign(job,fields,{updatedAt:now()});save(config,state);log('status='+job.status+(job.clipId?'; clip='+job.clipId:''));}
@@ -116,8 +159,10 @@ async function publish(config,st,plan,state,baseline,session,log){
   st.assertCurrent(config,plan.date);await checkEditor(ep,group,plan,id);
   if(existing!==plan.description){checkpoint({status:'METADATA_ARMED',metadataArmedAt:now()});await field.fill(plan.description,{timeout:15000});}
   if(await editableValue(field)!==plan.description)throw Error('Описание не подтверждено');checkpoint({status:'READY',descriptionConfirmedAt:now()});
+  const story=await prepareStorySwitch(ep,fields=>checkpoint(fields),log);
+  checkpoint(story);
   const facts=await checkEditor(ep,group,plan,id);const btn=await uniqueVisible(ep.locator('#page_body').getByRole('button',{name:'Опубликовать',exact:true}),'Опубликовать');if(facts.loading||!await btn.isEnabled()||await editableValue(field)!==plan.description)throw Error('Готовность или описание изменились');
-  st.assertCurrent(config,plan.date);checkpoint({status:'PUBLISH_ARMED',publishArmedAt:now()});await btn.click({timeout:15000});log('Один publish-click; повтор запрещён');await new Promise(resolve=>setTimeout(resolve,15000));
+  st.assertCurrent(config,plan.date);const finalStory=await inspectStorySwitch(ep).catch(()=>({state:"UNKNOWN"}));checkpoint({status:'PUBLISH_ARMED',publishArmedAt:now(),storySwitchAtPublish:finalStory.state,storyVerificationStatus:"UNVERIFIED"});log("История: финальное состояние="+finalStory.state+"; подтверждение истории отдельно от клипа");await btn.click({timeout:15000});log('Один publish-click; повтор запрещён');await new Promise(resolve=>setTimeout(resolve,15000));
   const verifyPage=await session.context.newPage();let verified;
   for(let i=0;i<3;i++){verified=await openClips(verifyPage,group);if(verified.ids.includes(id))break;await verifyPage.waitForTimeout(5000);}
   if(!verified.ids.includes(id))throw Error('Новый ID не подтверждён в списке; повторная публикация запрещена');
@@ -158,5 +203,5 @@ async function main(argv=process.argv.slice(2)){
  }catch(e){try{log(e.stack||e.message,true);log('=== END status=ERROR; elapsedMs='+(Date.now()-start)+' ===');}catch{console.error(e.stack||e.message);}process.exitCode=1;}
  finally{if(lock!==null)full.releaseFullWorkerLock(lock);}
 }
-module.exports={clipId,groupPage,load,save,confirmedBaseline,checkListBaseline,compact,automaticEnabled,mediaPlan,editorFacts,eligibleEditor,viewerFacts,run,main,enableConfig};
+module.exports={clipId,groupPage,load,save,confirmedBaseline,checkListBaseline,compact,automaticEnabled,mediaPlan,editorFacts,eligibleEditor,viewerFacts,storySwitchFacts,inspectStorySwitch,prepareStorySwitch,run,main,enableConfig};
 if(require.main===module)main().catch(e=>{console.error('VK-CLIPS: '+e.stack);process.exitCode=1;});
