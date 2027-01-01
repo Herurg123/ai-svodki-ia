@@ -529,7 +529,10 @@ async function findPublicationRow(page, dateKey, kind, logger) {
             .filter(text => /^\d{1,2} (?:янв|фев|мар|апр|мая|май|июн|июл|авг|сен|сент|окт|ноя|дек)\.?$/i.test(text));
           if (!dateCells.length) continue;
           // Never climb from a real wrong-date row into a neighbor's date.
-          if (dateCells.some(text => text !== dayLabel && text !== `${dayLabel}.`)) break;
+          // Studio uses both "1 янв" and "01 янв". Normalize only the
+           // already validated date cell, never search the title for a date.
+           const canonicalDay = text => text.replace(/^0(?=[1-9] )/, "").replace(/\.$/, "").toLowerCase();
+           if (dateCells.some(text => canonicalDay(text) !== canonicalDay(dayLabel))) break;
           // This title is another descendant of an already found row, not
           // permission to walk up and mistake a list wrapper for a second row.
           if (seen.has(node)) break;
@@ -2742,7 +2745,14 @@ function isSafePreEditLinkResolutionError(av) {
   const linkFailure =
     errorText.includes("Скопировать ссылку") &&
     /(?:article|video) URL/i.test(errorText);
-  if (!linkFailure) return false;
+  // A single-digit same-day article lookup can fail before any editor
+  // action when Studio pads the day (01..09). The normal pre-edit recovery
+  // budget also covers this narrowly classified lookup failure.
+  const paddedDayLookupFailure = av.failedFromPhase === "PENDING" &&
+    /^Не найдена same-day статья «ИИ-Сводка на [1-9] (?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря) \d{4}»\.$/.test(errorText);
+  if (!linkFailure && !paddedDayLookupFailure) return false;
+  if (av.failedFromPhase && av.failedFromPhase !== "PENDING") return false;
+  if (av.editorOpenedAt || av.videoEmbedConfirmedAt || av.headingCreatedAt || av.descriptionLinkStatus) return false;
 
   const forbiddenMarkers = [
     "articleUrl",
@@ -2766,17 +2776,25 @@ function authorizePreEditLinkRecovery(config, state, job, logger) {
   const av = ensureArticleVideoState(job);
   if (!isSafePreEditLinkResolutionError(av)) {
     throw new Error(
-      "--recover-pre-edit-link-error разрешён только для ERROR/ERROR, возникшего на pre-edit «Скопировать ссылку», " +
+      "--recover-pre-edit-link-error разрешён только для ERROR/ERROR на pre-edit получении ссылки или точном поиске статьи с однозначным числом месяца, " +
       "без articleUrl/videoUrl и без editor/publish markers. State не изменён."
     );
   }
 
   const recoveredAt = new Date().toISOString();
   const recoveryHistory = Array.isArray(av.recoveryHistory) ? av.recoveryHistory.slice() : [];
+  if (recoveryHistory.some(entry => /pre-edit link-resolution recovery/i.test(String(entry && entry.reason || "")))) {
+    throw new Error("Pre-edit link-resolution recovery уже использован; повтор запрещён.");
+  }
+  if (String(av.lastError || "").startsWith("Не найдена same-day статья ") &&
+      av.lastError !== `Не найдена same-day статья «ИИ-Сводка на ${formatRussianLongDate(job.date)}».`) {
+    throw new Error("Ошибка поиска относится не к дате задания; recovery запрещён.");
+  }
   recoveryHistory.push({
     recoveredAt,
     fromStatus: av.status,
     fromPhase: av.phase,
+    failedFromPhase: av.failedFromPhase || null,
     lastError: av.lastError || null,
     lastErrorAt: av.lastErrorAt || null,
     reason: "pre-edit link-resolution recovery; fail-closed proof: no resolved links, editor markers or publish markers",
