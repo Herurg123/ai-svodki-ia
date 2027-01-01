@@ -30,6 +30,7 @@ async function testFlow(mode){
    if(sel.includes('a[href]'))return loc({evaluateAll:async()=>[href(id),href(older),...(mode==='unknown'?[href('-123_99')]:[]),...(verification&&mode!=='list-missing'?[href(newId)]:[])]});
    if(sel.startsWith('[role="dialog"]'))return loc({locator:()=>loc({innerText:async()=> 'Выбрать файл',locator:()=>input})});
    if(sel==='label')return loc();
+   if(sel==='#page_body label')return loc({count:async()=>0});
    if(sel==='#page_body')return loc({getByRole:()=>button,getByPlaceholder:()=>field});
    throw Error('Unexpected selector '+sel);
   }
@@ -40,11 +41,37 @@ async function testFlow(mode){
  try{
   if(mode==='unknown'){await assert.rejects(clips.run(c,()=>{},deps),/Неизвестные/);assert.equal(uploaded,0);assert.equal(published,0);assert(!clips.load(c).jobs[next]);}
   else if(mode==='list-missing'){await assert.rejects(clips.run(c,()=>{},deps),/Новый ID не подтверждён/);assert.equal(clips.load(c).jobs[next].status,'PUBLISH_ARMED');await assert.rejects(clips.run(c,()=>{},deps),/Незавершённое/);assert.equal(uploaded,1);assert.equal(published,1);}
-  else{const expected=mode==='viewer-missing'?'PUBLISHED_LIST_CONFIRMED':'COMPLETE';assert.equal(await clips.run(c,()=>{},deps),expected);assert.equal(clips.load(c).jobs[next].status,expected);assert.equal(uploaded,1);assert.equal(published,1);assert.equal(await clips.run(c,()=>{},deps),expected);}
+  else{const expected=mode==='viewer-missing'?'PUBLISHED_LIST_CONFIRMED':'COMPLETE';assert.equal(await clips.run(c,()=>{},deps),expected);assert.equal(clips.load(c).jobs[next].status,expected);assert.equal(clips.load(c).jobs[next].storyVerificationStatus,'UNVERIFIED');assert.equal(clips.load(c).jobs[next].storySwitchAtPublish,'UNKNOWN');assert.equal(uploaded,1);assert.equal(published,1);assert.equal(await clips.run(c,()=>{},deps),expected);}
   assert.equal(launches,1);assert.equal(closed,1);
  }finally{global.setTimeout=timer;fs.rmSync(root,{recursive:true,force:true});}
 }
+async function storyTests(){
+ const assert=require('node:assert/strict');
+ let checked=false, clicks=0, armed=0;
+ const native={matches:()=>true,get checked(){return checked;},closest:()=>null};
+ const labelNode={control:native,querySelectorAll:s=>s.includes('input')?[native]:[],closest:()=>null};
+ const label={isVisible:async()=>true,innerText:async()=> "Опубликовать в истории Лайки из истории добавятся к клипу",evaluate:async f=>f(labelNode),click:async()=>{assert.equal(armed,1);clicks++;checked=true;}};
+ const page={locator:()=>({filter:()=>({count:async()=>1,nth:()=>label})})};
+ assert.equal(clips.storySwitchFacts(labelNode).state,"OFF");
+ const arm=()=>armed++;
+ const first=await clips.prepareStorySwitch(page,arm,()=>{});
+ assert.deepEqual(first,{storySwitchBefore:"OFF",storySwitchAtPublish:"ON",storyVerificationStatus:"UNVERIFIED"});
+ assert.equal(clicks,1);assert.equal(armed,1);
+ await clips.prepareStorySwitch(page,arm,()=>{});assert.equal(clicks,1);assert.equal(armed,1);
+ checked=false;native.disabled=true;assert.equal((await clips.prepareStorySwitch(page,arm,()=>{})).storySwitchAtPublish,"OFF");assert.equal(clicks,1);
+ const unknown={control:null,querySelectorAll:()=>[],closest:()=>null};
+ assert.equal(clips.storySwitchFacts(unknown).state,"UNKNOWN");
+ const aria={getAttribute:()=> "false",closest:()=>null};
+ const both={control:native,querySelectorAll:s=>s.includes("input")?[native]:[aria],closest:()=>null};
+ checked=true;assert.equal(clips.storySwitchFacts(both).state,"UNKNOWN");
+ const dup={control:native,querySelectorAll:s=>s.includes("input")?[native,{matches:()=>true}]:[],closest:()=>null};
+ assert.equal(clips.storySwitchFacts(dup).state,"UNKNOWN");
+ const missing={locator:()=>({filter:()=>({count:async()=>0})})};
+ assert.equal((await clips.prepareStorySwitch(missing,arm,()=>{})).storyVerificationStatus,"UNVERIFIED");
+ assert.equal(clicks,1);assert.equal(armed,1);
+}
 async function main(){
+ await storyTests();
  assert.equal(clips.clipId(job.publicUrl,group),id);
  for(const u of ['https://vk.ru/video-123_10','https://vk.ru/clip-999_10','https://vk.ru.evil/clip-123_10','http://vk.ru/clip-123_10','https://vk.ru:1234/clip-123_10'])assert.equal(clips.clipId(u,group),null);
  assert.equal(clips.groupPage('https://vk.ru/club123',group),true);assert.equal(clips.groupPage('https://vk.ru/club999',group),false);
