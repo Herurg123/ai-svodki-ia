@@ -1,0 +1,22 @@
+{
+  "id": "2027-01-02-video-live-acceptance",
+  "type": "experiment",
+  "lifecycle": "active",
+  "confidence": "confirmed",
+  "created": "2027-01-02",
+  "updated": "2027-01-02",
+  "last_verified": "2027-01-02",
+  "author": "ChatGPT; operator-provided evidence",
+  "scope": "NotebookLM-video Windows downstream; scheduled live acceptance",
+  "summary": "Свежий scheduled выпуск 02.01.2027 завершил все основные этапы и REELS/VK Clips; подробности в канонических документах. История VK Clips принята по отчёту владельца, отдельный read-back отсутствует и переключатель UNKNOWN; автоматический статус истории остаётся UNVERIFIED. Сырые локальные источники изучены в текущем чате, не сохранены в публичном Git: SHA-256 worker log d33ca457b4fbfb88d35f62cea60d8f88afb6cc89b305569ae3efb9cc2f38ced6; state 04e4997b0a4d5f8384b959de03b8ccc6b48a51f601014273395711b8526f80d1; снимок Dzen de2efb37cf94b01b758b6f459a95224c6d31d624b5aea84f6829d2b19d68148e; снимок REELS b1dd39dceb1e67042852662bd65af22bcbb16636e377892d44da4b409e622163. Хеши идентифицируют полученные оригиналы, не гарантируют дальнейшую доступность. Версии кода в Git проверены по merged PR; фактический хеш установленного Windows runtime не измерялся.",
+  "sources": [
+    "automation/notebooklm-video/REELS.md",
+    "automation/notebooklm-video/VK_CLIPS.md",
+    "automation/notebooklm-video/DZEN_ARTICLE_VIDEO.md",
+    "https://github.com/Herurg123/ai-svodki-ia/pull/278",
+    "https://github.com/Herurg123/ai-svodki-ia/pull/279",
+    "https://github.com/Herurg123/ai-svodki-ia/pull/281",
+    "https://github.com/Herurg123/ai-svodki-ia/pull/282"
+  ],
+  "code_version": "94d941124be7bf7fe2ddf0b6e199eacaf3db2300"
+}

@@ -19,3 +19,7 @@
 - Main на момент повторной сверки: `df12dacdbea8f995f29c300e84bf9d8b7ac049a0`. Изменения Coverage/429 и разовое восстановление 27.12 описаны в актуальных AGENTS/ARCHITECTURE; предметное извлечение новых уроков отложено, не считать эту сверку полным аудитом.
 
 [INDEX](INDEX.md) | [ROADMAP](ROADMAP.md) | [Первый эксплуатационный аудит](maintenance/2026-12-20-first-operational-audit.md)
+
+## Эксплуатационное уточнение 02.01.2027 (video downstream)
+
+- Свежий scheduled цикл Windows после PR #278/#279/#281/#282 принят владельцем; подтверждённые этапы и ограничение автоматической проверки истории клипа: [запись](records/2027-01-02-video-live-acceptance.json). Это не новый checkpoint аудита всего репозитория и не изменение production retrieval/editorial.
