@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "date": "2027-01-02",
+  "slug": "2027-01-02",
+  "title": "ИИ-Сводка на 2 января 2027",
+  "description": "Google DeepMind представила модели CANOS для расчёта конфигураций электросетей и снижения перегрузок. Сюжет показывает, как ИИ может расширять полезную пропускную способность энергосистем без немедленного строительства новых линий.",
+  "published_at": "2027-01-02T06:00:00+03:00",
+  "author": "ИИ-сводки",
+  "cover_filename": "ai-svodka-2027-01-02.png",
+  "topics": [
+    "Google DeepMind",
+    "энергосети",
+    "ИИ для энергетики",
+    "перегрузки электросетей",
+    "дата-центры",
+    "энергетическая инфраструктура",
+    "graph neural networks"
+  ],
+  "short_digest": true,
+  "editorial_notes": [
+    {
+      "type": "low_news_volume",
+      "area": "total",
+      "message": "После основного и дополнительного поиска опубликован сокращённый выпуск."
+    },
+    {
+      "type": "source_gap",
+      "area": "research",
+      "message": "Пробелы покрытия research: major_agencies, models_products_agents, business_investment_partnerships, china_asia_models, china_asia_integrations, russia, developer_tools, security_safety, legal_regulation, independent_missing_events."
+    }
+  ]
+}

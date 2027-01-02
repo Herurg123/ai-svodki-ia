@@ -1,0 +1,33 @@
+[
+  {
+    "candidate_id": "cand-003",
+    "section": "world",
+    "headline": "Google DeepMind представила CANOS-модели для снижения перегрузок электросетей",
+    "organization": "Google DeepMind",
+    "topic": "ИИ для энергосетей; graph neural networks; управление congestion; энергетическая инфраструктура",
+    "event_type": "research and applied AI system announcement",
+    "status": "new",
+    "summary": "Google DeepMind разработала две ИИ-системы — CANOS-PST и CANOS-Switch — для подбора конфигураций оборудования, перенаправляющих потоки в перегруженных электрических сетях. В моделировании американских сетей с более чем 1 000 подстанций CANOS-PST снизила число перегруженных линий на 31%, а CANOS-Switch — на 21%; расчёты, по заявлению компании, выполнялись в 100–1 000 раз быстрее традиционных методов оптимизации.",
+    "published_at": "2027-01-01T00:20:00+00:00",
+    "published_date": "2027-01-01",
+    "time_precision": "datetime",
+    "sources": [
+      {
+        "title": "Google DeepMind builds new machine learning models it says could help grid operators relieve power congestion",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/google-deepmind-builds-new-machine-learning-models-it-says-could-help-grid-operators-relieve-power-congestion"
+      }
+    ],
+    "keywords": [
+      "Google DeepMind",
+      "CANOS-PST",
+      "CANOS-Switch",
+      "power grid",
+      "grid congestion",
+      "graph neural networks",
+      "infrastructure"
+    ],
+    "geography": "world",
+    "category": "infrastructure"
+  }
+]

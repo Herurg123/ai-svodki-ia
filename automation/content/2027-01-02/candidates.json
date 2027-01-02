@@ -1,0 +1,387 @@
+{
+  "status": "ok",
+  "error_message": null,
+  "publication_date": "2027-01-02",
+  "search_window": {
+    "start_at": "2026-12-31T05:07:37+03:00",
+    "end_at": "2027-01-02T05:07:14+03:00",
+    "latest_archive_at": "2027-01-01T05:07:37+03:00",
+    "start_date": "2026-12-31",
+    "end_date": "2027-01-02",
+    "latest_archive_date": "2027-01-01"
+  },
+  "coverage": [
+    {
+      "area": "global_breaking",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=2, accepted=2, rejected=0."
+    },
+    {
+      "area": "major_agencies",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "models_products_agents",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "infrastructure_chips_cloud",
+      "status": "covered",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=1, rejected=0."
+    },
+    {
+      "area": "business_investment_partnerships",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_models",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "china_asia_integrations",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "russia",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "developer_tools",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "security_safety",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "legal_regulation",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=0, accepted=0, rejected=0."
+    },
+    {
+      "area": "independent_missing_events",
+      "status": "gap",
+      "notes": "Обязательный one-search pass завершён; raw=1, accepted=0, rejected=1."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Anthropic отключила и удаляет код fraud-prevention теста Claude Desktop после критики сбора данных",
+      "organization": "Anthropic",
+      "published_date": "2027-01-01",
+      "published_at": "2027-01-01T12:00:12+00:00",
+      "time_precision": "datetime",
+      "topic": "Приватность и безопасность потребительского AI-приложения; fraud prevention; telemetry; device fingerprinting",
+      "event_type": "security and privacy remediation",
+      "keywords": [
+        "Anthropic",
+        "Claude Desktop",
+        "privacy",
+        "telemetry",
+        "fraud prevention",
+        "device fingerprinting",
+        "Umber Finch"
+      ],
+      "geography": "world",
+      "category": "security",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Anthropic's data scandal grows as more tracking tools surface",
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude"
+      },
+      "supporting_sources": [
+        {
+          "title": "Removing a fraud prevention test from Claude",
+          "publisher": "Anthropic",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        }
+      ],
+      "event_summary": "Anthropic сообщила, что отключила fraud-prevention тест в Claude Desktop, удаляет собранные данные и выпускает обновления для удаления неактивного кода. Компания признала, что код был шире необходимого для теста; официальная страница указывает, что тест затронул менее 10% пользователей личных тарифов и работал с 15 по 27 декабря 2026 года.",
+      "verified_facts": [
+        "Anthropic официально подтвердила отключение теста для всех пользователей и удаление собранных данных.",
+        "Компания заявила, что тест не запускался для Team, Enterprise, API и Claude Code.",
+        "Официально перечислены категории данных теста: идентификаторы устройств, аппаратные характеристики, системные и сетевые настройки, региональные параметры и наличие отдельных инструментов.",
+        "Axios сообщил, что Anthropic удалила дополнительный компонент проверки и что компания исправляет передачу некоторых метаданных стороннему antifraud-поставщику."
+      ],
+      "significance": "Заметный privacy/security-инцидент у одного из крупнейших поставщиков consumer и enterprise AI: он затрагивает доверие к desktop AI-клиентам, практики anti-abuse telemetry и требования к прозрачности сбора данных.",
+      "significance_score": 3,
+      "limitations": "Точный timestamp первоначальной публикации официальной страницы недоступен: она помечена лишь как обновлённая на этой неделе. Часть деталей о дополнительных инструментах и передаче метаданных основана на проверке Axios, а не на полном публичном техническом отчёте Anthropic.",
+      "archive_status": "none",
+      "archive_reason": "",
+      "recommendation": "exclude",
+      "verification_status": "unconfirmed",
+      "verification_notes": "Ключевая remediation подтверждена первичной страницей Anthropic; независимая публикация Axios вышла внутри окна и описывает дополнительные проверяемые детали.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: ни один уже цитируемый source URL не отдал независимо проверяемую дату публикации; публикация fail-closed.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Хотя Axios упоминает иски пользователей, кандидат основан на продуктовой privacy-remediation, а не на подтверждённом крупном судебном решении.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "event_date": "2027-01-01",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "Axios от 1 января сообщает об удалении Anthropic дополнительного tracking-компонента и подтверждении исправлений; официальная страница Anthropic не даёт точной календарной даты обновления.",
+      "id": "cand-001",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "unknown",
+      "source_publication_url": null,
+      "source_published_date": null,
+      "source_published_at": null,
+      "source_time_precision": "unknown",
+      "source_publication_evidence": ""
+    },
+    {
+      "title": "SK Hynix earmarked $10 billion for an externally managed AI and semiconductor fund in 2027",
+      "organization": "SK Hynix",
+      "published_date": "2026-12-31",
+      "published_at": null,
+      "time_precision": "date",
+      "topic": "HBM memory supply; AI semiconductor investment; data-center infrastructure",
+      "event_type": "investment",
+      "keywords": [
+        "SK Hynix",
+        "HBM",
+        "AI semiconductors",
+        "memory",
+        "data centers",
+        "investment fund"
+      ],
+      "geography": "world",
+      "category": "investment",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "SK Hynix is pouring $10 billion into a mysterious new AI fund while beating Samsung to HBM4E mass production",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/sk-hynix-set-to-spend-over-usd10-billion-on-building-out-ai-samsungs-big-rival-set-for-major-expansion"
+      },
+      "supporting_sources": [
+        {
+          "title": "South Korean memory giant SK Hynix earmarks $10B for AI expansion",
+          "publisher": "The Register",
+          "url": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424"
+        }
+      ],
+      "event_summary": "SK Hynix disclosed plans to place $10 billion into an externally managed fund focused on AI and semiconductor businesses during 2027. The disclosure accompanied the company’s ramp of eight-layer HBM4E production, a memory category central to large-scale AI accelerators.",
+      "verified_facts": [
+        "TechRadar reported on December 31 that SK Hynix plans a $10 billion allocation to an AI- and semiconductor-focused investment vehicle in 2027.",
+        "The Register reported on December 24 that a South Korean regulatory filing described quarterly cash installments into an external fund between January and December 2027.",
+        "Both reports describe the fund’s intended area as AI and semiconductors, while noting that SK Hynix did not publicly identify beneficiaries or the fund’s detailed structure.",
+        "The Register reported that SK Hynix’s disclosure occurred alongside continuing HBM supply constraints relevant to Nvidia and AMD-class AI accelerators."
+      ],
+      "significance": "A $10 billion commitment from the leading HBM supplier is a meaningful infrastructure-capital signal: advanced memory is a binding component in AI accelerator and data-center supply chains. The sparse disclosure means the eventual beneficiaries and direct capacity impact remain unclear.",
+      "significance_score": 3,
+      "limitations": "The fund’s manager, investment targets, deployment criteria and relationship to SK Hynix Ventures were not disclosed. The cited December 31 article is a later report; the underlying public disclosure dates to December 24.",
+      "archive_status": "none",
+      "archive_reason": "The December 24 archive contained other infrastructure stories but no SK Hynix $10 billion AI/semiconductor fund disclosure or HBM4E production item.",
+      "recommendation": "exclude",
+      "verification_status": "verified",
+      "verification_notes": "A December 31 technology-media report is corroborated by a December 24 report that identifies a South Korean regulatory filing and the planned quarterly funding schedule. The original filing itself was referenced but not directly accessible during this pass.",
+      "freshness_status": "old_reprint",
+      "freshness_reason": "Event Freshness Proof v1: reliable event date is outside the effective window; origin=https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424; event=2026-12-24.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "This is a corporate investment and semiconductor-supply-chain event, not a legal or regulatory action.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "Not applicable; candidate is included for direct infrastructure significance.",
+      "event_date": "2026-12-24",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "The Register’s December 24 report states that SK Hynix revealed the plan that week and that a South Korean regulatory filing was published Thursday morning; the filing itself was not directly retrievable in this pass.",
+      "id": "cand-002",
+      "event_freshness_status": "stale",
+      "event_freshness_reason": "reliable event date is outside the effective window",
+      "event_freshness_rejection_code": "event_freshness_stale"
+    },
+    {
+      "title": "Google DeepMind представила CANOS-модели для снижения перегрузок электросетей",
+      "organization": "Google DeepMind",
+      "published_date": "2027-01-01",
+      "published_at": "2027-01-01T00:20:00+00:00",
+      "time_precision": "datetime",
+      "topic": "ИИ для энергосетей; graph neural networks; управление congestion; энергетическая инфраструктура",
+      "event_type": "research and applied AI system announcement",
+      "keywords": [
+        "Google DeepMind",
+        "CANOS-PST",
+        "CANOS-Switch",
+        "power grid",
+        "grid congestion",
+        "graph neural networks",
+        "infrastructure"
+      ],
+      "geography": "world",
+      "category": "infrastructure",
+      "source_type": "technology_media",
+      "primary_source": {
+        "title": "Google DeepMind builds new machine learning models it says could help grid operators relieve power congestion",
+        "publisher": "TechRadar",
+        "url": "https://www.techradar.com/pro/google-deepmind-builds-new-machine-learning-models-it-says-could-help-grid-operators-relieve-power-congestion"
+      },
+      "supporting_sources": [],
+      "event_summary": "Google DeepMind разработала две ИИ-системы — CANOS-PST и CANOS-Switch — для подбора конфигураций оборудования, перенаправляющих потоки в перегруженных электрических сетях. В моделировании американских сетей с более чем 1 000 подстанций CANOS-PST снизила число перегруженных линий на 31%, а CANOS-Switch — на 21%; расчёты, по заявлению компании, выполнялись в 100–1 000 раз быстрее традиционных методов оптимизации.",
+      "verified_facts": [
+        "Системы предназначены для расчёта настроек phase-shifting transformers и схем коммутации подстанций.",
+        "В описанном моделировании использовались американские сети с более чем 1 000 подстанций и тысячами линий электропередачи.",
+        "TechRadar сообщает о 31% снижении перегрузок для CANOS-PST и 21% для CANOS-Switch.",
+        "Подход сочетает graph neural networks с традиционными power-flow calculations."
+      ],
+      "significance": "Это прикладное ИИ-исследование в критической инфраструктуре: оно нацелено на повышение пропускной способности уже существующих электросетей, что становится особенно важным на фоне роста энергопотребления дата-центров.",
+      "significance_score": 3,
+      "limitations": "В доступном материале результаты описаны как simulations и утверждения DeepMind; нет независимой верификации реального развёртывания у сетевого оператора. Первичный пост DeepMind в результатах поиска не был доступен как отдельная датированная страница.",
+      "archive_status": "none",
+      "archive_reason": "",
+      "recommendation": "include",
+      "verification_status": "verified",
+      "verification_notes": "Публикация TechRadar от 1 января содержит конкретные названия систем, метод и численные результаты моделирования; признаки дубля в переданном архиве отсутствуют.",
+      "freshness_status": "new_event",
+      "freshness_reason": "Source Freshness Proof v1: meta:article:published_time=2027-01-01T00:20:00Z; timestamp проверен Python против effective window. Свежая публикация от 1 января 2027 года описывает самостоятельный новый прикладной AI-сюжет, отсутствующий в архиве.",
+      "legal_scale": "not_applicable",
+      "legal_scale_reason": "Событие не является судебным или регуляторным.",
+      "curiosity_eligible": false,
+      "curiosity_verification": "",
+      "event_date": "2027-01-01",
+      "event_at": null,
+      "event_time_precision": "date",
+      "event_origin_url": "https://www.techradar.com/pro/google-deepmind-builds-new-machine-learning-models-it-says-could-help-grid-operators-relieve-power-congestion",
+      "event_evidence_kind": "authoritative_secondary",
+      "event_date_evidence": "TechRadar опубликовал сообщение 1 января 2027 года как новый анонс систем DeepMind; отдельная датированная первичная страница в доступной навигации не обнаружена.",
+      "id": "cand-003",
+      "event_freshness_status": "fresh",
+      "event_freshness_reason": "reliable event date is unambiguously inside the effective window",
+      "event_freshness_rejection_code": null,
+      "source_freshness_status": "fresh",
+      "source_publication_url": "https://www.techradar.com/pro/google-deepmind-builds-new-machine-learning-models-it-says-could-help-grid-operators-relieve-power-congestion",
+      "source_published_date": "2027-01-01",
+      "source_published_at": "2027-01-01T00:20:00+00:00",
+      "source_time_precision": "datetime",
+      "source_publication_evidence": "meta:article:published_time=2027-01-01T00:20:00Z"
+    }
+  ],
+  "rejected_as_duplicates": [],
+  "research_notes": "Primary recall v2: выполнены 12 фиксированных one-search проходов; raw candidates=4, validated unique=3, final candidates=3. Effective retrieval использует 24h overlap до continuity anchor; точные archive URL отсекаются до merge. Финальный candidate cap применяется только после завершения всех обязательных направлений.",
+  "retrieval_quality_contract_version": 1,
+  "unresolved_signals": [
+    {
+      "signal_id": "sig-developer_tools-04",
+      "version": 1,
+      "status": "unresolved",
+      "title": "Conductor 0.107.2 with Claude Code parallelisation",
+      "origin_direction": "developer_tools",
+      "reason_code": "unverified",
+      "evidence_reason": "Агрегатор сообщает о параллелизации Claude Code, но открытая страница продукта не предоставляет датированного первичного анонса или changelog, достаточного для Source Freshness Proof.",
+      "likely_significance_score": 1,
+      "entities": [
+        "Conductor",
+        "Claude",
+        "Code"
+      ],
+      "anchors": [],
+      "source_hint": null,
+      "resolution_required": false,
+      "query_terms_are_hints_not_filters": true
+    },
+    {
+      "signal_id": "sig-legal_regulation-01",
+      "version": 1,
+      "status": "unresolved",
+      "title": "Allen v. Perlmutter: суд округа Колорадо подтвердил отказ Copyright Office зарегистрировать AI-изображение Théâtre D'opéra Spatial",
+      "origin_direction": "legal_regulation",
+      "reason_code": "unverified",
+      "evidence_reason": "Потенциально значимое свежее решение о human authorship и критерии творческого контроля при использовании Midjourney, но в retrieval доступен только Reddit-пересказ. Официальный текст решения/судебный docket либо иной надёжный источник в рамках прохода не подтверждён.",
+      "likely_significance_score": 1,
+      "entities": [
+        "Allen",
+        "Perlmutter",
+        "Copyright",
+        "Office",
+        "AI-",
+        "D",
+        "Spatial"
+      ],
+      "anchors": [],
+      "source_hint": null,
+      "resolution_required": false,
+      "query_terms_are_hints_not_filters": true
+    },
+    {
+      "signal_id": "sig-independent_missing_events-04",
+      "version": 1,
+      "status": "unresolved",
+      "title": "Smuggling operation sets fire to data center as part of ploy to move Nvidia AI chips into China",
+      "origin_direction": "independent_missing_events",
+      "reason_code": "unverified",
+      "evidence_reason": "Публикация прямо отмечает, что первоисточник не смог независимо подтвердить рассказ о пожаре и связь предполагаемого пожара с контрабандой серверов.",
+      "likely_significance_score": 3,
+      "entities": [
+        "Smuggling",
+        "Nvidia",
+        "China"
+      ],
+      "anchors": [],
+      "source_hint": null,
+      "resolution_required": false,
+      "query_terms_are_hints_not_filters": true
+    }
+  ],
+  "regional_health": {
+    "version": 1,
+    "asia": {
+      "directions": [
+        "china_asia_models",
+        "china_asia_integrations"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "russia": {
+      "directions": [
+        "russia"
+      ],
+      "primary_completed": true,
+      "accepted_candidates": 0,
+      "health_check_needed": true,
+      "viability_version": 1,
+      "viability_stage": "post_freshness_editorial_pre_hybrid",
+      "health_check_needed_before_viability": true,
+      "viability_status": "already_open",
+      "reopened_after_filtering": false
+    },
+    "policy": "zero candidates triggers a completeness health-check, never a publication quota",
+    "viability_version": 1,
+    "viability_stage": "post_freshness_editorial_pre_hybrid",
+    "publication_quota": false
+  },
+  "business_query_treatment": {
+    "version": 1,
+    "direction_id": "business_investment_partnerships",
+    "query": "latest AI investment financing acquisitions partnerships enterprise deals revenue monetization ads earnings",
+    "additional_search_operations": 0
+  },
+  "temporal_boundary_guard": {
+    "version": 1,
+    "scope": "all_primary_directions",
+    "query_changed": false,
+    "additional_search_operations": 0,
+    "downstream_freshness_fail_closed": true
+  }
+}

@@ -1,8 +1,61 @@
 {
   "version": 2,
-  "generated_at": "2027-01-01T02:18:01+00:00",
+  "generated_at": "2027-01-02T02:18:28+00:00",
   "source": "automation/content + posts/rss.xml",
   "items": [
+    {
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T06:00:00+03:00",
+      "search_cutoff_at": "2027-01-02T05:07:14+03:00",
+      "title": "ИИ-Сводка на 2 января 2027",
+      "link": "https://rybalka.one/posts/2027-01-02/",
+      "summary": "Главные новости искусственного интеллекта за 2 января 2027 года Новостей сегодня меньше, чем обычно Первый подтверждённый сюжет года связан не с очередной моделью общего назначения, а с инфраструктурой, без которой масштабирование ИИ упирается в физические ограничения. Google DeepMind представила подход к управлению перегрузками электросетей с помощью машинного обучения. Речь пока идёт о результатах моделирования, а не о доказанном массовом внедрении у операторов сетей. Но сама задача становится",
+      "topics": [
+        "Google DeepMind",
+        "энергосети",
+        "ИИ для энергетики",
+        "перегрузки электросетей",
+        "дата-центры",
+        "энергетическая инфраструктура",
+        "graph neural networks"
+      ],
+      "source_urls": [
+        "https://www.techradar.com/pro/google-deepmind-builds-new-machine-learning-models-it-says-could-help-grid-operators-relieve-power-congestion"
+      ],
+      "stories": [
+        {
+          "candidate_id": "cand-003",
+          "section": "world",
+          "headline": "Google DeepMind представила CANOS-модели для снижения перегрузок электросетей",
+          "organization": "Google DeepMind",
+          "topic": "ИИ для энергосетей; graph neural networks; управление congestion; энергетическая инфраструктура",
+          "event_type": "research and applied AI system announcement",
+          "status": "new",
+          "summary": "Google DeepMind разработала две ИИ-системы — CANOS-PST и CANOS-Switch — для подбора конфигураций оборудования, перенаправляющих потоки в перегруженных электрических сетях. В моделировании американских сетей с более чем 1 000 подстанций CANOS-PST снизила число перегруженных линий на 31%, а CANOS-Switch — на 21%; расчёты, по заявлению компании, выполнялись в 100–1 000 раз быстрее традиционных методов оптимизации.",
+          "published_at": "2027-01-01T00:20:00+00:00",
+          "published_date": "2027-01-01",
+          "time_precision": "datetime",
+          "sources": [
+            {
+              "title": "Google DeepMind builds new machine learning models it says could help grid operators relieve power congestion",
+              "publisher": "TechRadar",
+              "url": "https://www.techradar.com/pro/google-deepmind-builds-new-machine-learning-models-it-says-could-help-grid-operators-relieve-power-congestion"
+            }
+          ],
+          "keywords": [
+            "Google DeepMind",
+            "CANOS-PST",
+            "CANOS-Switch",
+            "power grid",
+            "grid congestion",
+            "graph neural networks",
+            "infrastructure"
+          ],
+          "geography": "world",
+          "category": "infrastructure"
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "published_at": "2027-01-01T06:00:00+03:00",
@@ -5401,10 +5454,10 @@
     {
       "date": "2026-11-29",
       "published_at": "2026-11-29T06:00:00+03:00",
-      "search_cutoff_at": "2026-11-29T05:06:33+03:00",
+      "search_cutoff_at": "2026-11-29T06:00:00+03:00",
       "title": "ИИ-Сводка на 29 ноября 2026",
       "link": "https://rybalka.one/posts/2026-11-29/",
-      "summary": "Главные новости искусственного интеллекта за 29 ноября 2026 года Новостей сегодня меньше, чем обычно Повестка дня связывает ИИ не только с моделями, но и с физическим контуром их развития: финансированием вычислений, проектированием полупроводников и робототехникой. Одновременно инструменты разработки продолжают адаптироваться к корпоративным требованиям безопасности и сетевой инфраструктуре. Главный практический сигнал: агентные системы всё заметнее входят в процессы, где критичны не только воз",
+      "summary": "SpaceX привлекла $44 млрд на ИИ-вычисления, TSMC переносит агентный подход в проектирование чипов, GitHub усиливает корпоративный sandbox, а XPeng готовит гуманоидного робота к работе в рознице.",
       "topics": [
         "SpaceX",
         "NVIDIA Vera Rubin",

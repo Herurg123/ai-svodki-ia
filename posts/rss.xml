@@ -9,9 +9,37 @@
   <link>https://rybalka.one/posts/</link>
   <description>Десять полнотекстовых аналитических статей об искусственном интеллекте.</description>
   <language>ru</language>
-  <lastBuildDate>Fri, 01 Jan 2027 06:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 06:00:00 +0300</lastBuildDate>
   <dc:creator>ИИ-сводки</dc:creator>
   <atom:link href="https://rybalka.one/posts/rss.xml" rel="self" type="application/rss+xml" />
+
+  <item>
+    <title>ИИ-Сводка на 2 января 2027</title>
+    <link>https://rybalka.one/posts/2027-01-02/</link>
+    <guid isPermaLink="true">https://rybalka.one/posts/2027-01-02/</guid>
+    <pubDate>Sat, 02 Jan 2027 06:00:00 +0300</pubDate>
+    <dc:creator>ИИ-сводки</dc:creator>
+    <category>Статья</category>
+    <category>ИИ</category>
+    <category>Технологии</category>
+    <category>native-yes</category>
+    <media:rating scheme="urn:simple">nonadult</media:rating>
+    <enclosure url="https://rybalka.one/posts/images/ai-svodka-2027-01-02.png" type="image/png" length="2345656" />
+    <media:content url="https://rybalka.one/posts/images/ai-svodka-2027-01-02.png" medium="image" type="image/png" />
+    <media:thumbnail url="https://rybalka.one/posts/images/ai-svodka-2027-01-02.png" />
+    <description><![CDATA[<p>Google DeepMind представила модели CANOS для расчёта конфигураций электросетей и снижения перегрузок. Сюжет показывает, как ИИ может расширять полезную пропускную способность энергосистем без немедленного строительства новых линий.</p>]]></description>
+    <content:encoded><![CDATA[<figure>
+<img src="https://rybalka.one/posts/images/ai-svodka-2027-01-02.png" alt="ИИ-Сводка на 2 января 2027">
+<figcaption>Главные новости искусственного интеллекта за 2 января 2027 года</figcaption>
+</figure>
+<p><em>Новостей сегодня меньше, чем обычно</em></p>
+<p>Первый подтверждённый сюжет года связан не с очередной моделью общего назначения, а с инфраструктурой, без которой масштабирование ИИ упирается в физические ограничения. Google DeepMind представила подход к управлению перегрузками электросетей с помощью машинного обучения.</p><p>Речь пока идёт о результатах моделирования, а не о доказанном массовом внедрении у операторов сетей. Но сама задача становится всё актуальнее: рост дата-центров повышает ценность решений, которые помогают эффективнее использовать уже построенные линии и подстанции.</p><h2>Мировые лидеры ИИ</h2><h3>Google DeepMind представила CANOS-модели для снижения перегрузок электросетей</h3><p>Google DeepMind разработала две системы — CANOS-PST и CANOS-Switch — для подбора конфигураций оборудования в электросетях. Первая рассчитывает настройки фазоповоротных трансформаторов, вторая — схемы коммутации на подстанциях; обе должны перенаправлять потоки энергии с перегруженных участков сети.</p><p>Как сообщает <a href="https://www.techradar.com/pro/google-deepmind-builds-new-machine-learning-models-it-says-could-help-grid-operators-relieve-power-congestion">TechRadar</a>, в моделировании американских сетей с более чем тысячей подстанций CANOS-PST снизила число перегруженных линий на 31%, а CANOS-Switch — на 21%. Компания заявляет, что расчёты выполнялись в 100–1 000 раз быстрее традиционной оптимизации. Эти результаты требуют проверки на реальных сетях и у независимых операторов, однако направление важно: ИИ может стать инструментом не только для роста спроса на электроэнергию, но и для более гибкого управления её распределением.</p><h2>Что это значит</h2><ol><li>Ограничением для развития ИИ становятся не только ускорители и память, но и пропускная способность электросетей рядом с дата-центрами.</li><li>Оптимизация потоков может дать эффект быстрее строительства новых линий, подстанций и генерации — если модели подтвердят надёжность в эксплуатации.</li><li>Для операторов сетей особенно важны проверяемость рекомендаций, соблюдение инженерных ограничений и возможность человека отменить решение системы.</li><li>Спрос дата-центров создаёт рынок для прикладного ИИ в энергетике: от прогнозирования нагрузки до управления оборудованием и планирования инвестиций.</li></ol>
+<h2>Все ИИ-Сводки</h2><p><a href="https://dzen.ru/suite/7971db4c-2a4e-449f-b8bf-c3907486d6f1">Архив ИИ-Сводок</a></p>
+<h2>ИИ-Поиск по статьям</h2>
+<p>🔍 <a href="https://rybalka.one/#faq">Сайт</a> | <a href="https://t.me/rybv_bot">Telegram</a> | <a href="https://max.ru/u/f9LHodD0cOLtzz--9JGi-9evrUHNQ6AT56LTxxCUsOMgAB0FzqKaItzrhqg">MAX</a></p>
+<p>📲 Подписывайтесь: <a href="https://t.me/rybvvv">tg</a> 🔹 <a href="https://max.ru/channel_rybv">max</a> 🔹 <a href="https://vk.ru/rybvv">vk</a></p>
+<p class="digest-footer" style="text-align:center;margin:32px 0 0;"><a href="https://dzen.ru/rybv" target="_blank" rel="noopener noreferrer"><img src="https://rybalka.one/posts/_footer-scr.png" alt="Подписаться на канал" style="display:block;max-width:50%;width:auto;height:auto;margin:0 auto;"></a></p>]]></content:encoded>
+  </item>
 
   <item>
     <title>ИИ-Сводка на 1 января 2027</title>
